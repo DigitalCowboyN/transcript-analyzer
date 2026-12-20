@@ -1,32 +1,40 @@
 # Policies
 
-Rules on what each domain's records may contain, one file per policy. Each domain has a scope:
+One record per rule, in its own domain. A policy applies to a scope of items, stated in the same
+terms a decision uses (a whole domain, chosen items, the trace above or below an item, or a
+neighborhood around one; see [the decisions README](../decisions/README.md#scope-what-a-decision-applies-to)).
+It names the check that finds violations, whether a violation warns or blocks, and the decisions
+it rests on. [INDEX.md](INDEX.md) lists them all.
 
-| Domain | Where | Holds | Never holds |
-| --- | --- | --- | --- |
-| Intent | [`docs/requirements/`](../requirements/README.md) | Capabilities, use cases, and requirements: what the system must let people do and what must be true of it, and why | Any solution: technology, language, product, storage, format, interface, algorithm, or code; any reference to design |
-| Design | [`docs/design/`](../design/README.md) | Decisions, and later design-level requirements: what was chosen to meet the intent, why, and what it costs | Needs that no requirement holds; implementation itself |
+Each domain's scope, which the first policies guard:
 
-A policy states one rule about that scope and names the check that finds violations. Its mode
-says what a violation does:
+| Domain | Holds | Never holds |
+| --- | --- | --- |
+| [Intent](../requirements/README.md) | Capabilities, use cases, and requirements: what the system must let people do and what must be true of it, and why | Any solution: technology, language, product, storage, format, interface, algorithm, or code; any reference outside intent |
+| [Design](../design/README.md) | The chosen solution: elements, interfaces, and design requirements traced up to what they satisfy | Needs stated outside a requirement; design requirements that trace to nothing |
+| [Decisions](../decisions/README.md) | One choice each: context, decision, alternatives, consequences, scope | Needs no requirement holds; implementation |
+| Policies | One rule each: scope, check, mode, status, grounds | A rule with no decision behind it |
+
+## Mode and status
 
 - **Warn**: `python -m tools.requirements check` prints the violation as a warning and still
   passes.
 - **Block**: the violation is an error, and the check fails.
+- **Active** policies run; a **Retired** one does not, and its record stays as history.
 
-Every policy here is set to Warn. Changing a mode is changing the policy: edit its record and
-say why in the change.
+Every policy here is set to Warn. Changing a mode, a scope, or a check is changing the policy:
+edit its record and say why in the change. To drop a policy, retire it.
 
 ## Format
 
 ```markdown
 # POL-0001 Intent names no solution
 
-- **Domain:** Intent | Design
-- **Applies to:** Which records, in words
+- **Applies to:** domain Intent        (a scope, as for decisions)
 - **Mode:** Warn | Block
 - **Check:** The name of the check that finds violations
-- **Decided by:** Who set the policy
+- **Status:** Active | Retired
+- **Rests on:** DEC-…                  (the decisions it enforces)
 - **Date:** YYYY-MM-DD
 
 ## Rule
@@ -37,17 +45,18 @@ say why in the change.
 
 ## Checks
 
-The rule is prose; finding violations is code in `tools/requirements/policies.py`, so a project
-chooses which rules apply and how strictly, not how a rule is found.
+The rule is prose; finding violations is code in `tools/requirements/policies.py`. A check is
+named for what it finds and looks at every record; the policy keeps only what falls in its
+scope, so the same check can serve several policies with different scopes.
 
-| Check | Domain | Finds |
-| --- | --- | --- |
-| `intent-solution-terms` | Intent | Solution terms (the checker's list, plus `docs/requirements/solution-terms.txt` if the project adds one) and code anywhere in a capability file, Source lines included |
-| `intent-no-design-references` | Intent | A decision or design-level requirement named in a capability file |
-| `design-needs-cite-requirements` | Design | A sentence in a decision record saying what must or shall be without citing a requirement; a record that satisfies no requirement, only use cases or capabilities |
-| `design-holds-no-code` | Design | A block of code in a decision record |
+| Check | Finds |
+| --- | --- |
+| `solution-terms` | Solution terms (the checker's list, plus `docs/requirements/solution-terms.txt` if the project adds one) and code, in any line, Source lines included |
+| `refers-only-to-intent` | A reference to any design document, design requirement, decision, or policy |
+| `needs-cite-requirements` | A sentence saying what must or shall be that cites no requirement or design requirement, in decision, policy, and design records outside design requirements |
+| `no-code-blocks` | A block of code |
+| `design-traces-up` | A design requirement that names nothing it satisfies and is not derived, or that satisfies a requirement of an element not above its own |
+| `rests-on-decision` | An active policy that rests on no accepted decision |
 
-[INDEX.md](INDEX.md) lists the policies in force.
-
-The checker and the policy mechanism come from context-engine, where the choice is recorded as
-its decision DEC-0004; this project uses them for its own documents.
+The checker and the policy mechanism come from context-engine, where the same decisions are
+recorded; this project uses them for its own documents.

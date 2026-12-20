@@ -139,9 +139,9 @@ _H2_RE = re.compile(r"^## (UC-(\d{2})\.(\d+)) (.+)$")
 _H3_RE = re.compile(r"^### (REQ-(\d{2})\.(\d+)\.(\d+)) (.+)$")
 _FIELD_RE = re.compile(r"^- \*\*([A-Za-z]+):\*\* (.+)$")
 _SCOPE_RE = re.compile(r"^Open \((OQ-\d+)\)$")
-_REF_RE = re.compile(
-    r"(?<![\w-])((?:CAP-\d{2})|(?:UC-\d{2}\.\d+)|(?:REQ-\d{2}\.\d+\.\d+)|(?:DEC-\d{4}))"
-    r"(?![\w.]*\d)"
+# Fields whose references are checked with their record, so the general scan skips them.
+_LINK_FIELD_RE = re.compile(
+    r"^- \*\*(?:Applies to|Supersedes|Superseded by|Rests on|Satisfies|Parent|Between):\*\* "
 )
 _SOURCE_RE = re.compile(r"^(\*\*Sources\.\*\*|- \*\*Source:\*\*)")
 # Names of records in the old project, such as CAP:serve-workbench-and-gallery, are references,
@@ -513,18 +513,24 @@ def check(directory: Path = DEFAULT_DIR) -> List[Issue]:
         issues.append(Issue(readme_path, line, f"{cap_id} is listed but has no file"))
 
     from .decisions import check_decisions, decisions_dir
-    from .policies import check_policies
+    from .design import check_design, design_dir
+    from .policies import check_policies, policies_dir
+    from .scope import ID_RE, build_graph
 
-    found, decision_ids = check_decisions(decisions_dir(directory), set(defined))
-    issues += found
-    issues += check_policies(directory)
-    known = set(defined) | decision_ids
-    for path in [readme_path] + [cap.path for cap in capabilities]:
+    graph = build_graph(directory)
+    issues += check_design(design_dir(directory), graph)
+    issues += check_decisions(decisions_dir(directory), graph)
+    issues += check_policies(directory, graph)
+    records = [readme_path] + [cap.path for cap in capabilities]
+    for folder in (design_dir(directory), decisions_dir(directory), policies_dir(directory)):
+        records += [p for p in graph.files() if p.parent == folder]
+    for path in records:
         for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
-            if line.startswith("#"):
+            # Headings define items; link fields are checked with their record.
+            if line.startswith("#") or (path.parent != directory and _LINK_FIELD_RE.match(line)):
                 continue
-            for ref in _REF_RE.findall(line):
-                if ref not in known:
+            for ref in ID_RE.findall(line):
+                if ref not in graph.items:
                     issues.append(Issue(path, number, f"reference to undefined {ref}"))
 
     index_path = directory / INDEX_FILE

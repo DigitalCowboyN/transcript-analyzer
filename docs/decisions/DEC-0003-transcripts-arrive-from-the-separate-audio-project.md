@@ -1,10 +1,9 @@
 # DEC-0003 Transcripts arrive from the separate audio project
 
-- **Kind:** Interface
 - **Status:** Accepted
 - **Date:** 2026-12-20
 - **Decided by:** Owner (answer to OQ-1)
-- **Satisfies:** REQ-01.4.2, REQ-01.4.3, REQ-01.4.4, REQ-01.4.5
+- **Applies to:** REQ-01.4.2, REQ-01.4.3, REQ-01.4.4, REQ-01.4.5
 
 ## Context
 

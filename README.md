@@ -16,8 +16,9 @@ hand-checked answers come first, so anything built here is measured from day one
 | Sample corpus (`data/samples/`) | 5 authored transcripts; `MANIFEST.md` says what each one tests |
 | Extraction-quality eval (`evals/extraction/`) | answer files + scorer; perfect answers score 100% |
 | Requirements (`docs/requirements/`) | first draft, solution-agnostic: [every capability, use case, and requirement](docs/requirements/INDEX.md) |
-| Policies (`docs/policies/`) | [four, all set to warn](docs/policies/INDEX.md): intent names no solution and stands without design; design states no need of its own and holds no implementation |
-| Design decisions (`docs/design/decisions/`) | [three so far](docs/design/decisions/INDEX.md): language plugins with English built in, separate testing access to outside services, and the hand-off from the audio project |
+| Design (`docs/design/`) | [format set](docs/design/README.md): element specifications (system, subsystem, component) and interface specifications, holding design requirements traced up to intent; no documents yet |
+| Decisions (`docs/decisions/`) | [nine](docs/decisions/INDEX.md), each stating what it applies to: the owner's answers (transcripts only, teams and individuals, language plugins with English built in, separate testing access to outside services), the hand-off from the audio project, and how the domains, scopes, policies, and design documents work |
+| Policies (`docs/policies/`) | [six, all set to warn](docs/policies/INDEX.md), each scoped and resting on a decision |
 | Extractor | not started |
 
 ## Quick start
@@ -39,9 +40,10 @@ To score a system, write one JSON file per transcript in the format described in
 ## What's next
 
 [`docs/requirements/`](docs/requirements/README.md) says what the system must do, without
-saying how. [`docs/design/`](docs/design/README.md) holds the solution-specific choices, one
-decision record per choice as it is made, each naming the requirements it satisfies; system and
-component requirements come later.
+saying how. [`docs/design/`](docs/design/README.md) will hold the chosen solution: the system's
+element specification and its design requirements, divided into subsystems and components with
+their interfaces, each requirement traced up to intent. Each choice made on the way gets a
+record in [`docs/decisions/`](docs/decisions/README.md).
 [`docs/rebuild-notes.md`](docs/rebuild-notes.md) lists the starting principles, the open
 questions, and the next steps: add real transcripts to the eval, then prototype a
 whole-transcript extractor and score it.

@@ -1,8 +1,10 @@
-"""Decision records: one file per decision, in ``docs/design/decisions/``.
+"""Decision records: one file per decision, in ``docs/decisions/``.
 
-A decision record captures one choice about a design element, an architectural choice, a
-software component, an interface, a technology, or a constraint, and names the requirements it
-satisfies. Unlike requirements, decision records may name technologies: that is their job.
+Decisions are a domain of their own. A decision record captures one choice, its context, the
+alternatives weighed, and its consequences, and says what it applies to: a whole domain, chosen
+items, the trace above or below an item, or a neighborhood around one (see ``scope``). A
+decision may name technologies, because choosing among them is often what it does; it states no
+need of its own, because needs are requirements.
 """
 
 from __future__ import annotations
@@ -10,16 +12,16 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Dict, List, Optional, Set, Tuple
+from typing import Dict, List, Optional, Tuple
 
-KINDS = ("Architecture", "Design element", "Component", "Interface", "Technology", "Constraint")
+from .scope import ID_RE, resolve
+
 STATUSES = ("Proposed", "Accepted", "Superseded", "Withdrawn")
 FIELDS = {
-    "Kind": True,
     "Status": True,
     "Date": True,
     "Decided by": True,
-    "Satisfies": True,
+    "Applies to": True,
     "Supersedes": False,
     "Superseded by": False,
 }
@@ -28,7 +30,6 @@ INDEX_FILE = "INDEX.md"
 
 _H2_RE = re.compile(r"^## (.+)$")
 _FIELD_RE = re.compile(r"^- \*\*([A-Za-z ]+):\*\* (.+)$")
-_ID_RE = re.compile(r"(?:CAP-\d{2}|UC-\d{2}\.\d+|REQ-\d{2}\.\d+\.\d+|DEC-\d{4})")
 _DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
@@ -43,15 +44,15 @@ class Record:
     sections: List[str] = field(default_factory=list)
 
     def ids(self, name: str) -> List[str]:
-        return _ID_RE.findall(self.fields.get(name, ""))
+        return ID_RE.findall(self.fields.get(name, ""))
 
 
 Decision = Record
 
 
 def decisions_dir(requirements_dir: Path) -> Path:
-    """Where decision records live, next to the requirements: ``docs/design/decisions``."""
-    return requirements_dir.parent / "design" / "decisions"
+    """Where decision records live, next to the requirements: ``docs/decisions``."""
+    return requirements_dir.parent / "decisions"
 
 
 def parse_record(path: Path, prefix: str, fields: Dict[str, bool], label: str):
@@ -126,8 +127,17 @@ def load_decisions(directory: Path) -> Tuple[List[Record], List]:
     return load_records(directory, "DEC", FIELDS, "decision")
 
 
-def check_decisions(directory: Path, requirement_ids: Set[str]) -> Tuple[List, Set[str]]:
-    """Problems with the decision records, and the decision IDs they define."""
+def check_scope(record: Record, graph, issues: List) -> None:
+    """Report a record's 'Applies to' that cannot be read or names undefined items."""
+    from .core import Issue
+
+    if "Applies to" in record.fields:
+        for problem in resolve(record.fields["Applies to"], graph)[1]:
+            issues.append(Issue(record.path, 1, f"{record.id}: Applies to: {problem}"))
+
+
+def check_decisions(directory: Path, graph) -> List:
+    """Problems with the decision records."""
     from .core import Issue
 
     decisions, issues = load_decisions(directory)
@@ -140,18 +150,11 @@ def check_decisions(directory: Path, requirement_ids: Set[str]) -> Tuple[List, S
         for name, required in FIELDS.items():
             if required and name not in d.fields:
                 issues.append(Issue(d.path, 1, f"{d.id}: missing '{name}'"))
-        if d.fields.get("Kind", KINDS[0]) not in KINDS:
-            issues.append(Issue(d.path, 1, f"{d.id}: kind must be one of {', '.join(KINDS)}"))
         if d.fields.get("Status", STATUSES[0]) not in STATUSES:
             issues.append(Issue(d.path, 1, f"{d.id}: status must be one of {', '.join(STATUSES)}"))
         if "Date" in d.fields and not _DATE_RE.match(d.fields["Date"]):
             issues.append(Issue(d.path, 1, f"{d.id}: date must read YYYY-MM-DD"))
-        satisfies = d.ids("Satisfies")
-        if "Satisfies" in d.fields and not satisfies:
-            issues.append(Issue(d.path, 1, f"{d.id}: names no requirement it satisfies"))
-        for ref in satisfies:
-            if ref not in requirement_ids:
-                issues.append(Issue(d.path, 1, f"{d.id}: satisfies undefined {ref}"))
+        check_scope(d, graph, issues)
         for section in SECTIONS:
             if section not in d.sections:
                 issues.append(Issue(d.path, 1, f"{d.id}: missing section '## {section}'"))
@@ -176,36 +179,41 @@ def check_decisions(directory: Path, requirement_ids: Set[str]) -> Tuple[List, S
         index = directory / INDEX_FILE
         if not index.is_file():
             issues.append(Issue(index, 1, "missing; run 'python -m tools.requirements index'"))
-        elif index.read_text(encoding="utf-8") != render_decision_index(decisions):
+        elif index.read_text(encoding="utf-8") != render_decision_index(decisions, graph):
             issues.append(Issue(index, 1, "out of date; run 'python -m tools.requirements index'"))
-    return issues, set(by_id)
+    return issues
 
 
-def render_decision_index(decisions: List[Decision]) -> str:
+def scope_cell(record: Record, graph) -> str:
+    """'Applies to' for an index table, with how many items it names."""
+    text = record.fields.get("Applies to", "?")
+    count = len(resolve(text, graph)[0]) if "Applies to" in record.fields else 0
+    return text.replace("|", "\\|") + f" ({count})"
+
+
+def render_decision_index(decisions: List[Decision], graph) -> str:
     out = [
         "# Decision index",
         "",
-        "One record per decision about a design element, architectural choice, software",
-        "component, interface, technology, or constraint, each naming the requirements it",
-        "satisfies. Generated by `python -m tools.requirements index`; do not edit by hand.",
-        "The format is in [the design README](../README.md).",
+        "One record per decision, each with what it applies to and, in brackets, how many items",
+        "that names today. Generated by `python -m tools.requirements index`; do not edit by",
+        "hand. The format is in [the decisions README](README.md).",
         "",
-        "| Decision | Kind | Status | Satisfies |",
-        "| --- | --- | --- | --- |",
+        "| Decision | Status | Applies to |",
+        "| --- | --- | --- |",
     ]
     for d in decisions:
-        satisfies = ", ".join(d.ids("Satisfies"))
         out.append(
-            f"| [{d.id} {d.title}]({d.path.name}) | {d.fields.get('Kind', '?')} "
-            f"| {d.fields.get('Status', '?')} | {satisfies} |"
+            f"| [{d.id} {d.title}]({d.path.name}) | {d.fields.get('Status', '?')} "
+            f"| {scope_cell(d, graph)} |"
         )
     return "\n".join(out) + "\n"
 
 
-def write_decision_index(directory: Path) -> Optional[Path]:
+def write_decision_index(directory: Path, graph) -> Optional[Path]:
     decisions, _ = load_decisions(directory)
     if not decisions:
         return None
     path = directory / INDEX_FILE
-    path.write_text(render_decision_index(decisions), encoding="utf-8")
+    path.write_text(render_decision_index(decisions, graph), encoding="utf-8")
     return path

@@ -1,4 +1,4 @@
-"""The requirement documents pass their own checks, and the checks catch what they claim to."""
+"""The records of every domain pass their own checks, and the checks catch what they claim to."""
 
 from pathlib import Path
 
@@ -7,7 +7,9 @@ import pytest
 from tools.requirements.__main__ import main
 from tools.requirements.decisions import decisions_dir, render_decision_index, load_decisions
 from tools.requirements.decisions import write_decision_index
+from tools.requirements.design import design_dir, load_design, write_design_index
 from tools.requirements.policies import load_policies, policies_dir, write_policy_index
+from tools.requirements.scope import build_graph, resolve
 from tools.requirements.core import (
     DEFAULT_DIR,
     check,
@@ -67,6 +69,31 @@ unchanged.
 - **Source:** ADR-0006
 """
 
+# CAP with a second requirement under UC-01.1 and a second use case, for scopes.
+CAP_WIDE = CAP + """
+### REQ-01.1.2 Name the speaker
+
+The system shall name who spoke each line.
+
+- **Acceptance:** Each line has a speaker.
+- **Priority:** Should
+- **Source:** NEW
+
+## UC-01.2 Remove a conversation
+
+- **Actor:** Researcher
+- **Goal:** Take a conversation out.
+- **Outcome:** It is gone.
+
+### REQ-01.2.1 Forget on request
+
+The system shall forget a conversation on request.
+
+- **Acceptance:** It cannot be found afterward.
+- **Priority:** Must
+- **Source:** NEW
+"""
+
 
 def write(tmp_path: Path, cap: str = CAP, readme: str = README) -> Path:
     tmp_path.mkdir(parents=True, exist_ok=True)
@@ -76,18 +103,27 @@ def write(tmp_path: Path, cap: str = CAP, readme: str = README) -> Path:
     return tmp_path
 
 
+def reindex(req: Path) -> Path:
+    """Regenerate every domain's index, as 'python -m tools.requirements index' does."""
+    write_index(req)
+    graph = build_graph(req)
+    write_design_index(design_dir(req), graph)
+    write_decision_index(decisions_dir(req), graph)
+    write_policy_index(policies_dir(req), graph)
+    return req
+
+
 def messages(directory: Path):
     return [issue.message for issue in check(directory)]
 
 
 POLICY = """# POL-{number:04d} {title}
 
-- **Domain:** {domain}
-- **Applies to:** The records the check reads
+- **Applies to:** {scope}
 - **Mode:** {mode}
 - **Check:** {check}
-- **Decided by:** Owner
-- **Date:** 2026-12-20
+- **Status:** {status}
+{rests}- **Date:** 2026-12-20
 
 ## Rule
 
@@ -109,19 +145,28 @@ How to resolve.
 
 def write_policy(
     req: Path,
-    check_name: str = "intent-solution-terms",
+    check_name: str = "solution-terms",
     mode: str = "Warn",
     number: int = 1,
     title: str = "Intent names no solution",
-    domain: str = "Intent",
+    scope: str = "domain Intent",
+    status: str = "Active",
+    rests: str = None,
 ) -> Path:
-    """A policy record next to the requirements in ``req``, with a fresh policy index."""
+    """A policy record next to the requirements in ``req``, with fresh indexes."""
     directory = policies_dir(req)
     directory.mkdir(parents=True, exist_ok=True)
-    text = POLICY.format(number=number, title=title, domain=domain, mode=mode, check=check_name)
+    text = POLICY.format(
+        number=number,
+        title=title,
+        scope=scope,
+        mode=mode,
+        check=check_name,
+        status=status,
+        rests=f"- **Rests on:** {rests}\n" if rests else "",
+    )
     (directory / f"POL-{number:04d}-{slugify(title)}.md").write_text(text, encoding="utf-8")
-    write_policy_index(directory)
-    return req
+    return reindex(req)
 
 
 def terms_found(tmp_path: Path, cap: str, terms: str = None):
@@ -385,11 +430,10 @@ def test_anchor(heading, expected):
 
 DECISION = """# DEC-0001 Keep originals in plain files
 
-- **Kind:** Design element
 - **Status:** Accepted
 - **Date:** 2026-12-20
 - **Decided by:** Owner
-- **Satisfies:** REQ-01.1.1
+- **Applies to:** REQ-01.1.1
 
 ## Context
 
@@ -409,55 +453,54 @@ Anyone can compare an original with its first copy.
 """
 
 
-def write_decisions(tmp_path: Path, records=None, readme: str = README) -> Path:
-    """Requirements in tmp_path/requirements and records in tmp_path/design/decisions."""
-    req = tmp_path / "requirements"
-    req.mkdir(parents=True)
-    write(req, readme=readme)
+def write_decisions(tmp_path: Path, records=None, readme: str = README, cap: str = CAP) -> Path:
+    """Requirements in tmp_path/requirements and records in tmp_path/decisions."""
+    req = write(tmp_path / "requirements", cap, readme)
     directory = decisions_dir(req)
-    directory.mkdir(parents=True)
+    directory.mkdir(parents=True, exist_ok=True)
     for name, text in (records or {"DEC-0001-keep-originals-in-plain-files.md": DECISION}).items():
         (directory / name).write_text(text, encoding="utf-8")
-    write_decision_index(directory)
-    return req
+    return reindex(req)
 
 
 def test_repository_decisions_are_indexed():
     directory = decisions_dir(DOCS)
     decisions, issues = load_decisions(directory)
     assert issues == []
-    if decisions:
-        index = (directory / "INDEX.md").read_text(encoding="utf-8")
-        assert index == render_decision_index(decisions)
+    assert decisions
+    index = (directory / "INDEX.md").read_text(encoding="utf-8")
+    assert index == render_decision_index(decisions, build_graph(DOCS))
 
 
-def test_decisions_live_next_to_the_requirements(tmp_path):
-    assert decisions_dir(tmp_path / "docs" / "requirements") == tmp_path / "docs/design/decisions"
+def test_decisions_are_a_domain_of_their_own(tmp_path):
+    assert decisions_dir(tmp_path / "docs" / "requirements") == tmp_path / "docs" / "decisions"
+    assert design_dir(tmp_path / "docs" / "requirements") == tmp_path / "docs" / "design"
 
 
 def test_decision_record_passes(tmp_path):
     assert messages(write_decisions(tmp_path)) == []
 
 
-def test_decision_index_lists_records(tmp_path):
+def test_decision_index_lists_records_with_their_scope(tmp_path):
     req = write_decisions(tmp_path)
     text = (decisions_dir(req) / "INDEX.md").read_text(encoding="utf-8")
     assert (
         "| [DEC-0001 Keep originals in plain files](DEC-0001-keep-originals-in-plain-files.md)"
-        " | Design element | Accepted | REQ-01.1.1 |"
+        " | Accepted | REQ-01.1.1 (1) |"
     ) in text
 
 
 @pytest.mark.parametrize(
     "old, new, expected",
     [
-        ("- **Kind:** Design element", "- **Kind:** Vibe", "kind must be one of"),
         ("- **Status:** Accepted", "- **Status:** Maybe", "status must be one of"),
         ("2026-12-20", "20 Dec 2026", "date must read YYYY-MM-DD"),
-        ("REQ-01.1.1", "REQ-09.9.9", "satisfies undefined REQ-09.9.9"),
-        ("- **Satisfies:** REQ-01.1.1", "- **Satisfies:** not yet", "names no requirement"),
+        ("REQ-01.1.1\n", "REQ-09.9.9\n", "Applies to: scope names undefined REQ-09.9.9"),
+        ("- **Applies to:** REQ-01.1.1", "- **Applies to:** not yet", "cannot read scope term"),
+        ("- **Applies to:** REQ-01.1.1", "- **Applies to:** domain Elsewhere", "unknown domain"),
+        ("- **Applies to:** REQ-01.1.1\n", "", "missing 'Applies to'"),
         ("- **Decided by:** Owner\n", "", "missing 'Decided by'"),
-        ("- **Kind:**", "- **Flavor:**", "unknown field 'Flavor'"),
+        ("- **Status:**", "- **Kind:** Architecture\n- **Status:**", "unknown field 'Kind'"),
         ("## Alternatives considered", "## Options", "missing section '## Alternatives"),
         ("# DEC-0001 Keep", "Keep", "the first line must be '# DEC-NNNN Title'"),
         ("- **Status:** Accepted", "- **Status:** Superseded", "status Superseded goes with"),
@@ -470,6 +513,17 @@ def test_decision_errors_are_reported(tmp_path, old, new, expected):
     assert any(expected in m for m in found), found
 
 
+def test_decision_may_apply_to_any_domain(tmp_path):
+    record = DECISION.replace(
+        "- **Applies to:** REQ-01.1.1",
+        "- **Applies to:** domain Intent; domain Policies; trace down from UC-01.1",
+    )
+    req = write_decisions(tmp_path, {"DEC-0001-keep-originals-in-plain-files.md": record})
+    assert messages(req) == []
+    text = (decisions_dir(req) / "INDEX.md").read_text(encoding="utf-8")
+    assert "| domain Intent; domain Policies; trace down from UC-01.1 (3) |" in text
+
+
 def test_decision_file_name_must_match(tmp_path):
     found = messages(write_decisions(tmp_path, {"DEC-0002-keep-originals.md": DECISION}))
     assert any("file name does not match DEC-0001" in m for m in found)
@@ -479,7 +533,7 @@ def test_decision_file_name_must_match(tmp_path):
 def test_supersede_links_must_go_both_ways(tmp_path):
     newer = DECISION.replace(
         "# DEC-0001 Keep originals in plain files", "# DEC-0002 Keep originals"
-    ).replace("- **Satisfies:**", "- **Supersedes:** DEC-0001\n- **Satisfies:**")
+    ).replace("- **Applies to:**", "- **Supersedes:** DEC-0001\n- **Applies to:**")
     records = {
         "DEC-0001-keep-originals-in-plain-files.md": DECISION,
         "DEC-0002-keep-originals.md": newer,
@@ -487,7 +541,7 @@ def test_supersede_links_must_go_both_ways(tmp_path):
     found = messages(write_decisions(tmp_path, records))
     assert "DEC-0001 does not say it is superseded by DEC-0002" in found
     older = DECISION.replace("Accepted", "Superseded").replace(
-        "- **Satisfies:**", "- **Superseded by:** DEC-0002\n- **Satisfies:**"
+        "- **Applies to:**", "- **Superseded by:** DEC-0002\n- **Applies to:**"
     )
     records["DEC-0001-keep-originals-in-plain-files.md"] = older
     assert messages(write_decisions(tmp_path / "again", records)) == []
@@ -500,10 +554,16 @@ def test_stale_decision_index_is_reported(tmp_path):
     assert any("out of date" in m for m in messages(req))
 
 
-def test_requirements_may_reference_decisions(tmp_path):
+def test_references_must_exist_in_every_domain(tmp_path):
     readme = README + "\nThe languages are in DEC-0001; DEC-0002 is not written yet.\n"
-    found = messages(write_decisions(tmp_path, readme=readme))
-    assert found == ["reference to undefined DEC-0002"]
+    record = DECISION.replace("Anyone can compare", "As POL-0007 says, anyone can compare")
+    req = write_decisions(
+        tmp_path, {"DEC-0001-keep-originals-in-plain-files.md": record}, readme=readme
+    )
+    assert sorted(messages(req)) == [
+        "reference to undefined DEC-0002",
+        "reference to undefined POL-0007",
+    ]
 
 
 def test_index_command_writes_the_decision_index(tmp_path, capsys):
@@ -513,14 +573,231 @@ def test_index_command_writes_the_decision_index(tmp_path, capsys):
     assert (decisions_dir(req) / "INDEX.md").is_file()
 
 
+# ---- design -----------------------------------------------------------------------------------
+
+EL_SYS = """# EL-SYS Conversation keeper
+
+- **Level:** System
+- **Responsibility:** Keep conversations as they arrived.
+
+## Overview
+
+It keeps conversations and hands out copies.
+
+## DR-SYS-001 Store originals unchanged
+
+The keeper shall store each original byte for byte.
+
+- **Satisfies:** REQ-01.1.1
+- **Verification:** Test
+- **Acceptance:** A stored original matches its source byte for byte.
+"""
+
+EL_STORE = """# EL-STORE Original store
+
+- **Level:** Subsystem
+- **Parent:** EL-SYS
+- **Responsibility:** Hold originals.
+
+## DR-STORE-001 Refuse overwrites
+
+The store shall refuse to overwrite an original.
+
+- **Satisfies:** DR-SYS-001
+- **Verification:** Test
+- **Acceptance:** Writing to an existing original fails.
+"""
+
+IF_SRC = """# IF-SRC Conversation source
+
+- **Between:** EL-SYS and the tool that records conversations
+- **Responsibility:** Bring conversations in.
+
+## DR-SRC-001 Accept plain text
+
+The source interface shall accept conversations as plain text.
+
+- **Derived:** The recording tool emits plain text.
+- **Verification:** Demonstration
+- **Acceptance:** A plain-text conversation is accepted.
+"""
+
+DESIGN = {
+    "EL-SYS-conversation-keeper.md": EL_SYS,
+    "EL-STORE-original-store.md": EL_STORE,
+    "IF-SRC-conversation-source.md": IF_SRC,
+}
+
+
+def write_design(tmp_path: Path, docs=None, cap: str = CAP, **changes) -> Path:
+    """Requirements and design documents; ``changes`` maps a file name to (old, new)."""
+    req = write(tmp_path / "requirements", cap)
+    directory = design_dir(req)
+    directory.mkdir(parents=True, exist_ok=True)
+    for name, text in (DESIGN if docs is None else docs).items():
+        if name in changes:
+            text = text.replace(*changes[name])
+        (directory / name).write_text(text, encoding="utf-8")
+    return reindex(req)
+
+
+def test_repository_design_is_well_formed():
+    docs, issues = load_design(design_dir(DOCS))
+    assert issues == []
+
+
+def test_design_documents_pass(tmp_path):
+    assert messages(write_design(tmp_path)) == []
+
+
+def test_design_index_shows_tree_interfaces_derived_and_unmet(tmp_path):
+    req = write_design(tmp_path, cap=CAP_WIDE)
+    text = (design_dir(req) / "INDEX.md").read_text(encoding="utf-8")
+    assert (
+        "- [EL-SYS Conversation keeper](EL-SYS-conversation-keeper.md) (System, 1 design "
+        "requirement): Keep conversations as they arrived.\n"
+        "  - [EL-STORE Original store](EL-STORE-original-store.md) (Subsystem, 1 design "
+        "requirement): Hold originals."
+    ) in text
+    assert (
+        "| [IF-SRC Conversation source](IF-SRC-conversation-source.md) "
+        "| EL-SYS and the tool that records conversations | 1 |"
+    ) in text
+    assert "Store originals unchanged | The keeper shall store" in text
+    assert "| REQ-01.1.1 | Test |" in text
+    assert "| DR-SYS-001 | Test |" in text and "| Derived | Demonstration |" in text
+    assert (
+        "- [DR-SRC-001 Accept plain text](IF-SRC-conversation-source.md): "
+        "The recording tool emits plain text."
+    ) in text
+    assert "2 intent requirement(s) that no design requirement satisfies yet." in text
+    assert "- CAP-01: REQ-01.1.2, REQ-01.2.1" in text
+
+
+S = "EL-STORE-original-store.md"
+
+
+@pytest.mark.parametrize(
+    "old, new, expected",
+    [
+        ("- **Level:** Subsystem", "- **Level:** Module", "level must be one of"),
+        ("- **Parent:** EL-SYS\n", "", "a Subsystem names its parent"),
+        ("- **Parent:** EL-SYS", "- **Parent:** EL-NONE", "parent must be a defined element"),
+        ("- **Parent:** EL-SYS", "- **Parent:** EL-STORE", "its parents form a cycle"),
+        ("- **Responsibility:** Hold originals.\n", "", "missing 'Responsibility'"),
+        ("## DR-STORE-001", "## DR-SYS-002", "DR-SYS-002 does not belong to EL-STORE"),
+        ("- **Verification:** Test", "- **Verification:** Vibes", "verification must be one"),
+        ("- **Verification:** Test\n", "", "missing 'Verification'"),
+        ("- **Acceptance:** Writing", "- **Owner:** Me\n- **Acceptance:** Writing", "'Owner'"),
+        ("The store shall refuse to overwrite", "The store refuses to overwrite", "shall be true"),
+        ("The store shall refuse", "The store shall log and shall refuse", "one 'shall'"),
+        ("- **Satisfies:** DR-SYS-001", "- **Satisfies:** DR-SYS-009", "undefined DR-SYS-009"),
+        ("- **Satisfies:** DR-SYS-001", "- **Satisfies:** UC-01.1", "(REQ or DR) only"),
+        ("- **Satisfies:** DR-SYS-001", "- **Satisfies:** soon", "names no requirement"),
+        (
+            "- **Satisfies:** DR-SYS-001",
+            "- **Satisfies:** DR-SYS-001\n- **Derived:** Because.",
+            "not both",
+        ),
+        ("- **Verification:** Test", "- **Verification:** Test\n- **Status:** gone", "retired"),
+        ("Hold originals.", "Hold originals, as REQ-07.7.7 asks.", "undefined REQ-07.7.7"),
+        ("# EL-STORE Original store", "# Original store", "the first line must be"),
+    ],
+)
+def test_design_errors_are_reported(tmp_path, old, new, expected):
+    found = messages(write_design(tmp_path, **{S: (old, new)}))
+    assert any(expected in m for m in found), found
+
+
+def test_the_system_has_no_parent(tmp_path):
+    change = ("- **Level:** System", "- **Level:** System\n- **Parent:** EL-STORE")
+    found = messages(write_design(tmp_path, **{"EL-SYS-conversation-keeper.md": change}))
+    assert "EL-SYS: the System has no parent" in found
+
+
+@pytest.mark.parametrize(
+    "between, expected",
+    [("EL-NONE and others", "between undefined EL-NONE"), ("the outside", "names no element")],
+)
+def test_an_interface_lies_between_elements(tmp_path, between, expected):
+    change = ("EL-SYS and the tool that records conversations", between)
+    found = messages(write_design(tmp_path, **{"IF-SRC-conversation-source.md": change}))
+    assert any(expected in m for m in found), found
+
+
+def test_codes_are_unique_across_kinds(tmp_path):
+    docs = dict(DESIGN)
+    docs["IF-SYS-system-link.md"] = "# IF-SYS System link\n\n- **Between:** EL-SYS\n"
+    docs["IF-SYS-system-link.md"] += "- **Responsibility:** Link.\n"
+    found = messages(write_design(tmp_path, docs))
+    assert any("code SYS is already used by EL-SYS" in m for m in found), found
+
+
+def test_design_file_name_must_match(tmp_path):
+    docs = {"EL-SYS-keeper.md": EL_SYS}
+    found = messages(write_design(tmp_path, docs))
+    assert any("file name should end 'conversation-keeper.md'" in m for m in found), found
+
+
+def test_stale_design_index_is_reported(tmp_path):
+    req = write_design(tmp_path)
+    path = design_dir(req) / S
+    path.write_text(EL_STORE.replace("- **Verification:** Test", "- **Verification:** Analysis"))
+    assert any("out of date" in m for m in messages(req))
+
+
+# ---- scope ------------------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    "scope, items",
+    [
+        ("domain Design", "EL-SYS DR-SYS-001 EL-STORE DR-STORE-001 IF-SRC DR-SRC-001"),
+        ("domain Intent", "CAP-01 UC-01.1 REQ-01.1.1 REQ-01.1.2 UC-01.2 REQ-01.2.1"),
+        ("REQ-01.1.2, REQ-01.2.1; domain Policies", "REQ-01.1.2 REQ-01.2.1"),
+        ("trace down from REQ-01.1.1", "REQ-01.1.1 DR-SYS-001 DR-STORE-001"),
+        ("trace down from EL-SYS", "EL-SYS DR-SYS-001 EL-STORE DR-STORE-001 IF-SRC DR-SRC-001"),
+        (
+            "trace up from DR-STORE-001",
+            "DR-STORE-001 EL-STORE EL-SYS DR-SYS-001 REQ-01.1.1 UC-01.1 CAP-01",
+        ),
+        ("neighborhood of REQ-01.1.1 within 1", "REQ-01.1.1 UC-01.1 DR-SYS-001"),
+        (
+            "neighborhood of REQ-01.1.1 within 2",
+            "REQ-01.1.1 UC-01.1 DR-SYS-001 CAP-01 REQ-01.1.2 EL-SYS DR-STORE-001",
+        ),
+    ],
+)
+def test_scope_terms(tmp_path, scope, items):
+    graph = build_graph(write_design(tmp_path, cap=CAP_WIDE))
+    found, problems = resolve(scope, graph)
+    assert problems == []
+    assert found == set(items.split())
+
+
+@pytest.mark.parametrize(
+    "scope, problem",
+    [
+        ("trace sideways from CAP-01", "cannot read scope term 'trace sideways from CAP-01'"),
+        ("domain Elsewhere", "unknown domain 'Elsewhere'"),
+        ("trace down from CAP-09", "scope names undefined CAP-09"),
+        ("REQ-01.1.1, soon", "cannot read scope term 'REQ-01.1.1, soon'"),
+        ("", "empty scope"),
+    ],
+)
+def test_scope_problems(tmp_path, scope, problem):
+    graph = build_graph(write_design(tmp_path))
+    assert any(problem in p for p in resolve(scope, graph)[1])
+
+
 # ---- policies ---------------------------------------------------------------------------------
 
 
 def test_repository_policies_are_well_formed():
     policies, issues = load_policies(policies_dir(DOCS))
     assert issues == []
-    assert {p.fields["Domain"] for p in policies} == {"Intent", "Design"}
     assert all(p.fields["Mode"] == "Warn" for p in policies)
+    assert all(p.fields.get("Rests on") for p in policies if p.fields["Status"] == "Active")
 
 
 def test_policy_record_passes(tmp_path):
@@ -529,7 +806,7 @@ def test_policy_record_passes(tmp_path):
     index = (policies_dir(req) / "INDEX.md").read_text(encoding="utf-8")
     assert (
         "| [POL-0001 Intent names no solution](POL-0001-intent-names-no-solution.md)"
-        " | Intent | Warn | intent-solution-terms |"
+        " | Active | Warn | domain Intent (3) | solution-terms | — |"
     ) in index
 
 
@@ -549,9 +826,12 @@ def test_warn_passes_and_block_fails(tmp_path, capsys):
     "field, value, expected",
     [
         ("mode", "Shout", "mode must be one of Warn, Block"),
-        ("domain", "Testing", "domain must be one of Intent, Design"),
+        ("status", "Maybe", "status must be one of Active, Retired"),
         ("check_name", "no-such-check", "unknown check 'no-such-check'"),
-        ("domain", "Design", "check 'intent-solution-terms' is for the Intent domain"),
+        ("scope", "domain Elsewhere", "Applies to: unknown domain 'Elsewhere'"),
+        ("scope", "the requirements", "Applies to: cannot read scope term"),
+        ("rests", "DEC-0042", "rests on undefined decision DEC-0042"),
+        ("rests", "the owner", "'Rests on' names no decision"),
     ],
 )
 def test_policy_errors_are_reported(tmp_path, field, value, expected):
@@ -560,58 +840,149 @@ def test_policy_errors_are_reported(tmp_path, field, value, expected):
     assert any(expected in m for m in found), found
 
 
-def test_intent_must_not_refer_to_design(tmp_path):
+def test_retired_policy_does_not_run(tmp_path):
+    cap = CAP.replace("unchanged.", "unchanged in the database.")
+    req = write(tmp_path / "requirements", cap)
+    write_policy(req, check_name="a-check-since-removed", status="Retired")
+    assert messages(req) == []
+
+
+def test_policy_reports_only_inside_its_scope(tmp_path):
+    cap = CAP_WIDE.replace("unchanged.", "unchanged in the database.").replace(
+        "on request.", "from the database on request."
+    )
+    req = write(tmp_path / "requirements", cap)
+    write_policy(req, scope="trace down from UC-01.2")
+    found = [(i.line, i.message) for i in check(req)]
+    text = "The system shall forget a conversation from the database on request."
+    line = cap.splitlines().index(text) + 1
+    assert found == [(line, "POL-0001: solution-specific term 'database'")]
+
+
+def test_intent_refers_only_to_intent(tmp_path):
     cap = CAP.replace(
         "- **Acceptance:**", "- **Rationale:** As DEC-0001 decided.\n- **Acceptance:**"
     )
-    req = write_decisions(tmp_path)
-    (req / "CAP-01-capture-conversations.md").write_text(cap, encoding="utf-8")
-    write_index(req)
-    write_policy(req, "intent-no-design-references", title="Intent stands without design")
-    found = [i for i in check(req) if i.message.startswith("POL-0001")]
-    assert [(i.severity, i.message) for i in found] == [
-        ("warning", "POL-0001: refers to design record DEC-0001; state the need instead")
+    req = write_decisions(tmp_path, cap=cap)
+    write_policy(req, "refers-only-to-intent", title="Intent stands on its own")
+    found = [(i.severity, i.message) for i in check(req)]
+    assert found == [
+        ("warning", "POL-0001: refers to DEC-0001 (Decisions); state the need in its own words")
     ]
 
 
-def design_findings(tmp_path, record: str, check_name: str = "design-needs-cite-requirements"):
-    req = write_decisions(tmp_path, {"DEC-0001-keep-originals-in-plain-files.md": record})
-    write_policy(req, check_name, title="Design rule", domain="Design")
+def findings(req: Path, check_name: str, scope: str):
+    write_policy(req, check_name, title="A rule", scope=scope)
     return [i.message.removeprefix("POL-0001: ") for i in check(req) if i.severity == "warning"]
 
 
-def test_design_need_without_a_requirement_is_flagged(tmp_path):
+def test_decision_need_without_a_requirement_is_flagged(tmp_path):
     record = DECISION.replace(
         "Originals must stay unchanged (REQ-01.1.1).",
         "Originals must stay unchanged (REQ-01.1.1). Each copy must be signed by its owner.",
     )
-    found = design_findings(tmp_path, record)
+    req = write_decisions(tmp_path, {"DEC-0001-keep-originals-in-plain-files.md": record})
+    found = findings(req, "needs-cite-requirements", "domain Decisions")
     assert len(found) == 1, found
-    assert "DEC-0001: states a need no requirement holds: 'Each copy must be signed" in found[0]
+    assert "states a need no requirement holds: 'Each copy must be signed" in found[0]
 
 
-def test_design_need_with_a_dotted_id_is_not_split(tmp_path):
+def test_decision_need_with_a_dotted_id_is_not_split(tmp_path):
     record = DECISION.replace(
         "Originals must stay unchanged (REQ-01.1.1).",
         "As REQ-01.1.1 says, originals must stay\nunchanged.",
     )
-    assert design_findings(tmp_path, record) == []
+    req = write_decisions(tmp_path, {"DEC-0001-keep-originals-in-plain-files.md": record})
+    assert findings(req, "needs-cite-requirements", "domain Decisions") == []
 
 
-def test_design_must_satisfy_a_requirement(tmp_path):
-    record = DECISION.replace("- **Satisfies:** REQ-01.1.1", "- **Satisfies:** UC-01.1")
-    assert design_findings(tmp_path, record) == [
-        "DEC-0001: satisfies no requirement, only use cases or capabilities"
-    ]
+def test_design_narrative_needs_a_requirement_but_design_requirements_do_not(tmp_path):
+    change = ("It keeps conversations", "It must never lose one. It keeps conversations")
+    req = write_design(tmp_path, **{"EL-SYS-conversation-keeper.md": change})
+    found = findings(req, "needs-cite-requirements", "domain Design")
+    assert len(found) == 1 and "'It must never lose one.'" in found[0], found
+    assert findings(req, "needs-cite-requirements", "domain Decisions") == []
 
 
-def test_design_code_block_is_flagged(tmp_path):
+def test_decision_code_block_is_flagged(tmp_path):
     record = DECISION.replace(
         "Keep each original as a plain file that nothing rewrites.",
         "Keep each original as a plain file.\n\n```\nopen(path, 'x')\n```",
     )
-    assert design_findings(tmp_path, record, "design-holds-no-code") == [
-        "DEC-0001: code block; link to the code or a plan instead"
+    req = write_decisions(tmp_path, {"DEC-0001-keep-originals-in-plain-files.md": record})
+    assert findings(req, "no-code-blocks", "domain Decisions") == [
+        "code block; link to the code or a plan instead"
+    ]
+    assert findings(req, "no-code-blocks", "domain Intent") == []
+
+
+def test_design_requirement_tracing_to_nothing_is_flagged(tmp_path):
+    change = ("- **Satisfies:** DR-SYS-001\n", "")
+    req = write_design(tmp_path, **{S: change})
+    assert findings(req, "design-traces-up", "domain Design") == [
+        "DR-STORE-001 traces to nothing; name what it satisfies, or mark it Derived with the reason"
+    ]
+
+
+def test_design_requirement_satisfying_a_sibling_is_flagged(tmp_path):
+    docs = dict(DESIGN)
+    docs["EL-VIEW-viewer.md"] = (
+        EL_STORE.replace("EL-STORE Original store", "EL-VIEW Viewer")
+        .replace("DR-STORE-001", "DR-VIEW-001")
+        .replace("- **Satisfies:** DR-SYS-001", "- **Satisfies:** DR-STORE-001")
+    )
+    req = write_design(tmp_path, docs)
+    assert findings(req, "design-traces-up", "domain Design") == [
+        "DR-VIEW-001 satisfies DR-STORE-001 of EL-STORE, which is not an element above it; "
+        "satisfy the requirement it flows from"
+    ]
+
+
+def test_interface_requirement_traces_to_an_element_it_connects(tmp_path):
+    fine = ("- **Derived:** The recording tool emits plain text.", "- **Satisfies:** DR-SYS-001")
+    req = write_design(tmp_path, **{"IF-SRC-conversation-source.md": fine})
+    assert findings(req, "design-traces-up", "domain Design") == []
+    wrong = (fine[0], "- **Satisfies:** DR-STORE-001")
+    req = write_design(tmp_path / "again", **{"IF-SRC-conversation-source.md": wrong})
+    assert findings(req, "design-traces-up", "domain Design") == [
+        "DR-SRC-001 satisfies DR-STORE-001 of EL-STORE, which is not an element it connects; "
+        "satisfy the requirement it flows from"
+    ]
+
+
+@pytest.mark.parametrize(
+    "status, rests, expected",
+    [
+        ("Accepted", "DEC-0001", []),
+        ("Accepted", None, ["POL-0002 rests on no decision; name the one it serves"]),
+        ("Proposed", "DEC-0001", ["POL-0002 rests on DEC-0001, which is Proposed"]),
+    ],
+)
+def test_policies_rest_on_accepted_decisions(tmp_path, status, rests, expected):
+    record = DECISION.replace("- **Status:** Accepted", f"- **Status:** {status}")
+    req = write_decisions(tmp_path, {"DEC-0001-keep-originals-in-plain-files.md": record})
+    write_policy(req, "solution-terms", number=2, title="Another rule", rests=rests)
+    write_policy(req, "rests-on-decision", title="Rest", scope="POL-0002", rests="DEC-0001")
+    found = [i.message for i in check(req) if i.severity == "warning"]
+    assert found == [f"POL-0001: {m}" for m in expected]
+
+
+def test_policy_resting_on_a_superseded_decision_is_flagged(tmp_path):
+    older = DECISION.replace("Accepted", "Superseded").replace(
+        "- **Applies to:**", "- **Superseded by:** DEC-0002\n- **Applies to:**"
+    )
+    newer = DECISION.replace(
+        "# DEC-0001 Keep originals in plain files", "# DEC-0002 Keep originals"
+    )
+    newer = newer.replace("- **Applies to:**", "- **Supersedes:** DEC-0001\n- **Applies to:**")
+    records = {
+        "DEC-0001-keep-originals-in-plain-files.md": older,
+        "DEC-0002-keep-originals.md": newer,
+    }
+    req = write_decisions(tmp_path, records)
+    write_policy(req, "rests-on-decision", title="Rest", scope="domain Policies", rests="DEC-0001")
+    assert [i.message for i in check(req) if i.severity == "warning"] == [
+        "POL-0001: POL-0001 rests on DEC-0001, superseded by DEC-0002; rest on that"
     ]
 
 

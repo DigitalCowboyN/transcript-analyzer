@@ -34,3 +34,13 @@ context-engine records as its DEC-0004.
 
 - OQ-4: every target number (TBD); OQ-6: retention.
 - The accessibility standard to meet (REQ-02.2.3).
+
+## Corrected later the same day
+
+The owner clarified that decisions and policies are domains of their own, and that design has
+requirements of its own. The decision records moved to `docs/decisions/` and state what they
+apply to; the owner's answers to OQ-1 and OQ-2 became decision records (DEC-0004, DEC-0005);
+DEC-0006 to DEC-0009 record the four domains, scopes, policy records, and design documents.
+POL-0002 to POL-0004 are retitled for the right domain, and POL-0005 and POL-0006 are new. No
+requirement of this project changed: recording design is a need of the tools, not of transcript
+analysis.

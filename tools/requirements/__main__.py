@@ -1,6 +1,7 @@
 """python -m tools.requirements {check,tree,index} [--dir DIR]
 
 `check` exits 1 on any error. A policy in Warn mode reports warnings and leaves the exit code 0.
+`index` regenerates the index of every domain: requirements, design, decisions, and policies.
 """
 
 from __future__ import annotations
@@ -11,13 +12,15 @@ from pathlib import Path
 
 from .core import DEFAULT_DIR, check, tree, write_index
 from .decisions import decisions_dir, write_decision_index
+from .design import design_dir, write_design_index
 from .policies import policies_dir, write_policy_index
+from .scope import build_graph
 
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(
         prog="python -m tools.requirements",
-        description="Check, print, or index the capability → use case → requirement documents.",
+        description="Check, print, or index the intent, design, decision, and policy records.",
     )
     parser.add_argument("command", choices=("check", "tree", "index"))
     parser.add_argument("--dir", type=Path, default=DEFAULT_DIR, help="requirements directory")
@@ -30,9 +33,11 @@ def main(argv=None) -> int:
         return 0
     if args.command == "index":
         print(f"wrote {write_index(args.dir)}")
+        graph = build_graph(args.dir)
         for written in (
-            write_decision_index(decisions_dir(args.dir)),
-            write_policy_index(policies_dir(args.dir)),
+            write_design_index(design_dir(args.dir), graph),
+            write_decision_index(decisions_dir(args.dir), graph),
+            write_policy_index(policies_dir(args.dir), graph),
         ):
             if written:
                 print(f"wrote {written}")

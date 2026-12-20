@@ -5,7 +5,7 @@ be true of it, and commits to nothing about how. Design comes later and traces b
 
 Status: **first draft** (December 2026), extracted from the `interview_analyzer_chaining`
 project and a review of it, then revised with the owner's answers to the first open questions
-(see [decisions](#decisions)). Everything here is proposed until reviewed.
+(see [answered questions](#answered-questions)). Everything here is proposed until reviewed.
 
 **Every use case and requirement is listed in [INDEX.md](INDEX.md)**, with each requirement's
 statement and priority; reviews of the whole set are in [`reviews/`](reviews/). The capability
@@ -25,15 +25,17 @@ capabilities of its own; it hands this system transcripts like any other source 
 | Use case | `UC-NN.N` | One actor's goal within a capability, and the outcome that ends it |
 | Requirement | `REQ-NN.N.N` | One verifiable "shall" statement the use case needs |
 
-Solution-specific content belongs only in the design domain, [`docs/design/`](../design/README.md),
-never here. Each item there names the requirements it satisfies (`Satisfies: REQ-…`), so every
-design choice traces back to a need:
+This is one of four domains, each a folder of records with its own rules and index:
 
-| Design level | ID | What it says |
+| Domain | Folder | Holds |
 | --- | --- | --- |
-| Decision record | `DEC-NNNN` | One decision about a design element, the architecture, a software component, an interface, a technology, or a constraint: its context, the choice, the alternatives, and the consequences |
-| System requirement (later) | `SR-NNN` | What the chosen system must do, in its own terms |
-| Software component requirement (later) | `CR-<component>-NNN` | What one component must do |
+| Intent | `docs/requirements/` (here) | What the system must let people do and what must be true of it, with no solution |
+| Design | [`docs/design/`](../design/README.md) | The chosen solution: its elements at each level, their design requirements, and their interfaces, each requirement traced up to the one it satisfies |
+| Decisions | [`docs/decisions/`](../decisions/README.md) | One record per decision: its context, the choice, the alternatives, the consequences, and what it applies to |
+| Policies | [`docs/policies/`](../policies/README.md) | One record per rule: what it applies to, the check that finds violations, whether it warns or blocks, and the decision it rests on |
+
+Intent points at nothing outside itself. Design points up to intent; decisions and policies say
+what they apply to, which may be anything in any domain.
 
 ## Rules
 
@@ -44,10 +46,10 @@ design choice traces back to a need:
   abstract. [POL-0001](../policies/POL-0001-intent-names-no-solution.md) warns on a list of
   solution terms, and no term can be allowed back. Source lines are checked too; only the names
   of the old project's records, such as `CAP:<slug>`, are skipped.
-- **Intent stands alone.** A requirement states its need in its own words and never refers to a
-  design record ([POL-0002](../policies/POL-0002-intent-stands-without-design.md)). Having a
-  decision is no reason to leave a requirement out: every need a decision serves is also a
-  requirement here.
+- **Intent stands on its own.** A requirement states its need in its own words and never
+  refers to a design document, decision, or policy
+  ([POL-0002](../policies/POL-0002-intent-stands-on-its-own.md)). Having a decision is no
+  reason to leave a requirement out: every need a decision serves is also a requirement here.
 - **One requirement, one testable statement**, using "shall". `Acceptance` says how we would
   know it is met; most point at the reference conversations in `data/samples/`.
 - **Undecided numbers are written TBD** and tracked under [open questions](#open-questions).
@@ -117,7 +119,7 @@ The system shall …
 `docs/capabilities/`, `docs/ROADMAP.md`, and design specs). `MANIFEST` is
 `data/samples/MANIFEST.md`. `EVAL` is something learned writing the reference answers in
 `evals/extraction/gold/`. `NOTES` is `docs/rebuild-notes.md`. `OWNER` is the owner's answer to
-an open question, recorded under [decisions](#decisions). `NEW` is a gap found in review, with
+an open question, kept as a decision record (see [answered questions](#answered-questions)). `NEW` is a gap found in review, with
 no source in the old project.
 
 ## Open questions
@@ -127,18 +129,18 @@ no source in the old project.
 | OQ-4 | Targets: accuracy per finding type, speaker attribution, time, cost, project size. The owner confirmed these are the targets to set (2026-12-20); the numbers are not set yet. Proposal: set each from the first measured baseline. | every TBD |
 | OQ-6 | How long may outside services keep conversation content, and how long does the system keep it? | UC-09.2 |
 
-## Decisions
+## Answered questions
 
-Answers the owner gave on 2026-12-20. Where an answer chose a solution, the choice is kept in a
-decision record in the [design domain](../design/README.md) and named in the last column; only
-its effect on the requirements is stated here.
+The owner answered the first open questions on 2026-12-20. Each answer is a decision, kept as a
+record in the [decisions domain](../decisions/INDEX.md) with what it applies to; the
+requirements here state only the needs that followed, in their own words.
 
-| ID | Question | Answer | Effect here | Design decisions |
-| --- | --- | --- | --- | --- |
-| OQ-1 | Are audio recordings an input, or only transcripts? | Transcripts. Audio is an input to the wider effort but needs capabilities of its own, so it is its own project. | UC-01.4 now takes transcripts made from recordings; REQ-01.4.1 (transcribe) retired; [boundary](#boundary) added | DEC-0003 |
-| OQ-2 | One researcher, or teams sharing projects? | Teams, and individuals in them with needs of their own: personal notes, meetings, user or customer interviews, and team material used in individual project work. | CAP-11 added; UC-07.3 no longer open; conversation kinds (REQ-01.2.3); personal notes (REQ-01.1.5); conflicting corrections (REQ-07.3.4) | — |
-| OQ-3 | Which languages must be supported? | English as standard; other languages added separately. | UC-01.5 added; reference answers per language (REQ-08.1.6) | DEC-0001 |
-| OQ-5 | Which outside services may process conversation content? | Outside services in production; for testing, separately licensed access that runs unattended. | UC-09.2 and UC-10.3 no longer open on this; UC-08.4 added; retention split out as OQ-6 | DEC-0002 |
+| ID | Question | Decision |
+| --- | --- | --- |
+| OQ-1 | Are audio recordings an input, or only transcripts? | [DEC-0004](../decisions/DEC-0004-take-transcripts-audio-is-its-own-project.md); the hand-off from the audio project is [DEC-0003](../decisions/DEC-0003-transcripts-arrive-from-the-separate-audio-project.md) |
+| OQ-2 | One researcher, or teams sharing projects? | [DEC-0005](../decisions/DEC-0005-serve-teams-and-the-individuals-in-them.md) |
+| OQ-3 | Which languages must be supported? | [DEC-0001](../decisions/DEC-0001-language-support-as-plugins-with-english-built-in.md) |
+| OQ-5 | Which outside services may process conversation content? | [DEC-0002](../decisions/DEC-0002-separate-access-to-outside-services-for-testing.md) |
 
 ## Capabilities
 

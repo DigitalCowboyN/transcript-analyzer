@@ -1,10 +1,11 @@
-"""Policies: rules on what each domain's records may contain, one file per policy.
+"""Policies: rules that apply to a scope of items, one file per policy, in ``docs/policies/``.
 
-A policy lives in ``docs/policies/POL-NNNN-<slug>.md``. It names the domain it governs, the
-check that finds violations, and its mode: ``Warn`` reports a violation and lets the check pass;
-``Block`` makes the check fail. The rule itself is prose for people; the check is code, named
-in ``CHECKS`` below, so a project chooses which rules apply and how strictly, but not how a rule
-is found.
+Policies are a domain of their own. A policy names what it applies to, in the same terms a
+decision does (a domain, chosen items, a trace, a neighborhood; see ``scope``); the check that
+finds violations; its mode, ``Warn`` (report and pass) or ``Block`` (fail); its status, Active
+or Retired; and the decisions it rests on. The rule itself is prose for people; the check is
+code, named in ``CHECKS`` below. A check looks everywhere; the policy keeps only what it finds
+inside its scope, so one check can serve several policies with different scopes.
 """
 
 from __future__ import annotations
@@ -13,28 +14,27 @@ import re
 from pathlib import Path
 from typing import Callable, Dict, List, Tuple
 
-from .decisions import Record, decisions_dir, load_decisions, load_records
+from .decisions import Record, check_scope, decisions_dir, load_decisions, load_records, scope_cell
+from .scope import ID_RE, resolve
 
-DOMAINS = ("Intent", "Design")
 MODES = ("Warn", "Block")
+STATUSES = ("Active", "Retired")
 FIELDS = {
-    "Domain": True,
     "Applies to": True,
     "Mode": True,
     "Check": True,
-    "Decided by": True,
+    "Status": True,
+    "Rests on": False,
     "Date": True,
 }
 SECTIONS = ("Rule", "Why", "What it flags", "How to resolve")
 INDEX_FILE = "INDEX.md"
 
 _DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-_DESIGN_ID_RE = re.compile(
-    r"(?<![\w-])(DEC-\d{4}|SR-\d{3}|CR-[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*-\d{3})\b"
-)
-_INTENT_ID_RE = re.compile(r"(?<![\w-])(?:CAP-\d{2}|UC-\d{2}\.\d+|REQ-\d{2}\.\d+\.\d+)(?![\w.]*\d)")
-_REQ_ID_RE = re.compile(r"(?<![\w-])REQ-\d{2}\.\d+\.\d+(?![\w.]*\d)")
+_FIELD_LINE_RE = re.compile(r"^- \*\*[A-Za-z ]+:\*\* ")
+_REQUIREMENT_ID_RE = re.compile(r"^(?:REQ|DR)-")
 _NEED_RE = re.compile(r"\b(shall|must)\b", re.IGNORECASE)
+_DR_HEADING_RE = re.compile(r"^## DR-[A-Z][A-Z0-9]*-\d{3} ")
 # A sentence ends at ., !, or ? followed by a space or the end, so "REQ-02.5.1" stays whole.
 _SENTENCE_RE = re.compile(r".+?(?:[.!?]+(?=\s|$)|$)")
 
@@ -44,39 +44,50 @@ def policies_dir(requirements_dir: Path) -> Path:
     return requirements_dir.parent / "policies"
 
 
-# ---- checks -----------------------------------------------------------------------------------
+# ---- checks: each looks at every item's file; the policy's scope picks what is reported ------
 
 
-def _intent_solution_terms(req_dir: Path) -> List:
-    """Capability files name no solution: no solution term and no code, Source lines included."""
+def _solution_terms(req_dir: Path, graph) -> List:
+    """Solution terms and code, in any line of a file, Source lines included."""
     from .core import _lint_terms, load_matcher
 
     matcher = load_matcher(req_dir)
     issues = []
-    for path in sorted(req_dir.glob("CAP-*.md")):
+    for path in graph.files():
         issues += _lint_terms(path, matcher)
     return issues
 
 
-def _intent_no_design_references(req_dir: Path) -> List:
-    """Capability files never refer to design records: intent must stand without design."""
+def _refers_only_to_intent(req_dir: Path, graph) -> List:
+    """References to any item outside the intent domain."""
     from .core import Issue
 
     issues = []
-    for path in sorted(req_dir.glob("CAP-*.md")):
+    for path in graph.files():
         for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
-            for ref in _DESIGN_ID_RE.findall(line):
-                issues.append(
-                    Issue(path, number, f"refers to design record {ref}; state the need instead")
-                )
+            if line.startswith("#"):
+                continue
+            for ref in ID_RE.findall(line):
+                domain = graph.items[ref][0] if ref in graph.items else None
+                if domain is None and ref.startswith(("CAP-", "UC-", "REQ-")):
+                    domain = "Intent"
+                if domain != "Intent":
+                    issues.append(
+                        Issue(
+                            path,
+                            number,
+                            f"refers to {ref} ({domain or 'outside intent'}); "
+                            "state the need in its own words",
+                        )
+                    )
     return issues
 
 
 def _paragraphs(path: Path):
-    """(first line, [(line number, text)]) for each paragraph, bullet, or table row of a record's
-    sections, skipping the title, the fields, headings, and code blocks."""
+    """[(line number, text)] for each paragraph, bullet, or table row of a record's sections,
+    skipping the title, the fields, headings, code blocks, and design requirements."""
     paragraph: List[Tuple[int, str]] = []
-    in_sections = in_code = False
+    in_sections = in_code = in_requirement = False
     for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
         if line.startswith("```"):
             in_code = not in_code
@@ -84,9 +95,10 @@ def _paragraphs(path: Path):
                 yield paragraph
                 paragraph = []
             continue
-        if line.startswith("## "):
-            in_sections = True
-        if not in_sections or in_code:
+        if line.startswith("#"):
+            in_sections = in_sections or line.startswith("## ")
+            in_requirement = bool(_DR_HEADING_RE.match(line))
+        if not in_sections or in_code or in_requirement:
             continue
         starts_new = line.startswith(("#", "- ", "* ", "|")) or re.match(r"^\d+\. ", line)
         if not line.strip() or starts_new:
@@ -115,55 +127,120 @@ def _sentences(paragraph: List[Tuple[int, str]]):
         yield number, sentence
 
 
-def _design_needs_cite_requirements(req_dir: Path) -> List:
-    """Decision records state no need of their own: a sentence that says what must or shall be
-    names the requirement it comes from, and every record satisfies at least one requirement."""
+def _needs_cite_requirements(req_dir: Path, graph) -> List:
+    """Sentences outside requirements that say what must or shall be without citing the
+    requirement (REQ or DR) the need comes from. Looks at decision, policy, and design records,
+    skipping design requirements themselves."""
     from .core import Issue
 
-    decisions, _ = load_decisions(decisions_dir(req_dir))
     issues = []
-    for d in decisions:
-        if d.ids("Satisfies") and not any(_REQ_ID_RE.match(i) for i in d.ids("Satisfies")):
-            issues.append(
-                Issue(
-                    d.path, 1, f"{d.id}: satisfies no requirement, only use cases or capabilities"
-                )
-            )
-        for paragraph in _paragraphs(d.path):
+    for path in graph.files("Decisions") + graph.files("Policies") + graph.files("Design"):
+        for paragraph in _paragraphs(path):
             for number, sentence in _sentences(paragraph):
-                if _NEED_RE.search(sentence) and not _INTENT_ID_RE.search(sentence):
+                cited = any(_REQUIREMENT_ID_RE.match(i) for i in ID_RE.findall(sentence))
+                if _NEED_RE.search(sentence) and not cited:
                     issues.append(
                         Issue(
-                            d.path,
+                            path,
                             number,
-                            f"{d.id}: states a need no requirement holds: "
-                            f"'{sentence[:70]}'; add the requirement or cite it",
+                            f"states a need no requirement holds: '{sentence[:70]}'; "
+                            "add the requirement or cite it",
                         )
                     )
     return issues
 
 
-def _design_holds_no_code(req_dir: Path) -> List:
-    """Decision records hold decisions, not implementation: no blocks of code."""
+def _no_code_blocks(req_dir: Path, graph) -> List:
+    """Blocks of code in any record."""
     from .core import Issue
 
-    decisions, _ = load_decisions(decisions_dir(req_dir))
     issues = []
-    for d in decisions:
-        for number, line in enumerate(d.path.read_text(encoding="utf-8").splitlines(), 1):
+    for path in graph.files():
+        for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
             if line.startswith("```"):
-                issues.append(
-                    Issue(d.path, number, f"{d.id}: code block; link to the code or a plan instead")
-                )
+                issues.append(Issue(path, number, "code block; link to the code or a plan instead"))
                 break
     return issues
 
 
-CHECKS: Dict[str, Tuple[str, Callable[[Path], List]]] = {
-    "intent-solution-terms": ("Intent", _intent_solution_terms),
-    "intent-no-design-references": ("Intent", _intent_no_design_references),
-    "design-needs-cite-requirements": ("Design", _design_needs_cite_requirements),
-    "design-holds-no-code": ("Design", _design_holds_no_code),
+def _design_traces_up(req_dir: Path, graph) -> List:
+    """Design requirements that trace to nothing, or that satisfy a design requirement of an
+    element that is not above their own."""
+    from .core import Issue
+    from .design import ancestors, design_dir, load_design
+
+    docs, _ = load_design(design_dir(req_dir))
+    by_id = {d.id: d for d in docs}
+    owner = {dr.id: d for d in docs for dr in d.requirements}
+    issues = []
+    for doc in docs:
+        if doc.is_element:
+            above = set(ancestors(doc.id, by_id))
+        else:
+            above = set(doc.between)
+            for el in doc.between:
+                above |= set(ancestors(el, by_id))
+        for dr in doc.requirements:
+            if dr.retired:
+                continue
+            if "Satisfies" not in dr.fields and "Derived" not in dr.fields:
+                issues.append(
+                    Issue(
+                        doc.path,
+                        dr.line,
+                        f"{dr.id} traces to nothing; name what it satisfies, or mark it Derived "
+                        "with the reason",
+                    )
+                )
+            for ref in dr.ids("Satisfies"):
+                source = owner.get(ref)
+                if source is not None and source.id not in above:
+                    where = "an element above it" if doc.is_element else "an element it connects"
+                    issues.append(
+                        Issue(
+                            doc.path,
+                            dr.line,
+                            f"{dr.id} satisfies {ref} of {source.id}, which is not {where}; "
+                            "satisfy the requirement it flows from",
+                        )
+                    )
+    return issues
+
+
+def _rests_on_decision(req_dir: Path, graph) -> List:
+    """Active policies that rest on no accepted decision."""
+    from .core import Issue
+
+    decisions = {d.id: d for d in load_decisions(decisions_dir(req_dir))[0]}
+    issues = []
+    for p in load_policies(policies_dir(req_dir))[0]:
+        if p.fields.get("Status") != "Active":
+            continue
+        grounds = [i for i in p.ids("Rests on") if i.startswith("DEC-")]
+        if not grounds:
+            issues.append(Issue(p.path, 1, f"{p.id} rests on no decision; name the one it serves"))
+        for ref in grounds:
+            d = decisions.get(ref)
+            if d is None:
+                continue  # reported as an error with the policy's fields
+            status = d.fields.get("Status")
+            if status == "Superseded":
+                later = ", ".join(d.ids("Superseded by"))
+                issues.append(
+                    Issue(p.path, 1, f"{p.id} rests on {ref}, superseded by {later}; rest on that")
+                )
+            elif status != "Accepted":
+                issues.append(Issue(p.path, 1, f"{p.id} rests on {ref}, which is {status}"))
+    return issues
+
+
+CHECKS: Dict[str, Callable[[Path, object], List]] = {
+    "solution-terms": _solution_terms,
+    "refers-only-to-intent": _refers_only_to_intent,
+    "needs-cite-requirements": _needs_cite_requirements,
+    "no-code-blocks": _no_code_blocks,
+    "design-traces-up": _design_traces_up,
+    "rests-on-decision": _rests_on_decision,
 }
 
 
@@ -174,12 +251,14 @@ def load_policies(directory: Path) -> Tuple[List[Record], List]:
     return load_records(directory, "POL", FIELDS, "policy")
 
 
-def check_policies(req_dir: Path) -> List:
-    """Problems with the policy records, then each policy's violations at its mode's severity."""
+def check_policies(req_dir: Path, graph) -> List:
+    """Problems with the policy records, then each active policy's violations within its scope,
+    at its mode's severity."""
     from .core import Issue
 
     directory = policies_dir(req_dir)
     policies, issues = load_policies(directory)
+    decision_ids = {i for i, (d, _, _) in graph.items.items() if d == "Decisions"}
     seen: Dict[str, Record] = {}
     for p in policies:
         if p.id in seen:
@@ -191,61 +270,70 @@ def check_policies(req_dir: Path) -> List:
         for section in SECTIONS:
             if section not in p.sections:
                 issues.append(Issue(p.path, 1, f"{p.id}: missing section '## {section}'"))
-        domain, mode, name = (p.fields.get(k) for k in ("Domain", "Mode", "Check"))
-        if domain is not None and domain not in DOMAINS:
-            issues.append(Issue(p.path, 1, f"{p.id}: domain must be one of {', '.join(DOMAINS)}"))
+        mode, name, status = (p.fields.get(k) for k in ("Mode", "Check", "Status"))
         if mode is not None and mode not in MODES:
             issues.append(Issue(p.path, 1, f"{p.id}: mode must be one of {', '.join(MODES)}"))
+        if status is not None and status not in STATUSES:
+            issues.append(Issue(p.path, 1, f"{p.id}: status must be one of {', '.join(STATUSES)}"))
         if "Date" in p.fields and not _DATE_RE.match(p.fields["Date"]):
             issues.append(Issue(p.path, 1, f"{p.id}: date must read YYYY-MM-DD"))
-        if name is not None and name not in CHECKS:
+        check_scope(p, graph, issues)
+        if "Rests on" in p.fields and not p.ids("Rests on"):
+            issues.append(Issue(p.path, 1, f"{p.id}: 'Rests on' names no decision"))
+        for ref in p.ids("Rests on"):
+            if ref not in decision_ids:
+                issues.append(Issue(p.path, 1, f"{p.id}: rests on undefined decision {ref}"))
+        if status == "Active" and name is not None and name not in CHECKS:
             issues.append(
                 Issue(p.path, 1, f"{p.id}: unknown check '{name}'; known: {', '.join(CHECKS)}")
-            )
-        elif name is not None and domain in DOMAINS and CHECKS[name][0] != domain:
-            issues.append(
-                Issue(p.path, 1, f"{p.id}: check '{name}' is for the {CHECKS[name][0]} domain")
             )
     if policies:
         index = directory / INDEX_FILE
         if not index.is_file():
             issues.append(Issue(index, 1, "missing; run 'python -m tools.requirements index'"))
-        elif index.read_text(encoding="utf-8") != render_policy_index(policies):
+        elif index.read_text(encoding="utf-8") != render_policy_index(policies, graph):
             issues.append(Issue(index, 1, "out of date; run 'python -m tools.requirements index'"))
     for p in seen.values():
         name, mode = p.fields.get("Check"), p.fields.get("Mode")
-        if name not in CHECKS or mode not in MODES:
+        if p.fields.get("Status") != "Active" or name not in CHECKS or mode not in MODES:
             continue
+        scope, problems = resolve(p.fields.get("Applies to", ""), graph)
+        if problems:
+            continue  # reported above; a scope that cannot be read applies to nothing
         severity = "warning" if mode == "Warn" else "error"
-        for found in CHECKS[name][1](req_dir):
-            issues.append(Issue(found.path, found.line, f"{p.id}: {found.message}", severity))
+        for found in CHECKS[name](req_dir, graph):
+            item = graph.locate(found.path, found.line)
+            if item is None or item in scope:
+                issues.append(Issue(found.path, found.line, f"{p.id}: {found.message}", severity))
     return issues
 
 
-def render_policy_index(policies: List[Record]) -> str:
+def render_policy_index(policies: List[Record], graph) -> str:
     out = [
         "# Policy index",
         "",
-        "One record per policy on what a domain's records may contain. `Warn` reports a",
-        "violation and lets the check pass; `Block` fails the check. Generated by",
-        "`python -m tools.requirements index`; do not edit by hand. The format is in",
-        "[the policies README](README.md).",
+        "One record per policy: what it applies to (with how many items that names today), its",
+        "mode (`Warn` reports a violation and passes, `Block` fails the check), and the check",
+        "that finds violations. Generated by `python -m tools.requirements index`; do not edit by",
+        "hand. The format is in [the policies README](README.md).",
         "",
-        "| Policy | Domain | Mode | Check |",
-        "| --- | --- | --- | --- |",
+        "| Policy | Status | Mode | Applies to | Check | Rests on |",
+        "| --- | --- | --- | --- | --- | --- |",
     ]
     for p in policies:
+        rests = ", ".join(p.ids("Rests on")) or "—"
         out.append(
-            f"| [{p.id} {p.title}]({p.path.name}) | {p.fields.get('Domain', '?')} "
-            f"| {p.fields.get('Mode', '?')} | {p.fields.get('Check', '?')} |"
+            f"| [{p.id} {p.title}]({p.path.name}) | {p.fields.get('Status', '?')} "
+            f"| {p.fields.get('Mode', '?')} | {scope_cell(p, graph)} "
+            f"| {p.fields.get('Check', '?')} | {rests} |"
         )
     return "\n".join(out) + "\n"
 
 
-def write_policy_index(directory: Path):
+def write_policy_index(directory: Path, graph):
     policies, _ = load_policies(directory)
     if not policies:
         return None
     path = directory / INDEX_FILE
-    path.write_text(render_policy_index(policies), encoding="utf-8")
+    path.write_text(render_policy_index(policies, graph), encoding="utf-8")
     return path

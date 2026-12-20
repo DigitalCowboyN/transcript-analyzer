@@ -1,16 +1,16 @@
-# POL-0004 Design holds decisions, not implementation
+# POL-0004 Decisions hold no implementation
 
-- **Domain:** Design
-- **Applies to:** Decision records
+- **Applies to:** domain Decisions
 - **Mode:** Warn
-- **Check:** design-holds-no-code
-- **Decided by:** Owner
+- **Check:** no-code-blocks
+- **Status:** Active
+- **Rests on:** DEC-0006
 - **Date:** 2026-12-20
 
 ## Rule
 
 A decision record says what was chosen and why. Code, and the step-by-step plan for building
-it, live in the project and in design documents that the record links to.
+it, live in the project and in work plans that the record links to.
 
 ## Why
 
@@ -21,8 +21,9 @@ line: decisions say what and why; specs are disposable.
 ## What it flags
 
 A block of code in a decision record. A short name in running text, such as a keyword the
-decision is about, is not flagged.
+decision is about, is not flagged. Design documents are outside this policy: an interface
+definition may need an example.
 
 ## How to resolve
 
-Move the code to the project or to a plan, and link to it.
+Move the code to the project or to a work plan, and link to it.

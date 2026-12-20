@@ -1,10 +1,9 @@
 # DEC-0001 Language support as plugins with English built in
 
-- **Kind:** Architecture
 - **Status:** Accepted
 - **Date:** 2026-12-20
 - **Decided by:** Owner (answer to OQ-3)
-- **Satisfies:** REQ-01.5.1, REQ-01.5.2, REQ-01.5.3
+- **Applies to:** REQ-01.5.1, REQ-01.5.2, REQ-01.5.3
 
 ## Context
 
