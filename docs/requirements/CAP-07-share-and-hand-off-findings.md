@@ -1,0 +1,118 @@
+# CAP-07 Share and hand off findings
+
+**Intent.** Let findings leave the system in forms people and other tools can use, without the
+system and without losing their evidence, so the work outlives any one tool and reaches the
+people who act on it.
+
+**Sources.** UC:export-my-analysis-to-take-elsewhere; UC:read-analysis-output-without-the-ui;
+UC:collaborate-with-my-team-on-a-corpus; UC:tailor-the-reading-to-the-audience;
+CAP:export-a-portable-bundle; ADR-0013.
+
+## UC-07.1 Export findings to take elsewhere
+
+- **Actor:** Researcher
+- **Goal:** Hand findings to a stakeholder or archive them outside the system.
+- **Outcome:** A self-contained export a person can read, and a tool can process, with no access to the system.
+
+### REQ-07.1.1 Export a conversation or a project
+
+The system shall export the findings of one conversation, or of a whole project, with their
+evidence, speakers, and provenance.
+
+- **Acceptance:** An export of a reference conversation contains every finding with its evidence, speaker, and provenance.
+- **Priority:** Must
+- **Source:** UC:export-my-analysis-to-take-elsewhere
+
+### REQ-07.1.2 Readable by people and by tools
+
+The system shall produce exports that a person can read without special software and a program
+can process without guessing.
+
+- **Acceptance:** A person can read an export as it is, and a program can recover every finding and its fields from it.
+- **Priority:** Must
+- **Source:** CAP:export-a-portable-bundle; ADR-0013
+
+### REQ-07.1.3 Stable exports
+
+The system shall produce the same export from the same analysis, so successive exports can be
+compared and their differences tracked.
+
+- **Acceptance:** Exporting an unchanged analysis twice gives identical results; after one correction, the two exports differ only where it applies.
+- **Priority:** Should
+- **Source:** NOTES (separate durable data from regenerable output)
+
+### REQ-07.1.4 Choose what to include
+
+The system shall let the researcher choose which lenses, finding types, and review states an
+export includes.
+
+- **Acceptance:** An export limited to reviewed decisions contains reviewed decisions and nothing else.
+- **Priority:** Should
+- **Source:** UC:tailor-the-reading-to-the-audience
+
+### REQ-07.1.5 Bring back the durable work
+
+The system shall be able to rebuild a project from an export of its originals, context, and
+corrections.
+
+- **Rationale:** Researchers should not be locked in; their irreplaceable work is the originals and the corrections.
+- **Acceptance:** A reference project exported and then imported again has the same originals, context, and corrections.
+- **Priority:** Could
+- **Source:** NOTES
+
+## UC-07.2 Connect another tool to the findings
+
+- **Actor:** Integrator
+- **Goal:** Have another tool read findings as they become available.
+- **Outcome:** The tool gets findings directly, without a person in between.
+
+### REQ-07.2.1 Give tools direct access
+
+The system shall let another program list conversations and retrieve their findings, with
+evidence, without a person in between.
+
+- **Acceptance:** A program retrieves every finding of a reference conversation with no manual step.
+- **Priority:** Should
+- **Source:** UC:read-analysis-output-without-the-ui
+
+### REQ-07.2.2 Describe what findings contain
+
+The system shall publish a versioned description of what an exported or retrieved finding
+contains.
+
+- **Acceptance:** Every export and retrieval names the description version it follows, and its findings conform to it.
+- **Priority:** Should
+- **Source:** NEW
+
+## UC-07.3 Work on a project with colleagues
+
+- **Actor:** Researcher
+- **Goal:** Review, correct, and discuss findings with colleagues in the same project.
+- **Outcome:** Colleagues see the same current analysis, and discussion stays attached to the findings it concerns.
+- **Scope:** Open (OQ-2)
+
+### REQ-07.3.1 Share a project
+
+The system shall let a project's owner give colleagues access to it, and take that access away.
+
+- **Acceptance:** A colleague given access sees the project; after access is withdrawn, they do not.
+- **Priority:** Could
+- **Source:** UC:collaborate-with-my-team-on-a-corpus
+
+### REQ-07.3.2 Show colleagues' changes promptly
+
+The system shall show a change one person makes to everyone viewing the same project within
+TBD seconds, without them asking.
+
+- **Acceptance:** A correction made by one reviewer appears for a second within the target time.
+- **Priority:** Could
+- **Source:** UC:keep-the-workbench-live
+
+### REQ-07.3.3 Discuss in place
+
+The system shall let people leave notes on a finding or a passage, visible to everyone with
+access to the project.
+
+- **Acceptance:** A note left on a finding is seen by a colleague viewing that finding.
+- **Priority:** Could
+- **Source:** UC:collaborate-with-my-team-on-a-corpus

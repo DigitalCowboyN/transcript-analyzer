@@ -20,7 +20,7 @@ dev = [
 ]
 
 [tool.setuptools.packages.find]
-include = ["evals*"]
+include = ["evals*", "tools*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

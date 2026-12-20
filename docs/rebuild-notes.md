@@ -52,6 +52,8 @@ whether the output was right. That is why this repo starts with the eval.
 
 ## Next steps
 
+0. Done (first draft): the solution-agnostic requirements in `docs/requirements/`. Review them,
+   settle the open questions there, then derive the design layer from them.
 1. Add real transcripts and their gold answers to `data/` and `evals/extraction/gold/`.
 2. Prototype a whole-transcript extractor that writes the eval's prediction format; score it.
 3. Optionally score the old pipeline the same way, via a converter from its Markdown export.

@@ -1,0 +1,497 @@
+"""Parse and check the capability → use case → requirement documents.
+
+The documents in ``docs/requirements/`` are the source of truth; nothing here generates them.
+See ``docs/requirements/README.md`` for the format this module enforces.
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Dict, List, Optional, Tuple
+
+DEFAULT_DIR = Path("docs/requirements")
+
+PRIORITIES = ("Must", "Should", "Could")
+STATUSES = ("retired",)
+UC_FIELDS = {"Actor": True, "Goal": True, "Outcome": True, "Scope": False}
+REQ_FIELDS = {
+    "Rationale": False,
+    "Acceptance": True,
+    "Priority": True,
+    "Source": True,
+    "Status": False,
+}
+
+# Words that commit to a solution. Requirements say what, design says how. Matching is on whole
+# words, ignoring case, except the acronyms, which are matched as capitals only so that ordinary
+# words ("the rest", "said") are not caught.
+SOLUTION_TERMS = (
+    "llm",
+    "llms",
+    "gpt",
+    "chatgpt",
+    "claude",
+    "anthropic",
+    "openai",
+    "gemini",
+    "artificial intelligence",
+    "machine learning",
+    "neural",
+    "model",
+    "models",
+    "prompt",
+    "prompts",
+    "embedding",
+    "embeddings",
+    "vector",
+    "vectors",
+    "token",
+    "tokens",
+    "fine-tune",
+    "fine-tuning",
+    "retrieval-augmented",
+    "database",
+    "databases",
+    "sql",
+    "neo4j",
+    "graph database",
+    "eventstore",
+    "eventstoredb",
+    "event store",
+    "event log",
+    "redis",
+    "celery",
+    "cache",
+    "schema",
+    "json",
+    "yaml",
+    "markdown",
+    "csv",
+    "xml",
+    "html",
+    "pdf",
+    "docx",
+    "endpoint",
+    "endpoints",
+    "webhook",
+    "websocket",
+    "screen",
+    "screens",
+    "button",
+    "click",
+    "browser",
+    "web",
+    "dashboard",
+    "workbench",
+    "gallery",
+    "frontend",
+    "backend",
+    "command line",
+    "email",
+    "slack",
+    "server",
+    "servers",
+    "docker",
+    "kubernetes",
+    "cloud",
+    "python",
+    "spacy",
+    "fastapi",
+    "microservice",
+    "microservices",
+    "uuid",
+    "hash",
+    "regex",
+)
+SOLUTION_ACRONYMS = (
+    "AI",
+    "API",
+    "APIs",
+    "UI",
+    "GUI",
+    "CLI",
+    "REST",
+    "HTTP",
+    "HTTPS",
+    "URL",
+    "SSE",
+    "DB",
+    "RAG",
+)
+
+_TERM_RE = re.compile(
+    r"(?<![\w-])(" + "|".join(re.escape(t) for t in SOLUTION_TERMS) + r")(?![\w-])", re.I
+)
+_ACRONYM_RE = re.compile(r"(?<![\w-])(" + "|".join(SOLUTION_ACRONYMS) + r")(?![\w-])")
+
+_CAP_FILE_RE = re.compile(r"^CAP-(\d{2})-([a-z0-9-]+)\.md$")
+_H1_RE = re.compile(r"^# (CAP-(\d{2})) (.+)$")
+_H2_RE = re.compile(r"^## (UC-(\d{2})\.(\d+)) (.+)$")
+_H3_RE = re.compile(r"^### (REQ-(\d{2})\.(\d+)\.(\d+)) (.+)$")
+_FIELD_RE = re.compile(r"^- \*\*([A-Za-z]+):\*\* (.+)$")
+_SCOPE_RE = re.compile(r"^Open \((OQ-\d+)\)$")
+_REF_RE = re.compile(
+    r"(?<![\w-])((?:CAP-\d{2})|(?:UC-\d{2}\.\d+)|(?:REQ-\d{2}\.\d+\.\d+))(?![\w.]*\d)"
+)
+_EXEMPT_RE = re.compile(r"^(\*\*Sources\.\*\*|- \*\*Source:\*\*)")
+_TBD_RE = re.compile(r"\bTBD\b")
+
+
+@dataclass
+class Issue:
+    path: Path
+    line: int
+    message: str
+
+    def __str__(self) -> str:
+        return f"{self.path}:{self.line}: {self.message}"
+
+
+@dataclass
+class Requirement:
+    id: str
+    title: str
+    line: int
+    statement: str = ""
+    fields: Dict[str, str] = field(default_factory=dict)
+
+    @property
+    def retired(self) -> bool:
+        return self.fields.get("Status") == "retired"
+
+
+@dataclass
+class UseCase:
+    id: str
+    title: str
+    line: int
+    fields: Dict[str, str] = field(default_factory=dict)
+    requirements: List[Requirement] = field(default_factory=list)
+
+
+@dataclass
+class Capability:
+    id: str
+    title: str
+    path: Path
+    intent: bool = False
+    sources: bool = False
+    use_cases: List[UseCase] = field(default_factory=list)
+
+
+@dataclass
+class Readme:
+    actors: List[str]
+    open_questions: List[str]
+    capabilities: List[Tuple[str, str, str, int]]  # (id, link target, title, line)
+
+
+def slugify(title: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
+
+
+def solution_terms(text: str) -> List[str]:
+    """Return the solution-specific terms in ``text``, in order of appearance."""
+    found = [(m.start(), m.group(1)) for m in _TERM_RE.finditer(text)]
+    found += [(m.start(), m.group(1)) for m in _ACRONYM_RE.finditer(text)]
+    return [term for _, term in sorted(found)]
+
+
+def _table_rows(lines: List[str], heading: str) -> List[Tuple[int, List[str]]]:
+    """Rows (line number, cells) of the first table under ``## heading``, header excluded."""
+    rows: List[Tuple[int, List[str]]] = []
+    inside = False
+    for number, line in enumerate(lines, 1):
+        if line.startswith("## "):
+            if inside:
+                break
+            inside = line[3:].strip() == heading
+            continue
+        if inside and line.startswith("|"):
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            if all(re.fullmatch(r":?-+:?", c) for c in cells):
+                continue
+            rows.append((number, cells))
+    return rows[1:]  # drop the header row
+
+
+def parse_readme(path: Path) -> Readme:
+    lines = path.read_text(encoding="utf-8").splitlines()
+    actors = [cells[0] for _, cells in _table_rows(lines, "Actors")]
+    questions = [cells[0] for _, cells in _table_rows(lines, "Open questions")]
+    capabilities = []
+    for number, cells in _table_rows(lines, "Capabilities"):
+        m = re.fullmatch(r"\[(CAP-\d{2})\]\(([^)]+)\)", cells[0])
+        if m and len(cells) >= 2:
+            capabilities.append((m.group(1), m.group(2), cells[1], number))
+        else:
+            capabilities.append(("", "", cells[0], number))
+    return Readme(actors, questions, capabilities)
+
+
+def parse_capability(path: Path) -> Tuple[Optional[Capability], List[Issue]]:
+    """Parse one ``CAP-NN-<slug>.md`` file, reporting format problems as issues."""
+    issues: List[Issue] = []
+
+    def issue(line: int, message: str) -> None:
+        issues.append(Issue(path, line, message))
+
+    lines = path.read_text(encoding="utf-8").splitlines()
+    cap: Optional[Capability] = None
+    uc: Optional[UseCase] = None
+    req: Optional[Requirement] = None
+    statement: List[str] = []
+
+    def close_requirement() -> None:
+        if req is not None:
+            req.statement = " ".join(statement).strip()
+
+    for number, line in enumerate(lines, 1):
+        if not line.strip():
+            continue
+        if line.startswith("#"):
+            close_requirement()
+            statement = []
+            if m := _H1_RE.match(line):
+                if cap is not None:
+                    issue(number, "more than one capability heading in the file")
+                    continue
+                cap = Capability(m.group(1), m.group(3).strip(), path)
+                uc, req = None, None
+                continue
+            if cap is None:
+                issue(number, "the first heading must be '# CAP-NN Title'")
+                continue
+            if m := _H2_RE.match(line):
+                if m.group(2) != cap.id[4:]:
+                    issue(number, f"{m.group(1)} does not belong to {cap.id}")
+                uc = UseCase(m.group(1), m.group(4).strip(), number)
+                cap.use_cases.append(uc)
+                req = None
+                continue
+            if m := _H3_RE.match(line):
+                if uc is None:
+                    issue(number, f"{m.group(1)} comes before any use case")
+                    continue
+                if m.group(1).rsplit(".", 1)[0] != "REQ-" + uc.id[3:]:
+                    issue(number, f"{m.group(1)} does not belong to {uc.id}")
+                req = Requirement(m.group(1), m.group(5).strip(), number)
+                uc.requirements.append(req)
+                continue
+            issue(number, "headings must be '# CAP-NN', '## UC-NN.N', or '### REQ-NN.N.N'")
+            continue
+        if cap is None:
+            issue(number, "text before the capability heading")
+            continue
+        if uc is None:
+            if line.startswith("**Intent.**"):
+                cap.intent = True
+            elif line.startswith("**Sources.**"):
+                cap.sources = True
+            continue  # the capability's paragraphs may run over several lines
+        m = _FIELD_RE.match(line)
+        if req is None:
+            if not m:
+                issue(number, f"{uc.id}: expected '- **Field:** value' lines only")
+            elif m.group(1) not in UC_FIELDS:
+                issue(number, f"{uc.id}: unknown field '{m.group(1)}'")
+            elif m.group(1) in uc.fields:
+                issue(number, f"{uc.id}: '{m.group(1)}' given twice")
+            else:
+                uc.fields[m.group(1)] = m.group(2).strip()
+            continue
+        if m:
+            if m.group(1) not in REQ_FIELDS:
+                issue(number, f"{req.id}: unknown field '{m.group(1)}'")
+            elif m.group(1) in req.fields:
+                issue(number, f"{req.id}: '{m.group(1)}' given twice")
+            else:
+                req.fields[m.group(1)] = m.group(2).strip()
+        elif req.fields:
+            issue(number, f"{req.id}: text after the fields; put the statement first")
+        else:
+            statement.append(line.strip())
+    close_requirement()
+
+    if cap is None:
+        if not issues:
+            issue(1, "no '# CAP-NN Title' heading")
+        return None, issues
+    return cap, issues
+
+
+def _check_requirement(path: Path, req: Requirement) -> List[Issue]:
+    issues = []
+    for name, required in REQ_FIELDS.items():
+        if required and name not in req.fields:
+            issues.append(Issue(path, req.line, f"{req.id}: missing '{name}'"))
+    if not req.statement:
+        issues.append(Issue(path, req.line, f"{req.id}: missing statement"))
+    else:
+        shalls = len(re.findall(r"\bshall\b", req.statement, re.I))
+        if not re.search(r"\bthe system shall\b", req.statement, re.I):
+            issues.append(Issue(path, req.line, f"{req.id}: statement must say 'The system shall'"))
+        elif shalls > 1:
+            issues.append(Issue(path, req.line, f"{req.id}: one 'shall' per requirement; split it"))
+    priority = req.fields.get("Priority")
+    if priority is not None and priority not in PRIORITIES:
+        issues.append(
+            Issue(path, req.line, f"{req.id}: priority must be one of {', '.join(PRIORITIES)}")
+        )
+    status = req.fields.get("Status")
+    if status is not None and status not in STATUSES:
+        issues.append(Issue(path, req.line, f"{req.id}: status must be 'retired' if given"))
+    return issues
+
+
+def _check_use_case(path: Path, uc: UseCase, readme: Readme) -> List[Issue]:
+    issues = []
+    for name, required in UC_FIELDS.items():
+        if required and name not in uc.fields:
+            issues.append(Issue(path, uc.line, f"{uc.id}: missing '{name}'"))
+    actor = uc.fields.get("Actor")
+    if actor is not None and actor not in readme.actors:
+        issues.append(Issue(path, uc.line, f"{uc.id}: actor '{actor}' is not in the README"))
+    scope = uc.fields.get("Scope")
+    if scope is not None:
+        m = _SCOPE_RE.match(scope)
+        if not m:
+            issues.append(Issue(path, uc.line, f"{uc.id}: scope must read 'Open (OQ-n)'"))
+        elif m.group(1) not in readme.open_questions:
+            issues.append(
+                Issue(path, uc.line, f"{uc.id}: {m.group(1)} is not an open question in the README")
+            )
+    if not any(not r.retired for r in uc.requirements):
+        issues.append(Issue(path, uc.line, f"{uc.id}: has no requirements"))
+    return issues
+
+
+def _lint_terms(path: Path) -> List[Issue]:
+    issues = []
+    for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        if _EXEMPT_RE.match(line):
+            continue  # sources point at the old implementation and may name it
+        for term in solution_terms(line):
+            issues.append(Issue(path, number, f"solution-specific term '{term}'"))
+    return issues
+
+
+def load(directory: Path = DEFAULT_DIR) -> Tuple[Readme, List[Capability], List[Issue]]:
+    """Parse the README and every capability file, checking each file on its own."""
+    readme = parse_readme(directory / "README.md")
+    capabilities, issues = [], []
+    for path in sorted(directory.glob("CAP-*.md")):
+        cap, found = parse_capability(path)
+        issues += found
+        issues += _lint_terms(path)
+        if cap is None:
+            continue
+        capabilities.append(cap)
+        m = _CAP_FILE_RE.match(path.name)
+        if not m:
+            issues.append(Issue(path, 1, "file name must be 'CAP-NN-<slug>.md'"))
+        else:
+            if "CAP-" + m.group(1) != cap.id:
+                issues.append(Issue(path, 1, f"file name does not match {cap.id}"))
+            if m.group(2) != slugify(cap.title):
+                issues.append(Issue(path, 1, f"file name should end '{slugify(cap.title)}.md'"))
+        if not cap.intent:
+            issues.append(Issue(path, 1, f"{cap.id}: missing '**Intent.**' paragraph"))
+        if not cap.sources:
+            issues.append(Issue(path, 1, f"{cap.id}: missing '**Sources.**' paragraph"))
+        if not cap.use_cases:
+            issues.append(Issue(path, 1, f"{cap.id}: has no use cases"))
+        for uc in cap.use_cases:
+            issues += _check_use_case(path, uc, readme)
+            for req in uc.requirements:
+                issues += _check_requirement(path, req)
+    return readme, capabilities, issues
+
+
+def check(directory: Path = DEFAULT_DIR) -> List[Issue]:
+    """Every problem with the requirement documents in ``directory``; empty when all is well."""
+    readme_path = directory / "README.md"
+    readme, capabilities, issues = load(directory)
+
+    defined: Dict[str, Tuple[Path, int]] = {}
+    for cap in capabilities:
+        items = [(cap.id, 1)]
+        for uc in cap.use_cases:
+            items.append((uc.id, uc.line))
+            items += [(req.id, req.line) for req in uc.requirements]
+        for item_id, line in items:
+            if item_id in defined:
+                first = defined[item_id]
+                issues.append(
+                    Issue(cap.path, line, f"{item_id} already defined at {first[0]}:{first[1]}")
+                )
+            else:
+                defined[item_id] = (cap.path, line)
+
+    listed = {}
+    for cap_id, target, title, line in readme.capabilities:
+        if not cap_id:
+            issues.append(
+                Issue(readme_path, line, "capability rows must read '| [CAP-NN](file) | Title |'")
+            )
+            continue
+        listed[cap_id] = (target, title, line)
+    for cap in capabilities:
+        if cap.id not in listed:
+            issues.append(Issue(readme_path, 1, f"{cap.id} is missing from the capabilities table"))
+            continue
+        target, title, line = listed.pop(cap.id)
+        if target != cap.path.name:
+            issues.append(Issue(readme_path, line, f"{cap.id} should link to {cap.path.name}"))
+        if title != cap.title:
+            issues.append(Issue(readme_path, line, f"{cap.id} title should be '{cap.title}'"))
+    for cap_id, (_, _, line) in listed.items():
+        issues.append(Issue(readme_path, line, f"{cap_id} is listed but has no file"))
+
+    for path in [readme_path] + [cap.path for cap in capabilities]:
+        for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            if line.startswith("#"):
+                continue
+            for ref in _REF_RE.findall(line):
+                if ref not in defined:
+                    issues.append(Issue(path, number, f"reference to undefined {ref}"))
+    return issues
+
+
+def tree(directory: Path = DEFAULT_DIR) -> str:
+    """The decomposition as an indented outline, with a summary line."""
+    _, capabilities, _ = load(directory)
+    out: List[str] = []
+    counts = {p: 0 for p in PRIORITIES}
+    use_cases = tbd = 0
+    open_scope = []
+    for cap in capabilities:
+        out.append(f"{cap.id} {cap.title}")
+        for uc in cap.use_cases:
+            use_cases += 1
+            scope = uc.fields.get("Scope")
+            if scope:
+                open_scope.append(f"{uc.id} {scope[5:]}")
+            note = f"  [{uc.fields.get('Actor', '?')}]" + (f"  {scope}" if scope else "")
+            out.append(f"  {uc.id} {uc.title}{note}")
+            for req in uc.requirements:
+                if req.retired:
+                    out.append(f"    {req.id} {req.title}  (retired)")
+                    continue
+                priority = req.fields.get("Priority", "?")
+                counts[priority] = counts.get(priority, 0) + 1
+                marks = " ".join([req.statement, req.fields.get("Acceptance", "")])
+                tbd += bool(_TBD_RE.search(marks))
+                out.append(f"    {req.id} {req.title}  ({priority})")
+    total = sum(counts.values())
+    by_priority = ", ".join(f"{counts[p]} {p}" for p in PRIORITIES)
+    out.append("")
+    out.append(
+        f"{len(capabilities)} capabilities, {use_cases} use cases, {total} requirements "
+        f"({by_priority}); {tbd} with a TBD"
+    )
+    if open_scope:
+        out.append("Open scope: " + ", ".join(open_scope))
+    return "\n".join(out)
