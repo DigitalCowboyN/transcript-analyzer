@@ -41,7 +41,7 @@ project.
 
 - **Acceptance:** Submitting the same transcript twice leaves one conversation, and the researcher is told it already exists.
 - **Priority:** Should
-- **Source:** CAP:ingest-transcripts (content hash)
+- **Source:** CAP:ingest-transcripts (duplicates recognized by their content)
 
 ### REQ-01.1.4 Explain a refusal
 
@@ -73,7 +73,7 @@ arrive with the transcript or are entered separately.
 
 - **Acceptance:** For each reference conversation that opens with a title, date, and participant list, all three are recorded; for one without, they can be entered.
 - **Priority:** Must
-- **Source:** CAP:import-transcripts (front matter); MANIFEST
+- **Source:** CAP:import-transcripts (details given at the head of a transcript); MANIFEST
 
 ### REQ-01.2.2 Use known participants
 

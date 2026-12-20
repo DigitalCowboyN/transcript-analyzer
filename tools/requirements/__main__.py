@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 
 from .core import DEFAULT_DIR, check, tree, write_index
+from .decisions import decisions_dir, write_decision_index
 
 
 def main(argv=None) -> int:
@@ -25,6 +26,9 @@ def main(argv=None) -> int:
         return 0
     if args.command == "index":
         print(f"wrote {write_index(args.dir)}")
+        written = write_decision_index(decisions_dir(args.dir))
+        if written:
+            print(f"wrote {written}")
         return 0
     issues = sorted(check(args.dir), key=lambda i: (str(i.path), i.line))
     for issue in issues:

@@ -27,7 +27,7 @@ REQ_FIELDS = {
 
 # Words that commit to a solution. Requirements say what, design says how. Matching is on whole
 # words, ignoring case, except the acronyms, which are matched as capitals only so that ordinary
-# words ("the rest", "said") are not caught.
+# words ("the rest", "said") are not caught. A project adds its own terms in TERMS_FILE.
 SOLUTION_TERMS = (
     "llm",
     "llms",
@@ -98,6 +98,11 @@ SOLUTION_TERMS = (
     "kubernetes",
     "cloud",
     "python",
+    "rust",
+    "rattle",
+    "react",
+    "javascript",
+    "typescript",
     "spacy",
     "fastapi",
     "microservice",
@@ -126,10 +131,7 @@ SOLUTION_ACRONYMS = (
     "RAG",
 )
 
-_TERM_RE = re.compile(
-    r"(?<![\w-])(" + "|".join(re.escape(t) for t in SOLUTION_TERMS) + r")(?![\w-])", re.I
-)
-_ACRONYM_RE = re.compile(r"(?<![\w-])(" + "|".join(SOLUTION_ACRONYMS) + r")(?![\w-])")
+TERMS_FILE = "solution-terms.txt"
 
 _CAP_FILE_RE = re.compile(r"^CAP-(\d{2})-([a-z0-9-]+)\.md$")
 _H1_RE = re.compile(r"^# (CAP-(\d{2})) (.+)$")
@@ -138,9 +140,13 @@ _H3_RE = re.compile(r"^### (REQ-(\d{2})\.(\d+)\.(\d+)) (.+)$")
 _FIELD_RE = re.compile(r"^- \*\*([A-Za-z]+):\*\* (.+)$")
 _SCOPE_RE = re.compile(r"^Open \((OQ-\d+)\)$")
 _REF_RE = re.compile(
-    r"(?<![\w-])((?:CAP-\d{2})|(?:UC-\d{2}\.\d+)|(?:REQ-\d{2}\.\d+\.\d+))(?![\w.]*\d)"
+    r"(?<![\w-])((?:CAP-\d{2})|(?:UC-\d{2}\.\d+)|(?:REQ-\d{2}\.\d+\.\d+)|(?:DEC-\d{4}))"
+    r"(?![\w.]*\d)"
 )
-_EXEMPT_RE = re.compile(r"^(\*\*Sources\.\*\*|- \*\*Source:\*\*)")
+_SOURCE_RE = re.compile(r"^(\*\*Sources\.\*\*|- \*\*Source:\*\*)")
+# Names of records in the old project, such as CAP:serve-workbench-and-gallery, are references,
+# not content, and are skipped when Source lines are checked.
+_OLD_RECORD_RE = re.compile(r"\b(?:CAP|UC):[a-z0-9-]+")
 _TBD_RE = re.compile(r"\bTBD\b")
 
 
@@ -198,11 +204,47 @@ def slugify(title: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
 
 
-def solution_terms(text: str) -> List[str]:
+class TermMatcher:
+    """Finds solution-specific terms: words in any case, acronyms in capitals only."""
+
+    def __init__(self, words=SOLUTION_TERMS, acronyms=SOLUTION_ACRONYMS):
+        self.words = re.compile(_alternation(words), re.I)
+        self.acronyms = re.compile(_alternation(acronyms))
+
+    def find(self, text: str) -> List[str]:
+        found = [(m.start(), m.group(1)) for m in self.words.finditer(text)]
+        found += [(m.start(), m.group(1)) for m in self.acronyms.finditer(text)]
+        return [term for _, term in sorted(found)]
+
+
+def _alternation(terms) -> str:
+    longest_first = sorted(set(terms), key=len, reverse=True)
+    return r"(?<![\w-])(" + "|".join(re.escape(t) for t in longest_first) + r")(?![\w-])"
+
+
+def load_matcher(directory: Path) -> TermMatcher:
+    """The default terms plus the project's own, one per line in ``TERMS_FILE``.
+
+    A line in capitals ("CI") is matched in capitals only; any other line in any case. Blank
+    lines and lines starting with ``#`` are ignored. There is no way to allow a default term:
+    solution-specific content belongs in decision records, never in requirements.
+    """
+    words, acronyms = list(SOLUTION_TERMS), list(SOLUTION_ACRONYMS)
+    path = directory / TERMS_FILE
+    if path.is_file():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            term = line.strip()
+            if term and not term.startswith("#"):
+                (acronyms if term.isupper() else words).append(term)
+    return TermMatcher(words, acronyms)
+
+
+_DEFAULT_MATCHER = TermMatcher()
+
+
+def solution_terms(text: str, matcher: TermMatcher = _DEFAULT_MATCHER) -> List[str]:
     """Return the solution-specific terms in ``text``, in order of appearance."""
-    found = [(m.start(), m.group(1)) for m in _TERM_RE.finditer(text)]
-    found += [(m.start(), m.group(1)) for m in _ACRONYM_RE.finditer(text)]
-    return [term for _, term in sorted(found)]
+    return matcher.find(text)
 
 
 def _table_rows(lines: List[str], heading: str) -> List[Tuple[int, List[str]]]:
@@ -379,31 +421,33 @@ def _check_use_case(path: Path, uc: UseCase, readme: Readme) -> List[Issue]:
     return issues
 
 
-def _lint_terms(path: Path) -> List[Issue]:
+def _lint_terms(path: Path, matcher: TermMatcher) -> List[Issue]:
     issues = []
     in_sources = False  # a Sources paragraph may wrap over several lines
     for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
         if not line.strip():
             in_sources = False
             continue
-        if _EXEMPT_RE.match(line):
+        if _SOURCE_RE.match(line):
             in_sources = line.startswith("**Sources.**")
-            continue  # sources point at the old implementation and may name it
-        if in_sources:
-            continue
-        for term in solution_terms(line):
+        if in_sources or _SOURCE_RE.match(line):
+            line = _OLD_RECORD_RE.sub("", line)
+        for term in solution_terms(line, matcher):
             issues.append(Issue(path, number, f"solution-specific term '{term}'"))
+        if "`" in line:
+            issues.append(Issue(path, number, "code in a requirement; describe it in words"))
     return issues
 
 
 def load(directory: Path = DEFAULT_DIR) -> Tuple[Readme, List[Capability], List[Issue]]:
     """Parse the README and every capability file, checking each file on its own."""
     readme = parse_readme(directory / "README.md")
+    matcher = load_matcher(directory)
     capabilities, issues = [], []
     for path in sorted(directory.glob("CAP-*.md")):
         cap, found = parse_capability(path)
         issues += found
-        issues += _lint_terms(path)
+        issues += _lint_terms(path, matcher)
         if cap is None:
             continue
         capabilities.append(cap)
@@ -468,12 +512,17 @@ def check(directory: Path = DEFAULT_DIR) -> List[Issue]:
     for cap_id, (_, _, line) in listed.items():
         issues.append(Issue(readme_path, line, f"{cap_id} is listed but has no file"))
 
+    from .decisions import check_decisions, decisions_dir
+
+    found, decision_ids = check_decisions(decisions_dir(directory), set(defined))
+    issues += found
+    known = set(defined) | decision_ids
     for path in [readme_path] + [cap.path for cap in capabilities]:
         for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
             if line.startswith("#"):
                 continue
             for ref in _REF_RE.findall(line):
-                if ref not in defined:
+                if ref not in known:
                     issues.append(Issue(path, number, f"reference to undefined {ref}"))
 
     index_path = directory / INDEX_FILE

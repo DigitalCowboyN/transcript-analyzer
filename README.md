@@ -16,6 +16,7 @@ hand-checked answers come first, so anything built here is measured from day one
 | Sample corpus (`data/samples/`) | 5 authored transcripts; `MANIFEST.md` says what each one tests |
 | Extraction-quality eval (`evals/extraction/`) | answer files + scorer; perfect answers score 100% |
 | Requirements (`docs/requirements/`) | first draft, solution-agnostic: [every capability, use case, and requirement](docs/requirements/INDEX.md) |
+| Design decisions (`docs/design/decisions/`) | [three so far](docs/design/decisions/INDEX.md): language plugins with English built in, separate testing access to outside services, and the hand-off from the audio project |
 | Extractor | not started |
 
 ## Quick start
@@ -26,7 +27,7 @@ python -m evals.extraction check                     # gold answers match their 
 python -m evals.extraction oracle predictions/oracle  # write perfect predictions (format example)
 python -m evals.extraction score predictions/oracle   # scorecard
 python -m tools.requirements tree                    # capabilities → use cases → requirements
-python -m tools.requirements index                   # regenerate docs/requirements/INDEX.md
+python -m tools.requirements index                   # regenerate both indexes
 pytest
 ```
 
@@ -37,8 +38,9 @@ To score a system, write one JSON file per transcript in the format described in
 ## What's next
 
 [`docs/requirements/`](docs/requirements/README.md) says what the system must do, without
-saying how; design (system requirements, component requirements, architecture decisions)
-comes next and traces back to it.
+saying how. [`docs/design/`](docs/design/README.md) holds the solution-specific choices, one
+decision record per choice as it is made, each naming the requirements it satisfies; system and
+component requirements come later.
 [`docs/rebuild-notes.md`](docs/rebuild-notes.md) lists the starting principles, the open
 questions, and the next steps: add real transcripts to the eval, then prototype a
 whole-transcript extractor and score it.

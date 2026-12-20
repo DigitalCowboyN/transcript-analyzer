@@ -24,21 +24,25 @@ capabilities of its own; it hands this system transcripts like any other source 
 | Use case | `UC-NN.N` | One actor's goal within a capability, and the outcome that ends it |
 | Requirement | `REQ-NN.N.N` | One verifiable "shall" statement the use case needs |
 
-The solution-specific levels come next, in design. Each item there names the requirements it
-satisfies (`Satisfies: REQ-…`), so every design choice traces back to a need:
+Solution-specific content belongs only in the design domain, [`docs/design/`](../design/README.md),
+never here. Each item there names the requirements it satisfies (`Satisfies: REQ-…`), so every
+design choice traces back to a need:
 
-| Level (later) | ID | What it says |
+| Design level | ID | What it says |
 | --- | --- | --- |
-| System requirement | `SR-NNN` | What the chosen system must do, in its own terms |
-| Software component requirement | `CR-<component>-NNN` | What one component must do |
-| Architecture decision | `ADR-NNNN` | A design decision, its reasons, and the alternatives |
+| Decision record | `DEC-NNNN` | One decision about a design element, the architecture, a software component, an interface, a technology, or a constraint: its context, the choice, the alternatives, and the consequences |
+| System requirement (later) | `SR-NNN` | What the chosen system must do, in its own terms |
+| Software component requirement (later) | `CR-<component>-NNN` | What one component must do |
 
 ## Rules
 
-- **Solution-agnostic.** Name no technology, storage, format, interface, or algorithm. "The
-  system shall cite the passage a finding rests on" is a requirement; how it cites is design.
-  `python -m tools.requirements check` rejects a list of solution terms (`Source` lines are
-  exempt, since they point at the old implementation).
+- **Solution-agnostic.** Capabilities, use cases, and requirements name no technology,
+  product, storage, format, interface, or algorithm, and hold no code. "The system shall cite
+  the passage a finding rests on" is a requirement; how it cites is design. When an answer or a
+  need chooses a solution, the choice goes in a decision record and the requirement stays
+  abstract. `python -m tools.requirements check` rejects a list of solution terms, and no term
+  can be allowed back. Source lines are checked too; only the names of the old project's
+  records, such as `CAP:<slug>`, are skipped.
 - **One requirement, one testable statement**, using "shall". `Acceptance` says how we would
   know it is met; most point at the reference conversations in `data/samples/`.
 - **Undecided numbers are written TBD** and tracked under [open questions](#open-questions).
@@ -120,15 +124,16 @@ no source in the old project.
 
 ## Decisions
 
-Answers the owner gave on 2026-12-20. The last column keeps the solution-specific parts of an
-answer for the design layer, since requirements may not state them.
+Answers the owner gave on 2026-12-20. Where an answer chose a solution, the choice is kept in a
+decision record in the [design domain](../design/README.md) and named in the last column; only
+its effect on the requirements is stated here.
 
-| ID | Question | Answer | Effect here | For design |
+| ID | Question | Answer | Effect here | Design decisions |
 | --- | --- | --- | --- | --- |
-| OQ-1 | Are audio recordings an input, or only transcripts? | Transcripts. Audio is an input to the wider effort but needs capabilities of its own, so it is its own project. | UC-01.4 now takes transcripts made from recordings; REQ-01.4.1 (transcribe) retired; [boundary](#boundary) added | Define the hand-off format from the audio project |
+| OQ-1 | Are audio recordings an input, or only transcripts? | Transcripts. Audio is an input to the wider effort but needs capabilities of its own, so it is its own project. | UC-01.4 now takes transcripts made from recordings; REQ-01.4.1 (transcribe) retired; [boundary](#boundary) added | DEC-0003 |
 | OQ-2 | One researcher, or teams sharing projects? | Teams, and individuals in them with needs of their own: personal notes, meetings, user or customer interviews, and team material used in individual project work. | CAP-11 added; UC-07.3 no longer open; conversation kinds (REQ-01.2.3); personal notes (REQ-01.1.5); conflicting corrections (REQ-07.3.4) | — |
-| OQ-3 | Which languages must be supported? | English as standard; other languages added separately. | UC-01.5 added; reference answers per language (REQ-08.1.6) | Language support as plugins |
-| OQ-5 | Which outside services may process conversation content? | Outside services in production; for testing, separately licensed access that runs unattended. | UC-09.2 and UC-10.3 no longer open on this; UC-08.4 added; retention split out as OQ-6 | Outside service through its API in production; licensed access run headless for tests |
+| OQ-3 | Which languages must be supported? | English as standard; other languages added separately. | UC-01.5 added; reference answers per language (REQ-08.1.6) | DEC-0001 |
+| OQ-5 | Which outside services may process conversation content? | Outside services in production; for testing, separately licensed access that runs unattended. | UC-09.2 and UC-10.3 no longer open on this; UC-08.4 added; retention split out as OQ-6 | DEC-0002 |
 
 ## Capabilities
 

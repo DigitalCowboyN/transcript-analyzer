@@ -5,14 +5,17 @@ from pathlib import Path
 import pytest
 
 from tools.requirements.__main__ import main
+from tools.requirements.decisions import decisions_dir, render_decision_index, load_decisions
+from tools.requirements.decisions import write_decision_index
 from tools.requirements.core import (
     DEFAULT_DIR,
-    anchor,
     check,
+    anchor,
     load,
-    render_index,
+    load_matcher,
     slugify,
     solution_terms,
+    render_index,
     tree,
     write_index,
 )
@@ -45,7 +48,7 @@ CAP = """# CAP-01 Capture conversations
 
 **Intent.** Bring conversations in.
 
-**Sources.** CAP:import-transcripts (a JSON upload endpoint).
+**Sources.** CAP:import-transcripts (how conversations arrive).
 
 ## UC-01.1 Add a conversation
 
@@ -174,10 +177,10 @@ def test_file_name_must_match_title(tmp_path):
     assert any("file name should end 'capture-calls.md'" in m for m in found)
 
 
-def test_solution_terms_are_flagged_outside_sources(tmp_path):
+def test_solution_terms_are_flagged(tmp_path):
     cap = CAP.replace("unchanged.", "unchanged in the database.")
     found = [i for i in check(write(tmp_path, cap)) if "solution-specific" in i.message]
-    assert [i.message for i in found] == ["solution-specific term 'database'"]  # Sources exempt
+    assert [i.message for i in found] == ["solution-specific term 'database'"]
 
 
 @pytest.mark.parametrize(
@@ -196,13 +199,50 @@ def test_solution_terms(text, terms):
     assert solution_terms(text) == terms
 
 
-def test_wrapped_sources_paragraph_is_exempt(tmp_path):
+def test_project_terms_extend_the_defaults(tmp_path):
+    cap = CAP.replace("unchanged.", "unchanged in the repo, checked in CI, as the cache says.")
+    write(tmp_path, cap)
+    (tmp_path / "solution-terms.txt").write_text("# project terms\n\nrepo\nCI\n", encoding="utf-8")
+    found = [i.message for i in check(tmp_path) if "solution-specific" in i.message]
+    assert found == [
+        "solution-specific term 'repo'",
+        "solution-specific term 'CI'",
+        "solution-specific term 'cache'",
+    ]
+
+
+def test_project_acronyms_match_capitals_only(tmp_path):
+    (tmp_path / "solution-terms.txt").write_text("CI\n", encoding="utf-8")
+    matcher = load_matcher(tmp_path)
+    assert solution_terms("a ci step and a CI step", matcher) == ["CI"]
+
+
+def test_no_line_can_allow_a_default_term(tmp_path):
+    (tmp_path / "solution-terms.txt").write_text("!API\n", encoding="utf-8")
+    assert solution_terms("behind an API", load_matcher(tmp_path)) == ["API"]
+
+
+def test_longer_terms_win(tmp_path):
+    (tmp_path / "solution-terms.txt").write_text("pull\npull request\n", encoding="utf-8")
+    assert solution_terms("open a pull request", load_matcher(tmp_path)) == ["pull request"]
+
+
+def test_sources_are_checked_but_old_record_names_are_not(tmp_path):
     cap = CAP.replace(
-        "**Sources.** CAP:import-transcripts (a JSON upload endpoint).",
-        "**Sources.** CAP:import-transcripts\n(a JSON upload endpoint).\n\nThe API is next.",
-    )
+        "**Sources.** CAP:import-transcripts (how conversations arrive).",
+        "**Sources.** CAP:import-transcripts, UC:upload-json\n(a JSON upload endpoint).",
+    ).replace("- **Source:** ADR-0006", "- **Source:** ADR-0006, the API docs")
     found = [i.message for i in check(write(tmp_path, cap)) if "solution-specific" in i.message]
-    assert found == ["solution-specific term 'API'"]
+    assert found == [
+        "solution-specific term 'JSON'",
+        "solution-specific term 'endpoint'",
+        "solution-specific term 'API'",
+    ]
+
+
+def test_code_is_flagged_even_in_sources(tmp_path):
+    cap = CAP.replace("- **Source:** ADR-0006", "- **Source:** ADR-0006 (`keep_original()`)")
+    assert "code in a requirement; describe it in words" in messages(write(tmp_path, cap))
 
 
 def test_slugify():
@@ -283,3 +323,133 @@ def test_index_content(tmp_path):
 )
 def test_anchor(heading, expected):
     assert anchor(heading) == expected
+
+
+DECISION = """# DEC-0001 Keep originals in plain files
+
+- **Kind:** Design element
+- **Status:** Accepted
+- **Date:** 2026-12-20
+- **Decided by:** Owner
+- **Satisfies:** REQ-01.1.1
+
+## Context
+
+Originals must stay unchanged.
+
+## Decision
+
+Keep each original as a plain file that nothing rewrites.
+
+## Alternatives considered
+
+A database row, which an update could change in place.
+
+## Consequences
+
+Anyone can compare an original with its first copy.
+"""
+
+
+def write_decisions(tmp_path: Path, records=None, readme: str = README) -> Path:
+    """Requirements in tmp_path/requirements and records in tmp_path/design/decisions."""
+    req = tmp_path / "requirements"
+    req.mkdir(parents=True)
+    write(req, readme=readme)
+    directory = decisions_dir(req)
+    directory.mkdir(parents=True)
+    for name, text in (records or {"DEC-0001-keep-originals-in-plain-files.md": DECISION}).items():
+        (directory / name).write_text(text, encoding="utf-8")
+    write_decision_index(directory)
+    return req
+
+
+def test_repository_decisions_are_indexed():
+    directory = decisions_dir(DOCS)
+    decisions, issues = load_decisions(directory)
+    assert issues == []
+    if decisions:
+        index = (directory / "INDEX.md").read_text(encoding="utf-8")
+        assert index == render_decision_index(decisions)
+
+
+def test_decisions_live_next_to_the_requirements(tmp_path):
+    assert decisions_dir(tmp_path / "docs" / "requirements") == tmp_path / "docs/design/decisions"
+
+
+def test_decision_record_passes(tmp_path):
+    assert messages(write_decisions(tmp_path)) == []
+
+
+def test_decision_index_lists_records(tmp_path):
+    req = write_decisions(tmp_path)
+    text = (decisions_dir(req) / "INDEX.md").read_text(encoding="utf-8")
+    assert (
+        "| [DEC-0001 Keep originals in plain files](DEC-0001-keep-originals-in-plain-files.md)"
+        " | Design element | Accepted | REQ-01.1.1 |"
+    ) in text
+
+
+@pytest.mark.parametrize(
+    "old, new, expected",
+    [
+        ("- **Kind:** Design element", "- **Kind:** Vibe", "kind must be one of"),
+        ("- **Status:** Accepted", "- **Status:** Maybe", "status must be one of"),
+        ("2026-12-20", "20 Dec 2026", "date must read YYYY-MM-DD"),
+        ("REQ-01.1.1", "REQ-09.9.9", "satisfies undefined REQ-09.9.9"),
+        ("- **Satisfies:** REQ-01.1.1", "- **Satisfies:** not yet", "names no requirement"),
+        ("- **Decided by:** Owner\n", "", "missing 'Decided by'"),
+        ("- **Kind:**", "- **Flavor:**", "unknown field 'Flavor'"),
+        ("## Alternatives considered", "## Options", "missing section '## Alternatives"),
+        ("# DEC-0001 Keep", "Keep", "the first line must be '# DEC-NNNN Title'"),
+        ("- **Status:** Accepted", "- **Status:** Superseded", "status Superseded goes with"),
+    ],
+)
+def test_decision_errors_are_reported(tmp_path, old, new, expected):
+    record = DECISION.replace(old, new)
+    req = write_decisions(tmp_path, {"DEC-0001-keep-originals-in-plain-files.md": record})
+    found = messages(req)
+    assert any(expected in m for m in found), found
+
+
+def test_decision_file_name_must_match(tmp_path):
+    found = messages(write_decisions(tmp_path, {"DEC-0002-keep-originals.md": DECISION}))
+    assert any("file name does not match DEC-0001" in m for m in found)
+    assert any("file name should end 'keep-originals-in-plain-files.md'" in m for m in found)
+
+
+def test_supersede_links_must_go_both_ways(tmp_path):
+    newer = DECISION.replace(
+        "# DEC-0001 Keep originals in plain files", "# DEC-0002 Keep originals"
+    ).replace("- **Satisfies:**", "- **Supersedes:** DEC-0001\n- **Satisfies:**")
+    records = {
+        "DEC-0001-keep-originals-in-plain-files.md": DECISION,
+        "DEC-0002-keep-originals.md": newer,
+    }
+    found = messages(write_decisions(tmp_path, records))
+    assert "DEC-0001 does not say it is superseded by DEC-0002" in found
+    older = DECISION.replace("Accepted", "Superseded").replace(
+        "- **Satisfies:**", "- **Superseded by:** DEC-0002\n- **Satisfies:**"
+    )
+    records["DEC-0001-keep-originals-in-plain-files.md"] = older
+    assert messages(write_decisions(tmp_path / "again", records)) == []
+
+
+def test_stale_decision_index_is_reported(tmp_path):
+    req = write_decisions(tmp_path)
+    record = decisions_dir(req) / "DEC-0001-keep-originals-in-plain-files.md"
+    record.write_text(DECISION.replace("Accepted", "Withdrawn"), encoding="utf-8")
+    assert any("out of date" in m for m in messages(req))
+
+
+def test_requirements_may_reference_decisions(tmp_path):
+    readme = README + "\nThe languages are in DEC-0001; DEC-0002 is not written yet.\n"
+    found = messages(write_decisions(tmp_path, readme=readme))
+    assert found == ["reference to undefined DEC-0002"]
+
+
+def test_index_command_writes_the_decision_index(tmp_path, capsys):
+    req = write_decisions(tmp_path)
+    (decisions_dir(req) / "INDEX.md").unlink()
+    assert main(["index", "--dir", str(req)]) == 0
+    assert (decisions_dir(req) / "INDEX.md").is_file()
