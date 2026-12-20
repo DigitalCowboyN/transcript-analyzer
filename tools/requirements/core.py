@@ -374,9 +374,16 @@ def _check_use_case(path: Path, uc: UseCase, readme: Readme) -> List[Issue]:
 
 def _lint_terms(path: Path) -> List[Issue]:
     issues = []
+    in_sources = False  # a Sources paragraph may wrap over several lines
     for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        if not line.strip():
+            in_sources = False
+            continue
         if _EXEMPT_RE.match(line):
+            in_sources = line.startswith("**Sources.**")
             continue  # sources point at the old implementation and may name it
+        if in_sources:
+            continue
         for term in solution_terms(line):
             issues.append(Issue(path, number, f"solution-specific term '{term}'"))
     return issues

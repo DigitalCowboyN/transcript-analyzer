@@ -185,6 +185,15 @@ def test_solution_terms(text, terms):
     assert solution_terms(text) == terms
 
 
+def test_wrapped_sources_paragraph_is_exempt(tmp_path):
+    cap = CAP.replace(
+        "**Sources.** CAP:import-transcripts (a JSON upload endpoint).",
+        "**Sources.** CAP:import-transcripts\n(a JSON upload endpoint).\n\nThe API is next.",
+    )
+    found = [i.message for i in check(write(tmp_path, cap)) if "solution-specific" in i.message]
+    assert found == ["solution-specific term 'API'"]
+
+
 def test_slugify():
     assert slugify("Share and hand off findings") == "share-and-hand-off-findings"
 
