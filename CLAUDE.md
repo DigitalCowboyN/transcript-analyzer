@@ -16,7 +16,9 @@ questions: `docs/rebuild-notes.md`.
 - Tests: `pytest`
 - Eval: `python -m evals.extraction check` (gold vs transcripts),
   `python -m evals.extraction score <pred_dir> [-v]`, `python -m evals.extraction oracle <dir>`
-- Requirements: `python -m tools.requirements check`, `python -m tools.requirements tree`
+- Requirements: `python -m tools.requirements check`, `python -m tools.requirements tree`,
+  `python -m tools.requirements index` (regenerates `docs/requirements/INDEX.md`; run it after
+  editing requirements, or `check` reports the index as out of date)
 - Format: `black .` (line length 100)
 
 ## Layout

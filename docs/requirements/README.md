@@ -7,6 +7,10 @@ Status: **first draft** (December 2026), extracted from the `interview_analyzer_
 project and a review of it, then revised with the owner's answers to the first open questions
 (see [decisions](#decisions)). Everything here is proposed until reviewed.
 
+**Every use case and requirement is listed in [INDEX.md](INDEX.md)**, with each requirement's
+statement and priority. The capability files below hold the full entries: goals, outcomes,
+rationale, acceptance criteria, and sources.
+
 ## Boundary
 
 The system starts from transcripts. Turning audio into transcripts is a separate project with
@@ -142,4 +146,5 @@ answer for the design layer, since requirements may not state them.
 | [CAP-10](CAP-10-operate-dependably.md) | Operate dependably |
 | [CAP-11](CAP-11-work-as-teams-and-individuals.md) | Work as teams and individuals |
 
-`python -m tools.requirements tree` prints the whole decomposition.
+[INDEX.md](INDEX.md) lists every use case and requirement; `python -m tools.requirements tree`
+prints the same decomposition as an outline.

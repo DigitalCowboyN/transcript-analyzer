@@ -5,7 +5,17 @@ from pathlib import Path
 import pytest
 
 from tools.requirements.__main__ import main
-from tools.requirements.core import DEFAULT_DIR, check, load, slugify, solution_terms, tree
+from tools.requirements.core import (
+    DEFAULT_DIR,
+    anchor,
+    check,
+    load,
+    render_index,
+    slugify,
+    solution_terms,
+    tree,
+    write_index,
+)
 
 ROOT = Path(__file__).resolve().parents[2]
 DOCS = ROOT / DEFAULT_DIR
@@ -57,6 +67,7 @@ unchanged.
 def write(tmp_path: Path, cap: str = CAP, readme: str = README) -> Path:
     (tmp_path / "README.md").write_text(readme, encoding="utf-8")
     (tmp_path / "CAP-01-capture-conversations.md").write_text(cap, encoding="utf-8")
+    write_index(tmp_path)
     return tmp_path
 
 
@@ -210,3 +221,65 @@ def test_cli_exit_codes(tmp_path, capsys):
     write(tmp_path, CAP.replace("The system shall keep", "Keep"))
     assert main(["check", "--dir", str(tmp_path)]) == 1
     assert main(["check", "--dir", str(tmp_path / "missing")]) == 2
+
+
+def test_index_lists_every_use_case_and_requirement():
+    text = (DOCS / "INDEX.md").read_text(encoding="utf-8")
+    _, capabilities, _ = load(DOCS)
+    for cap in capabilities:
+        assert f"## {cap.id} {cap.title}" in text
+        for uc in cap.use_cases:
+            assert f"[{uc.id} {uc.title}]" in text
+            for req in uc.requirements:
+                assert f"[{req.id}]" in text and req.statement in text
+
+
+def test_index_links_point_at_real_headings():
+    import re
+
+    text = (DOCS / "INDEX.md").read_text(encoding="utf-8")
+    for name, target in re.findall(r"\]\((CAP-[^)#]+\.md)#([^)]+)\)", text):
+        headings = [
+            anchor(line.lstrip("#").strip())
+            for line in (DOCS / name).read_text(encoding="utf-8").splitlines()
+            if line.startswith("#")
+        ]
+        assert target in headings, (name, target)
+
+
+def test_stale_or_missing_index_is_reported(tmp_path):
+    write(tmp_path)
+    cap_file = tmp_path / "CAP-01-capture-conversations.md"
+    cap_file.write_text(CAP.replace("Preserve the original", "Keep the original"), encoding="utf-8")
+    assert any("INDEX.md" in str(i.path) and "out of date" in i.message for i in check(tmp_path))
+    write_index(tmp_path)
+    assert check(tmp_path) == []
+    (tmp_path / "INDEX.md").unlink()
+    assert any("missing" in i.message for i in check(tmp_path))
+
+
+def test_index_content(tmp_path):
+    text = render_index(write(tmp_path))
+    assert "| [CAP-01 Capture conversations](#cap-01-capture-conversations) | 1 | 1 |" in text
+    assert (
+        "### [UC-01.1 Add a conversation](CAP-01-capture-conversations.md#uc-011-add-a-conversation)"
+        in text
+    )
+    assert "**Researcher:** Make a conversation available." in text
+    assert (
+        "| [REQ-01.1.1](CAP-01-capture-conversations.md#req-0111-preserve-the-original)"
+        " Preserve the original | The system shall keep the original text unchanged. | Must |"
+    ) in text
+    assert "Bring conversations in. [Full text](CAP-01-capture-conversations.md)." in text
+
+
+@pytest.mark.parametrize(
+    "heading, expected",
+    [
+        ("REQ-05.3.4 People's corrections win", "req-0534-peoples-corrections-win"),
+        ("UC-03.3 Identify what was mentioned", "uc-033-identify-what-was-mentioned"),
+        ("REQ-05.1.1 Change, reject, or add findings", "req-0511-change-reject-or-add-findings"),
+    ],
+)
+def test_anchor(heading, expected):
+    assert anchor(heading) == expected

@@ -1,4 +1,4 @@
-"""python -m tools.requirements {check,tree} [--dir DIR]"""
+"""python -m tools.requirements {check,tree,index} [--dir DIR]"""
 
 from __future__ import annotations
 
@@ -6,15 +6,15 @@ import argparse
 import sys
 from pathlib import Path
 
-from .core import DEFAULT_DIR, check, tree
+from .core import DEFAULT_DIR, check, tree, write_index
 
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(
         prog="python -m tools.requirements",
-        description="Check or print the capability → use case → requirement documents.",
+        description="Check, print, or index the capability → use case → requirement documents.",
     )
-    parser.add_argument("command", choices=("check", "tree"))
+    parser.add_argument("command", choices=("check", "tree", "index"))
     parser.add_argument("--dir", type=Path, default=DEFAULT_DIR, help="requirements directory")
     args = parser.parse_args(argv)
     if not (args.dir / "README.md").is_file():
@@ -22,6 +22,9 @@ def main(argv=None) -> int:
         return 2
     if args.command == "tree":
         print(tree(args.dir))
+        return 0
+    if args.command == "index":
+        print(f"wrote {write_index(args.dir)}")
         return 0
     issues = sorted(check(args.dir), key=lambda i: (str(i.path), i.line))
     for issue in issues:

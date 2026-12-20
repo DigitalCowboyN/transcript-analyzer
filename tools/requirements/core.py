@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
 DEFAULT_DIR = Path("docs/requirements")
+INDEX_FILE = "INDEX.md"
 
 PRIORITIES = ("Must", "Should", "Could")
 STATUSES = ("retired",)
@@ -182,6 +183,7 @@ class Capability:
     path: Path
     intent: bool = False
     sources: bool = False
+    intent_text: str = ""
     use_cases: List[UseCase] = field(default_factory=list)
 
 
@@ -252,8 +254,10 @@ def parse_capability(path: Path) -> Tuple[Optional[Capability], List[Issue]]:
         if req is not None:
             req.statement = " ".join(statement).strip()
 
+    in_intent = False  # the Intent paragraph may run over several lines
     for number, line in enumerate(lines, 1):
         if not line.strip():
+            in_intent = False
             continue
         if line.startswith("#"):
             close_requirement()
@@ -291,9 +295,12 @@ def parse_capability(path: Path) -> Tuple[Optional[Capability], List[Issue]]:
             continue
         if uc is None:
             if line.startswith("**Intent.**"):
-                cap.intent = True
+                cap.intent, in_intent = True, True
+                cap.intent_text = line[len("**Intent.**") :].strip()
             elif line.startswith("**Sources.**"):
-                cap.sources = True
+                cap.sources, in_intent = True, False
+            elif in_intent:
+                cap.intent_text += " " + line.strip()
             continue  # the capability's paragraphs may run over several lines
         m = _FIELD_RE.match(line)
         if req is None:
@@ -468,20 +475,107 @@ def check(directory: Path = DEFAULT_DIR) -> List[Issue]:
             for ref in _REF_RE.findall(line):
                 if ref not in defined:
                     issues.append(Issue(path, number, f"reference to undefined {ref}"))
+
+    index_path = directory / INDEX_FILE
+    if not index_path.is_file():
+        issues.append(Issue(index_path, 1, "missing; run 'python -m tools.requirements index'"))
+    elif index_path.read_text(encoding="utf-8") != render_index(directory):
+        issues.append(Issue(index_path, 1, "out of date; run 'python -m tools.requirements index'"))
     return issues
+
+
+def anchor(heading: str) -> str:
+    """The link anchor that GitHub gives a Markdown heading with this text."""
+    return re.sub(r"[^\w\- ]", "", heading.strip().lower()).replace(" ", "-")
+
+
+def _cell(text: str) -> str:
+    return text.replace("|", "\\|")
+
+
+def _summary(capabilities: List[Capability]) -> Tuple[str, int]:
+    """One line of counts, and how many active requirements carry a TBD."""
+    counts = {p: 0 for p in PRIORITIES}
+    use_cases = retired = tbd = 0
+    for cap in capabilities:
+        for uc in cap.use_cases:
+            use_cases += 1
+            for req in uc.requirements:
+                if req.retired:
+                    retired += 1
+                    continue
+                priority = req.fields.get("Priority", "?")
+                counts[priority] = counts.get(priority, 0) + 1
+                marks = " ".join([req.statement, req.fields.get("Acceptance", "")])
+                tbd += bool(_TBD_RE.search(marks))
+    total = sum(counts.values())
+    by_priority = ", ".join(f"{counts[p]} {p}" for p in PRIORITIES)
+    line = (
+        f"{len(capabilities)} capabilities, {use_cases} use cases, {total} requirements "
+        f"({by_priority})"
+    )
+    if retired:
+        line += f"; {retired} retired"
+    return line, tbd
+
+
+def render_index(directory: Path = DEFAULT_DIR) -> str:
+    """INDEX.md: every capability, use case, and requirement, linked to where it is defined."""
+    _, capabilities, _ = load(directory)
+    counts, tbd = _summary(capabilities)
+    out = [
+        "# Requirements index",
+        "",
+        "Every capability, use case, and requirement, with each requirement's statement and",
+        "priority. Generated from the capability files by `python -m tools.requirements index`;",
+        "do not edit by hand (`python -m tools.requirements check` reports it when out of date).",
+        "Rationale, acceptance criteria, and sources are in the capability files: follow the links.",
+        "The method, actors, terms, and open questions are in the [README](README.md).",
+        "",
+        f"**{counts}; {tbd} with a TBD.**",
+        "",
+        "| Capability | Use cases | Requirements |",
+        "| --- | --- | --- |",
+    ]
+    for cap in capabilities:
+        active = sum(not r.retired for uc in cap.use_cases for r in uc.requirements)
+        heading = f"{cap.id} {cap.title}"
+        out.append(f"| [{heading}](#{anchor(heading)}) | {len(cap.use_cases)} | {active} |")
+    for cap in capabilities:
+        out += ["", f"## {cap.id} {cap.title}", ""]
+        if cap.intent_text:
+            out += [f"{cap.intent_text} [Full text]({cap.path.name}).", ""]
+        for uc in cap.use_cases:
+            target = f"{cap.path.name}#{anchor(f'{uc.id} {uc.title}')}"
+            out += [f"### [{uc.id} {uc.title}]({target})", ""]
+            actor = uc.fields.get("Actor", "?")
+            line = f"**{actor}:** {uc.fields.get('Goal', '')}"
+            scope = uc.fields.get("Scope")
+            if scope:
+                line += f" *(Scope: {scope})*"
+            out += [line, "", "| Requirement | Statement | Priority |", "| --- | --- | --- |"]
+            for req in uc.requirements:
+                link = f"[{req.id}]({cap.path.name}#{anchor(f'{req.id} {req.title}')})"
+                priority = "Retired" if req.retired else req.fields.get("Priority", "?")
+                out.append(f"| {link} {_cell(req.title)} | {_cell(req.statement)} | {priority} |")
+            out.append("")
+    return "\n".join(out).rstrip("\n") + "\n"
+
+
+def write_index(directory: Path = DEFAULT_DIR) -> Path:
+    path = directory / INDEX_FILE
+    path.write_text(render_index(directory), encoding="utf-8")
+    return path
 
 
 def tree(directory: Path = DEFAULT_DIR) -> str:
     """The decomposition as an indented outline, with a summary line."""
     _, capabilities, _ = load(directory)
     out: List[str] = []
-    counts = {p: 0 for p in PRIORITIES}
-    use_cases = tbd = 0
     open_scope = []
     for cap in capabilities:
         out.append(f"{cap.id} {cap.title}")
         for uc in cap.use_cases:
-            use_cases += 1
             scope = uc.fields.get("Scope")
             if scope:
                 open_scope.append(f"{uc.id} {scope[5:]}")
@@ -491,18 +585,10 @@ def tree(directory: Path = DEFAULT_DIR) -> str:
                 if req.retired:
                     out.append(f"    {req.id} {req.title}  (retired)")
                     continue
-                priority = req.fields.get("Priority", "?")
-                counts[priority] = counts.get(priority, 0) + 1
-                marks = " ".join([req.statement, req.fields.get("Acceptance", "")])
-                tbd += bool(_TBD_RE.search(marks))
-                out.append(f"    {req.id} {req.title}  ({priority})")
-    total = sum(counts.values())
-    by_priority = ", ".join(f"{counts[p]} {p}" for p in PRIORITIES)
+                out.append(f"    {req.id} {req.title}  ({req.fields.get('Priority', '?')})")
+    counts, tbd = _summary(capabilities)
     out.append("")
-    out.append(
-        f"{len(capabilities)} capabilities, {use_cases} use cases, {total} requirements "
-        f"({by_priority}); {tbd} with a TBD"
-    )
+    out.append(f"{counts}; {tbd} with a TBD")
     if open_scope:
         out.append("Open scope: " + ", ".join(open_scope))
     return "\n".join(out)
