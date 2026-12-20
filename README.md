@@ -16,6 +16,7 @@ hand-checked answers come first, so anything built here is measured from day one
 | Sample corpus (`data/samples/`) | 5 authored transcripts; `MANIFEST.md` says what each one tests |
 | Extraction-quality eval (`evals/extraction/`) | answer files + scorer; perfect answers score 100% |
 | Requirements (`docs/requirements/`) | first draft, solution-agnostic: [every capability, use case, and requirement](docs/requirements/INDEX.md) |
+| Policies (`docs/policies/`) | [four, all set to warn](docs/policies/INDEX.md): intent names no solution and stands without design; design states no need of its own and holds no implementation |
 | Design decisions (`docs/design/decisions/`) | [three so far](docs/design/decisions/INDEX.md): language plugins with English built in, separate testing access to outside services, and the hand-off from the audio project |
 | Extractor | not started |
 
@@ -27,7 +28,7 @@ python -m evals.extraction check                     # gold answers match their 
 python -m evals.extraction oracle predictions/oracle  # write perfect predictions (format example)
 python -m evals.extraction score predictions/oracle   # scorecard
 python -m tools.requirements tree                    # capabilities → use cases → requirements
-python -m tools.requirements index                   # regenerate both indexes
+python -m tools.requirements index                   # regenerate the indexes
 pytest
 ```
 

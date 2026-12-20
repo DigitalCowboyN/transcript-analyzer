@@ -26,8 +26,6 @@ FIELDS = {
 SECTIONS = ("Context", "Decision", "Alternatives considered", "Consequences")
 INDEX_FILE = "INDEX.md"
 
-_FILE_RE = re.compile(r"^DEC-(\d{4})-([a-z0-9-]+)\.md$")
-_H1_RE = re.compile(r"^# (DEC-\d{4}) (.+)$")
 _H2_RE = re.compile(r"^## (.+)$")
 _FIELD_RE = re.compile(r"^- \*\*([A-Za-z ]+):\*\* (.+)$")
 _ID_RE = re.compile(r"(?:CAP-\d{2}|UC-\d{2}\.\d+|REQ-\d{2}\.\d+\.\d+|DEC-\d{4})")
@@ -35,7 +33,9 @@ _DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
 @dataclass
-class Decision:
+class Record:
+    """A record kept one per file: '# ID Title', then '- **Field:** value' lines, then sections."""
+
     id: str
     title: str
     path: Path
@@ -46,68 +46,84 @@ class Decision:
         return _ID_RE.findall(self.fields.get(name, ""))
 
 
+Decision = Record
+
+
 def decisions_dir(requirements_dir: Path) -> Path:
     """Where decision records live, next to the requirements: ``docs/design/decisions``."""
     return requirements_dir.parent / "design" / "decisions"
 
 
-def parse_decision(path: Path) -> Tuple[Optional[Decision], List[Issue]]:
+def parse_record(path: Path, prefix: str, fields: Dict[str, bool], label: str):
+    """The record in ``path`` and the problems found reading it, for records whose IDs are
+    ``<prefix>-NNNN`` and whose allowed fields are ``fields``."""
     from .core import Issue
 
+    h1 = re.compile(rf"^# ({prefix}-\d{{4}}) (.+)$")
     issues: List[Issue] = []
-    decision: Optional[Decision] = None
+    record: Optional[Record] = None
     in_fields = True
     for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
         if not line.strip():
             continue
-        if decision is None:
-            m = _H1_RE.match(line)
+        if record is None:
+            m = h1.match(line)
             if not m:
-                issues.append(Issue(path, number, "the first line must be '# DEC-NNNN Title'"))
+                issues.append(
+                    Issue(path, number, f"the first line must be '# {prefix}-NNNN Title'")
+                )
                 return None, issues
-            decision = Decision(m.group(1), m.group(2).strip(), path)
+            record = Record(m.group(1), m.group(2).strip(), path)
             continue
         if m := _H2_RE.match(line):
             in_fields = False
-            decision.sections.append(m.group(1).strip())
+            record.sections.append(m.group(1).strip())
             continue
         if in_fields:
             m = _FIELD_RE.match(line)
             if not m:
                 issues.append(Issue(path, number, "expected '- **Field:** value' before sections"))
-            elif m.group(1) not in FIELDS:
+            elif m.group(1) not in fields:
                 issues.append(Issue(path, number, f"unknown field '{m.group(1)}'"))
             else:
-                decision.fields[m.group(1)] = m.group(2).strip()
-    if decision is None:
-        issues.append(Issue(path, 1, "empty decision record"))
-    return decision, issues
+                record.fields[m.group(1)] = m.group(2).strip()
+    if record is None:
+        issues.append(Issue(path, 1, f"empty {label} record"))
+    return record, issues
 
 
-def load_decisions(directory: Path) -> Tuple[List[Decision], List[Issue]]:
+def parse_decision(path: Path) -> Tuple[Optional[Record], List]:
+    return parse_record(path, "DEC", FIELDS, "decision")
+
+
+def load_records(directory: Path, prefix: str, fields: Dict[str, bool], label: str):
+    """Every ``<prefix>-NNNN-<slug>.md`` record in ``directory``, with file-name problems."""
     from .core import Issue, slugify
 
-    decisions: List[Decision] = []
+    records: List[Record] = []
     issues: List[Issue] = []
     if not directory.is_dir():
-        return decisions, issues
-    for path in sorted(directory.glob("DEC-*.md")):
-        decision, found = parse_decision(path)
+        return records, issues
+    file_re = re.compile(rf"^{prefix}-(\d{{4}})-([a-z0-9-]+)\.md$")
+    for path in sorted(directory.glob(f"{prefix}-*.md")):
+        record, found = parse_record(path, prefix, fields, label)
         issues += found
-        if decision is None:
+        if record is None:
             continue
-        decisions.append(decision)
-        m = _FILE_RE.match(path.name)
+        records.append(record)
+        m = file_re.match(path.name)
         if not m:
-            issues.append(Issue(path, 1, "file name must be 'DEC-NNNN-<slug>.md'"))
+            issues.append(Issue(path, 1, f"file name must be '{prefix}-NNNN-<slug>.md'"))
         else:
-            if "DEC-" + m.group(1) != decision.id:
-                issues.append(Issue(path, 1, f"file name does not match {decision.id}"))
-            if m.group(2) != slugify(decision.title):
-                issues.append(
-                    Issue(path, 1, f"file name should end '{slugify(decision.title)}.md'")
-                )
-    return decisions, issues
+            if f"{prefix}-" + m.group(1) != record.id:
+                issues.append(Issue(path, 1, f"file name does not match {record.id}"))
+            if m.group(2) != slugify(record.title):
+                issues.append(Issue(path, 1, f"file name should end '{slugify(record.title)}.md'"))
+    return records, issues
+
+
+def load_decisions(directory: Path) -> Tuple[List[Record], List]:
+    return load_records(directory, "DEC", FIELDS, "decision")
 
 
 def check_decisions(directory: Path, requirement_ids: Set[str]) -> Tuple[List, Set[str]]:

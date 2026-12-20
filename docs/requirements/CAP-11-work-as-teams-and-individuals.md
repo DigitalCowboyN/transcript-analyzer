@@ -148,3 +148,12 @@ manage the team's work.
 - **Acceptance:** A member allowed only to view cannot change a finding, and a member allowed to correct cannot change membership.
 - **Priority:** Should
 - **Source:** OWNER (OQ-2)
+
+### REQ-11.4.3 Handle a person leaving
+
+The system shall, when a person stops using the system, remove their personal space or hand it
+to someone else, as the owner decides.
+
+- **Acceptance:** When a reference person leaves, their personal projects are removed or handed over, and none is left without an owner.
+- **Priority:** Should
+- **Source:** NEW (intent review, 2026-12-20)

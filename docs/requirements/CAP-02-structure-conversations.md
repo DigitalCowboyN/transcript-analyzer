@@ -73,6 +73,15 @@ statement, without changing the original text.
 - **Priority:** Could
 - **Source:** CAP:stitch-utterances
 
+### REQ-02.2.3 Readable by everyone
+
+The system shall present conversations, findings, and evidence so that people who rely on
+assistive technology can read and correct them.
+
+- **Acceptance:** TBD: the accessibility standard to meet is not chosen; every reading and correcting task on a reference conversation meets it.
+- **Priority:** Should
+- **Source:** NEW (intent review, 2026-12-20)
+
 ## UC-02.3 See the topics a conversation covers
 
 - **Actor:** Researcher

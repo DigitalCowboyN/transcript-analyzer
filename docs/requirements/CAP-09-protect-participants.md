@@ -1,8 +1,8 @@
 # CAP-09 Protect participants
 
 **Intent.** Treat what participants said as the sensitive material it is: only the right people
-see it, it goes only where the owner has allowed, it can be removed completely, and findings
-can be shared without exposing who said them. Participants never use the system, but they are
+see it, it is used only as its participants agreed, it goes only where the owner has allowed,
+it can be removed completely, and findings can be shared without exposing who said them. Participants never use the system, but they are
 the people it can harm.
 
 **Sources.** NEW: the old project had no privacy requirements. OWNER answers to OQ-2 and OQ-5;
@@ -96,6 +96,15 @@ The system shall confirm a removal once it is complete, saying what was removed.
 - **Priority:** Should
 - **Source:** NEW
 
+### REQ-09.3.4 Remove a project completely
+
+The system shall remove a project together with its conversations, lenses of its own, themes,
+corrections, and everything derived from them.
+
+- **Acceptance:** After a reference project is removed, nothing from it can be retrieved, and other projects are unchanged.
+- **Priority:** Should
+- **Source:** NEW (intent review, 2026-12-20)
+
 ## UC-09.4 Share findings without identifying participants
 
 - **Actor:** Researcher
@@ -118,3 +127,28 @@ The system shall use the same stand-in for the same participant throughout a sha
 - **Acceptance:** Each participant has exactly one stand-in in a shared export, and findings from different participants never share one.
 - **Priority:** Should
 - **Source:** NEW
+
+## UC-09.5 Respect what participants agreed to
+
+- **Actor:** Owner
+- **Goal:** Use each conversation only in the ways its participants agreed to.
+- **Outcome:** Each conversation carries its permitted uses, and nothing uses it beyond them.
+
+### REQ-09.5.1 Record permitted uses
+
+The system shall record, for each conversation, the uses its participants agreed to, such as
+analysis, quoting, sharing outside the team, sending to outside services, and use as a
+reference answer.
+
+- **Acceptance:** Every conversation shows its permitted uses, and one without them is marked as not yet known.
+- **Priority:** Must
+- **Source:** NEW (intent review, 2026-12-20)
+
+### REQ-09.5.2 Refuse uses not permitted
+
+The system shall refuse any use of a conversation that its recorded permitted uses do not
+include, and say why.
+
+- **Acceptance:** Sharing, quoting, or promoting to the reference set a reference conversation that does not permit it is refused with the reason.
+- **Priority:** Must
+- **Source:** NEW (intent review, 2026-12-20)

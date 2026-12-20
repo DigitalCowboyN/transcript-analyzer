@@ -51,11 +51,16 @@ What follows, good and bad, including the decisions it now calls for.
 - **Never rewrite an accepted choice.** Write a new record that supersedes it, and record the
   link on both sides. Clarifying wording is fine; changing what was decided is not.
 - **Proposed is not decided.** A proposed record is a recommendation waiting for its decider.
-- **Requirements stay abstract.** When an answer from the owner names a solution, the
-  requirement says what is needed and a decision record says what was chosen.
+- **Requirements stay abstract, and still exist.** When an answer from the owner names a
+  solution, the requirement says what is needed and a decision record says what was chosen. A
+  decision never stands in for a requirement: a sentence here that says what must or shall be
+  cites the requirement it comes from ([POL-0003](../policies/POL-0003-design-states-no-need-of-its-own.md)).
+- **No implementation.** Code and build plans live in the project and in plans the record links
+  to ([POL-0004](../policies/POL-0004-design-holds-decisions-not-implementation.md)).
 - **Record decisions as they are made**, not at the end of a design phase.
 
-`python -m tools.requirements check` checks the decision records along with the requirements:
+`python -m tools.requirements check` checks the decision records along with the requirements and
+runs the [policies](../policies/README.md):
 fields, kinds, statuses, dates, that each requirement named exists, the four sections, supersede
 links on both sides, file names, and the index. `python -m tools.requirements index` regenerates
 both indexes.

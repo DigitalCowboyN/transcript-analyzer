@@ -6,21 +6,21 @@ do not edit by hand (`python -m tools.requirements check` reports it when out of
 Rationale, acceptance criteria, and sources are in the capability files: follow the links.
 The method, actors, terms, and open questions are in the [README](README.md).
 
-**11 capabilities, 44 use cases, 134 requirements (59 Must, 60 Should, 15 Could); 1 retired; 25 with a TBD.**
+**11 capabilities, 47 use cases, 152 requirements (62 Must, 75 Should, 15 Could); 1 retired; 29 with a TBD.**
 
 | Capability | Use cases | Requirements |
 | --- | --- | --- |
-| [CAP-01 Capture conversations](#cap-01-capture-conversations) | 5 | 16 |
-| [CAP-02 Structure conversations](#cap-02-structure-conversations) | 3 | 8 |
-| [CAP-03 Extract findings](#cap-03-extract-findings) | 5 | 18 |
+| [CAP-01 Capture conversations](#cap-01-capture-conversations) | 5 | 21 |
+| [CAP-02 Structure conversations](#cap-02-structure-conversations) | 3 | 9 |
+| [CAP-03 Extract findings](#cap-03-extract-findings) | 5 | 19 |
 | [CAP-04 Ground and qualify findings](#cap-04-ground-and-qualify-findings) | 3 | 9 |
 | [CAP-05 Correct and curate](#cap-05-correct-and-curate) | 4 | 13 |
-| [CAP-06 Synthesize across conversations](#cap-06-synthesize-across-conversations) | 4 | 11 |
-| [CAP-07 Share and hand off findings](#cap-07-share-and-hand-off-findings) | 3 | 11 |
-| [CAP-08 Assure quality](#cap-08-assure-quality) | 4 | 13 |
-| [CAP-09 Protect participants](#cap-09-protect-participants) | 4 | 10 |
-| [CAP-10 Operate dependably](#cap-10-operate-dependably) | 5 | 12 |
-| [CAP-11 Work as teams and individuals](#cap-11-work-as-teams-and-individuals) | 4 | 13 |
+| [CAP-06 Synthesize across conversations](#cap-06-synthesize-across-conversations) | 5 | 12 |
+| [CAP-07 Share and hand off findings](#cap-07-share-and-hand-off-findings) | 4 | 14 |
+| [CAP-08 Assure quality](#cap-08-assure-quality) | 4 | 14 |
+| [CAP-09 Protect participants](#cap-09-protect-participants) | 5 | 13 |
+| [CAP-10 Operate dependably](#cap-10-operate-dependably) | 5 | 14 |
+| [CAP-11 Work as teams and individuals](#cap-11-work-as-teams-and-individuals) | 4 | 14 |
 
 ## CAP-01 Capture conversations
 
@@ -37,6 +37,7 @@ Bring transcripts of conversations into the system with what is known about them
 | [REQ-01.1.3](CAP-01-capture-conversations.md#req-0113-recognize-a-repeat-submission) Recognize a repeat submission | The system shall keep only one copy of a conversation submitted again unchanged to the same project. | Should |
 | [REQ-01.1.4](CAP-01-capture-conversations.md#req-0114-explain-a-refusal) Explain a refusal | The system shall tell the researcher why a conversation could not be accepted. | Should |
 | [REQ-01.1.5](CAP-01-capture-conversations.md#req-0115-accept-personal-notes) Accept personal notes | The system shall accept one person's recorded notes, with a single speaker, as a conversation. | Must |
+| [REQ-01.1.6](CAP-01-capture-conversations.md#req-0116-accept-partly-unreadable-transcripts) Accept partly unreadable transcripts | The system shall accept a transcript in which some passages are unreadable, mark those passages, and analyze the rest. | Should |
 
 ### [UC-01.2 Record what is known about a conversation](CAP-01-capture-conversations.md#uc-012-record-what-is-known-about-a-conversation)
 
@@ -66,6 +67,9 @@ Bring transcripts of conversations into the system with what is known about them
 | [REQ-01.4.1](CAP-01-capture-conversations.md#req-0141-transcribe-a-recording-with-speaker-turns) Transcribe a recording with speaker turns | The system shall produce a transcript, divided into speaker turns, from an audio recording of a conversation. | Retired |
 | [REQ-01.4.2](CAP-01-capture-conversations.md#req-0142-keep-the-link-to-the-recording) Keep the link to the recording | The system shall keep, for each passage of a transcript made from a recording, the time at which that passage occurs in the recording, when the transcript gives it. | Should |
 | [REQ-01.4.3](CAP-01-capture-conversations.md#req-0143-keep-what-the-transcriber-knew) Keep what the transcriber knew | The system shall keep the speaker turns, speaker labels, and confidences that come with a transcript made from a recording, and use them when structuring it. | Should |
+| [REQ-01.4.4](CAP-01-capture-conversations.md#req-0144-accept-transcripts-from-another-program) Accept transcripts from another program | The system shall let another program, such as the audio project, submit transcripts with what is known about them, without a person in between. | Should |
+| [REQ-01.4.5](CAP-01-capture-conversations.md#req-0145-record-the-source-recording) Record the source recording | The system shall record, for each transcript made from a recording, which recording it was made from. | Should |
+| [REQ-01.4.6](CAP-01-capture-conversations.md#req-0146-report-inconsistent-timing-and-turns) Report inconsistent timing and turns | The system shall report timing, turns, or speaker labels given with a transcript that contradict each other or the text, such as times out of order, instead of using them silently. | Should |
 
 ### [UC-01.5 Work in languages other than English](CAP-01-capture-conversations.md#uc-015-work-in-languages-other-than-english)
 
@@ -77,6 +81,7 @@ Bring transcripts of conversations into the system with what is known about them
 | [REQ-01.5.2](CAP-01-capture-conversations.md#req-0152-add-languages-without-changing-the-system) Add languages without changing the system | The system shall let support for another language be added or removed without changing the system itself. | Should |
 | [REQ-01.5.3](CAP-01-capture-conversations.md#req-0153-flag-unsupported-languages) Flag unsupported languages | The system shall identify each conversation's language and flag, instead of analyzing, a conversation in a language it does not support. | Should |
 | [REQ-01.5.4](CAP-01-capture-conversations.md#req-0154-quote-in-the-original-language) Quote in the original language | The system shall quote evidence in the conversation's own language, whatever language findings are written in. | Must |
+| [REQ-01.5.5](CAP-01-capture-conversations.md#req-0155-handle-conversations-that-mix-languages) Handle conversations that mix languages | The system shall identify the language of each passage in a conversation that mixes languages, analyze the passages in supported languages, and flag the rest. | Should |
 
 
 ## CAP-02 Structure conversations
@@ -102,6 +107,7 @@ Turn a transcript into an ordered account of who said what, in which turns, abou
 | --- | --- | --- |
 | [REQ-02.2.1](CAP-02-structure-conversations.md#req-0221-divide-into-ordered-turns) Divide into ordered turns | The system shall divide a conversation into speaker turns in their original order, each tied to its exact position in the original text. | Must |
 | [REQ-02.2.2](CAP-02-structure-conversations.md#req-0222-rejoin-interrupted-statements) Rejoin interrupted statements | The system shall recognize a statement split by another speaker's interruption as one statement, without changing the original text. | Could |
+| [REQ-02.2.3](CAP-02-structure-conversations.md#req-0223-readable-by-everyone) Readable by everyone | The system shall present conversations, findings, and evidence so that people who rely on assistive technology can read and correct them. | Should |
 
 ### [UC-02.3 See the topics a conversation covers](CAP-02-structure-conversations.md#uc-023-see-the-topics-a-conversation-covers)
 
@@ -169,6 +175,7 @@ Pull out what people need from a conversation (decisions, action items, goals, p
 | [REQ-03.5.1](CAP-03-extract-findings.md#req-0351-define-lenses-by-description) Define lenses by description | The system shall let a user define a new lens (its finding types and what each one means) without changing the system. | Must |
 | [REQ-03.5.2](CAP-03-extract-findings.md#req-0352-define-every-finding-type) Define every finding type | The system shall require each finding type in a lens to have a one-line definition and at least one example. | Should |
 | [REQ-03.5.3](CAP-03-extract-findings.md#req-0353-apply-any-lens-on-demand) Apply any lens on demand | The system shall apply any defined lens to any conversation when asked, including conversations added before the lens existed. | Must |
+| [REQ-03.5.4](CAP-03-extract-findings.md#req-0354-keep-every-version-of-a-lens) Keep every version of a lens | The system shall keep every version of a lens's definition and record which version produced each finding. | Should |
 
 
 ## CAP-04 Ground and qualify findings
@@ -295,6 +302,14 @@ Turn many conversations into one body of knowledge: the same person and the same
 | [REQ-06.4.2](CAP-06-synthesize-across-conversations.md#req-0642-cite-every-claim) Cite every claim | The system shall support every claim in an answer with evidence quoted exactly from named conversations. | Must |
 | [REQ-06.4.3](CAP-06-synthesize-across-conversations.md#req-0643-say-when-the-conversations-do-not-answer) Say when the conversations do not answer | The system shall say when a project's conversations do not answer a question, rather than answering from elsewhere. | Must |
 
+### [UC-06.5 Find what was said](CAP-06-synthesize-across-conversations.md#uc-065-find-what-was-said)
+
+**Researcher:** Find the passages where something was said, across a project's conversations.
+
+| Requirement | Statement | Priority |
+| --- | --- | --- |
+| [REQ-06.5.1](CAP-06-synthesize-across-conversations.md#req-0651-search-what-was-said) Search what was said | The system shall find passages in a project's conversations by their words, speaker, conversation kind, and date. | Must |
+
 
 ## CAP-07 Share and hand off findings
 
@@ -320,6 +335,7 @@ Let findings leave the system in forms people and other tools can use, without t
 | --- | --- | --- |
 | [REQ-07.2.1](CAP-07-share-and-hand-off-findings.md#req-0721-give-tools-direct-access) Give tools direct access | The system shall let another program list conversations and retrieve their findings, with evidence, without a person in between. | Should |
 | [REQ-07.2.2](CAP-07-share-and-hand-off-findings.md#req-0722-describe-what-findings-contain) Describe what findings contain | The system shall publish a versioned description of what an exported or retrieved finding contains. | Should |
+| [REQ-07.2.3](CAP-07-share-and-hand-off-findings.md#req-0723-tell-tools-when-findings-change) Tell tools when findings change | The system shall tell a connected program when the findings of a conversation are produced or corrected. | Should |
 
 ### [UC-07.3 Work on a project with colleagues](CAP-07-share-and-hand-off-findings.md#uc-073-work-on-a-project-with-colleagues)
 
@@ -331,6 +347,15 @@ Let findings leave the system in forms people and other tools can use, without t
 | [REQ-07.3.2](CAP-07-share-and-hand-off-findings.md#req-0732-show-colleagues-changes-promptly) Show colleagues' changes promptly | The system shall show a change one person makes to everyone viewing the same project within TBD seconds, without them asking. | Should |
 | [REQ-07.3.3](CAP-07-share-and-hand-off-findings.md#req-0733-discuss-in-place) Discuss in place | The system shall let people leave notes on a finding or a passage, visible to everyone with access to the project. | Should |
 | [REQ-07.3.4](CAP-07-share-and-hand-off-findings.md#req-0734-lose-no-ones-correction) Lose no one's correction | The system shall keep both of two conflicting changes that people make to the same thing at the same time, for a person to choose between. | Should |
+
+### [UC-07.4 Read findings shared with me](CAP-07-share-and-hand-off-findings.md#uc-074-read-findings-shared-with-me)
+
+**Stakeholder:** Read the findings a researcher shared, with their evidence, without access to the rest of the project.
+
+| Requirement | Statement | Priority |
+| --- | --- | --- |
+| [REQ-07.4.1](CAP-07-share-and-hand-off-findings.md#req-0741-share-chosen-findings-for-reading) Share chosen findings for reading | The system shall let a researcher share chosen findings with a person outside the project, who can then read those findings and their evidence and nothing else of it. | Should |
+| [REQ-07.4.2](CAP-07-share-and-hand-off-findings.md#req-0742-date-what-is-shared) Date what is shared | The system shall show, with shared findings, when the analysis was done, which findings a person reviewed, and whether they have changed since they were shared. | Should |
 
 
 ## CAP-08 Assure quality
@@ -349,6 +374,7 @@ Know how good the findings are, in numbers, before trusting them or changing how
 | [REQ-08.1.4](CAP-08-assure-quality.md#req-0814-score-fairly) Score fairly | The system shall score a finding as matching a reference answer when their evidence substantially overlaps, so that wording differences alone do not decide the score. | Should |
 | [REQ-08.1.5](CAP-08-assure-quality.md#req-0815-never-fit-the-answers-to-the-method) Never fit the answers to the method | The system shall change reference answers only to correct them against their conversation, never to make a method score better. | Must |
 | [REQ-08.1.6](CAP-08-assure-quality.md#req-0816-measure-every-supported-language) Measure every supported language | The system shall offer analysis in a language only once the reference set has conversations in that language with hand-checked answers. | Should |
+| [REQ-08.1.7](CAP-08-assure-quality.md#req-0817-measure-consistency-between-runs) Measure consistency between runs | The system shall measure how much the findings differ between repeated runs of the same method on the same conversation. | Should |
 
 ### [UC-08.2 Choose and change methods safely](CAP-08-assure-quality.md#uc-082-choose-and-change-methods-safely)
 
@@ -381,7 +407,7 @@ Know how good the findings are, in numbers, before trusting them or changing how
 
 ## CAP-09 Protect participants
 
-Treat what participants said as the sensitive material it is: only the right people see it, it goes only where the owner has allowed, it can be removed completely, and findings can be shared without exposing who said them. Participants never use the system, but they are the people it can harm. [Full text](CAP-09-protect-participants.md).
+Treat what participants said as the sensitive material it is: only the right people see it, it is used only as its participants agreed, it goes only where the owner has allowed, it can be removed completely, and findings can be shared without exposing who said them. Participants never use the system, but they are the people it can harm. [Full text](CAP-09-protect-participants.md).
 
 ### [UC-09.1 Limit who sees conversations](CAP-09-protect-participants.md#uc-091-limit-who-sees-conversations)
 
@@ -411,6 +437,7 @@ Treat what participants said as the sensitive material it is: only the right peo
 | [REQ-09.3.1](CAP-09-protect-participants.md#req-0931-remove-a-conversation-completely) Remove a conversation completely | The system shall remove a conversation together with everything derived from it: findings, corrections, themes, and exports it keeps. | Must |
 | [REQ-09.3.2](CAP-09-protect-participants.md#req-0932-remove-a-participant) Remove a participant | The system shall remove everything a participant said, and the findings that rest on it, from every conversation in a project. | Should |
 | [REQ-09.3.3](CAP-09-protect-participants.md#req-0933-confirm-removal) Confirm removal | The system shall confirm a removal once it is complete, saying what was removed. | Should |
+| [REQ-09.3.4](CAP-09-protect-participants.md#req-0934-remove-a-project-completely) Remove a project completely | The system shall remove a project together with its conversations, lenses of its own, themes, corrections, and everything derived from them. | Should |
 
 ### [UC-09.4 Share findings without identifying participants](CAP-09-protect-participants.md#uc-094-share-findings-without-identifying-participants)
 
@@ -420,6 +447,15 @@ Treat what participants said as the sensitive material it is: only the right peo
 | --- | --- | --- |
 | [REQ-09.4.1](CAP-09-protect-participants.md#req-0941-replace-identifying-details) Replace identifying details | The system shall be able to replace participants' names and identifying details in shared findings and evidence with neutral stand-ins. | Should |
 | [REQ-09.4.2](CAP-09-protect-participants.md#req-0942-keep-stand-ins-consistent) Keep stand-ins consistent | The system shall use the same stand-in for the same participant throughout a shared export. | Should |
+
+### [UC-09.5 Respect what participants agreed to](CAP-09-protect-participants.md#uc-095-respect-what-participants-agreed-to)
+
+**Owner:** Use each conversation only in the ways its participants agreed to.
+
+| Requirement | Statement | Priority |
+| --- | --- | --- |
+| [REQ-09.5.1](CAP-09-protect-participants.md#req-0951-record-permitted-uses) Record permitted uses | The system shall record, for each conversation, the uses its participants agreed to, such as analysis, quoting, sharing outside the team, sending to outside services, and use as a reference answer. | Must |
+| [REQ-09.5.2](CAP-09-protect-participants.md#req-0952-refuse-uses-not-permitted) Refuse uses not permitted | The system shall refuse any use of a conversation that its recorded permitted uses do not include, and say why. | Must |
 
 
 ## CAP-10 Operate dependably
@@ -435,6 +471,7 @@ Keep analysis timely, affordable, recoverable, and reproducible, and make its st
 | [REQ-10.1.1](CAP-10-operate-dependably.md#req-1011-report-progress) Report progress | The system shall show, for each conversation being analyzed, how far analysis has progressed. | Should |
 | [REQ-10.1.2](CAP-10-operate-dependably.md#req-1012-tell-the-researcher-when-it-ends) Tell the researcher when it ends | The system shall tell the researcher when analysis they started finishes or fails, even if they are no longer watching it. | Should |
 | [REQ-10.1.3](CAP-10-operate-dependably.md#req-1013-finish-in-reasonable-time) Finish in reasonable time | The system shall complete analysis of a conversation of TBD length within TBD minutes. | Should |
+| [REQ-10.1.4](CAP-10-operate-dependably.md#req-1014-handle-large-projects) Handle large projects | The system shall keep searching, filtering, and answering within TBD seconds for projects of up to TBD conversations. | Should |
 
 ### [UC-10.2 Find out why analysis stalled](CAP-10-operate-dependably.md#uc-102-find-out-why-analysis-stalled)
 
@@ -472,6 +509,7 @@ Keep analysis timely, affordable, recoverable, and reproducible, and make its st
 | --- | --- | --- |
 | [REQ-10.5.1](CAP-10-operate-dependably.md#req-1051-separate-what-is-kept-from-what-is-produced) Separate what is kept from what is produced | The system shall keep originals, conversation context, lens definitions, and corrections as lasting records, and treat everything it produces from them as replaceable. | Must |
 | [REQ-10.5.2](CAP-10-operate-dependably.md#req-1052-record-enough-to-re-run) Record enough to re-run | The system shall record, for every analysis, the inputs, lens definition, and method version used, so the same analysis can be run again. | Should |
+| [REQ-10.5.3](CAP-10-operate-dependably.md#req-1053-recover-the-lasting-records) Recover the lasting records | The system shall be able to restore originals, conversation context, lens definitions, and corrections after a failure, losing no more than the last TBD of work. | Should |
 
 
 ## CAP-11 Work as teams and individuals
@@ -518,3 +556,4 @@ Serve teams and the individuals in them, whose needs differ. A person's own note
 | --- | --- | --- |
 | [REQ-11.4.1](CAP-11-work-as-teams-and-individuals.md#req-1141-manage-membership) Manage membership | The system shall let a team lead add people to the team and remove them. | Must |
 | [REQ-11.4.2](CAP-11-work-as-teams-and-individuals.md#req-1142-set-what-members-may-do) Set what members may do | The system shall let a team lead decide, for each member, whether they may view, correct, or manage the team's work. | Should |
+| [REQ-11.4.3](CAP-11-work-as-teams-and-individuals.md#req-1143-handle-a-person-leaving) Handle a person leaving | The system shall, when a person stops using the system, remove their personal space or hand it to someone else, as the owner decides. | Should |

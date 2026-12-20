@@ -17,9 +17,9 @@ questions: `docs/rebuild-notes.md`.
 - Eval: `python -m evals.extraction check` (gold vs transcripts),
   `python -m evals.extraction score <pred_dir> [-v]`, `python -m evals.extraction oracle <dir>`
 - Requirements: `python -m tools.requirements check`, `python -m tools.requirements tree`,
-  `python -m tools.requirements index` (regenerates `docs/requirements/INDEX.md` and
-  `docs/design/decisions/INDEX.md`; run it after editing either, or `check` reports the index
-  as out of date)
+  `python -m tools.requirements index` (regenerates the requirements, decision, and policy
+  indexes; run it after editing any of them, or `check` reports the index as out of date).
+  `check` prints policy warnings and still passes; only errors fail it
 - Format: `black .` (line length 100)
 
 ## Layout
@@ -28,7 +28,8 @@ questions: `docs/rebuild-notes.md`.
 prediction format. `docs/requirements/` — capabilities → use cases → requirements, the
 solution-agnostic layer (its README gives the format and rules). `docs/design/` — the
 solution-specific layer: one decision record per decision in `docs/design/decisions/` (its
-README gives the format). `tools/requirements/` — the checker for both. `tests/` — tests for the eval and the tools. `docs/` — design notes.
+README gives the format). `docs/policies/` — one record per policy on what each domain may
+contain, each set to warn or block. `tools/requirements/` — the checker for all three. `tests/` — tests for the eval and the tools. `docs/` — design notes.
 
 ## Rules
 - Every extracted item carries verbatim quotes from its transcript. The eval only credits
@@ -40,6 +41,9 @@ README gives the format). `tools/requirements/` — the checker for both. `tests
 - Capabilities, use cases, and requirements stay solution-agnostic: no technology, product,
   format, or code, not even in Source lines. Anything solution-specific goes in the design
   layer only. Never renumber a requirement: retire it with `Status: retired`.
+- A decision never replaces a requirement: every need it serves is also a requirement, and
+  any sentence in it saying what must or shall be cites one. Treat policy warnings as real
+  findings: fix them or say why not.
 - Record each design choice as it is made, in its own decision record
   (`docs/design/decisions/DEC-NNNN-<slug>.md`), naming the requirements it satisfies. Never
   rewrite an accepted decision: supersede it with a new record. A choice the owner has not made

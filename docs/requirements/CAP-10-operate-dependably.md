@@ -38,6 +38,15 @@ The system shall complete analysis of a conversation of TBD length within TBD mi
 - **Priority:** Should
 - **Source:** NOTES (the old design made about 1,450 calls for one interview)
 
+### REQ-10.1.4 Handle large projects
+
+The system shall keep searching, filtering, and answering within TBD seconds for projects of up
+to TBD conversations.
+
+- **Acceptance:** On a project of the target size, each of the three finishes within the target time.
+- **Priority:** Should
+- **Source:** NEW (intent review, 2026-12-20)
+
 ## UC-10.2 Find out why analysis stalled
 
 - **Actor:** Owner
@@ -143,3 +152,12 @@ used, so the same analysis can be run again.
 - **Acceptance:** For any finding, the analysis that produced it can be run again from the record.
 - **Priority:** Should
 - **Source:** UC:trust-the-event-record
+
+### REQ-10.5.3 Recover the lasting records
+
+The system shall be able to restore originals, conversation context, lens definitions, and
+corrections after a failure, losing no more than the last TBD of work.
+
+- **Acceptance:** After a simulated loss, a reference project is restored with every lasting record up to the target point.
+- **Priority:** Should
+- **Source:** NEW (intent review, 2026-12-20)

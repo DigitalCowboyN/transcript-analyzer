@@ -155,9 +155,11 @@ class Issue:
     path: Path
     line: int
     message: str
+    severity: str = "error"  # or "warning", from a policy in Warn mode
 
     def __str__(self) -> str:
-        return f"{self.path}:{self.line}: {self.message}"
+        prefix = "warning: " if self.severity == "warning" else ""
+        return f"{self.path}:{self.line}: {prefix}{self.message}"
 
 
 @dataclass
@@ -442,12 +444,10 @@ def _lint_terms(path: Path, matcher: TermMatcher) -> List[Issue]:
 def load(directory: Path = DEFAULT_DIR) -> Tuple[Readme, List[Capability], List[Issue]]:
     """Parse the README and every capability file, checking each file on its own."""
     readme = parse_readme(directory / "README.md")
-    matcher = load_matcher(directory)
     capabilities, issues = [], []
     for path in sorted(directory.glob("CAP-*.md")):
         cap, found = parse_capability(path)
         issues += found
-        issues += _lint_terms(path, matcher)
         if cap is None:
             continue
         capabilities.append(cap)
@@ -513,9 +513,11 @@ def check(directory: Path = DEFAULT_DIR) -> List[Issue]:
         issues.append(Issue(readme_path, line, f"{cap_id} is listed but has no file"))
 
     from .decisions import check_decisions, decisions_dir
+    from .policies import check_policies
 
     found, decision_ids = check_decisions(decisions_dir(directory), set(defined))
     issues += found
+    issues += check_policies(directory)
     known = set(defined) | decision_ids
     for path in [readme_path] + [cap.path for cap in capabilities]:
         for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):

@@ -193,3 +193,13 @@ conversations added before the lens existed.
 - **Acceptance:** A lens defined after a conversation was added can be applied to it and produces findings.
 - **Priority:** Must
 - **Source:** NOTES (run lenses on demand)
+
+### REQ-03.5.4 Keep every version of a lens
+
+The system shall keep every version of a lens's definition and record which version produced
+each finding.
+
+- **Rationale:** Lenses change; without their versions, a finding cannot be explained or re-run (REQ-10.5.2).
+- **Acceptance:** After a lens is changed, findings produced before and after name different versions, and both versions can be read.
+- **Priority:** Should
+- **Source:** NEW (intent review, 2026-12-20)

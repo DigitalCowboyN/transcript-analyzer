@@ -84,6 +84,15 @@ contains.
 - **Priority:** Should
 - **Source:** NEW
 
+### REQ-07.2.3 Tell tools when findings change
+
+The system shall tell a connected program when the findings of a conversation are produced or
+corrected.
+
+- **Acceptance:** A connected program is told of new findings on a reference conversation, and of a correction to one, without asking.
+- **Priority:** Should
+- **Source:** NEW (intent review, 2026-12-20)
+
 ## UC-07.3 Work on a project with colleagues
 
 - **Actor:** Researcher
@@ -124,3 +133,27 @@ same time, for a person to choose between.
 - **Acceptance:** When two reviewers change the same finding at once, both changes are kept and shown as a conflict until one is chosen; neither is lost.
 - **Priority:** Should
 - **Source:** OWNER (OQ-2)
+
+## UC-07.4 Read findings shared with me
+
+- **Actor:** Stakeholder
+- **Goal:** Read the findings a researcher shared, with their evidence, without access to the rest of the project.
+- **Outcome:** The shared findings, their evidence, and how current they are, and nothing else.
+
+### REQ-07.4.1 Share chosen findings for reading
+
+The system shall let a researcher share chosen findings with a person outside the project, who
+can then read those findings and their evidence and nothing else of it.
+
+- **Acceptance:** A stakeholder given a set of reference findings reads each with its evidence and cannot reach any other finding or conversation of the project.
+- **Priority:** Should
+- **Source:** NEW (intent review, 2026-12-20)
+
+### REQ-07.4.2 Date what is shared
+
+The system shall show, with shared findings, when the analysis was done, which findings a
+person reviewed, and whether they have changed since they were shared.
+
+- **Acceptance:** After a shared finding is corrected, the stakeholder sees that it changed and when.
+- **Priority:** Should
+- **Source:** NEW (intent review, 2026-12-20)

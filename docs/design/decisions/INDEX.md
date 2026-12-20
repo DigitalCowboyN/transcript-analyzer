@@ -9,4 +9,4 @@ The format is in [the design README](../README.md).
 | --- | --- | --- | --- |
 | [DEC-0001 Language support as plugins with English built in](DEC-0001-language-support-as-plugins-with-english-built-in.md) | Architecture | Accepted | REQ-01.5.1, REQ-01.5.2, REQ-01.5.3 |
 | [DEC-0002 Separate access to outside services for testing](DEC-0002-separate-access-to-outside-services-for-testing.md) | Constraint | Accepted | REQ-08.4.1, REQ-08.4.2, REQ-09.2.1 |
-| [DEC-0003 Transcripts arrive from the separate audio project](DEC-0003-transcripts-arrive-from-the-separate-audio-project.md) | Interface | Accepted | REQ-01.4.2, REQ-01.4.3 |
+| [DEC-0003 Transcripts arrive from the separate audio project](DEC-0003-transcripts-arrive-from-the-separate-audio-project.md) | Interface | Accepted | REQ-01.4.2, REQ-01.4.3, REQ-01.4.4, REQ-01.4.5 |

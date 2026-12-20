@@ -8,7 +8,8 @@ project and a review of it, then revised with the owner's answers to the first o
 (see [decisions](#decisions)). Everything here is proposed until reviewed.
 
 **Every use case and requirement is listed in [INDEX.md](INDEX.md)**, with each requirement's
-statement and priority. The capability files below hold the full entries: goals, outcomes,
+statement and priority; reviews of the whole set are in [`reviews/`](reviews/). The capability
+files below hold the full entries: goals, outcomes,
 rationale, acceptance criteria, and sources.
 
 ## Boundary
@@ -40,9 +41,13 @@ design choice traces back to a need:
   product, storage, format, interface, or algorithm, and hold no code. "The system shall cite
   the passage a finding rests on" is a requirement; how it cites is design. When an answer or a
   need chooses a solution, the choice goes in a decision record and the requirement stays
-  abstract. `python -m tools.requirements check` rejects a list of solution terms, and no term
-  can be allowed back. Source lines are checked too; only the names of the old project's
-  records, such as `CAP:<slug>`, are skipped.
+  abstract. [POL-0001](../policies/POL-0001-intent-names-no-solution.md) warns on a list of
+  solution terms, and no term can be allowed back. Source lines are checked too; only the names
+  of the old project's records, such as `CAP:<slug>`, are skipped.
+- **Intent stands alone.** A requirement states its need in its own words and never refers to a
+  design record ([POL-0002](../policies/POL-0002-intent-stands-without-design.md)). Having a
+  decision is no reason to leave a requirement out: every need a decision serves is also a
+  requirement here.
 - **One requirement, one testable statement**, using "shall". `Acceptance` says how we would
   know it is met; most point at the reference conversations in `data/samples/`.
 - **Undecided numbers are written TBD** and tracked under [open questions](#open-questions).

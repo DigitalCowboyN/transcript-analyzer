@@ -7,6 +7,7 @@ import pytest
 from tools.requirements.__main__ import main
 from tools.requirements.decisions import decisions_dir, render_decision_index, load_decisions
 from tools.requirements.decisions import write_decision_index
+from tools.requirements.policies import load_policies, policies_dir, write_policy_index
 from tools.requirements.core import (
     DEFAULT_DIR,
     check,
@@ -68,6 +69,7 @@ unchanged.
 
 
 def write(tmp_path: Path, cap: str = CAP, readme: str = README) -> Path:
+    tmp_path.mkdir(parents=True, exist_ok=True)
     (tmp_path / "README.md").write_text(readme, encoding="utf-8")
     (tmp_path / "CAP-01-capture-conversations.md").write_text(cap, encoding="utf-8")
     write_index(tmp_path)
@@ -78,8 +80,62 @@ def messages(directory: Path):
     return [issue.message for issue in check(directory)]
 
 
+POLICY = """# POL-{number:04d} {title}
+
+- **Domain:** {domain}
+- **Applies to:** The records the check reads
+- **Mode:** {mode}
+- **Check:** {check}
+- **Decided by:** Owner
+- **Date:** 2026-12-20
+
+## Rule
+
+The rule.
+
+## Why
+
+The reason.
+
+## What it flags
+
+What it flags.
+
+## How to resolve
+
+How to resolve.
+"""
+
+
+def write_policy(
+    req: Path,
+    check_name: str = "intent-solution-terms",
+    mode: str = "Warn",
+    number: int = 1,
+    title: str = "Intent names no solution",
+    domain: str = "Intent",
+) -> Path:
+    """A policy record next to the requirements in ``req``, with a fresh policy index."""
+    directory = policies_dir(req)
+    directory.mkdir(parents=True, exist_ok=True)
+    text = POLICY.format(number=number, title=title, domain=domain, mode=mode, check=check_name)
+    (directory / f"POL-{number:04d}-{slugify(title)}.md").write_text(text, encoding="utf-8")
+    write_policy_index(directory)
+    return req
+
+
+def terms_found(tmp_path: Path, cap: str, terms: str = None):
+    """The solution-term findings for ``cap`` under a Warn policy, without the policy prefix."""
+    req = write_policy(write(tmp_path / "requirements", cap))
+    if terms is not None:
+        (req / "solution-terms.txt").write_text(terms, encoding="utf-8")
+    found = [i for i in check(req) if "solution-specific" in i.message]
+    assert all(i.severity == "warning" and i.message.startswith("POL-0001: ") for i in found)
+    return [i.message.removeprefix("POL-0001: ") for i in found]
+
+
 def test_repository_requirements_pass():
-    assert [str(i) for i in check(DOCS)] == []
+    assert [str(i) for i in check(DOCS) if i.severity == "error"] == []
 
 
 def test_every_capability_decomposes_to_requirements():
@@ -179,8 +235,12 @@ def test_file_name_must_match_title(tmp_path):
 
 def test_solution_terms_are_flagged(tmp_path):
     cap = CAP.replace("unchanged.", "unchanged in the database.")
-    found = [i for i in check(write(tmp_path, cap)) if "solution-specific" in i.message]
-    assert [i.message for i in found] == ["solution-specific term 'database'"]
+    assert terms_found(tmp_path, cap) == ["solution-specific term 'database'"]
+
+
+def test_solution_terms_are_checked_only_under_a_policy(tmp_path):
+    cap = CAP.replace("unchanged.", "unchanged in the database.")
+    assert messages(write(tmp_path, cap)) == []
 
 
 @pytest.mark.parametrize(
@@ -201,9 +261,7 @@ def test_solution_terms(text, terms):
 
 def test_project_terms_extend_the_defaults(tmp_path):
     cap = CAP.replace("unchanged.", "unchanged in the repo, checked in CI, as the cache says.")
-    write(tmp_path, cap)
-    (tmp_path / "solution-terms.txt").write_text("# project terms\n\nrepo\nCI\n", encoding="utf-8")
-    found = [i.message for i in check(tmp_path) if "solution-specific" in i.message]
+    found = terms_found(tmp_path, cap, "# project terms\n\nrepo\nCI\n")
     assert found == [
         "solution-specific term 'repo'",
         "solution-specific term 'CI'",
@@ -232,8 +290,7 @@ def test_sources_are_checked_but_old_record_names_are_not(tmp_path):
         "**Sources.** CAP:import-transcripts (how conversations arrive).",
         "**Sources.** CAP:import-transcripts, UC:upload-json\n(a JSON upload endpoint).",
     ).replace("- **Source:** ADR-0006", "- **Source:** ADR-0006, the API docs")
-    found = [i.message for i in check(write(tmp_path, cap)) if "solution-specific" in i.message]
-    assert found == [
+    assert terms_found(tmp_path, cap) == [
         "solution-specific term 'JSON'",
         "solution-specific term 'endpoint'",
         "solution-specific term 'API'",
@@ -242,7 +299,8 @@ def test_sources_are_checked_but_old_record_names_are_not(tmp_path):
 
 def test_code_is_flagged_even_in_sources(tmp_path):
     cap = CAP.replace("- **Source:** ADR-0006", "- **Source:** ADR-0006 (`keep_original()`)")
-    assert "code in a requirement; describe it in words" in messages(write(tmp_path, cap))
+    req = write_policy(write(tmp_path / "requirements", cap))
+    assert "POL-0001: code in a requirement; describe it in words" in messages(req)
 
 
 def test_slugify():
@@ -335,7 +393,7 @@ DECISION = """# DEC-0001 Keep originals in plain files
 
 ## Context
 
-Originals must stay unchanged.
+Originals must stay unchanged (REQ-01.1.1).
 
 ## Decision
 
@@ -453,3 +511,113 @@ def test_index_command_writes_the_decision_index(tmp_path, capsys):
     (decisions_dir(req) / "INDEX.md").unlink()
     assert main(["index", "--dir", str(req)]) == 0
     assert (decisions_dir(req) / "INDEX.md").is_file()
+
+
+# ---- policies ---------------------------------------------------------------------------------
+
+
+def test_repository_policies_are_well_formed():
+    policies, issues = load_policies(policies_dir(DOCS))
+    assert issues == []
+    assert {p.fields["Domain"] for p in policies} == {"Intent", "Design"}
+    assert all(p.fields["Mode"] == "Warn" for p in policies)
+
+
+def test_policy_record_passes(tmp_path):
+    req = write_policy(write(tmp_path / "requirements"))
+    assert messages(req) == []
+    index = (policies_dir(req) / "INDEX.md").read_text(encoding="utf-8")
+    assert (
+        "| [POL-0001 Intent names no solution](POL-0001-intent-names-no-solution.md)"
+        " | Intent | Warn | intent-solution-terms |"
+    ) in index
+
+
+def test_warn_passes_and_block_fails(tmp_path, capsys):
+    cap = CAP.replace("unchanged.", "unchanged in the database.")
+    req = write_policy(write(tmp_path / "requirements", cap))
+    assert main(["check", "--dir", str(req)]) == 0
+    out = capsys.readouterr()
+    assert "warning: POL-0001: solution-specific term 'database'" in out.out
+    assert "requirements OK, 1 warning(s)" in out.out
+    write_policy(req, mode="Block")
+    assert main(["check", "--dir", str(req)]) == 1
+    assert "1 problem(s)" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize(
+    "field, value, expected",
+    [
+        ("mode", "Shout", "mode must be one of Warn, Block"),
+        ("domain", "Testing", "domain must be one of Intent, Design"),
+        ("check_name", "no-such-check", "unknown check 'no-such-check'"),
+        ("domain", "Design", "check 'intent-solution-terms' is for the Intent domain"),
+    ],
+)
+def test_policy_errors_are_reported(tmp_path, field, value, expected):
+    req = write_policy(write(tmp_path / "requirements"), **{field: value})
+    found = messages(req)
+    assert any(expected in m for m in found), found
+
+
+def test_intent_must_not_refer_to_design(tmp_path):
+    cap = CAP.replace(
+        "- **Acceptance:**", "- **Rationale:** As DEC-0001 decided.\n- **Acceptance:**"
+    )
+    req = write_decisions(tmp_path)
+    (req / "CAP-01-capture-conversations.md").write_text(cap, encoding="utf-8")
+    write_index(req)
+    write_policy(req, "intent-no-design-references", title="Intent stands without design")
+    found = [i for i in check(req) if i.message.startswith("POL-0001")]
+    assert [(i.severity, i.message) for i in found] == [
+        ("warning", "POL-0001: refers to design record DEC-0001; state the need instead")
+    ]
+
+
+def design_findings(tmp_path, record: str, check_name: str = "design-needs-cite-requirements"):
+    req = write_decisions(tmp_path, {"DEC-0001-keep-originals-in-plain-files.md": record})
+    write_policy(req, check_name, title="Design rule", domain="Design")
+    return [i.message.removeprefix("POL-0001: ") for i in check(req) if i.severity == "warning"]
+
+
+def test_design_need_without_a_requirement_is_flagged(tmp_path):
+    record = DECISION.replace(
+        "Originals must stay unchanged (REQ-01.1.1).",
+        "Originals must stay unchanged (REQ-01.1.1). Each copy must be signed by its owner.",
+    )
+    found = design_findings(tmp_path, record)
+    assert len(found) == 1, found
+    assert "DEC-0001: states a need no requirement holds: 'Each copy must be signed" in found[0]
+
+
+def test_design_need_with_a_dotted_id_is_not_split(tmp_path):
+    record = DECISION.replace(
+        "Originals must stay unchanged (REQ-01.1.1).",
+        "As REQ-01.1.1 says, originals must stay\nunchanged.",
+    )
+    assert design_findings(tmp_path, record) == []
+
+
+def test_design_must_satisfy_a_requirement(tmp_path):
+    record = DECISION.replace("- **Satisfies:** REQ-01.1.1", "- **Satisfies:** UC-01.1")
+    assert design_findings(tmp_path, record) == [
+        "DEC-0001: satisfies no requirement, only use cases or capabilities"
+    ]
+
+
+def test_design_code_block_is_flagged(tmp_path):
+    record = DECISION.replace(
+        "Keep each original as a plain file that nothing rewrites.",
+        "Keep each original as a plain file.\n\n```\nopen(path, 'x')\n```",
+    )
+    assert design_findings(tmp_path, record, "design-holds-no-code") == [
+        "DEC-0001: code block; link to the code or a plan instead"
+    ]
+
+
+def test_index_command_writes_the_policy_index(tmp_path):
+    req = write_policy(write(tmp_path / "requirements"))
+    (policies_dir(req) / "INDEX.md").unlink()
+    assert any("missing" in m for m in messages(req))
+    assert main(["index", "--dir", str(req)]) == 0
+    assert messages(req) == []

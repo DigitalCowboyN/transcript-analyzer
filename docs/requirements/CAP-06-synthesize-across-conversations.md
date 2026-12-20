@@ -130,3 +130,18 @@ answering from elsewhere.
 - **Acceptance:** A question about something no reference conversation covers gets an answer saying so.
 - **Priority:** Must
 - **Source:** NEW
+
+## UC-06.5 Find what was said
+
+- **Actor:** Researcher
+- **Goal:** Find the passages where something was said, across a project's conversations.
+- **Outcome:** Matching passages, each with its speaker, conversation, and place in it.
+
+### REQ-06.5.1 Search what was said
+
+The system shall find passages in a project's conversations by their words, speaker,
+conversation kind, and date.
+
+- **Acceptance:** In the reference project, searching for a phrase returns every passage containing it, and narrowing by speaker or date returns only matching ones.
+- **Priority:** Must
+- **Source:** NEW (intent review, 2026-12-20)

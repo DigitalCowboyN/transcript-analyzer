@@ -68,6 +68,16 @@ that language with hand-checked answers.
 - **Priority:** Should
 - **Source:** OWNER (OQ-3)
 
+### REQ-08.1.7 Measure consistency between runs
+
+The system shall measure how much the findings differ between repeated runs of the same method
+on the same conversation.
+
+- **Rationale:** A method that gives different findings each time cannot be trusted or compared on one run's score.
+- **Acceptance:** Running a method several times on the reference set reports, by finding type, how much the runs agree.
+- **Priority:** Should
+- **Source:** NEW (intent review, 2026-12-20)
+
 ## UC-08.2 Choose and change methods safely
 
 - **Actor:** Owner

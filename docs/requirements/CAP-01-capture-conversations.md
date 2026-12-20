@@ -60,6 +60,16 @@ The system shall accept one person's recorded notes, with a single speaker, as a
 - **Priority:** Must
 - **Source:** OWNER (OQ-2)
 
+### REQ-01.1.6 Accept partly unreadable transcripts
+
+The system shall accept a transcript in which some passages are unreadable, mark those passages,
+and analyze the rest.
+
+- **Rationale:** Refusing a long transcript for one garbled section loses everything else in it.
+- **Acceptance:** A reference conversation with one garbled passage is accepted, the passage is marked, and findings come from the rest.
+- **Priority:** Should
+- **Source:** NEW (intent review, 2026-12-20)
+
 ## UC-01.2 Record what is known about a conversation
 
 - **Actor:** Researcher
@@ -152,6 +162,33 @@ transcript made from a recording, and use them when structuring it.
 - **Priority:** Should
 - **Source:** OWNER (OQ-1)
 
+### REQ-01.4.4 Accept transcripts from another program
+
+The system shall let another program, such as the audio project, submit transcripts with what is
+known about them, without a person in between.
+
+- **Acceptance:** A program submits a reference transcript with its title, date, participants, and timing, and it is accepted as if a researcher had added it.
+- **Priority:** Should
+- **Source:** OWNER (OQ-1); NEW (intent review, 2026-12-20)
+
+### REQ-01.4.5 Record the source recording
+
+The system shall record, for each transcript made from a recording, which recording it was made
+from.
+
+- **Acceptance:** For a transcript from the audio project, the recording it came from can be identified from the conversation.
+- **Priority:** Should
+- **Source:** OWNER (OQ-1); NEW (intent review, 2026-12-20)
+
+### REQ-01.4.6 Report inconsistent timing and turns
+
+The system shall report timing, turns, or speaker labels given with a transcript that contradict
+each other or the text, such as times out of order, instead of using them silently.
+
+- **Acceptance:** A reference transcript with times out of order and a turn with no text is accepted with both problems reported, and neither is used to structure it.
+- **Priority:** Should
+- **Source:** OWNER (OQ-1); NEW (intent review, 2026-12-20)
+
 ## UC-01.5 Work in languages other than English
 
 - **Actor:** Owner
@@ -192,3 +229,13 @@ are written in.
 - **Acceptance:** TBD: needs a reference conversation in a second language; its evidence is found word for word in the original.
 - **Priority:** Must
 - **Source:** OWNER (OQ-3); NOTES (every item carries verbatim quotes)
+
+### REQ-01.5.5 Handle conversations that mix languages
+
+The system shall identify the language of each passage in a conversation that mixes languages,
+analyze the passages in supported languages, and flag the rest.
+
+- **Rationale:** Interviews and meetings often switch language; flagging the whole conversation loses its supported parts, and analyzing all of it as one language analyzes part of it badly.
+- **Acceptance:** TBD: needs a reference conversation that mixes a supported and an unsupported language; its supported passages yield findings and the others are flagged.
+- **Priority:** Should
+- **Source:** NEW (intent review, 2026-12-20)
