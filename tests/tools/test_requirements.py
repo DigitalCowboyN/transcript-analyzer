@@ -178,6 +178,7 @@ def test_solution_terms_are_flagged_outside_sources(tmp_path):
         ("an email when done; export as Markdown", ["email", "Markdown"]),
         ("the UI and a ui-less mode", ["UI"]),
         ("the website", []),
+        ("languages added as a plugin, tests run headless", ["plugin", "headless"]),
     ],
 )
 def test_solution_terms(text, terms):

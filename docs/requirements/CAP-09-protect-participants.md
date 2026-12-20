@@ -5,7 +5,8 @@ see it, it goes only where the owner has allowed, it can be removed completely, 
 can be shared without exposing who said them. Participants never use the system, but they are
 the people it can harm.
 
-**Sources.** NEW: the old project had no privacy requirements. OQ-2 and OQ-5 decide the details.
+**Sources.** NEW: the old project had no privacy requirements. OWNER answers to OQ-2 and OQ-5;
+OQ-6 (retention) is open. Personal-space privacy is in CAP-11.
 
 ## UC-09.1 Limit who sees conversations
 
@@ -35,7 +36,7 @@ The system shall record who viewed or exported each project, and when.
 - **Actor:** Owner
 - **Goal:** Know and limit which outside services see conversation content, and for how long.
 - **Outcome:** Content goes only to services the owner approved, under the owner's retention terms.
-- **Scope:** Open (OQ-5)
+- **Scope:** Open (OQ-6)
 
 ### REQ-09.2.1 Use only approved outside services
 
@@ -43,7 +44,7 @@ The system shall send conversation content only to outside services the owner ha
 
 - **Acceptance:** With an outside service not approved, no content reaches it, and analysis that needs it is refused with a reason.
 - **Priority:** Must
-- **Source:** NEW
+- **Source:** NEW; OWNER (OQ-5: outside services in production)
 
 ### REQ-09.2.2 Disclose where content goes
 
@@ -51,6 +52,15 @@ The system shall tell the owner which outside services process conversation cont
 each one keeps.
 
 - **Acceptance:** The owner can list every outside service that has processed a project's content.
+- **Priority:** Should
+- **Source:** NEW
+
+### REQ-09.2.3 Keep content no longer than allowed
+
+The system shall keep conversation content no longer than the retention period the owner sets
+for its space.
+
+- **Acceptance:** Content past its retention period (TBD, OQ-6) is removed as in REQ-09.3.1.
 - **Priority:** Should
 - **Source:** NEW
 

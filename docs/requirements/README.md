@@ -4,7 +4,13 @@ This is the solution-agnostic layer. It says what the system must let people do 
 be true of it, and commits to nothing about how. Design comes later and traces back to it.
 
 Status: **first draft** (December 2026), extracted from the `interview_analyzer_chaining`
-project and a review of it. Everything here is proposed until reviewed.
+project and a review of it, then revised with the owner's answers to the first open questions
+(see [decisions](#decisions)). Everything here is proposed until reviewed.
+
+## Boundary
+
+The system starts from transcripts. Turning audio into transcripts is a separate project with
+capabilities of its own; it hands this system transcripts like any other source (UC-01.4).
 
 ## Levels
 
@@ -64,7 +70,8 @@ The system shall …
 | --- | --- |
 | Researcher | Studies conversations to learn something: user researcher, analyst, journalist |
 | Reviewer | Checks and corrects findings (often the researcher) |
-| Team lead | Needs a specific shape of output from conversations, such as minutes |
+| Team lead | Runs a team's shared work: its members, its projects, and the outputs it needs, such as minutes |
+| Team member | Belongs to one or more teams, and has personal work of their own besides the team's |
 | Stakeholder | Relies on findings someone else produced |
 | Integrator | Connects another tool to the findings |
 | Owner | Runs the system and answers for its quality, cost, and data |
@@ -74,7 +81,8 @@ The system shall …
 
 | Term | Meaning |
 | --- | --- |
-| Conversation | One recorded exchange between people: interview, meeting, focus group |
+| Conversation | One recorded exchange between people, or one person's recorded notes |
+| Conversation kind | What a conversation is: personal note, meeting, interview (user or customer), focus group |
 | Transcript | The text of a conversation, as received |
 | Passage | Any contiguous stretch of a conversation's text |
 | Turn | A passage spoken by one speaker without interruption |
@@ -85,6 +93,7 @@ The system shall …
 | Evidence | The passages a finding rests on, quoted exactly |
 | Correction | A person's change to a finding or to a conversation's structure |
 | Project | A named group of related conversations |
+| Space | Where projects live: each person has a personal space, and each team a team space |
 | Method | Whatever produces findings automatically, with its version |
 | Reference set | Conversations with hand-checked answers, used to measure methods |
 
@@ -94,18 +103,28 @@ The system shall …
 `interview_analyzer_chaining` repository (its README, decision records, `docs/use-cases/`,
 `docs/capabilities/`, `docs/ROADMAP.md`, and design specs). `MANIFEST` is
 `data/samples/MANIFEST.md`. `EVAL` is something learned writing the reference answers in
-`evals/extraction/gold/`. `NOTES` is `docs/rebuild-notes.md`. `NEW` is a gap found in review,
-with no source in the old project.
+`evals/extraction/gold/`. `NOTES` is `docs/rebuild-notes.md`. `OWNER` is the owner's answer to
+an open question, recorded under [decisions](#decisions). `NEW` is a gap found in review, with
+no source in the old project.
 
 ## Open questions
 
 | ID | Question | Affects |
 | --- | --- | --- |
-| OQ-1 | Are audio recordings an input, or only transcripts? | UC-01.4 |
-| OQ-2 | One researcher, or teams sharing projects? | UC-07.3, CAP-09 |
-| OQ-3 | Which languages must be supported? | CAP-01, CAP-02, CAP-03 |
-| OQ-4 | Targets: accuracy per finding type, speaker attribution, time, cost, project size | every TBD |
-| OQ-5 | Which outside services may process conversation content, and how long is it kept? | CAP-09 |
+| OQ-4 | Targets: accuracy per finding type, speaker attribution, time, cost, project size. The owner confirmed these are the targets to set (2026-12-20); the numbers are not set yet. Proposal: set each from the first measured baseline. | every TBD |
+| OQ-6 | How long may outside services keep conversation content, and how long does the system keep it? | UC-09.2 |
+
+## Decisions
+
+Answers the owner gave on 2026-12-20. The last column keeps the solution-specific parts of an
+answer for the design layer, since requirements may not state them.
+
+| ID | Question | Answer | Effect here | For design |
+| --- | --- | --- | --- | --- |
+| OQ-1 | Are audio recordings an input, or only transcripts? | Transcripts. Audio is an input to the wider effort but needs capabilities of its own, so it is its own project. | UC-01.4 now takes transcripts made from recordings; REQ-01.4.1 (transcribe) retired; [boundary](#boundary) added | Define the hand-off format from the audio project |
+| OQ-2 | One researcher, or teams sharing projects? | Teams, and individuals in them with needs of their own: personal notes, meetings, user or customer interviews, and team material used in individual project work. | CAP-11 added; UC-07.3 no longer open; conversation kinds (REQ-01.2.3); personal notes (REQ-01.1.5); conflicting corrections (REQ-07.3.4) | — |
+| OQ-3 | Which languages must be supported? | English as standard; other languages added separately. | UC-01.5 added; reference answers per language (REQ-08.1.6) | Language support as plugins |
+| OQ-5 | Which outside services may process conversation content? | Outside services in production; for testing, separately licensed access that runs unattended. | UC-09.2 and UC-10.3 no longer open on this; UC-08.4 added; retention split out as OQ-6 | Outside service through its API in production; licensed access run headless for tests |
 
 ## Capabilities
 
@@ -121,5 +140,6 @@ with no source in the old project.
 | [CAP-08](CAP-08-assure-quality.md) | Assure quality |
 | [CAP-09](CAP-09-protect-participants.md) | Protect participants |
 | [CAP-10](CAP-10-operate-dependably.md) | Operate dependably |
+| [CAP-11](CAP-11-work-as-teams-and-individuals.md) | Work as teams and individuals |
 
 `python -m tools.requirements tree` prints the whole decomposition.

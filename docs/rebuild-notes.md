@@ -44,16 +44,19 @@ whether the output was right. That is why this repo starts with the eval.
 
 ## Open questions
 
-- **What are the real inputs?** If audio is available, speaker-labelled transcription upstream
-  removes speaker guessing. If inputs are text from others, the eval needs an
-  unlabelled-speaker task (it does not have one yet).
-- **Who is it for?** A personal research tool (CLI + Markdown, corrections by editing files), a
-  team product (review UI, logins, multi-user), or a learning project. This sets the scope.
+Both were answered on 2026-12-20; `docs/requirements/README.md` (Decisions) records the answers
+and what they changed.
+
+- **What are the real inputs?** Transcripts. Audio is its own project, which hands this one
+  transcripts. The eval still needs an unlabelled-speaker task for text that arrives without
+  speaker labels.
+- **Who is it for?** Teams, and individuals in them with needs of their own: personal notes,
+  meetings, user or customer interviews, and team material used in individual work.
 
 ## Next steps
 
 0. Done (first draft): the solution-agnostic requirements in `docs/requirements/`. Review them,
-   settle the open questions there, then derive the design layer from them.
+   set the targets (OQ-4) and retention (OQ-6), then derive the design layer from them.
 1. Add real transcripts and their gold answers to `data/` and `evals/extraction/gold/`.
 2. Prototype a whole-transcript extractor that writes the eval's prediction format; score it.
 3. Optionally score the old pipeline the same way, via a converter from its Markdown export.

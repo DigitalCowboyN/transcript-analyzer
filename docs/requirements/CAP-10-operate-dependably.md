@@ -4,7 +4,8 @@
 visible, so researchers can rely on it and the owner can run it without guessing.
 
 **Sources.** UC:notify-me-when-my-analysis-is-ready; UC:diagnose-a-stalled-analysis;
-UC:survive-a-provider-outage; UC:trust-the-event-record; ADR-0010; NOTES (cost).
+UC:survive-a-provider-outage; UC:trust-the-event-record; ADR-0010; NOTES (cost); OWNER (OQ-5:
+production depends on outside services).
 
 ## UC-10.1 Know when analysis is done
 
@@ -66,7 +67,6 @@ completed.
 - **Actor:** Owner
 - **Goal:** Avoid stalled work when an outside service the system depends on is down.
 - **Outcome:** Analysis continues on a measured alternative or waits and resumes, and nothing is lost either way.
-- **Scope:** Open (OQ-5)
 
 ### REQ-10.3.1 Lose nothing in an outage
 

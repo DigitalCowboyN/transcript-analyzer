@@ -6,7 +6,8 @@ Guidance for agents working in this repository.
 A fresh start on the transcript side of `interview_analyzer_chaining`: turn interview
 transcripts into research data (goals, pain points, decisions, action items, quotes, speakers,
 entities) where every item points back to the exact words in the transcript and a human can
-correct anything. Early stage: the repo holds the sample corpus, the extraction-quality eval,
+correct anything. Input is transcripts; audio is a separate project. Users are teams and the
+individuals in them. Early stage: the repo holds the sample corpus, the extraction-quality eval,
 and the solution-agnostic requirements. There is no extractor yet. Direction and open
 questions: `docs/rebuild-notes.md`.
 

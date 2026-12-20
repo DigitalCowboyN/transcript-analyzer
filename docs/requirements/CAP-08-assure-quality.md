@@ -59,6 +59,15 @@ never to make a method score better.
 - **Priority:** Must
 - **Source:** NOTES (never change gold to make a system pass)
 
+### REQ-08.1.6 Measure every supported language
+
+The system shall offer analysis in a language only once the reference set has conversations in
+that language with hand-checked answers.
+
+- **Acceptance:** Support for a language with no reference conversations is refused or marked as unmeasured, and its findings say so.
+- **Priority:** Should
+- **Source:** OWNER (OQ-3)
+
 ## UC-08.2 Choose and change methods safely
 
 - **Actor:** Owner
@@ -113,3 +122,26 @@ corrected findings as the answers, when its use permits.
 - **Acceptance:** A reviewed conversation can be added, and the reference check (REQ-08.1.2) passes for it.
 - **Priority:** Could
 - **Source:** NEW
+
+## UC-08.4 Measure without a person present
+
+- **Actor:** Owner
+- **Goal:** Have quality measured automatically, on every change, without anyone attending it.
+- **Outcome:** The whole reference set is analyzed and scored unattended, using testing access that is separate from production.
+
+### REQ-08.4.1 Run unattended
+
+The system shall analyze and score the whole reference set with no person present.
+
+- **Acceptance:** A run started by a change or a schedule ends with a scorecard, and no person acts during it.
+- **Priority:** Must
+- **Source:** OWNER (OQ-5)
+
+### REQ-08.4.2 Separate testing access from production
+
+The system shall let testing reach outside services through different access from production,
+chosen by the owner's settings alone.
+
+- **Acceptance:** The same reference run succeeds under testing access and under production access, switched by settings alone, and each scorecard records which access it used.
+- **Priority:** Must
+- **Source:** OWNER (OQ-5)

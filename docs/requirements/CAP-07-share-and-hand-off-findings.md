@@ -88,16 +88,15 @@ contains.
 
 - **Actor:** Researcher
 - **Goal:** Review, correct, and discuss findings with colleagues in the same project.
-- **Outcome:** Colleagues see the same current analysis, and discussion stays attached to the findings it concerns.
-- **Scope:** Open (OQ-2)
+- **Outcome:** Colleagues see the same current analysis, no one's work is lost to someone else's, and discussion stays attached to the findings it concerns.
 
 ### REQ-07.3.1 Share a project
 
 The system shall let a project's owner give colleagues access to it, and take that access away.
 
 - **Acceptance:** A colleague given access sees the project; after access is withdrawn, they do not.
-- **Priority:** Could
-- **Source:** UC:collaborate-with-my-team-on-a-corpus
+- **Priority:** Must
+- **Source:** UC:collaborate-with-my-team-on-a-corpus; OWNER (OQ-2)
 
 ### REQ-07.3.2 Show colleagues' changes promptly
 
@@ -105,7 +104,7 @@ The system shall show a change one person makes to everyone viewing the same pro
 TBD seconds, without them asking.
 
 - **Acceptance:** A correction made by one reviewer appears for a second within the target time.
-- **Priority:** Could
+- **Priority:** Should
 - **Source:** UC:keep-the-workbench-live
 
 ### REQ-07.3.3 Discuss in place
@@ -114,5 +113,14 @@ The system shall let people leave notes on a finding or a passage, visible to ev
 access to the project.
 
 - **Acceptance:** A note left on a finding is seen by a colleague viewing that finding.
-- **Priority:** Could
+- **Priority:** Should
 - **Source:** UC:collaborate-with-my-team-on-a-corpus
+
+### REQ-07.3.4 Lose no one's correction
+
+The system shall keep both of two conflicting changes that people make to the same thing at the
+same time, for a person to choose between.
+
+- **Acceptance:** When two reviewers change the same finding at once, both changes are kept and shown as a conflict until one is chosen; neither is lost.
+- **Priority:** Should
+- **Source:** OWNER (OQ-2)

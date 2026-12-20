@@ -104,6 +104,10 @@ SOLUTION_TERMS = (
     "uuid",
     "hash",
     "regex",
+    "plugin",
+    "plugins",
+    "plug-in",
+    "headless",
 )
 SOLUTION_ACRONYMS = (
     "AI",
