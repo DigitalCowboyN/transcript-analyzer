@@ -1,0 +1,22 @@
+name: tests
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    # Pinned: ubuntu-latest moved to 26.04, where setup-python lacked some prebuilt versions.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -e ".[dev]"
+      - name: Gold answers match their transcripts
+        run: python -m evals.extraction check
+      - name: Tests
+        run: pytest -q
+      - name: Formatting
+        run: black --check .

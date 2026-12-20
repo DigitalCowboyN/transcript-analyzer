@@ -1,0 +1,98 @@
+# Gold answers for data/samples/user_interview_mature.txt (see data/samples/MANIFEST.md).
+#
+# Every `evidence` string is copied verbatim from the transcript; `python -m evals.extraction
+# check` fails if one is not found. An item with `required: false` is a legitimate answer that
+# is credited if reported (it never counts as a false positive) but is not needed for recall.
+transcript: data/samples/user_interview_mature.txt
+
+persona:
+  subject: Jordan Alvarez
+  goals:
+    - id: understand-where-money-went
+      description: Understand where the money actually went each week, quickly.
+      evidence:
+        - "My main goal every week is just to understand where my money actually went"
+    - id: flexible-range-budget
+      description: Set a flexible budget (a range, not a hard number) for variable bills like utilities.
+      evidence:
+        - "I want to set a flexible budget for things like utilities — like a range instead of a hard number."
+    - id: app-learns-from-corrections
+      description: Accurate categorization that remembers a correction instead of needing repeated manual fixes.
+      evidence:
+        - "So one goal is accurate categorization without repeated manual fixing."
+        - "I shouldn't have to teach the app the same lesson twice."
+        - "I want the app to actually learn from my corrections. If I fix a category once, remember it."
+    - id: sortable-category-list
+      description: A per-category list of transactions that can be sorted and filtered.
+      evidence:
+        - "I'd love a simple list view of transactions per category that I can sort and filter, instead of tapping through one by one."
+    - id: stay-under-budget
+      required: false
+      description: Month to month, know whether they are under budget overall.
+      evidence:
+        - "Month to month I mostly care about one number: am I under budget overall."
+    - id: bill-due-alert
+      required: false
+      description: (Stretch) an alert before a bill is due.
+      evidence:
+        - "some kind of alert before a bill is due, so I'm not surprised."
+
+  pain_points:
+    - id: per-transaction-drill-down
+      description: Has to open transactions one at a time to see why a category is over; no list or running total.
+      evidence:
+        - "I have to tap into each transaction one at a time."
+        - "There's no way to just see, like, a list of everything tagged \"dining out\" for the month sorted by amount. I have to open each one, close it, open the next."
+        - "No running total for that category, no way to see the next transaction without backing out first."
+        - "It eats a good chunk of my Sunday morning."
+    - id: categorization-does-not-remember
+      description: Auto-categorization is often wrong and does not remember corrections, so the same fix recurs.
+      evidence:
+        - "Ledgerline auto-categorizes transactions, and it's wrong maybe one time in five."
+        - "You can tap it and change the category, but it doesn't remember your correction. So the same merchant shows up wrong again the next month, and I have to fix it again."
+        - "it makes me feel like the app isn't actually listening to me"
+    - id: variable-bills-treated-as-flat
+      description: Irregular or seasonal bills are budgeted as flat, causing false over-budget flags.
+      evidence:
+        - "I have a handful of subscriptions and utilities that are irregular — like my electric bill changes every month — and the app treats them like they should be flat."
+        - "So it's constantly flagging me as over on \"utilities\" when really I just have a seasonal bill."
+    - id: support-no-resolution
+      required: false
+      description: Support acknowledged the categorization issue months ago with no fix since.
+      evidence:
+        - "Acme's response was polite but basically said \"we're aware, it's on the roadmap.\" That was, gosh, eight months ago."
+
+  quotable_lines:
+    - id: stop-dreading-finances
+      description: The participant's own summary of the product's value.
+      evidence:
+        - "I'd say it's the app that finally got me to stop dreading my finances."
+    - id: ninety-percent-there
+      description: The "ninety percent there" line the participant offers for a slide.
+      evidence:
+        - "Acme built something that's ninety percent there, and the last ten percent is exactly the stuff we just talked about."
+    - id: same-lesson-twice
+      required: false
+      description: Memorable phrasing of the categorization-memory problem (later quoted in the team meeting).
+      evidence:
+        - "I shouldn't have to teach the app the same lesson twice."
+    - id: not-listening
+      required: false
+      description: The trust cost of the categorization problem.
+      evidence:
+        - "it makes me feel like the app isn't actually listening to me"
+
+entities:
+  - id: acme-corp
+    canonical: Acme Corp
+    type: organization
+    surface_forms: [Acme Corp, Acme]
+  - id: ledgerline
+    canonical: Ledgerline
+    type: product
+    surface_forms: [Ledgerline]
+  - id: google-sheets
+    required: false
+    canonical: Google Sheets
+    type: product
+    surface_forms: [Google Sheet]

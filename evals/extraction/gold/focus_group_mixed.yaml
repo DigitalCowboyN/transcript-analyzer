@@ -1,0 +1,109 @@
+# Gold answers for data/samples/focus_group_mixed.txt (see data/samples/MANIFEST.md).
+#
+# Speaker attribution: one entry per transcript line (1-based, counting the front matter, so
+# line numbers match `cat -n` and the MANIFEST). Unique labels stay as they are ("Speaker 1"
+# and "Speaker 2" are two distinct, unnamed remote participants). "Room Mic" is three people
+# sharing one microphone; each of those lines resolves to the person who self-identifies in it.
+# The scorer treats a line whose gold speaker differs from its printed label as a "relabel"
+# line and reports accuracy on those separately; they are the hard part of this file.
+transcript: data/samples/focus_group_mixed.txt
+
+speakers:
+  lines:
+    7: Priya Nair
+    8: Speaker 1
+    9: Priya Nair
+    10: Marcus
+    11: Denise
+    12: Carlos
+    13: Speaker 2
+    14: Priya Nair
+    15: Speaker 1
+    16: Marcus
+    17: Priya Nair
+    18: Carlos
+    19: Speaker 2
+    20: Priya Nair
+    21: Denise
+    22: Speaker 1
+    23: Priya Nair
+    24: Marcus
+    25: Speaker 2
+    26: Priya Nair
+    27: Carlos
+    28: Speaker 1
+    29: Priya Nair
+    30: Denise
+    31: Speaker 2
+    32: Marcus
+    33: Priya Nair
+    34: Speaker 1
+    35: Carlos
+    36: Priya Nair
+    37: Speaker 2
+    38: Denise
+    39: Marcus
+    40: Priya Nair
+    41: Speaker 1
+    42: Carlos
+    43: Speaker 2
+    44: Denise
+    45: Priya Nair
+    46: Marcus
+    47: Priya Nair
+    48: Speaker 1
+    49: Carlos
+    50: Speaker 2
+    51: Denise
+    52: Priya Nair
+    53: Marcus
+    54: Speaker 1
+    55: Speaker 2
+    56: Carlos
+    57: Priya Nair
+    58: Marcus
+    59: Speaker 1
+    60: Speaker 2
+    61: Denise
+    62: Priya Nair
+    63: Carlos
+    64: Speaker 1
+    65: Priya Nair
+    66: Marcus
+    67: Speaker 2
+    68: Denise
+    69: Carlos
+    70: Speaker 1
+    71: Priya Nair
+    72: Denise
+    73: Priya Nair
+    74: Speaker 1
+    75: Marcus
+    76: Speaker 2
+    77: Carlos
+    78: Denise
+    79: Priya Nair
+    80: Denise
+    81: Speaker 1
+    82: Carlos
+    83: Speaker 2
+    84: Priya Nair
+    85: Marcus
+    86: Speaker 1
+    87: Speaker 2
+    88: Denise
+
+entities:
+  - id: acme-corp
+    canonical: Acme Corp
+    type: organization
+    surface_forms: [Acme Corp, Acme]
+  - id: ledgerline
+    canonical: Ledgerline
+    type: product
+    surface_forms: [Ledgerline]
+  - id: slack
+    required: false
+    canonical: Slack
+    type: product
+    surface_forms: [Slack]
