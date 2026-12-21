@@ -1,0 +1,58 @@
+# IF-APP Application requests
+
+- **Kind:** Call
+- **Provided by:** EL-API
+- **Used by:** EL-WEB
+- **Carries:** DA-CONV, DA-TRN, DA-SPKR, DA-SEG, DA-FINDING, DA-FIX, DA-LENSDEF, DA-THEMES, DA-ANSWER, DA-REMARK
+- **Technology:** HTTP, JSON (DEC-0022, proposed)
+- **Responsibility:** Everything the web app asks of the analysis service.
+
+## Definition
+
+| Group | Requests | Passed to |
+| --- | --- | --- |
+| People and places | who am I; spaces, teams, members, rights, projects | EL-ACCESS |
+| Conversations | add, describe, move, include by reference, record permitted uses | EL-INTAKE, EL-ACCESS |
+| Analysis | apply a lens, see progress, resume, stop, estimate cost | EL-STEPS, EL-COST |
+| Reading | conversation, findings, history, state at a time | EL-COMP |
+| Correcting | change, reject, accept, add, structure changes, undo, offer to the team | EL-CORR |
+| Review | list, settle | EL-REVIEW |
+| Notes | list, leave, remove | EL-TALK |
+| Across | search, filter, themes, identities, ask | EL-SYN |
+| Lenses | list, write, try, set defaults | EL-LENS |
+| Out | export, import, share, withdraw, stand-ins | EL-DELIV |
+| Owner | services, limits, methods, retention, removal, access record | EL-REACH, EL-OPS, EL-LOOKS |
+Every refusal carries a kind (not signed in, not allowed, not found, not valid, in conflict, over
+the limit, unavailable), a sentence for the person, and what they can do about it.
+
+## DR-APP-001 Refuse in one form
+
+Every refusal by the application interface shall carry its kind, a reason in plain words, and what can be done.
+
+- **Satisfies:** DR-WEB-003, REQ-01.1.4
+- **Verification:** Test
+- **Acceptance:** Every refusal in the test suite has all three.
+
+## DR-APP-002 Hide what exists
+
+The application interface shall answer the same for something that does not exist and something the asker may not see.
+
+- **Satisfies:** DR-SYS-005
+- **Verification:** Test
+- **Acceptance:** The two replies are equal but for the address asked about.
+
+## DR-APP-003 Carry the version a change was made on
+
+Each change sent through the application interface shall name the version it was made on.
+
+- **Satisfies:** REQ-07.3.4
+- **Verification:** Test
+- **Acceptance:** A change without one is refused, and one made on an old version is kept as a conflict.
+
+## DR-APP-004 Return long work at once
+
+The application interface shall return a run to follow, rather than wait, for anything that needs an outside service.
+
+- **Satisfies:** DR-SVC-002
+- **Verification:** Test
+- **Acceptance:** Applying a lens returns within the time of an ordinary request. Asking a question is the exception, and shows that work has begun.

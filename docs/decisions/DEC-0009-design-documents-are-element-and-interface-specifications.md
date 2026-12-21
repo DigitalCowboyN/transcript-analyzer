@@ -12,9 +12,7 @@ When the requirements were first written, the owner said the solution would be w
 design: the system, its software components and their requirements, and the architectural
 design. Established practice agrees on the pattern. The NASA Systems Engineering Handbook
 decomposes requirements level by level, each level's derived and allocated requirements becoming
-the next level's. MIL-STD-498 pairs a requirements specification with a design description at
-each level and for interfaces. DO-178C keeps high- and low-level requirements apart and has
-derived requirements reviewed. ISO/IEC/IEEE 29148 verifies by inspection, analysis,
+the next level's. ISO/IEC/IEEE 29148 verifies by inspection, analysis,
 demonstration, or test.
 
 ## Decision
@@ -46,3 +44,8 @@ requirements no design requirement meets yet.
   neither, or that satisfies a sibling's requirement.
 - The likely first design documents are the system's element specification and the interface
   for the hand-off from the audio project.
+
+## Revisions
+
+- 2026-12-21, applying the owner's direction on outside standards: ones not followed here were
+  taken out of the context. The decision is unchanged.

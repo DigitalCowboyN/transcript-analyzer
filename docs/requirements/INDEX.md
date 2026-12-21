@@ -430,7 +430,7 @@ Treat what participants said as the sensitive material it is: only the right peo
 
 ### [UC-09.3 Remove a conversation or a participant](CAP-09-protect-participants.md#uc-093-remove-a-conversation-or-a-participant)
 
-**Owner:** Remove a conversation, or everything about one participant, when asked or required.
+**Owner:** Remove a conversation, or everything about one participant, when asked or required. *(Scope: Open (OQ-7))*
 
 | Requirement | Statement | Priority |
 | --- | --- | --- |
@@ -539,7 +539,7 @@ Serve teams and the individuals in them, whose needs differ. A person's own note
 
 ### [UC-11.3 Use team material in individual work](CAP-11-work-as-teams-and-individuals.md#uc-113-use-team-material-in-individual-work)
 
-**Team member:** Draw on the team's conversations and findings in their own project work.
+**Team member:** Draw on the team's conversations and findings in their own project work. *(Scope: Open (OQ-8))*
 
 | Requirement | Statement | Priority |
 | --- | --- | --- |

@@ -1,8 +1,9 @@
 # Rebuild notes
 
 Starting points for rebuilding the transcript side of `interview_analyzer_chaining`, from a
-review of that project in December 2026. These are proposals, not decisions. Each one gets
-decided as the work reaches it.
+review of that project in December 2026. They are where the design started, not what it says:
+it has since taken up, changed, or dropped each of them. The [decisions](decisions/INDEX.md)
+record what was chosen, and the [design review](design/reviews/2026-12-21-first-full-design.md) says why.
 
 ## Why rebuild
 
@@ -55,10 +56,13 @@ and what they changed.
 
 ## Next steps
 
-0. Done (first draft): the solution-agnostic requirements in `docs/requirements/`. Review them,
-   set the targets (OQ-4) and retention (OQ-6), then derive the design layer from them.
-1. Add real transcripts and their gold answers to `data/` and `evals/extraction/gold/`.
-2. Prototype a whole-transcript extractor that writes the eval's prediction format; score it.
+0. Done (first drafts): the solution-agnostic requirements in `docs/requirements/` and the
+   design in `docs/design/`. Settle the Proposed decisions, the targets (OQ-4), and retention
+   (OQ-6).
+1. Build the first slice named in the design review: a whole-transcript extractor whose quotes
+   are checked, writing the eval's prediction format. Score it.
+2. Add real transcripts and their gold answers, in a private part of the reference set
+   (DEC-0038). None go in this public repository.
 3. Optionally score the old pipeline the same way, via a converter from its Markdown export.
 
 ## Eval gaps to close

@@ -1,0 +1,65 @@
+# EL-REMOVE Remover
+
+- **Level:** Component
+- **Parent:** EL-OPS
+- **Responsibility:** Take a conversation, participant, project, or person's space out of everything, close accounts, and say what went.
+
+## Order of work
+
+1. Stop runs that use the content and block new use of it.
+2. Remove everything produced from it, and the search entries.
+3. Remove corrections, notes, and log content about it, leaving in the log only that something was
+   removed, by whom, and when.
+4. Remove the original, or a participant's passages within it.
+5. Build again what rested on it in part, such as themes.
+6. Confirm, listing what was removed and what had already left the system.
+
+## DR-REMOVE-001 Remove a conversation with everything from it
+
+The remover shall remove a conversation with its findings, corrections, notes, themes that rest on it, and kept exports.
+
+- **Satisfies:** REQ-09.3.1
+- **Verification:** Test
+- **Acceptance:** After removal, no request of any kind returns any of its text.
+
+## DR-REMOVE-002 Remove a participant's words
+
+The remover shall blank everything a participant said in every conversation of a project, keep the positions of the rest, and remove the findings that rest on it.
+
+- **Satisfies:** REQ-09.3.2
+- **Rationale:** Keeping positions lets every other finding and correction stand. This changes an original, which REQ-01.1.2 forbids; the conflict is open as OQ-7.
+- **Verification:** Test
+- **Acceptance:** After removal, the participant's words and names are gone, and every other finding still points at its own evidence.
+
+## DR-REMOVE-003 Remove a project
+
+The remover shall remove a project with its conversations, own lenses, themes, and corrections, and touch nothing outside it.
+
+- **Satisfies:** REQ-09.3.4
+- **Verification:** Test
+- **Acceptance:** After removal nothing of the project is found, and other projects' content is unchanged.
+
+## DR-REMOVE-004 Confirm what went
+
+The remover shall confirm each removal when it is complete, listing the conversations and findings removed, and any exports or shares that had already left.
+
+- **Satisfies:** REQ-09.3.3
+- **Rationale:** What a person has already downloaded cannot be recalled. The owner needs to know that it exists.
+- **Verification:** Test
+- **Acceptance:** The confirmation of a reference removal lists each, and contains no removed text.
+
+## DR-REMOVE-005 Remove on time
+
+The remover shall remove content whose space's retention period has passed, as if a person had asked.
+
+- **Satisfies:** REQ-09.2.3
+- **Verification:** Test
+- **Acceptance:** With a period of one day set, a conversation is gone on the second, with a confirmation to the owner.
+
+## DR-REMOVE-006 Remove a leaver's space
+
+The remover shall remove a personal space when the owner chooses that for a person who stops using the system.
+
+- **Satisfies:** REQ-11.4.3
+- **Verification:** Test
+- **Acceptance:** After removal, none of its projects is found.

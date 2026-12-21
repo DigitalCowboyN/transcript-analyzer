@@ -1,0 +1,29 @@
+# DEC-0030 Confidence comes from measured results
+
+- **Status:** Proposed
+- **Date:** 2026-12-21
+- **Decided by:** Not yet decided
+- **Applies to:** EL-CONF, EL-METHOD, EL-REVIEW
+
+## Context
+
+A confidence has to track how often findings are right (REQ-04.2.2), because people decide from it
+what to check.
+
+## Decision
+
+The confidence of a finding is how often findings like it proved right on the reference set: same
+method, same type, same verdict of the second reading. As people review real findings, their
+corrections refine the figure for that team.
+
+## Alternatives considered
+
+- **Ask the model how sure it is**: simple. But the number means nothing until it is compared with
+  results, and then the results are the better number.
+- **Run several times and count agreement**: a good sign, at several times the price. It stays open as a
+  method version.
+
+## Consequences
+
+- Until the reference set has enough answers of a type, confidence for it is coarse: a few bands,
+  not fine numbers.

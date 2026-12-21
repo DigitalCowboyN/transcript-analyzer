@@ -21,7 +21,7 @@ what is wrong. New requirements found here carry the source `NEW (intent review,
 No new decision was needed: nothing in this review chose a solution. DEC-0003 now also names
 REQ-01.4.4 and REQ-01.4.5, the requirements its hand-off already served; what was decided is
 unchanged. The policies that now check each domain (POL-0001 to POL-0004) use the mechanism
-context-engine records as its DEC-0004.
+that came with the shared checker.
 
 ## Considered and not added
 

@@ -1,0 +1,27 @@
+# DEC-0024 An identity provider signs people in
+
+- **Status:** Proposed
+- **Date:** 2026-12-21
+- **Decided by:** Not yet decided
+- **Applies to:** EL-SIGNIN, EX-IDP, IF-LOGIN
+
+## Context
+
+Only people allowed into a project may see it (REQ-09.1.1), so the system has to know who is
+asking. Teams usually have accounts somewhere already.
+
+## Decision
+
+An outside identity provider signs people in, through OpenID Connect. The system keeps a
+person's identifier, name, and address, and no password. What they may do is decided here, not
+by the provider.
+
+## Alternatives considered
+
+- **Accounts and passwords of our own**: no dependency. But storing passwords safely is work
+  and risk with nothing gained.
+
+## Consequences
+
+- Which provider is a setting. With the provider down, people already signed in carry on until
+  their session ends, and nobody new gets in.

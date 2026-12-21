@@ -128,6 +128,8 @@ no source in the old project.
 | --- | --- | --- |
 | OQ-4 | Targets: accuracy per finding type, speaker attribution, time, cost, project size. The owner confirmed these are the targets to set (2026-12-20); the numbers are not set yet. Proposal: set each from the first measured baseline. | every TBD |
 | OQ-6 | How long may outside services keep conversation content, and how long does the system keep it? | UC-09.2 |
+| OQ-7 | When a participant's words are removed (REQ-09.3.2), may the original of a conversation change, which REQ-01.1.2 forbids while the conversation is kept? Proposal: yes, for a removal and nothing else, and REQ-01.1.2 says so. | UC-09.3, REQ-01.1.2 |
+| OQ-8 | When someone loses access to team material, what happens to the notes, findings, and corrections they added to it for themselves (REQ-11.3.2, REQ-11.3.4)? Proposal: they go with the material, since they quote it, after the person is offered them without the quotes. | UC-11.3 |
 
 ## Answered questions
 

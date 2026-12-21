@@ -8,8 +8,10 @@ transcripts into research data (goals, pain points, decisions, action items, quo
 entities) where every item points back to the exact words in the transcript and a human can
 correct anything. Input is transcripts; audio is a separate project. Users are teams and the
 individuals in them. Early stage: the repo holds the sample corpus, the extraction-quality eval,
-the solution-agnostic requirements, the first decisions and policies, and the design format.
-There is no extractor yet. Direction and open questions: `docs/rebuild-notes.md`.
+the solution-agnostic requirements, the decisions and policies, and a first full design. Nothing
+in the design is built yet, and most of its decisions are Proposed: check a decision's status
+before building on it. Where to begin reading: `docs/design/README.md`. How the design came
+about, and where to begin building: `docs/design/reviews/`.
 
 ## Commands
 - Install: `pip install -e ".[dev]"`

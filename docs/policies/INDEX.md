@@ -9,8 +9,8 @@ hand. The format is in [the policies README](README.md).
 | --- | --- | --- | --- | --- | --- |
 | [POL-0001 Intent names no solution](POL-0001-intent-names-no-solution.md) | Active | Warn | domain Intent (211) | solution-terms | DEC-0006 |
 | [POL-0002 Intent stands on its own](POL-0002-intent-stands-on-its-own.md) | Active | Warn | domain Intent (211) | refers-only-to-intent | DEC-0006 |
-| [POL-0003 Needs are stated as requirements](POL-0003-needs-are-stated-as-requirements.md) | Active | Warn | domain Decisions; domain Design (13) | needs-cite-requirements | DEC-0006 |
-| [POL-0004 Decisions hold no implementation](POL-0004-decisions-hold-no-implementation.md) | Active | Warn | domain Decisions (13) | no-code-blocks | DEC-0006 |
-| [POL-0005 Design requirements trace up](POL-0005-design-requirements-trace-up.md) | Active | Warn | domain Design (0) | design-traces-up | DEC-0010 |
+| [POL-0003 Needs are stated as requirements](POL-0003-needs-are-stated-as-requirements.md) | Active | Warn | domain Decisions; domain Design (650) | needs-cite-requirements | DEC-0006 |
+| [POL-0004 Decisions hold no implementation](POL-0004-decisions-hold-no-implementation.md) | Active | Warn | domain Decisions (40) | no-code-blocks | DEC-0006 |
+| [POL-0005 Design requirements trace up](POL-0005-design-requirements-trace-up.md) | Active | Warn | domain Design (610) | design-traces-up | DEC-0010 |
 | [POL-0006 Policies rest on decisions](POL-0006-policies-rest-on-decisions.md) | Active | Warn | domain Policies (7) | rests-on-decision | DEC-0008 |
-| [POL-0007 Views are produced from the records](POL-0007-views-are-produced-from-the-records.md) | Active | Warn | domain Design (0) | views-from-records | DEC-0013 |
+| [POL-0007 Views are produced from the records](POL-0007-views-are-produced-from-the-records.md) | Active | Warn | domain Design (610) | views-from-records | DEC-0013 |

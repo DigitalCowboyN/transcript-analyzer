@@ -14,8 +14,23 @@ design items they shape. Rules on what design may contain are
 
 Status: the record kinds are set by [DEC-0010](../decisions/DEC-0010-design-breaks-down-by-level-and-by-aspect.md), the views by
 [DEC-0013](../decisions/DEC-0013-views-are-yaml-maps-written-from-the-records.md), and when units get records by
-[DEC-0012](../decisions/DEC-0012-units-get-records-where-code-and-tests-say-too-little.md). DEC-0010 supersedes DEC-0009's two kinds. No design
-records are written yet; `INDEX.md` appears here with the first.
+[DEC-0012](../decisions/DEC-0012-units-get-records-where-code-and-tests-say-too-little.md). The first full design is written,
+from the System down to the units that need records. Nothing is built yet, and most of the
+[decisions](../decisions/INDEX.md) it rests on are Proposed, so any of it can still change.
+
+**Start here:**
+
+1. [EL-SYS](EL-SYS-transcript-analyzer.md), the whole system, and its
+   [context](VW-CONTEXT-the-system-and-what-lies-around-it.md): who and what it deals with.
+2. The [five software items](VW-ITEMS-the-five-software-items.md) it is made of, then the
+   [layers of the analysis service](VW-INSVC-inside-the-analysis-service.md).
+3. Three scenarios that show the parts working together:
+   [a new conversation and its first findings](SC-ADDING-add-a-conversation-and-read-its-first-findings.md),
+   [one lens applied to one conversation](SC-ONELENS-apply-one-lens-to-one-conversation.md), and
+   [a correction that survives a new analysis](SC-FIXING-correct-a-finding-then-analyze-again.md).
+4. The [review of the first full design](reviews/2026-12-21-first-full-design.md): what it does
+   differently from the previous project, why, and what is still open.
+5. The [index](INDEX.md) of every record, with the design requirements still to review.
 
 - [What goes into design](#what-goes-into-design)
 - [How design breaks down](#how-design-breaks-down)
@@ -67,7 +82,7 @@ parts, and by **aspect**, asking the questions above at each level.
 | --- | --- | --- | --- |
 | System | The whole solution. There is one. | The transcript analyzer | System test |
 | Subsystem | A major part grouping software items. It may hold further subsystems. | None planned; a design can skip the level | Item integration test |
-| Software item | Something built, delivered, or run on its own: an application, service, library, tool, or data store | The analysis service, the web app, the transcript store | Item test |
+| Software item | Something built, delivered, or run on its own: an application, service, library, tool, or data store | The analysis service, the web app, the store | Item test |
 | Component | A part of a software item with its own responsibility and interfaces. It may hold further components. | The extractor, the speaker resolver | Component integration test |
 | Unit | The smallest part designed, built, and verified on its own | The turn splitter | Unit test |
 | Code | The implementation | Derived from the project, not written here | — |

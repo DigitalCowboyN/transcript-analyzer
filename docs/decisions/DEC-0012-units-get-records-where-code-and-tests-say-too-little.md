@@ -2,16 +2,14 @@
 
 - **Status:** Accepted
 - **Date:** 2026-12-21
-- **Decided by:** Owner (2026-12-21: units are among the design elements needed); when to write one follows the practice cited below
+- **Decided by:** Owner (2026-12-21: units are among the design elements needed); when to write one was proposed with the format
 - **Applies to:** domain Design
 
 ## Context
 
 DEC-0010 adds the Unit level: the smallest part designed, built, and verified on its own.
-A project has many more units than components. IEC 62304 asks for a detailed design of each unit
-only for its highest software safety class, and lets lower classes stop at the architecture.
-DO-178C's low-level requirements may be the source code itself for simple software. The code
-and its tests already say much of what a unit's record would.
+A project has many more units than components. The code and its
+tests already say much of what a unit's record would, and they are kept true by being run.
 
 ## Decision
 
@@ -23,8 +21,8 @@ that holds them.
 
 ## Alternatives considered
 
-- **A record for every unit**: complete, as the highest safety classes ask. But most records
-  would repeat the code, and nothing keeps the copy true.
+- **A record for every unit**: complete. But most records would repeat the code, and nothing
+  keeps the copy true.
 - **No unit records**: the design stops at components. But then the cases above have no place
   to state what is required below the architecture.
 
@@ -32,5 +30,8 @@ that holds them.
 
 - The design index shows only the units that have records. Below components, the code and its tests
   are the record.
-- A project held to a safety standard that asks for every unit narrows this decision with one
-  of its own.
+
+## Revisions
+
+- 2026-12-21, applying the owner's direction on outside standards: ones not followed here were
+  taken out of the context, the alternatives, and the consequences. The decision is unchanged.

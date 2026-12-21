@@ -9,13 +9,40 @@ hand. The format is in [the decisions README](README.md).
 | [DEC-0001 Language support as plugins with English built in](DEC-0001-language-support-as-plugins-with-english-built-in.md) | Accepted | REQ-01.5.1, REQ-01.5.2, REQ-01.5.3 (3) |
 | [DEC-0002 Separate access to outside services for testing](DEC-0002-separate-access-to-outside-services-for-testing.md) | Accepted | REQ-08.4.1, REQ-08.4.2, REQ-09.2.1 (3) |
 | [DEC-0003 Transcripts arrive from the separate audio project](DEC-0003-transcripts-arrive-from-the-separate-audio-project.md) | Accepted | REQ-01.4.2, REQ-01.4.3, REQ-01.4.4, REQ-01.4.5 (4) |
-| [DEC-0004 Take transcripts; audio is its own project](DEC-0004-take-transcripts-audio-is-its-own-project.md) | Accepted | trace down from UC-01.4 (7) |
-| [DEC-0005 Serve teams and the individuals in them](DEC-0005-serve-teams-and-the-individuals-in-them.md) | Accepted | trace down from CAP-11; trace down from UC-07.3; REQ-01.2.3; REQ-01.1.5 (26) |
-| [DEC-0006 Intent, design, decisions, and policies as separate domains](DEC-0006-intent-design-decisions-and-policies-as-separate-domains.md) | Accepted | domain Intent; domain Design; domain Decisions; domain Policies (231) |
-| [DEC-0007 Decisions and policies state their scope](DEC-0007-decisions-and-policies-state-their-scope.md) | Accepted | domain Decisions; domain Policies (20) |
+| [DEC-0004 Take transcripts; audio is its own project](DEC-0004-take-transcripts-audio-is-its-own-project.md) | Accepted | trace down from UC-01.4 (17) |
+| [DEC-0005 Serve teams and the individuals in them](DEC-0005-serve-teams-and-the-individuals-in-them.md) | Accepted | trace down from CAP-11; trace down from UC-07.3; REQ-01.2.3; REQ-01.1.5 (58) |
+| [DEC-0006 Intent, design, decisions, and policies as separate domains](DEC-0006-intent-design-decisions-and-policies-as-separate-domains.md) | Accepted | domain Intent; domain Design; domain Decisions; domain Policies (868) |
+| [DEC-0007 Decisions and policies state their scope](DEC-0007-decisions-and-policies-state-their-scope.md) | Accepted | domain Decisions; domain Policies (47) |
 | [DEC-0008 Policy records name scope, mode, status, and grounds](DEC-0008-policy-records-name-scope-mode-status-and-grounds.md) | Accepted | domain Policies (7) |
-| [DEC-0009 Design documents are element and interface specifications](DEC-0009-design-documents-are-element-and-interface-specifications.md) | Superseded | domain Design (0) |
-| [DEC-0010 Design breaks down by level and by aspect](DEC-0010-design-breaks-down-by-level-and-by-aspect.md) | Accepted | domain Design (0) |
-| [DEC-0011 Diagrams are drawn from the records](DEC-0011-diagrams-are-drawn-from-the-records.md) | Superseded | domain Design (0) |
-| [DEC-0012 Units get records where code and tests say too little](DEC-0012-units-get-records-where-code-and-tests-say-too-little.md) | Accepted | domain Design (0) |
-| [DEC-0013 Views are YAML maps written from the records](DEC-0013-views-are-yaml-maps-written-from-the-records.md) | Accepted | domain Design (0) |
+| [DEC-0009 Design documents are element and interface specifications](DEC-0009-design-documents-are-element-and-interface-specifications.md) | Superseded | domain Design (610) |
+| [DEC-0010 Design breaks down by level and by aspect](DEC-0010-design-breaks-down-by-level-and-by-aspect.md) | Accepted | domain Design (610) |
+| [DEC-0011 Diagrams are drawn from the records](DEC-0011-diagrams-are-drawn-from-the-records.md) | Superseded | domain Design (610) |
+| [DEC-0012 Units get records where code and tests say too little](DEC-0012-units-get-records-where-code-and-tests-say-too-little.md) | Accepted | domain Design (610) |
+| [DEC-0013 Views are YAML maps written from the records](DEC-0013-views-are-yaml-maps-written-from-the-records.md) | Accepted | domain Design (610) |
+| [DEC-0014 Five software items make up the system](DEC-0014-five-software-items-make-up-the-system.md) | Accepted | EL-SYS, EL-SVC, EL-WEB, EL-STORE, EL-LANG, EL-EVAL (6) |
+| [DEC-0015 Lasting records are logged as changes and results are replaceable](DEC-0015-lasting-records-are-logged-as-changes-and-results-are-replaceable.md) | Proposed | EL-STORE, EL-LASTING, EL-PRODUCED, EL-CORR, CC-KEEP (5) |
+| [DEC-0016 Corrections are matched to new results by position and quote](DEC-0016-corrections-are-matched-to-new-results-by-position-and-quote.md) | Proposed | EL-CORR, EL-ANCHOR, DA-PLACE, DA-FIX (4) |
+| [DEC-0017 One relational database holds records, results, search, and the work queue](DEC-0017-one-relational-database-holds-records-results-search-and-the-work-queue.md) | Proposed | trace down from EL-STORE (45) |
+| [DEC-0018 Python for the analysis service and the evaluation tool](DEC-0018-python-for-the-analysis-service-and-the-evaluation-tool.md) | Proposed | EL-SVC, EL-EVAL (2) |
+| [DEC-0019 The web app is TypeScript and React, delivered as plain files](DEC-0019-the-web-app-is-typescript-and-react-delivered-as-plain-files.md) | Proposed | trace down from EL-WEB (61) |
+| [DEC-0020 A lens reads the whole conversation in one pass](DEC-0020-a-lens-reads-the-whole-conversation-in-one-pass.md) | Proposed | EL-PIPE, EL-EXT, EL-SPEAK, EL-TOPIC, EL-GATE (5) |
+| [DEC-0021 Claude is the first outside analysis service](DEC-0021-claude-is-the-first-outside-analysis-service.md) | Proposed | EX-AI, IF-AIP, IF-AIT, EL-GATE (4) |
+| [DEC-0022 One web interface serves the web app and other tools](DEC-0022-one-web-interface-serves-the-web-app-and-other-tools.md) | Proposed | EL-API, IF-APP, IF-LIVE, IF-TOOLS, IF-HAND (5) |
+| [DEC-0023 The transcript hand-off is one JSON document](DEC-0023-the-transcript-hand-off-is-one-json-document.md) | Proposed | IF-HAND, DA-HANDDOC, EX-AUDIO (3) |
+| [DEC-0024 An identity provider signs people in](DEC-0024-an-identity-provider-signs-people-in.md) | Proposed | EL-SIGNIN, EX-IDP, IF-LOGIN (3) |
+| [DEC-0025 An export is a folder of Markdown with one JSON file](DEC-0025-an-export-is-a-folder-of-markdown-with-one-json-file.md) | Proposed | EL-EXPORT, DA-EXPDOC, IF-BUNDLE (3) |
+| [DEC-0026 People away from the app are told by email](DEC-0026-people-away-from-the-app-are-told-by-email.md) | Proposed | EL-NOTICE, EX-MAIL, IF-SEND (3) |
+| [DEC-0027 Production starts on one application host and one database](DEC-0027-production-starts-on-one-application-host-and-one-database.md) | Proposed | trace down from ND-PROD (12) |
+| [DEC-0028 A language plugin is data and runs no code](DEC-0028-a-language-plugin-is-data-and-runs-no-code.md) | Proposed | EL-LANG, EL-EN, EL-PACKS, EL-DATE, EL-TURN, IF-PLUGIN, DA-LANGPK (7) |
+| [DEC-0029 Evidence is checked by lookup and then by a second reading](DEC-0029-evidence-is-checked-by-lookup-and-then-by-a-second-reading.md) | Proposed | EL-GROUND, EL-QUOTE, EL-SECOND, EL-PIPE (4) |
+| [DEC-0030 Confidence comes from measured results](DEC-0030-confidence-comes-from-measured-results.md) | Proposed | EL-CONF, EL-METHOD, EL-REVIEW (3) |
+| [DEC-0031 Each step's result is stored under a key made from its inputs](DEC-0031-each-step-s-result-is-stored-under-a-key-made-from-its-inputs.md) | Proposed | EL-STEPS, EL-RECIPE, EL-PRODUCED, IF-RESULTS, IF-KEYED (5) |
+| [DEC-0032 Questions are answered by reading the project whole or letting the model look things up](DEC-0032-questions-are-answered-by-reading-the-project-whole-or-letting-the-model-look-things-up.md) | Proposed | EL-ASK, EL-SEARCH, IF-OUTSIDE (3) |
+| [DEC-0033 Identities and themes are made by reading, and kept by people's word](DEC-0033-identities-and-themes-are-made-by-reading-and-kept-by-people-s-word.md) | Proposed | EL-IDENT, EL-THEME (2) |
+| [DEC-0034 Conflicting changes are both kept](DEC-0034-conflicting-changes-are-both-kept.md) | Proposed | EL-CORR, EL-WFIX, IF-APP, IF-CHANGE (4) |
+| [DEC-0035 A personal change to team material is a layer over it](DEC-0035-a-personal-change-to-team-material-is-a-layer-over-it.md) | Proposed | EL-COMP, EL-CORR, EL-TEAMS, DA-FIX, DA-REMARK (5) |
+| [DEC-0036 Removing a participant blanks their words in place](DEC-0036-removing-a-participant-blanks-their-words-in-place.md) | Proposed | EL-REMOVE, EL-LASTING, DA-ORIG, DA-GONE (4) |
+| [DEC-0037 A permission nobody recorded counts as refused outside the team](DEC-0037-a-permission-nobody-recorded-counts-as-refused-outside-the-team.md) | Proposed | EL-USES, EL-DELIV, EL-GATE, DA-PERMIT, IF-USECHK (5) |
+| [DEC-0038 Real conversations are measured in a private part of the reference set](DEC-0038-real-conversations-are-measured-in-a-private-part-of-the-reference-set.md) | Proposed | EL-GOLD, EL-PROMOTE, EL-RUNNER, ND-EVALRT, ND-TESTENV, IF-AIT (6) |
+| [DEC-0039 The analysis service is built in layers that depend downward only](DEC-0039-the-analysis-service-is-built-in-layers-that-depend-downward-only.md) | Proposed | EL-SVC, EL-API, EL-OPS, EL-DELIV, EL-SYN, EL-CUR, EL-PIPE, EL-REACH, EL-ACCESS (9) |
+| [DEC-0040 News is recorded with the change it tells of](DEC-0040-news-is-recorded-with-the-change-it-tells-of.md) | Proposed | EL-OUTBOX, EL-NOTICE, EL-API, IF-TELL, IF-FEED, DA-NEWS (6) |

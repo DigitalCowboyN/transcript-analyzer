@@ -69,6 +69,7 @@ for its space.
 - **Actor:** Owner
 - **Goal:** Remove a conversation, or everything about one participant, when asked or required.
 - **Outcome:** The content and everything derived from it are gone, and the removal is confirmed.
+- **Scope:** Open (OQ-7)
 
 ### REQ-09.3.1 Remove a conversation completely
 

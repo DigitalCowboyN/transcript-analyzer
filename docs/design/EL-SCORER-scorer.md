@@ -1,0 +1,22 @@
+# EL-SCORER Scorer
+
+- **Level:** Component
+- **Parent:** EL-EVAL
+- **Technology:** Python
+- **Responsibility:** Turn predictions and reference answers into a scorecard.
+
+## DR-SCORER-001 Score what matters
+
+The scorer shall report recall, precision, grounding, duplication, speaker accuracy, and wrong splits and merges of names, by conversation and by finding type.
+
+- **Satisfies:** REQ-08.1.3
+- **Verification:** Test
+- **Acceptance:** A hand-made prediction with known faults gets exactly the expected number for each.
+
+## DR-SCORER-002 Say what it could not score
+
+The scorer shall name each finding type and conversation it had no answers or predictions for.
+
+- **Derived:** A missing score is otherwise easily read as a good one.
+- **Verification:** Test
+- **Acceptance:** Leaving out one prediction file shows it as not scored, and never as zero or full marks.

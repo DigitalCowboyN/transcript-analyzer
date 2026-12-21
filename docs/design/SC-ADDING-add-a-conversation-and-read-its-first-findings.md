@@ -1,0 +1,37 @@
+# SC-ADDING Add a conversation and read its first findings
+
+- **Realizes:** UC-01.1, UC-01.2, UC-02.1, UC-02.2, UC-02.3, UC-03.1, UC-03.2, UC-10.1, UC-11.2
+- **Purpose:** Show how a transcript becomes findings. SC-DIVIDING and SC-ONELENS open up its two pipeline stages.
+
+## Steps
+
+1. EX-RES → EL-WEB: adds a transcript to a project (IF-UI)
+2. EL-WEB → EL-API: submits it (IF-APP)
+3. EL-API → EL-SIGNIN: who is asking? (IF-ASKER)
+4. EL-API → EL-PERMS: may they add to this project? (IF-MAY)
+5. EL-API → EL-INTAKE: accept this text (IF-ADD)
+6. EL-INTAKE → EL-LASTING: store the original and its context (IF-RECS)
+7. EL-INTAKE → EL-QUEUE: store the first piece of work with it, analysis with the default lenses for its kind (IF-JOBQ)
+8. EL-API → EL-WEB: here is the conversation, and its analysis has begun (IF-APP)
+9. EL-STEPS → EL-QUEUE: takes the work (IF-JOBQ)
+10. EL-STEPS → EL-PIPE: find languages, turns, speakers, and topics (IF-STEP)
+11. EL-SPEAK → EL-GATE: who speaks each turn? (IF-OUTSIDE)
+12. EL-GATE → EX-AI: the same, as the service wants it asked (IF-AIP)
+13. EL-STEPS → EL-PRODUCED: store the results of each step (IF-RESULTS)
+14. EL-STEPS → EL-PIPE: apply each lens, side by side (IF-STEP)
+15. EL-EXT → EL-GATE: find this lens's findings, with quotes (IF-OUTSIDE)
+16. EL-GATE → EX-AI: the same, as the service wants it asked (IF-AIP)
+17. EL-GROUND → EL-GROUND: looks up every quote and drops what has none
+18. EL-STEPS → EL-PRODUCED: store the findings with their confidence (IF-RESULTS)
+19. EL-STEPS → EL-OUTBOX: this analysis has finished (IF-TELL)
+20. EL-OUTBOX → EL-API: for whoever has the project open (IF-FEED)
+21. EL-API → EL-WLIVE: findings are there (IF-LIVE)
+22. EL-OUTBOX → EL-NOTICE: for whoever has not (IF-FEED)
+23. EL-NOTICE → EX-MAIL: tell the researcher, who has left (IF-SEND)
+
+## When it goes otherwise
+
+- The text is already in the project: step 5 answers with the conversation that is there, and
+  nothing after it happens.
+- The text cannot be read: step 5 refuses with the reason, and nothing is stored.
+- A language is not supported: its passages are flagged at step 10 and left out of step 14.

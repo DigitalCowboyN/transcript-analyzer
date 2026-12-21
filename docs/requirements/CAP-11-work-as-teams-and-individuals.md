@@ -89,6 +89,7 @@ items, ideas, and open questions.
 - **Actor:** Team member
 - **Goal:** Draw on the team's conversations and findings in their own project work.
 - **Outcome:** Team material appears in the person's projects as the team currently has it, and what the person adds stays theirs.
+- **Scope:** Open (OQ-8)
 
 ### REQ-11.3.1 Use team material without copying
 
