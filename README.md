@@ -16,9 +16,9 @@ hand-checked answers come first, so anything built here is measured from day one
 | Sample corpus (`data/samples/`) | 5 authored transcripts; `MANIFEST.md` says what each one tests |
 | Extraction-quality eval (`evals/extraction/`) | answer files + scorer; perfect answers score 100% |
 | Requirements (`docs/requirements/`) | first draft, solution-agnostic: [every capability, use case, and requirement](docs/requirements/INDEX.md) |
-| Design (`docs/design/`) | [format set](docs/design/README.md): element specifications (system, subsystem, component) and interface specifications, holding design requirements traced up to intent; no documents yet |
-| Decisions (`docs/decisions/`) | [nine](docs/decisions/INDEX.md), each stating what it applies to: the owner's answers (transcripts only, teams and individuals, language plugins with English built in, separate testing access to outside services), the hand-off from the audio project, and how the domains, scopes, policies, and design documents work |
-| Policies (`docs/policies/`) | [six, all set to warn](docs/policies/INDEX.md), each scoped and resting on a decision |
+| Design (`docs/design/`) | [format set](docs/design/README.md): nine record kinds across five levels, System to Unit (elements, externals, interfaces, data items, scenarios, state machines, deployment nodes, crosscutting concepts, views), holding design requirements traced up to intent, with each view a YAML map written from the records; no records yet |
+| Decisions (`docs/decisions/`) | [thirteen](docs/decisions/INDEX.md), each stating what it applies to: the owner's answers (transcripts only, teams and individuals, language plugins with English built in, separate testing access to outside services), the hand-off from the audio project, how the domains, scopes, and policies work, and how design breaks down, maps its views, and records units |
+| Policies (`docs/policies/`) | [seven, all set to warn](docs/policies/INDEX.md), each scoped and resting on a decision |
 | Extractor | not started |
 
 ## Quick start
@@ -40,9 +40,10 @@ To score a system, write one JSON file per transcript in the format described in
 ## What's next
 
 [`docs/requirements/`](docs/requirements/README.md) says what the system must do, without
-saying how. [`docs/design/`](docs/design/README.md) will hold the chosen solution: the system's
-element specification and its design requirements, divided into subsystems and components with
-their interfaces, each requirement traced up to intent. Each choice made on the way gets a
+saying how. [`docs/design/`](docs/design/README.md) will hold the chosen solution, worked in
+[its order](docs/design/README.md#order-of-work): the System and its context, its software items
+and their interfaces, data, scenarios, and deployment, then components and the units that need
+records, each design requirement traced up to intent. Each choice made on the way gets a
 record in [`docs/decisions/`](docs/decisions/README.md).
 [`docs/rebuild-notes.md`](docs/rebuild-notes.md) lists the starting principles, the open
 questions, and the next steps: add real transcripts to the eval, then prototype a

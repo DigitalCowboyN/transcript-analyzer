@@ -1,9 +1,10 @@
 # DEC-0009 Design documents are element and interface specifications
 
-- **Status:** Accepted
-- **Date:** 2026-12-20
+- **Status:** Superseded
+- **Date:** 2026-12-21
 - **Decided by:** Owner (2026-12-20: there are design requirements, in several kinds of design document, for the system, its software components, and the architectural design); the format follows the practice cited below
 - **Applies to:** domain Design
+- **Superseded by:** DEC-0010
 
 ## Context
 

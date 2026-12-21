@@ -164,22 +164,17 @@ def _no_code_blocks(req_dir: Path, graph) -> List:
 
 
 def _design_traces_up(req_dir: Path, graph) -> List:
-    """Design requirements that trace to nothing, or that satisfy a design requirement of an
-    element that is not above their own."""
+    """Design requirements that trace to nothing, or that satisfy a design requirement of a
+    record that does not cover their own: one about an element they are not about or inside,
+    or a crosscutting concept whose scope leaves them out."""
     from .core import Issue
-    from .design import ancestors, design_dir, load_design
+    from .design import covers, design_dir, load_design
 
     docs, _ = load_design(design_dir(req_dir))
     by_id = {d.id: d for d in docs}
     owner = {dr.id: d for d in docs for dr in d.requirements}
     issues = []
     for doc in docs:
-        if doc.is_element:
-            above = set(ancestors(doc.id, by_id))
-        else:
-            above = set(doc.between)
-            for el in doc.between:
-                above |= set(ancestors(el, by_id))
         for dr in doc.requirements:
             if dr.retired:
                 continue
@@ -194,16 +189,42 @@ def _design_traces_up(req_dir: Path, graph) -> List:
                 )
             for ref in dr.ids("Satisfies"):
                 source = owner.get(ref)
-                if source is not None and source.id not in above:
-                    where = "an element above it" if doc.is_element else "an element it connects"
+                if source is not None and not covers(source, doc, by_id, graph):
                     issues.append(
                         Issue(
                             doc.path,
                             dr.line,
-                            f"{dr.id} satisfies {ref} of {source.id}, which is not {where}; "
-                            "satisfy the requirement it flows from",
+                            f"{dr.id} satisfies {ref} of {source.id}, which does not cover "
+                            f"{doc.id}; satisfy the requirement it flows from",
                         )
                     )
+    return issues
+
+
+_DRAWN_RE = re.compile(r"^(?:```|~~~)\s*(?:mermaid|dot|graphviz|d2)\b", re.IGNORECASE)
+_IMAGE_RE = re.compile(r"!\[[^\]]*\]\([^)]+\.(?:png|jpe?g|gif|svg|webp)\)", re.IGNORECASE)
+
+
+def _views_from_records(req_dir: Path, graph) -> List:
+    """Pictures of the design drawn or pasted by hand into a record, rather than a view's map
+    written from the records."""
+    from .core import Issue
+    from .design import MAP_END, MAP_START
+
+    issues = []
+    for path in graph.files():
+        drawn = False
+        for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            if line.strip() in (MAP_START, MAP_END):
+                drawn = line.strip() == MAP_START
+            elif not drawn and (_DRAWN_RE.match(line.strip()) or _IMAGE_RE.search(line)):
+                issues.append(
+                    Issue(
+                        path,
+                        number,
+                        "picture drawn by hand; record what it shows and let a view map it",
+                    )
+                )
     return issues
 
 
@@ -240,6 +261,7 @@ CHECKS: Dict[str, Callable[[Path, object], List]] = {
     "needs-cite-requirements": _needs_cite_requirements,
     "no-code-blocks": _no_code_blocks,
     "design-traces-up": _design_traces_up,
+    "views-from-records": _views_from_records,
     "rests-on-decision": _rests_on_decision,
 }
 

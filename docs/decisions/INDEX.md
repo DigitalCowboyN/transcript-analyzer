@@ -11,7 +11,11 @@ hand. The format is in [the decisions README](README.md).
 | [DEC-0003 Transcripts arrive from the separate audio project](DEC-0003-transcripts-arrive-from-the-separate-audio-project.md) | Accepted | REQ-01.4.2, REQ-01.4.3, REQ-01.4.4, REQ-01.4.5 (4) |
 | [DEC-0004 Take transcripts; audio is its own project](DEC-0004-take-transcripts-audio-is-its-own-project.md) | Accepted | trace down from UC-01.4 (7) |
 | [DEC-0005 Serve teams and the individuals in them](DEC-0005-serve-teams-and-the-individuals-in-them.md) | Accepted | trace down from CAP-11; trace down from UC-07.3; REQ-01.2.3; REQ-01.1.5 (26) |
-| [DEC-0006 Intent, design, decisions, and policies as separate domains](DEC-0006-intent-design-decisions-and-policies-as-separate-domains.md) | Accepted | domain Intent; domain Design; domain Decisions; domain Policies (226) |
-| [DEC-0007 Decisions and policies state their scope](DEC-0007-decisions-and-policies-state-their-scope.md) | Accepted | domain Decisions; domain Policies (15) |
-| [DEC-0008 Policy records name scope, mode, status, and grounds](DEC-0008-policy-records-name-scope-mode-status-and-grounds.md) | Accepted | domain Policies (6) |
-| [DEC-0009 Design documents are element and interface specifications](DEC-0009-design-documents-are-element-and-interface-specifications.md) | Accepted | domain Design (0) |
+| [DEC-0006 Intent, design, decisions, and policies as separate domains](DEC-0006-intent-design-decisions-and-policies-as-separate-domains.md) | Accepted | domain Intent; domain Design; domain Decisions; domain Policies (231) |
+| [DEC-0007 Decisions and policies state their scope](DEC-0007-decisions-and-policies-state-their-scope.md) | Accepted | domain Decisions; domain Policies (20) |
+| [DEC-0008 Policy records name scope, mode, status, and grounds](DEC-0008-policy-records-name-scope-mode-status-and-grounds.md) | Accepted | domain Policies (7) |
+| [DEC-0009 Design documents are element and interface specifications](DEC-0009-design-documents-are-element-and-interface-specifications.md) | Superseded | domain Design (0) |
+| [DEC-0010 Design breaks down by level and by aspect](DEC-0010-design-breaks-down-by-level-and-by-aspect.md) | Accepted | domain Design (0) |
+| [DEC-0011 Diagrams are drawn from the records](DEC-0011-diagrams-are-drawn-from-the-records.md) | Superseded | domain Design (0) |
+| [DEC-0012 Units get records where code and tests say too little](DEC-0012-units-get-records-where-code-and-tests-say-too-little.md) | Accepted | domain Design (0) |
+| [DEC-0013 Views are YAML maps written from the records](DEC-0013-views-are-yaml-maps-written-from-the-records.md) | Accepted | domain Design (0) |

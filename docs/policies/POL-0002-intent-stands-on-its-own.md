@@ -9,7 +9,7 @@
 
 ## Rule
 
-Capabilities, use cases, and requirements refer to nothing outside intent: no design document
+Capabilities, use cases, and requirements refer to nothing outside intent: no design record
 or design requirement, no decision, no policy. Intent states each need in its own words. Design
 points up to intent, and decisions and policies say what they apply to; intent never points
 back.
@@ -22,7 +22,7 @@ by itself and changes whenever the decision does.
 
 ## What it flags
 
-Any identifier of a design document, design requirement, decision, or policy in a capability
+Any identifier of a design record, design requirement, decision, or policy in a capability
 file. The requirements README, which points to the decisions that answered its open questions,
 is not a capability file.
 

@@ -22,7 +22,7 @@ decision is superseded or the prose rewritten, and nothing verifies it.
 
 ## What it flags
 
-A sentence in a decision record's sections, or in a design document outside its design
+A sentence in a decision record's sections, or in a design record outside its design
 requirements, that contains "must" or "shall" and cites no requirement or design requirement.
 Design requirements themselves are not flagged: stating needs is what they do.
 

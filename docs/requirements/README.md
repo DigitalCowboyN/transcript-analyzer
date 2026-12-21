@@ -30,7 +30,7 @@ This is one of four domains, each a folder of records with its own rules and ind
 | Domain | Folder | Holds |
 | --- | --- | --- |
 | Intent | `docs/requirements/` (here) | What the system must let people do and what must be true of it, with no solution |
-| Design | [`docs/design/`](../design/README.md) | The chosen solution: its elements at each level, their design requirements, and their interfaces, each requirement traced up to the one it satisfies |
+| Design | [`docs/design/`](../design/README.md) | The chosen solution, by level (System to Unit) and by aspect (elements, externals, interfaces, data, behavior, deployment, crosscutting concepts, views), with design requirements traced up to what they satisfy |
 | Decisions | [`docs/decisions/`](../decisions/README.md) | One record per decision: its context, the choice, the alternatives, the consequences, and what it applies to |
 | Policies | [`docs/policies/`](../policies/README.md) | One record per rule: what it applies to, the check that finds violations, whether it warns or blocks, and the decision it rests on |
 
@@ -47,7 +47,7 @@ what they apply to, which may be anything in any domain.
   solution terms, and no term can be allowed back. Source lines are checked too; only the names
   of the old project's records, such as `CAP:<slug>`, are skipped.
 - **Intent stands on its own.** A requirement states its need in its own words and never
-  refers to a design document, decision, or policy
+  refers to a design record, decision, or policy
   ([POL-0002](../policies/POL-0002-intent-stands-on-its-own.md)). Having a decision is no
   reason to leave a requirement out: every need a decision serves is also a requirement here.
 - **One requirement, one testable statement**, using "shall". `Acceptance` says how we would

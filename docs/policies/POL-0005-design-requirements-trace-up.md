@@ -4,14 +4,19 @@
 - **Mode:** Warn
 - **Check:** design-traces-up
 - **Status:** Active
-- **Rests on:** DEC-0009
-- **Date:** 2026-12-20
+- **Rests on:** DEC-0010
+- **Date:** 2026-12-21
 
 ## Rule
 
 Every design requirement names what it satisfies, or is marked derived with the reason. What it
-satisfies is a requirement of intent, or a design requirement of an element above its own; for
-an interface, of an element it connects or one above that.
+satisfies is a requirement of intent, or a design requirement of a record that covers its own.
+
+A record covers another when it is about an element the other is about or sits inside. An
+element is about itself; an interface, about the elements it joins; a data item, about its
+owner; a scenario, about the elements its steps pass between; a state machine, about its
+element; a deployment node, about the elements it hosts. A crosscutting concept covers the
+records in its scope, and a deployment node covers the nodes inside it.
 
 ## Why
 
@@ -23,8 +28,9 @@ not show.
 ## What it flags
 
 A design requirement with neither `Satisfies` nor `Derived`; and one that satisfies a design
-requirement belonging to an element that is not above its own (or, for an interface, not one it
-connects or above one). Retired design requirements are skipped.
+requirement of a record that does not cover its own, such as a sibling element, an interface
+its element is not on, or a crosscutting concept whose scope leaves it out. Retired design
+requirements are skipped.
 
 ## How to resolve
 

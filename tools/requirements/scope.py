@@ -1,9 +1,13 @@
 """Items, the links between them, and the scopes that decisions and policies apply to.
 
 Every record and requirement is an item. Items are linked upward: a use case to its
-capability, a requirement to its use case, a design requirement to the element or interface it
-belongs to and to the requirements it satisfies, an element to its parent, an interface to the
-elements it connects. "Down" is the reverse.
+capability, a requirement to its use case, a design requirement to the record it belongs to and
+to the requirements it satisfies, an element or deployment node to its parent, an interface to
+the parties it joins, a data item to its owner, a state machine to its element, a scenario to
+the use cases it realizes. "Down" is the reverse. Some links run sideways, between items that
+neither contains the other: an interface and the data it carries, related data items, a node and
+the elements it hosts, a scenario and the elements its steps pass between. Traces follow up or
+down; a neighborhood follows every link.
 
 A scope names a set of items, as one or more terms separated by semicolons:
 
@@ -11,7 +15,7 @@ A scope names a set of items, as one or more terms separated by semicolons:
     REQ-02.5.3, REQ-02.5.4               chosen items
     trace down from CAP-12               the item and everything below it
     trace up from DR-SYS-001             the item and everything above it
-    neighborhood of REQ-07.1.1 within 2  every item within so many links, either way
+    neighborhood of REQ-07.1.1 within 2  every item within so many links of any kind
 """
 
 from __future__ import annotations
@@ -26,7 +30,7 @@ DOMAINS = ("Intent", "Design", "Decisions", "Policies")
 
 ID = (
     r"(?:CAP-\d{2}|UC-\d{2}\.\d+|REQ-\d{2}\.\d+\.\d+|DEC-\d{4}|POL-\d{4}"
-    r"|EL-[A-Z][A-Z0-9]*|IF-[A-Z][A-Z0-9]*|DR-[A-Z][A-Z0-9]*-\d{3})"
+    r"|(?:EL|EX|IF|DA|SC|SM|ND|CC|VW)-[A-Z][A-Z0-9]*|DR-[A-Z][A-Z0-9]*-\d{3})"
 )
 ID_RE = re.compile(rf"(?<![\w-]){ID}(?![\w.-]*\d)")
 _ONE_ID_RE = re.compile(rf"^{ID}$")
@@ -40,18 +44,28 @@ class Graph:
     items: Dict[str, Tuple[str, Path, int]] = field(default_factory=dict)  # id: domain, path, line
     up: Dict[str, Set[str]] = field(default_factory=dict)
     down: Dict[str, Set[str]] = field(default_factory=dict)
+    side: Dict[str, Set[str]] = field(default_factory=dict)
+    titles: Dict[str, str] = field(default_factory=dict)
     retired: Set[str] = field(default_factory=set)
 
-    def add(self, item_id: str, domain: str, path: Path, line: int) -> None:
+    def add(self, item_id: str, domain: str, path: Path, line: int, title: str = "") -> None:
         self.items.setdefault(item_id, (domain, path, line))
+        self.titles.setdefault(item_id, title)
         self.up.setdefault(item_id, set())
         self.down.setdefault(item_id, set())
+        self.side.setdefault(item_id, set())
 
     def link(self, child: str, parent: str) -> None:
         """Record that ``child`` sits below ``parent``; ignored unless both exist."""
         if child in self.items and parent in self.items and child != parent:
             self.up[child].add(parent)
             self.down[parent].add(child)
+
+    def connect(self, one: str, other: str) -> None:
+        """Record that two items sit beside each other; ignored unless both exist."""
+        if one in self.items and other in self.items and one != other:
+            self.side[one].add(other)
+            self.side[other].add(one)
 
     def files(self, domain: Optional[str] = None) -> List[Path]:
         """Every file that defines an item, or only those of one domain."""
@@ -106,7 +120,7 @@ def resolve(text: str, graph: Graph) -> Tuple[Set[str], List[str]]:
             if start not in graph.items:
                 problems.append(f"scope names undefined {start}")
                 continue
-            items |= graph.reach(start, ("up", "down"), limit)
+            items |= graph.reach(start, ("up", "down", "side"), limit)
         else:
             for token in (t.strip() for t in term.split(",")):
                 if not _ONE_ID_RE.match(token):
@@ -129,33 +143,34 @@ def build_graph(req_dir: Path) -> Graph:
     graph = Graph()
     _, capabilities, _ = load(req_dir)
     for cap in capabilities:
-        graph.add(cap.id, "Intent", cap.path, 1)
+        graph.add(cap.id, "Intent", cap.path, 1, cap.title)
         for uc in cap.use_cases:
-            graph.add(uc.id, "Intent", cap.path, uc.line)
+            graph.add(uc.id, "Intent", cap.path, uc.line, uc.title)
             graph.link(uc.id, cap.id)
             for req in uc.requirements:
-                graph.add(req.id, "Intent", cap.path, req.line)
+                graph.add(req.id, "Intent", cap.path, req.line, req.title)
                 graph.link(req.id, uc.id)
                 if req.retired:
                     graph.retired.add(req.id)
     docs, _ = load_design(design_dir(req_dir))
     for doc in docs:
-        graph.add(doc.id, "Design", doc.path, 1)
+        graph.add(doc.id, "Design", doc.path, 1, doc.title)
         for dr in doc.requirements:
-            graph.add(dr.id, "Design", doc.path, dr.line)
+            graph.add(dr.id, "Design", doc.path, dr.line, dr.title)
             if dr.retired:
                 graph.retired.add(dr.id)
     for doc in docs:
-        if doc.parent:
-            graph.link(doc.id, doc.parent)
-        for el in doc.between:
-            graph.link(doc.id, el)
+        up, side = doc.links()
+        for target in up:
+            graph.link(doc.id, target)
+        for other in side:
+            graph.connect(doc.id, other)
         for dr in doc.requirements:
             graph.link(dr.id, doc.id)
             for target in dr.ids("Satisfies"):
                 graph.link(dr.id, target)
     for record in load_decisions(decisions_dir(req_dir))[0]:
-        graph.add(record.id, "Decisions", record.path, 1)
+        graph.add(record.id, "Decisions", record.path, 1, record.title)
     for record in load_policies(policies_dir(req_dir))[0]:
-        graph.add(record.id, "Policies", record.path, 1)
+        graph.add(record.id, "Policies", record.path, 1, record.title)
     return graph

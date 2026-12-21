@@ -27,9 +27,10 @@ There is no extractor yet. Direction and open questions: `docs/rebuild-notes.md`
 `evals/extraction/` — gold answers (`gold/*.yaml`) and the scorer; its README documents the
 prediction format. Knowledge is kept in four domains, each a folder of records with its own README (format and
 rules) and generated `INDEX.md`: `docs/requirements/` (intent: capabilities → use cases →
-requirements, solution-agnostic); `docs/design/` (the chosen solution: element specifications
-`EL-<CODE>` at System, Subsystem, or Component level and interface specifications `IF-<CODE>`,
-holding design requirements `DR-<CODE>-NNN` traced up to what they satisfy); `docs/decisions/`
+requirements, solution-agnostic); `docs/design/` (the chosen solution by level, System to Unit,
+and by aspect, in nine record kinds: elements `EL`, externals `EX`, interfaces `IF`, data items
+`DA`, scenarios `SC`, state machines `SM`, deployment nodes `ND`, crosscutting concepts `CC`, and
+views `VW`, most holding design requirements `DR-<CODE>-NNN` traced up to what they satisfy); `docs/decisions/`
 (one record per decision, `DEC-NNNN`, each stating what it applies to); `docs/policies/` (one
 record per rule, `POL-NNNN`: scope, check, Warn or Block, and the decision it rests on).
 `tools/requirements/` — the checker for all four (shared with context-engine; keep the two
@@ -44,11 +45,10 @@ direction and open questions.
 - Keep `evals/` independent of extractor code, so any system can be scored the same way.
 - Human corrections are the only data that cannot be regenerated: never overwrite them.
 - Decisions and policies are domains of their own, not design and not requirements. Design
-  has requirements of its own (design requirements), held in element and interface
-  specifications.
+  has requirements of its own (design requirements), held in the design records they concern.
 - Capabilities, use cases, and requirements stay solution-agnostic: no technology, product,
   format, or code, not even in Source lines, and no reference to design, decisions, or
-  policies. Solution-specific content goes in design documents and decision records. Never
+  policies. Solution-specific content goes in design records and decision records. Never
   renumber a requirement or design requirement: retire it with `Status: retired`.
 - A decision never replaces a requirement: every need it serves is also a requirement, and
   any sentence in it saying what must or shall be cites one. Treat policy warnings as real
@@ -59,4 +59,7 @@ direction and open questions.
   accepted decision: supersede it with a new record. A choice the owner has not made is
   recorded as Proposed.
 - Each design requirement names what it satisfies (intent requirements, or design requirements
-  of an element above) or is marked Derived with the reason.
+  of a record that covers its own: an element above it, or an interface, data item, scenario,
+  state machine, node, or crosscutting concept attached to it or above it) or is marked Derived
+  with the reason. Views are YAML maps written from the records by the index command, never by
+  hand, and no diagram notation goes in the records.

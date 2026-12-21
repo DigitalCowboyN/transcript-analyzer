@@ -141,7 +141,8 @@ _FIELD_RE = re.compile(r"^- \*\*([A-Za-z]+):\*\* (.+)$")
 _SCOPE_RE = re.compile(r"^Open \((OQ-\d+)\)$")
 # Fields whose references are checked with their record, so the general scan skips them.
 _LINK_FIELD_RE = re.compile(
-    r"^- \*\*(?:Applies to|Supersedes|Superseded by|Rests on|Satisfies|Parent|Between):\*\* "
+    r"^- \*\*(?:Applies to|Supersedes|Superseded by|Rests on|Satisfies|Parent|Provided by|Used by"
+    r"|Carries|Owner|Relates to|Realizes|Of|Hosts):\*\* "
 )
 _SOURCE_RE = re.compile(r"^(\*\*Sources\.\*\*|- \*\*Source:\*\*)")
 # Names of records in the old project, such as CAP:serve-workbench-and-gallery, are references,
@@ -513,7 +514,7 @@ def check(directory: Path = DEFAULT_DIR) -> List[Issue]:
         issues.append(Issue(readme_path, line, f"{cap_id} is listed but has no file"))
 
     from .decisions import check_decisions, decisions_dir
-    from .design import check_design, design_dir
+    from .design import MAP_END, MAP_START, check_design, design_dir
     from .policies import check_policies, policies_dir
     from .scope import ID_RE, build_graph
 
@@ -525,9 +526,16 @@ def check(directory: Path = DEFAULT_DIR) -> List[Issue]:
     for folder in (design_dir(directory), decisions_dir(directory), policies_dir(directory)):
         records += [p for p in graph.files() if p.parent == folder]
     for path in records:
+        drawn = False
         for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
-            # Headings define items; link fields are checked with their record.
-            if line.startswith("#") or (path.parent != directory and _LINK_FIELD_RE.match(line)):
+            # Headings define items; link fields are checked with their record; a map written
+            # from the records is checked against them.
+            if line.strip() in (MAP_START, MAP_END):
+                drawn = line.strip() == MAP_START
+                continue
+            if drawn or line.startswith("#"):
+                continue
+            if path.parent != directory and _LINK_FIELD_RE.match(line):
                 continue
             for ref in ID_RE.findall(line):
                 if ref not in graph.items:

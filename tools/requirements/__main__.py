@@ -1,7 +1,8 @@
 """python -m tools.requirements {check,tree,index} [--dir DIR]
 
 `check` exits 1 on any error. A policy in Warn mode reports warnings and leaves the exit code 0.
-`index` regenerates the index of every domain: requirements, design, decisions, and policies.
+`index` regenerates the index of every domain (requirements, design, decisions, and policies)
+and writes the map that each design view carries.
 """
 
 from __future__ import annotations
@@ -12,7 +13,7 @@ from pathlib import Path
 
 from .core import DEFAULT_DIR, check, tree, write_index
 from .decisions import decisions_dir, write_decision_index
-from .design import design_dir, write_design_index
+from .design import design_dir, write_design
 from .policies import policies_dir, write_policy_index
 from .scope import build_graph
 
@@ -34,13 +35,14 @@ def main(argv=None) -> int:
     if args.command == "index":
         print(f"wrote {write_index(args.dir)}")
         graph = build_graph(args.dir)
-        for written in (
-            write_design_index(design_dir(args.dir), graph),
+        written = write_design(design_dir(args.dir), graph)
+        written += [
             write_decision_index(decisions_dir(args.dir), graph),
             write_policy_index(policies_dir(args.dir), graph),
-        ):
-            if written:
-                print(f"wrote {written}")
+        ]
+        for path in written:
+            if path:
+                print(f"wrote {path}")
         return 0
     issues = sorted(check(args.dir), key=lambda i: (str(i.path), i.line))
     for issue in issues:

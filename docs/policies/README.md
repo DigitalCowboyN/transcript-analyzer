@@ -11,7 +11,7 @@ Each domain's scope, which the first policies guard:
 | Domain | Holds | Never holds |
 | --- | --- | --- |
 | [Intent](../requirements/README.md) | Capabilities, use cases, and requirements: what the system must let people do and what must be true of it, and why | Any solution: technology, language, product, storage, format, interface, algorithm, or code; any reference outside intent |
-| [Design](../design/README.md) | The chosen solution: elements, interfaces, and design requirements traced up to what they satisfy | Needs stated outside a requirement; design requirements that trace to nothing |
+| [Design](../design/README.md) | The chosen solution, by level and by aspect: elements, externals, interfaces, data, behavior, deployment, crosscutting concepts, and views, with design requirements traced up to what they satisfy | Needs stated outside a requirement; design requirements that trace to nothing; pictures drawn by hand |
 | [Decisions](../decisions/README.md) | One choice each: context, decision, alternatives, consequences, scope | Needs no requirement holds; implementation |
 | Policies | One rule each: scope, check, mode, status, grounds | A rule with no decision behind it |
 
@@ -52,10 +52,11 @@ scope, so the same check can serve several policies with different scopes.
 | Check | Finds |
 | --- | --- |
 | `solution-terms` | Solution terms (the checker's list, plus `docs/requirements/solution-terms.txt` if the project adds one) and code, in any line, Source lines included |
-| `refers-only-to-intent` | A reference to any design document, design requirement, decision, or policy |
+| `refers-only-to-intent` | A reference to any design record, design requirement, decision, or policy |
 | `needs-cite-requirements` | A sentence saying what must or shall be that cites no requirement or design requirement, in decision, policy, and design records outside design requirements |
 | `no-code-blocks` | A block of code |
-| `design-traces-up` | A design requirement that names nothing it satisfies and is not derived, or that satisfies a requirement of an element not above its own |
+| `design-traces-up` | A design requirement that names nothing it satisfies and is not derived, or that satisfies one of a record that does not cover its own |
+| `views-from-records` | A picture of the design drawn or pasted by hand (Mermaid, Graphviz, or D2 source, or an image) outside the markers of a view's map written from the records |
 | `rests-on-decision` | An active policy that rests on no accepted decision |
 
 The checker and the policy mechanism come from context-engine, where the same decisions are
