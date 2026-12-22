@@ -92,6 +92,9 @@ point to a mistake no better than a coin would, and it is often wrong while sure
 
 ## Results
 
+**It is set up right.** Decider 4B, version 3, got 190 of the 231 public questions right: 48 of 48 easy ones, 71 of 72 standard ones, and 71 of 111 hard ones. That is
+[what its maker reports](https://huggingface.co/Mapika/decider-4b) on each of the three, to the last figure. So what follows is what this model can do, and not a fault in how it was run.
+
 **Decider 4B, 587 questions: it may go first for one kind of question out of three.**
 
 | | What it does | Which it answers | Listening or agreeing |
