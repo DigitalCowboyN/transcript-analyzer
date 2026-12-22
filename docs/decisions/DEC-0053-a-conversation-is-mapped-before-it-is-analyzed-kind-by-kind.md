@@ -27,7 +27,7 @@ On the five sample conversations and their reference answers:
 
 | Question | Result |
 | --- | --- |
-| Can telltale words find the places? | No. They find 24 of 69 statements that the answers rest on: 12 of 13 for action items, 12 of 56 for all others, and none of ten in which a user tells of a problem |
+| Can telltale words find the places? | No. They find 24 of 69 statements that the answers rest on: 12 of 13 for action items, and 12 of 56 for all others. Of 30 in which someone tells of a problem they find 2 |
 | Is one kind found in one corner? | No. With stretches of 12 sentences, action items are in 6 of 7 stretches of the meeting, and problems in 14 of 24 stretches of the two interviews. One of the kinds with answers is in three quarters of all stretches |
 | Do smaller stretches point better? | Yes. With 6 sentences, problems are in 19 of 48 stretches, and aims in 12 of 48 |
 | How far does the rule get, once meaning is known? | On the worked example, 18 of the 24 quoted passages stand in a statement that the rule names, and 22 within two statements of one |
@@ -38,7 +38,7 @@ twenty of the things passed over hold something, 59 of them have to be read, and
 **What follows for the design.** In a conversation of normal length a first pass saves little reading, since most stretches hold something. Its use there is to say what the conversation is and which
 analyses are worth running. It saves reading across many conversations, and in very long ones.
 
-The answers cover six kinds of content in three conversations, all made up. How well a model answers the questions has not been tried. The meanings behind the last row were written by hand.
+The answers cover five kinds of content, and quotable lines, in three conversations, all made up. How well a model answers the questions has not been tried. The meanings behind the last row were written by hand.
 
 ## What others found
 
@@ -48,7 +48,7 @@ Read as summaries only.
   once for all of them, [works and is affordable](https://arxiv.org/html/2511.03830).
 - What a question needs is [sparse and scattered](https://arxiv.org/pdf/2104.05938) through a meeting.
 - A conversation consists of [activities, such as telling a story, planning, or advising](https://isl.iar.kit.edu/english/5788.php), which can be told apart by what people do with their words.
-- Texts that are several kinds at once are normal, and [telling them from the plain ones is the hard part](https://arxiv.org/html/2406.19892v3).
+- Texts that are several kinds at once are normal, and [telling them from the plain ones is the hard part](https://arxiv.org/html/2406.19892v4).
 - Reviews of legal documents, which have used first passes for years, [measure what was passed over by reading a sample of it](https://arxiv.org/pdf/2108.12746).
 - [Tools for recorded calls](https://help.recruiterflow.com/en/articles/15705785-how-meeting-type-auto-tagging-works) name one type for each call.
 
@@ -68,6 +68,6 @@ No study was found that classifies one conversation as several kinds, with likel
 ## Consequences
 
 - The questions of the map join those of the trial (DEC-0051), since they are the same sort: closed, many, and about the same words.
-- What a conversation is now has two sources, a person and the map. The person's stands (REQ-17.5.2).
+- What a conversation is now has two sources, a person and the map. The person's stands (REQ-17.5.1), and the map says when it sees something else (REQ-17.5.2).
 - Adding a kind of content to a large project means asking about every stretch of it once. The cost is shown first.
 - Marked conversations that are several things at once are needed (REF-MIXED). None of today's five was written for it.

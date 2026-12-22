@@ -33,7 +33,7 @@ The last two are used together: the first of them looks ahead, and the second ta
 
 ## What a first pass is good for
 
-The figures gave a different answer than expected. Within a conversation of normal length there is little to skip: in the three samples with answers, six to nine of ten stretches hold something. What a first pass
+The figures gave a different answer than expected. Within a conversation of normal length there is little to skip: in the three samples with answers, seven to nine of ten stretches hold something. What a first pass
 is good for:
 
 - **To say what something is** before anyone has read it, and to list conversations by what they hold.
@@ -55,8 +55,8 @@ is good for:
 
 ## What this does not show
 
-- No model has answered these questions yet. The [example](../../../data/examples/one-meeting/about.json) was made from hand-made records, and its shares for what no rule gives are made up.
-- Three conversations with answers for six kinds of content, all written for testing. Real ones ramble more, so more of them may be passed over than measured here, or less.
+- No model has answered these questions yet, and the studies behind DEC-0053 were read as summaries. The [example](../../../data/examples/one-meeting/about.json) was made from hand-made records, and its shares for what no rule gives are made up.
+- Three conversations with answers for five kinds of content, all written for testing. Real ones ramble more, so more of them may be passed over than measured here, or less.
 - The list of kinds is a first one.
 
 ## Next
