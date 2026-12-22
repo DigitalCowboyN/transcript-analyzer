@@ -48,3 +48,11 @@ The question answerer shall, for a project too large for one request, let the mo
 - **Satisfies:** REQ-06.4.1, DR-SYS-009
 - **Rationale:** Passages picked in advance answer only from what resembles the question.
 - **Acceptance:** With the request limit cut so that the reference project does not fit, answers cite the same conversations as with the whole project.
+
+## DR-ASK-006 Ask what is known first, then the words
+
+The question answerer shall answer from meanings, points, and findings where they hold the answer, read the words again where they do not, and say which it did.
+
+- **Satisfies:** REQ-16.4.2
+- **Rationale:** Whatever was worked out beforehand was worked out without knowing the question.
+- **Acceptance:** Of twenty questions about the reference project, ten of which nothing kept can answer, those ten are answered from the words and say so.

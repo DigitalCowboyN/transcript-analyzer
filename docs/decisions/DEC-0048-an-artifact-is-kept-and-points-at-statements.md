@@ -16,7 +16,7 @@ March said.
 An artifact is a folder, like a conversation: a history, and a copy to read that is written anew from it.
 
 - **It points.** Each part names the statements it rests on by address and by the history entry they stood at: `ledgerline-team/2026-03-18-weekly-planning s17 at 82`. The words are fetched
-  when the readable copy is written.
+  when the enriched copy is written.
 - **What goes in is an entry**: this statement, into this part, for this reason, by this person or analysis. So is leaving one out.
 - **When a statement changes** after the entry named, the parts that rest on it are marked for another look. Nothing else is.
 - **What was given out is kept whole**, with its words, as it was. That is the one copy.

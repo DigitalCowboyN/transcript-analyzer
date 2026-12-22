@@ -38,3 +38,10 @@ The correction editor shall let a person change any part of a statement's contex
 
 - **Satisfies:** REQ-05.5.2, REQ-05.5.3
 - **Acceptance:** Changing the reply under a reference decision first names the decision and the minutes.
+
+## DR-WFIX-006 Settle a doubt in one step
+
+The correction editor shall show with a doubtful statement its readings, how sure each is, and what rests on it, and take the choice of one, or of none, in one step.
+
+- **Satisfies:** REQ-16.3.5
+- **Acceptance:** From the queue and from the conversation, one action settles s26, and the decision or promise that rests on it shows its new standing.

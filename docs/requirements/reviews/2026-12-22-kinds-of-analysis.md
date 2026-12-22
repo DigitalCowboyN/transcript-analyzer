@@ -3,14 +3,15 @@
 **Asked for by the owner on 2026-12-22**, so that the needs are known early enough to shape the architecture. The list was drawn up from what the previous project
 did, from the usual [ways of analyzing interviews](https://www.bristol.ac.uk/media-library/sites/primaryhealthcare/documents/hera/Qualitative%20data%20analysis%20session.pdf), from what
 [products for sales calls](https://blog.hubspot.com/sales/best-conversation-intelligence-software) advertise, and from asking what each reader of a conversation would want next.
-It says what is wanted and not how. **What is new** has no requirement before today.
+It says what is wanted and not how. **What is new** has no requirement before today. The owner has read the list and calls it good "for a start", with
+a good spread (2026-12-22).
 
 ## Within one conversation
 
 | # | What one gets | Looks at | Needs to know of each statement | Requirement |
 | --- | --- | --- | --- | --- |
-| 1 | What each statement does, and what it responds to | a statement and what came before | | REQ-02.4.2, REQ-02.4.3, new |
-| 2 | Who is addressed, and what "that" stands for | the same | | REQ-02.4.4, REQ-02.4.5, new |
+| 1 | What each statement does, and what it responds to | a statement and what came before | | REQ-16.1.2, REQ-16.1.3, new |
+| 2 | Who is addressed, and what "that" stands for | the same | | REQ-16.1.4, REQ-16.1.5, new |
 | 3 | Topics, in order | the whole | about what | REQ-02.3.1 |
 | 4 | Decisions | the whole | decides, accepts, objects | REQ-03.1.1 |
 | 5 | Action items, with owner and date | the whole | asks, promises, accepts | REQ-03.1.2 |
@@ -65,7 +66,8 @@ It says what is wanted and not how. **What is new** has no requirement before to
 
 1. **Everything rests on the statement.** Twelve of the 17 analyses of one conversation need to know what a statement does, to whom, or what it responds to, and most of the others build on
    those twelve. So that is worked out once, for
-   every conversation, and kept, instead of by each analysis for itself (UC-02.4).
+   every conversation, and kept, instead of by each analysis for itself (UC-16.1). Numbers 4 to 6, 11 to 13, 27, 28, 35, and 36 ask where something stands, so that is
+   worked out once and kept as well (UC-16.2).
 2. **Analyses build on one another**, up to four deep: a statement, an action item, what became of it, whether a team keeps its promises. What
    builds on what has to be known, so that a correction travels up and only what it touches is made again (REQ-13.4.2, REQ-05.5.3).
 3. **They differ in what they look at, and hardly in anything else.** One way to describe and run them seems to cover all 36 (REQ-13.4.1).

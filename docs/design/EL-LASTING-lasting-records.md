@@ -8,7 +8,7 @@
 
 An entry is one line: its number in the log, its number in the project, who, when, what, the version it was made on, and a fingerprint of
 the line. It is accepted once it is on the disk. How things stand is worked out from the entries when a project is opened. The
-readable copies show it, and nothing relies on them.
+enriched copies hold it, and can be written anew from the entries.
 
 ## DR-LASTING-001 Never lose an accepted record
 

@@ -18,7 +18,7 @@ elements:
         title: Backup and restore
         level: Component
       EL-COPIES:
-        title: Readable copies
+        title: Enriched copies
         level: Component
       EL-FOLLOW:
         title: Follower
@@ -29,6 +29,10 @@ elements:
       EL-OPENED:
         title: Opened project
         level: Component
+        parts:
+          EL-POINTS:
+            title: Point follower
+            level: Unit
       EL-OPREC:
         title: Operating records
         level: Component

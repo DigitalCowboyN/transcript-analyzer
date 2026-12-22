@@ -4,12 +4,12 @@
 - **Method:** Test
 - **Level:** Item test
 - **Relies on:** REF-ANSWERS, REF-SHORT
-- **Purpose:** Show that two forms of the enriched copy can be told apart by results.
+- **Purpose:** Show that two forms of what assistants are given can be told apart by results.
 
 ## Procedure
 
-Give one method the same tasks in the present form, in JSON, and in the present form with a tenth of the context taken out.
+Give one method the same tasks with the bare words, with the words and their context as one text, with records asked for by meaning, and with a tenth of those meanings made wrong.
 
 ## Pass when
 
-The third scores worse than the first, the scorecard shows results and cost for each, and the answers used cover context, artifacts, and questions.
+The fourth scores worse than the third, the scorecard shows results and cost for each, and the answers used cover context, artifacts, and questions.

@@ -30,7 +30,7 @@ intent:
         title: Be written with the change
         record: EL-COPIES
       DR-AIFIRST-001:
-        title: Prepare nothing on the way
+        title: Interpret nothing on the way
         record: CC-AIFIRST
   REQ-15.1.3:
     title: Fit what the assistant can take in
@@ -46,6 +46,30 @@ intent:
     satisfied_by:
       DR-AGENT-003:
         title: Lead on from every piece
+        record: EL-AGENT
+  REQ-15.1.5:
+    title: Hand over what was understood
+    satisfied_by:
+      DR-COPIES-006:
+        title: Write out without interpreting
+        record: EL-COPIES
+  REQ-15.1.6:
+    title: Answer questions about meaning
+    satisfied_by:
+      DR-AGENT-006:
+        title: Answer by meaning
+        record: EL-AGENT
+  REQ-15.1.7:
+    title: Keep the words at hand
+    satisfied_by:
+      DR-AGENT-007:
+        title: Give the words with it
+        record: EL-AGENT
+  REQ-15.1.8:
+    title: Let an assistant disagree
+    satisfied_by:
+      DR-AGENT-008:
+        title: Take a different reading
         record: EL-AGENT
   REQ-15.2.1:
     title: Let assistants do what people can

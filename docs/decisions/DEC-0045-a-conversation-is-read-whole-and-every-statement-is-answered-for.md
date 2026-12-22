@@ -16,16 +16,15 @@ task.
 ## Decision
 
 1. **A rule cuts the statements**, not the model, and numbers them. Nothing can be left out without its number being missed.
-2. **One reading** of the whole conversation, or of a part of it (DEC-0020), returns the context of every number.
+2. **The whole is in view** when anything in it is judged, or a part of it with what came before (DEC-0020). A window of a few statements is never enough.
 3. **A count.** Any number without an answer is asked for again, with the talk around it. If it still has none, the enriched copy says so.
-4. **A second look** at those that matter most or are most easily misread: each reply of a few words, each statement marked as doubtful, and each that a decision, promise, or
-   agreement rests on. It reads the statement and what came before it, and does not see the first answer. Where the two differ, the
-   statement is marked as doubtful, with both.
+
+Who or what judges, in how many requests, and whether one judgment checks another is left open here (DEC-0051).
 
 ## What was tried
 
 One reading of the reference meeting by hand of a model gave context for all 81 statements. Its 17 shortest do eight different things. It is
-[shown whole](../../data/examples/one-meeting/enriched.txt). One meeting of a quarter of an hour, not checked by a person, shows that
+[shown whole](../../data/examples/one-meeting/enriched.jsonl). One meeting of a quarter of an hour, not checked by a person, shows that
 it can be done, and not how well.
 
 ## Alternatives considered
@@ -33,9 +32,12 @@ it can be done, and not how well.
 - **Sentence by sentence, each with a window around it**, as the previous project did: every sentence gets full attention. But one
   interview took more than a thousand requests, and what a reply answers can lie outside the window.
 - **Read whole and trust it**: one request. But then nobody would know what was passed over.
-- **Read everything twice**: finds more differences. But it doubles the cost for statements that nothing depends on. It can be switched on.
 
 ## Consequences
 
-- The second look costs about as much again as the first for a talkative meeting. How much it finds is measured, and it is dropped if that is little.
+- The cut decides what can be judged. A sentence that does two things is one statement until a person or the meaning reader says otherwise (EL-SPLIT).
 - A set of short replies that people have marked is needed before any of this can be scored (REF-SHORT).
+
+## Revisions
+
+- 2026-12-22: the second look moved to DEC-0051, since it is one of the ways of judging that are to be compared.

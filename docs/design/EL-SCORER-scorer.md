@@ -33,3 +33,17 @@ The scorer shall report how often what a statement does, whom it addresses, and 
 
 - **Satisfies:** REQ-08.1.3, REQ-13.4.4
 - **Acceptance:** A prediction file with twenty planted errors in statements gets exactly the score worked out by hand.
+
+## DR-SCORER-005 Score judgments beside people
+
+The scorer shall report for each way of judging and each kind of question how often it is right, how well its shares hold, and how often it agrees with itself, beside how often the people who marked the statements agree with one another.
+
+- **Satisfies:** REQ-16.5.1, REQ-16.5.2
+- **Acceptance:** On answers made up to be right in a known share, the report shows that share, and people's agreement stands in the next column.
+
+## DR-SCORER-006 Weigh what a mistake does
+
+The scorer shall count consent that nobody gave and an objection that was missed by the weight set for them, and report both by themselves.
+
+- **Satisfies:** REQ-16.5.3
+- **Acceptance:** Of two sets with ten mistakes each, the one with three false consents scores lower, and the three are listed.

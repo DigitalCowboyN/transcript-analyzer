@@ -1,0 +1,86 @@
+# DEC-0051 How meaning is judged is settled by a trial
+
+- **Status:** Proposed
+- **Date:** 2026-12-22
+- **Decided by:** Not yet decided. The owner: "Leave whatever touches judgment open as the very next step to figure out. I want to test this yes, and I want to try using a decision model as part of that test. This is perhaps the most important step"
+- **Applies to:** from EL-MEANING, EL-JUDGE follow parts, provides; trace down from UC-16.1; trace down from UC-16.3
+
+## Context
+
+The system finds out what people mean and checks that it did. Everything else rests on that (CAP-16). So how it is done is not chosen by argument.
+
+**This record decides nothing about who or what judges.** It says what is open, what will be compared, and what will settle it.
+
+## Decision
+
+How meaning is judged stays open until a trial has compared the ways below on the same questions. Until then the design asks its closed questions in one place
+(EL-JUDGE) and assumes nothing about who answers.
+
+## What is open
+
+1. What is asked about each statement, and in what order. IF-CHOOSE holds a first list.
+2. Who or what answers each kind of question.
+3. What is in view when it answers: the whole conversation, the points open at that moment, an earlier answer or not.
+4. When it should say that it cannot tell.
+5. What counts as right where careful people differ. In [one study](https://arxiv.org/pdf/2104.04470) people mostly agreed on what a reply does, and differed on
+   what it was meant to do in more than half of the cases.
+
+Wherever the design judges meaning, it waits for this:
+
+| Judgment | Where |
+| --- | --- |
+| What a statement does, to what, to whom, and what its words stand for | EL-MEANING |
+| Whether the words say what was meant | EL-MEANING |
+| Whether two statements speak of the same point | EL-MEANING |
+| Whether quoted words support a finding | EL-SECOND (DEC-0029) |
+| How sure any of it is | EL-JUDGE, EL-CONF (DEC-0030) |
+| Whether two names are one person, or two findings one theme | EL-IDENT, EL-THEME (DEC-0033) |
+
+Where a point stands, what was left out of a read-back, and what rests on what are not on the list. They follow by rule.
+
+## What a decision model is
+
+A kind of model that came out in the autumn of 2026. It writes no text. It takes material and a closed question, and returns a share for each answer allowed: yes or no, one of a list, or a
+score. That is what most of the questions in IF-CHOOSE ask for.
+
+| | A language model | A decision model |
+| --- | --- | --- |
+| Finds what is not on a list, such as a new point or what was meant in full | yes | no, it chooses among answers it is given |
+| Follows several steps, such as "that" leading to s17, and s17 to s8 | yes | [said to be weak at it](https://arxiv.org/pdf/2610.33775) |
+| Many questions about the same material | one long reply, less careful the longer it is | read once, each question by itself |
+| Says how sure it is | in words or numbers it makes up | as a share, which still has to be checked. [NVIDIA says of its own](https://www.techtimes.com/articles/332658/20261216/nvidia-nemotron-35-decision-ships-model-card-warns-confidence-not-probability-correctness.htm) that it is not the chance of being right |
+| Cost and time for each question | higher | far lower |
+
+Two to try, as known from outside descriptions and not tried here: [Jev](https://spice.ai/learn/typesafe-jev), a service from TypeSafe AI; and
+[Nemotron 3.5 Decision](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16) from NVIDIA, which is open and runs on one's own machine, so that no word leaves it.
+
+## What will be compared
+
+| | Way | What speaks for it | What speaks against it |
+| --- | --- | --- | --- |
+| A | A language model reads the whole and judges everything in one go | sees everything, one request | careful about hundreds of things at once? how sure is it? |
+| B | A decision model judges statement by statement, with the points open at that moment | each question gets full attention; shares | who names the points? several steps at once |
+| C | A language model names the points, says each meaning, and proposes the readings. A decision model weighs them without knowing which was preferred | one discovers, the other validates | two models, and a reading that nobody proposes is never weighed |
+| D | As C, and where the shares are close, a language model or a person is asked once more | effort goes where the doubt is | more steps |
+| E | People | the measure for all the others | slow |
+
+C is how the owner's own words can be read: "it discovers and validates". That makes it worth trying and settles nothing.
+
+## What settles it
+
+For each kind of question by itself, on statements that two people have marked apart: how often it is right, how well its shares hold, how often it agrees with itself, time, and cost, beside how
+often the two people agree (REQ-16.5.1, REQ-16.5.2). A yes that nobody said and a no that was missed weigh more than a doubt too many (REQ-16.5.3). Different kinds of question may go to different judges.
+
+The [plan of the trial](../design/reviews/2026-12-22-what-people-mean.md#the-trial) says what is needed to begin.
+
+## Alternatives considered
+
+- **Choose now, by argument**: quicker. But no study was found that compares these ways on this task, and a mistake here is a mistake in everything.
+- **Give all judging to the strongest language model and move on**: the simplest to build. It is way A, and wins if it does best.
+- **Leave judging to each analysis**: nothing in common to build. But then each finds its own meaning in the same "okay".
+
+## Consequences
+
+- One part answers all such questions (EL-JUDGE), so the rest can be designed without the answer.
+- A service that is new here has to be approved by the owner before it gets anything but made-up conversations (DEC-0021).
+- Marked statements come first. Without them no result means anything (REF-SHORT).

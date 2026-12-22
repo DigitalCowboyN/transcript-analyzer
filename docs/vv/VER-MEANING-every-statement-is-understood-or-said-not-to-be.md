@@ -1,6 +1,6 @@
 # VER-MEANING Every statement is understood, or said not to be
 
-- **Verifies:** DR-MEANING-001, DR-MEANING-002, DR-MEANING-003, DR-MEANING-004, DR-MEANING-005, DR-MEANING-006, DR-MEANING-007, DR-MEANING-008, DR-MEANING-009, DR-MEANING-010, DR-EXT-012
+- **Verifies:** DR-MEANING-001, DR-MEANING-002, DR-MEANING-003, DR-MEANING-004, DR-MEANING-005, DR-MEANING-006, DR-MEANING-007, DR-MEANING-009, DR-MEANING-010, DR-MEANING-011, DR-MEANING-012, DR-MEANING-013, DR-MEANING-014, DR-CTX-002, DR-JUDG-001, DR-POINT-001, DR-EXT-012
 - **Method:** Test
 - **Level:** Component integration test
 - **Relies on:** REF-ANSWERS, REF-LONG, REF-REPLIES, REF-SHORT
@@ -8,8 +8,8 @@
 
 ## Procedure
 
-Read every marked conversation whole, in parts, and statement by statement with a window. Compare each with what people marked. Then drop, change, and garble lines in recorded replies.
+Find out what every statement of the marked conversations means, with the way of judging in use, and compare with what people marked: what was meant, what it does, to which point, and whether the words say so. Let someone who saw only the meanings answer questions on each conversation. Then drop, change, and garble parts of recorded replies, and add a later meeting that casts doubt on two statements.
 
 ## Pass when
 
-What each statement does, to whom, and in response to what meets the targets, reading whole is not behind the other two on any kind of statement, listening is not taken for agreement beyond the target, every dropped line is asked for again, and what people disagreed on is marked as doubtful.
+What each statement means and does, to whom, and to which point meets the targets for each kind of question, listening is not taken for agreement and a hidden no is not taken for a yes beyond the target, each judgment names what it rests on, every dropped statement is asked for again, what people disagreed on is marked as doubtful, and the later meeting has those two judged again and no others.

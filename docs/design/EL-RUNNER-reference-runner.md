@@ -53,7 +53,14 @@ The reference runner shall run each long reference conversation both whole and i
 
 ## DR-RUNNER-006 Compare two forms
 
-The reference runner shall have the same tasks done with two forms of the readable copies, everything else being equal, and report the results and the cost of each.
+The reference runner shall have the same tasks done with two forms of what assistants are given, everything else being equal, and report the results and the cost of each.
 
 - **Satisfies:** REQ-15.3.1
-- **Acceptance:** The present form and JSON are compared on finding, answering, and preparing a meeting, by one method.
+- **Acceptance:** The bare words, the words with their context as one text, and records asked for by meaning are compared on finding, answering, and preparing a meeting, by one method.
+
+## DR-RUNNER-007 Put the same questions to every judge
+
+The reference runner shall put every question about the marked statements to each way of judging named, three times or more, with the same material, and hand over all answers with their time and cost.
+
+- **Satisfies:** REQ-16.5.1
+- **Acceptance:** For two ways of judging, the answers cover the same questions, and leaving one question out of one of them is reported.

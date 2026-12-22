@@ -1,7 +1,8 @@
 # CAP-15 Work with assistants
 
 **Intent.** Put assistants at the center. Everything the system knows is always in the form an
-assistant works with best, and an assistant can do whatever the person it works for may do. What
+assistant works with best: understood already, connected, and ready to be asked, and not a text to be
+worked out anew by each of them. An assistant can do whatever the person it works for may do. What
 people see and use is built around that, not the other way around.
 
 **Sources.** OWNER (2026-12-22); NEW.
@@ -9,8 +10,8 @@ people see and use is built around that, not the other way around.
 ## UC-15.1 Give an assistant what it needs
 
 - **Actor:** Assistant
-- **Goal:** Understand what a task needs at the first reading, and find the rest without guessing.
-- **Outcome:** Pieces that can be understood alone, in the amount asked for, each leading on to what it is connected with.
+- **Goal:** Get what a task needs already understood, and find the rest without guessing.
+- **Outcome:** Answers and pieces that can be understood alone, in the amount asked for, each leading on to its words and to what it is connected with.
 
 ### REQ-15.1.1 Make every piece understandable alone
 
@@ -47,6 +48,43 @@ what rests on it, where else it is used, and what its speaker said elsewhere.
 - **Acceptance:** From one reference statement, each of the four is one request away.
 - **Priority:** Must
 - **Source:** NEW (design review, 2026-12-22)
+
+### REQ-15.1.5 Hand over what was understood
+
+The system shall give an assistant what was meant, what it did, and where things stand as something already
+worked out, so that the assistant need not interpret the conversation to use it.
+
+- **Rationale:** An assistant that is handed a text works out what it means each time, and not twice the same way.
+- **Acceptance:** Two assistants asked where budgets as a range stand after the reference meeting answer alike from one reply each, and neither reads the conversation.
+- **Priority:** Must
+- **Source:** OWNER (2026-12-22, "each time the agent has to figure out what the whole blob means?")
+
+### REQ-15.1.6 Answer questions about meaning
+
+The system shall find statements, points, and findings by what was meant, what was done, who did it, and
+where things stand, and not only by the words used.
+
+- **Acceptance:** "What did Sam take on?", "which promises did nobody accept?", and "what was settled and not read back?" each take one request on the reference meeting and return exactly what a person marked.
+- **Priority:** Must
+- **Source:** OWNER (2026-12-22)
+
+### REQ-15.1.7 Keep the words at hand
+
+The system shall give the exact words behind anything understood in the same reply when they are asked for.
+
+- **Rationale:** An understanding can be wrong, and can leave out what the next question is about.
+- **Acceptance:** From any meaning, point, or finding of the reference meeting, its words come with one request.
+- **Priority:** Must
+- **Source:** NEW (consistency with REQ-16.1.9)
+
+### REQ-15.1.8 Let an assistant disagree
+
+The system shall let an assistant say that it understands a statement differently, keep that beside
+what stands, and bring it to a person where something rests on it.
+
+- **Acceptance:** An assistant's different reading of a reference reply is kept as its own, changes nothing by itself, and is waiting for a reviewer.
+- **Priority:** Should
+- **Source:** NEW (consistency with REQ-16.3.6)
 
 ## UC-15.2 Have an assistant do the work
 

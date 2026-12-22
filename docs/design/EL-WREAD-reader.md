@@ -28,7 +28,14 @@ The reader shall show the original wording of any corrected passage on request.
 
 ## DR-WREAD-004 Show how each statement is understood
 
-The reader shall show, for any statement, what it does, whom it addresses, what it responds to, any doubt, and how that came to be, each leading to the statement meant.
+The reader shall show, for any statement, what was meant beside its words, what it does, whom it addresses, what it responds to, any doubt, and how that came to be, each leading to the statement meant.
 
-- **Satisfies:** REQ-02.4.7, REQ-05.5.1
+- **Satisfies:** REQ-16.1.7, REQ-05.5.1
 - **Acceptance:** From "Yes, please log that", one step leads to the question it answers, and one to its history.
+
+## DR-WREAD-005 Show what is on the table
+
+The reader shall show the points of a conversation with how each went and stands, at the end or after any statement, each step leading to its words.
+
+- **Satisfies:** REQ-16.2.3
+- **Acceptance:** From the promise to write the design, each of its six steps is one action away, and at s30 the points that came later are not shown.

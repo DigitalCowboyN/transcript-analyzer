@@ -50,11 +50,14 @@ elements:
       EL-JOIN:
         title: Joiner
         level: Component
+      EL-JUDGE:
+        title: Judge
+        level: Component
       EL-LENS:
         title: Analysis library
         level: Component
       EL-MEANING:
-        title: Context reader
+        title: Meaning reader
         level: Component
       EL-NAMES:
         title: Name grouper
@@ -132,6 +135,11 @@ interfaces:
     kind: Data
     provider: EL-EN
     users: [EL-PACKS]
+  IF-CHOOSE:
+    title: Questions of judgment
+    kind: Call
+    provider: EL-JUDGE
+    users: [EL-MEANING]
   IF-CUT:
     title: Turn splitting
     kind: Call
@@ -161,12 +169,12 @@ interfaces:
     title: Method questions
     kind: Call
     provider: EL-METHOD
-    users: [EL-CONF, EL-GATE, EL-MEANING, EL-PLAN, EL-SPEAK, EL-STEPS, EL-TOPIC]
+    users: [EL-CONF, EL-GATE, EL-JUDGE, EL-MEANING, EL-PLAN, EL-SPEAK, EL-STEPS, EL-TOPIC]
   IF-OUTSIDE:
     title: Outside work
     kind: Call
     provider: EL-GATE
-    users: [EL-EXT, EL-JOIN, EL-MEANING, EL-SECOND, EL-SPEAK, EL-TOPIC]
+    users: [EL-EXT, EL-JOIN, EL-JUDGE, EL-MEANING, EL-SECOND, EL-SPEAK, EL-TOPIC]
   IF-PLUGIN:
     title: Language pack
     kind: Data

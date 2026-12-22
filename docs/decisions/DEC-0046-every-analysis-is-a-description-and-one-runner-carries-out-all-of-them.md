@@ -16,7 +16,7 @@ make again when something changes.
 An analysis is a description, kept as data in the library that holds the lenses. It says:
 
 - **what it looks at**: a statement, a conversation, a project, a span of time, or the company;
-- **what it builds on**: statements' context, or results of other analyses;
+- **what it builds on**: what statements mean, where points stand, or results of other analyses;
 - **what it looks for**: types, each with a definition, an example, and its fields, as in a lens;
 - **what the program counts** and what the model reads (DEC-0047);
 - **when it runs**: when asked, when something it looks at arrives or changes, or at set times.

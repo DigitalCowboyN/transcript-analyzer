@@ -28,7 +28,7 @@ small: a thousand hours of talk are three hundred thousand turns, about 80 MB in
 
 ## Decision
 
-- **Files hold everything.** A conversation is a folder: the original text, the enriched copy that models and people read (DEC-0043), a log, and the results made from
+- **Files hold everything.** A conversation is a folder: the original text, the enriched copy with what was meant (DEC-0043), a log, and the results made from
   it, each named by its recipe key (DEC-0031). An artifact is a folder of the same kind (DEC-0048).
 - **The log holds what people did and asked for, and what each analysis changed in the context of a statement.** Entries are only added, one line each. A correction is one entry, and
   that entry is the correction, its history, and its news (DEC-0015, DEC-0040). Work to do is

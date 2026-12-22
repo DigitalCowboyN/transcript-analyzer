@@ -33,8 +33,8 @@ their format are in `context-records formats design`.
     - [EL-GCHECK Reference checker](EL-GCHECK-reference-checker.md) (Component, Rattle (DEC-0018), 2 design requirements): Check that every reference answer agrees with its conversation.
     - [EL-GOLD Reference set](EL-GOLD-reference-set.md) (Component, JSON, 5 design requirements): Hold the conversations and hand-checked answers that methods are measured against.
     - [EL-PROMOTE Promoter](EL-PROMOTE-promoter.md) (Component, 2 design requirements): Turn a reviewed conversation into reference answers.
-    - [EL-RUNNER Reference runner](EL-RUNNER-reference-runner.md) (Component, 6 design requirements): Have the analysis service analyze the reference set, and collect its predictions.
-    - [EL-SCORER Scorer](EL-SCORER-scorer.md) (Component, Rattle (DEC-0018), 4 design requirements): Turn predictions and reference answers into a scorecard.
+    - [EL-RUNNER Reference runner](EL-RUNNER-reference-runner.md) (Component, 7 design requirements): Have the analysis service analyze the reference set, and collect its predictions.
+    - [EL-SCORER Scorer](EL-SCORER-scorer.md) (Component, Rattle (DEC-0018), 6 design requirements): Turn predictions and reference answers into a scorecard.
       - [EL-OVERLAP Overlap matcher](EL-OVERLAP-overlap-matcher.md) (Unit, Rattle (DEC-0018), 2 design requirements): Decide whether a predicted finding and a reference answer rest on the same words.
   - [EL-LANG Language plugin](EL-LANG-language-plugin.md) (Software item, A folder of text and JSON files (DEC-0028, proposed), 3 design requirements): Give the pipeline what it needs to analyze one language.
     - [EL-LCONV Writing conventions](EL-LCONV-writing-conventions.md) (Component, 1 design requirement): Say how the language is written, where that affects matching words.
@@ -42,10 +42,11 @@ their format are in `context-records formats design`.
     - [EL-LREF Reference conversations of the language](EL-LREF-reference-conversations-of-the-language.md) (Component, 1 design requirement): Hold the conversations and hand-checked answers that measure the language.
   - [EL-STORE Store](EL-STORE-store.md) (Software item, Rattle (DEC-0018), files (DEC-0017, proposed), 4 design requirements): Hold everything the system knows, durably, keep projects apart, and answer questions about each.
     - [EL-BACKUP Backup and restore](EL-BACKUP-backup-and-restore.md) (Component, 5 design requirements): Keep a copy elsewhere, and bring it back.
-    - [EL-COPIES Readable copies](EL-COPIES-readable-copies.md) (Component, 5 design requirements): Keep an enriched copy of every conversation and artifact, and an overview of every level above them, in the form models read best.
+    - [EL-COPIES Enriched copies](EL-COPIES-enriched-copies.md) (Component, 6 design requirements): Keep the enriched copy of every conversation and artifact, and an overview of every level above them, and write out from them what is asked for.
     - [EL-FOLLOW Follower](EL-FOLLOW-follower.md) (Component, 2 design requirements): Give what happened in each project, in order, to everyone who has to hear of it.
     - [EL-LASTING Lasting records](EL-LASTING-lasting-records.md) (Component, 7 design requirements): Hold what people gave, changed, and asked for, and every change to a statement's context, as original texts and logs of entries.
     - [EL-OPENED Opened project](EL-OPENED-opened-project.md) (Component, 5 design requirements): Hold a project in memory as a graph, and answer questions about it.
+      - [EL-POINTS Point follower](EL-POINTS-point-follower.md) (Unit, 3 design requirements): Work out how each point went and where it stands, from what the statements did to it.
     - [EL-OPREC Operating records](EL-OPREC-operating-records.md) (Component, 1 design requirement): Hold access records, use of outside services, cost, methods, and scores.
     - [EL-PRODUCED Produced results](EL-PRODUCED-produced-results.md) (Component, 3 design requirements): Hold what the analysis made, each result under its recipe key.
     - [EL-QUEUE Work queue](EL-QUEUE-work-queue.md) (Component, 2 design requirements): Hand out analysis work until it is done.
@@ -59,22 +60,22 @@ their format are in `context-records formats design`.
     - [EL-API Front door](EL-API-front-door.md) (Component, HTTP, JSON (DEC-0022, proposed), 5 design requirements): Hand out the web app, take every request from people and programs, pass each to the part that does it, and push changes to those watching.
     - [EL-CUR Curation](EL-CUR-curation.md) (Component, 1 design requirement): Keep what people change, apply it to what the system produced, say what rests on what, and gather what needs a person's eye.
       - [EL-COMP Analysis composer](EL-COMP-analysis-composer.md) (Component, 6 design requirements): Put produced results and people's corrections together into the analysis everyone sees, for conversations, identities, themes, and artifacts alike.
-      - [EL-CORR Correction keeper](EL-CORR-correction-keeper.md) (Component, 12 design requirements): Accept each change a person makes, tie it to the words it concerns, and keep its whole history.
+      - [EL-CORR Correction keeper](EL-CORR-correction-keeper.md) (Component, 13 design requirements): Accept each change a person makes, tie it to the words it concerns, and keep its whole history.
         - [EL-ANCHOR Re-anchorer](EL-ANCHOR-re-anchorer.md) (Unit, 2 design requirements): Match corrections to newly produced findings.
       - [EL-IMPACT Impact finder](EL-IMPACT-impact-finder.md) (Component, 4 design requirements): Say what rests on a statement, and mark it when the statement changes.
       - [EL-REVIEW Review queue](EL-REVIEW-review-queue.md) (Component, 4 design requirements): Gather what a person needs to look at.
       - [EL-TALK Discussion notes](EL-TALK-discussion-notes.md) (Component, 2 design requirements): Keep the notes people leave on findings and passages.
     - [EL-DELIV Delivery](EL-DELIV-delivery.md) (Component, 1 design requirement): Get findings out of the system, to files, readers, tools, assistants, and mailboxes, within what is allowed.
-      - [EL-AGENT Assistant desk](EL-AGENT-assistant-desk.md) (Component, Model Context Protocol (DEC-0050, proposed), 5 design requirements): Let an assistant work for a person: give it what it asks for in the amount it can take, and take its work.
+      - [EL-AGENT Assistant desk](EL-AGENT-assistant-desk.md) (Component, Model Context Protocol (DEC-0050, proposed), 8 design requirements): Let an assistant work for a person: give it what it asks for in the amount it can take, and take its work.
       - [EL-EXPORT Exporter](EL-EXPORT-exporter.md) (Component, Markdown, JSON (DEC-0025, proposed), 6 design requirements): Write a conversation or a project out as files, and read a full export back in.
       - [EL-MASK Stand-in replacer](EL-MASK-stand-in-replacer.md) (Component, 3 design requirements): Replace names and identifying details with neutral stand-ins in what is shared.
       - [EL-NOTICE Notifier](EL-NOTICE-notifier.md) (Component, 5 design requirements): Tell people and connected tools what happened.
       - [EL-SHARE Shared readings](EL-SHARE-shared-readings.md) (Component, 4 design requirements): Let someone outside a project read chosen findings, and nothing else.
     - [EL-OPS Operations](EL-OPS-operations.md) (Component, 1 design requirement): Carry work through from start to end, and remove what has to go.
-      - [EL-REMOVE Remover](EL-REMOVE-remover.md) (Component, 7 design requirements): Take a conversation, participant, project, or person's space out of everything, close accounts, and say what went.
+      - [EL-REMOVE Remover](EL-REMOVE-remover.md) (Component, 8 design requirements): Take a conversation, participant, project, or person's space out of everything, close accounts, and say what went.
       - [EL-STEPS Job runner](EL-STEPS-job-runner.md) (Component, 10 design requirements): Carry each analysis, whatever it looks at, through its steps, once each, and say how far it is.
         - [EL-RECIPE Recipe key](EL-RECIPE-recipe-key.md) (Unit, 1 design requirement): Give each result a key made from everything that went into it.
-    - [EL-PIPE Analysis pipeline](EL-PIPE-analysis-pipeline.md) (Component, 2 design requirements): Turn a transcript into turns, speakers, topics, statements that can be understood alone, and grounded findings, one step at a time.
+    - [EL-PIPE Analysis pipeline](EL-PIPE-analysis-pipeline.md) (Component, 2 design requirements): Turn a transcript into turns, speakers, topics, statements whose meaning is known, and grounded findings, one step at a time.
       - [EL-CONF Confidence scorer](EL-CONF-confidence-scorer.md) (Component, 3 design requirements): Give each result a confidence that means something.
       - [EL-EN English](EL-EN-english.md) (Component, A folder of text and JSON files (DEC-0028, proposed), 2 design requirements): Be for English what a plugin is for any other language.
       - [EL-EXT Extractor](EL-EXT-extractor.md) (Component, 11 design requirements): Apply one lens to one conversation and return candidate findings with quotes.
@@ -83,8 +84,9 @@ their format are in `context-records formats design`.
         - [EL-QUOTE Quote matcher](EL-QUOTE-quote-matcher.md) (Unit, 3 design requirements): Find a quote in an original and return exactly where it stands.
       - [EL-INTAKE Intake](EL-INTAKE-intake.md) (Component, 13 design requirements): Accept or refuse a submitted transcript, keep it as received, and read what came with it.
       - [EL-JOIN Joiner](EL-JOIN-joiner.md) (Component, 5 design requirements): Make one set of findings from what the readers of the parts returned, and say how far it can be trusted.
+      - [EL-JUDGE Judge](EL-JUDGE-judge.md) (Component, 4 design requirements): Answer closed questions about what was meant, and say how sure each answer is and what it rests on.
       - [EL-LENS Analysis library](EL-LENS-analysis-library.md) (Component, 14 design requirements): Keep the description of every analysis, in every version, and say which apply by default. One that looks at a single conversation is called a lens.
-      - [EL-MEANING Context reader](EL-MEANING-context-reader.md) (Component, 10 design requirements): Say of every statement what it does, to whom, about what, and in response to what.
+      - [EL-MEANING Meaning reader](EL-MEANING-meaning-reader.md) (Component, 13 design requirements): Find out what was meant by every statement and what it does to what is on the table, and leave no statement out.
       - [EL-NAMES Name grouper](EL-NAMES-name-grouper.md) (Component, 2 design requirements): Collect the organizations, products, and people mentioned, with every form of each name.
       - [EL-PACKS Language shelf](EL-PACKS-language-shelf.md) (Component, 2 design requirements): Find, check, and hand out the languages installed.
       - [EL-PLAN Reading planner](EL-PLAN-reading-planner.md) (Component, 4 design requirements): Decide whether a conversation is read whole or in parts, and prepare the parts.
@@ -101,7 +103,7 @@ their format are in `context-records formats design`.
       - [EL-METHOD Method register](EL-METHOD-method-register.md) (Component, 5 design requirements): Know every method, its scores, and which one is in use.
     - [EL-SYN Synthesis](EL-SYN-synthesis.md) (Component, 1 design requirement): Work across conversations: people, names, themes, search, answers, analyses, artifacts, and the view of the whole company.
       - [EL-ARTIF Artifact keeper](EL-ARTIF-artifact-keeper.md) (Component, 9 design requirements): Keep each artifact: what goes into it and why, what people wrote in it, and what was given out.
-      - [EL-ASK Question answerer](EL-ASK-question-answerer.md) (Component, 5 design requirements): Answer a plain question from what a project's conversations say.
+      - [EL-ASK Question answerer](EL-ASK-question-answerer.md) (Component, 6 design requirements): Answer a plain question from what a project's conversations say.
       - [EL-IDENT Identity linker](EL-IDENT-identity-linker.md) (Component, 5 design requirements): Recognize the same person, organization, or product across a project's conversations.
       - [EL-SEARCH Search](EL-SEARCH-search.md) (Component, 3 design requirements): Find passages and filter findings across a project.
       - [EL-STUDY Analysis runner](EL-STUDY-analysis-runner.md) (Component, 4 design requirements): Carry out any analysis that looks at more than one conversation, as its description says.
@@ -113,12 +115,12 @@ their format are in `context-records formats design`.
     - [EL-WASK Ask and search](EL-WASK-ask-and-search.md) (Component, 2 design requirements): Take a question or a search and show the answer with its evidence.
     - [EL-WDESK Review desk](EL-WDESK-review-desk.md) (Component, 3 design requirements): Take a reviewer through the review queue.
     - [EL-WFIND Findings board](EL-WFIND-findings-board.md) (Component, 2 design requirements): Show the findings of a conversation or project, with filters, comparison, themes, and origins.
-    - [EL-WFIX Correction editor](EL-WFIX-correction-editor.md) (Component, 5 design requirements): Let a person correct a finding or a conversation's structure where they see it.
+    - [EL-WFIX Correction editor](EL-WFIX-correction-editor.md) (Component, 6 design requirements): Let a person correct a finding or a conversation's structure where they see it.
     - [EL-WLENS Lens editor](EL-WLENS-lens-editor.md) (Component, 3 design requirements): Let a researcher write a lens or another analysis, try it, and apply it.
     - [EL-WLIB Library](EL-WLIB-library.md) (Component, 3 design requirements): Show spaces, projects, and conversations, take in new ones, and show how their analysis is going.
     - [EL-WLIVE Live updates](EL-WLIVE-live-updates.md) (Component, 2 design requirements): Keep what is on screen current with what others do.
     - [EL-WOWN Owner console](EL-WOWN-owner-console.md) (Component, 4 design requirements): Give the owner services, cost, methods, retention, and removal in one place.
-    - [EL-WREAD Reader](EL-WREAD-reader.md) (Component, 4 design requirements): Show a conversation turn by turn, with its topics, speakers, notes, and the evidence in it.
+    - [EL-WREAD Reader](EL-WREAD-reader.md) (Component, 5 design requirements): Show a conversation turn by turn, with its topics, speakers, notes, and the evidence in it.
     - [EL-WSHARE Sharing desk](EL-WSHARE-sharing-desk.md) (Component, 2 design requirements): Let a researcher export or share findings, and show a shared reading to the person it is for.
     - [EL-WTEAM Team console](EL-WTEAM-team-console.md) (Component, 3 design requirements): Let a lead manage members, rights, and defaults, and a member manage sharing.
     - [EL-WWIDE Company board](EL-WWIDE-company-board.md) (Component, 2 design requirements): Let those with the right look across the company.
@@ -139,8 +141,9 @@ their format are in `context-records formats design`.
 | [IF-BUNDLE Export bundle](IF-BUNDLE-export-bundle.md) | Data | EL-EXPORT | EX-RES, EX-STAKE, EX-TOOL | DA-EXPDOC | 1 |
 | [IF-CARDS Scorecards](IF-CARDS-scorecards.md) | Data | EL-SCORER | EL-COMPARE | DA-CARD | 1 |
 | [IF-CHANGE Corrections](IF-CHANGE-corrections.md) | Call | EL-CORR | EL-AGENT, EL-API, EL-COMP, EL-REVIEW | DA-FIX, DA-CHG, DA-CTX | 0 |
+| [IF-CHOOSE Questions of judgment](IF-CHOOSE-questions-of-judgment.md) | Call | EL-JUDGE | EL-MEANING | DA-JUDG, DA-STMT, DA-POINT | 0 |
 | [IF-COPY Backup copies](IF-COPY-backup-copies.md) | Data | EX-VAULT | EL-BACKUP | — | 1 |
-| [IF-CURRENT Current analysis](IF-CURRENT-current-analysis.md) | Call | EL-COMP | EL-API, EL-DELIV, EL-REVIEW, EL-STEPS, EL-SYN | DA-CONV, DA-TRN, DA-SPKR, DA-SEG, DA-FINDING, DA-EVID, DA-WHO, DA-THEMES, DA-STMT, DA-CTX, DA-ART, DA-OVER | 1 |
+| [IF-CURRENT Current analysis](IF-CURRENT-current-analysis.md) | Call | EL-COMP | EL-API, EL-DELIV, EL-REVIEW, EL-STEPS, EL-SYN | DA-CONV, DA-TRN, DA-SPKR, DA-SEG, DA-FINDING, DA-EVID, DA-WHO, DA-THEMES, DA-STMT, DA-CTX, DA-POINT, DA-ART, DA-OVER | 1 |
 | [IF-CUT Turn splitting](IF-CUT-turn-splitting.md) | Call | EL-TURN | EL-SPEAK, EL-STRUCT | DA-TRN | 0 |
 | [IF-DAYS Date resolving](IF-DAYS-date-resolving.md) | Call | EL-DATE | EL-EXT | — | 0 |
 | [IF-DELIVER Out of the system](IF-DELIVER-out-of-the-system.md) | Call | EL-DELIV | EL-API | DA-SHARED, DA-EXPDOC | 0 |
@@ -159,21 +162,21 @@ their format are in `context-records formats design`.
 | [IF-KEYED Recipe key](IF-KEYED-recipe-key.md) | Call | EL-RECIPE | EL-STEPS | — | 0 |
 | [IF-LANGS Languages at hand](IF-LANGS-languages-at-hand.md) | Call | EL-PACKS | EL-EXT, EL-GROUND, EL-MEANING, EL-ROUTE, EL-SEARCH, EL-SPEAK, EL-STRUCT | DA-LANGPK | 0 |
 | [IF-LENSES Analysis catalog](IF-LENSES-analysis-catalog.md) | Call | EL-LENS | EL-API, EL-EXT, EL-STEPS, EL-STUDY | DA-LENSDEF | 0 |
-| [IF-LINKED Questions to a project](IF-LINKED-questions-to-a-project.md) | Call | EL-OPENED | EL-COMP, EL-COPIES, EL-IMPACT | DA-CONV, DA-TRN, DA-SPKR, DA-SEG, DA-FINDING, DA-EVID, DA-FIX, DA-WHO, DA-THEMES, DA-STMT, DA-CTX, DA-ART, DA-USED | 1 |
+| [IF-LINKED Questions to a project](IF-LINKED-questions-to-a-project.md) | Call | EL-OPENED | EL-COMP, EL-COPIES, EL-IMPACT | DA-CONV, DA-TRN, DA-SPKR, DA-SEG, DA-FINDING, DA-EVID, DA-FIX, DA-WHO, DA-THEMES, DA-STMT, DA-CTX, DA-POINT, DA-ART, DA-USED | 1 |
 | [IF-LIVE Live changes](IF-LIVE-live-changes.md) | Stream | EL-API | EL-WLIVE | DA-NEWS | 2 |
 | [IF-LOGIN Sign-in](IF-LOGIN-sign-in.md) | Call | EX-IDP | EL-SIGNIN | — | 0 |
 | [IF-LOOKED Access recording](IF-LOOKED-access-recording.md) | Message | EL-LOOKS | EL-API, EL-DELIV, EL-WIDE | DA-LOOK | 0 |
 | [IF-MARKED Correct what is marked](IF-MARKED-correct-what-is-marked.md) | Call | EL-WFIX | EL-WDESK, EL-WFIND, EL-WREAD | DA-PLACE, DA-FINDING | 0 |
 | [IF-MAY Permission question](IF-MAY-permission-question.md) | Call | EL-PERMS | EL-API, EL-CUR, EL-DELIV, EL-IMPACT, EL-SYN | — | 1 |
-| [IF-MCP Work for assistants](IF-MCP-work-for-assistants.md) | Call | EL-API | EX-ASSIST | DA-STMT, DA-CTX, DA-FINDING, DA-ART, DA-OVER, DA-ANSWER | 0 |
-| [IF-METHODS Method questions](IF-METHODS-method-questions.md) | Call | EL-METHOD | EL-API, EL-CONF, EL-GATE, EL-MEANING, EL-PLAN, EL-SPEAK, EL-STEPS, EL-TOPIC | DA-METHV, DA-CARD | 0 |
+| [IF-MCP Work for assistants](IF-MCP-work-for-assistants.md) | Call | EL-API | EX-ASSIST | DA-STMT, DA-CTX, DA-POINT, DA-FINDING, DA-ART, DA-OVER, DA-ANSWER | 0 |
+| [IF-METHODS Method questions](IF-METHODS-method-questions.md) | Call | EL-METHOD | EL-API, EL-CONF, EL-GATE, EL-JUDGE, EL-MEANING, EL-PLAN, EL-SPEAK, EL-STEPS, EL-TOPIC | DA-METHV, DA-CARD | 0 |
 | [IF-NAMEOFF Stand-ins](IF-NAMEOFF-stand-ins.md) | Call | EL-MASK | EL-EXPORT, EL-SHARE | — | 0 |
 | [IF-OFFER Reviewed conversation](IF-OFFER-reviewed-conversation.md) | Call | EL-API | EL-PROMOTE | DA-CONV, DA-ORIG, DA-FINDING, DA-PERMIT | 0 |
 | [IF-ONSCREEN Changes for what is on screen](IF-ONSCREEN-changes-for-what-is-on-screen.md) | Stream | EL-WLIVE | EL-WDESK, EL-WFIND, EL-WLIB, EL-WREAD | DA-NEWS | 0 |
 | [IF-OPENAT Open at a place](IF-OPENAT-open-at-a-place.md) | Call | EL-WREAD | EL-WASK, EL-WDESK, EL-WFIND, EL-WLIB | DA-PLACE | 0 |
 | [IF-OPLOG Operating log](IF-OPLOG-operating-log.md) | Data | EL-OPREC | EL-SVC | DA-LOOK, DA-SPEND, DA-SERVICE, DA-METHV, DA-CARD, DA-GONE | 0 |
-| [IF-OUTSIDE Outside work](IF-OUTSIDE-outside-work.md) | Call | EL-GATE | EL-EXT, EL-JOIN, EL-MASK, EL-MEANING, EL-SECOND, EL-SPEAK, EL-SYN, EL-TOPIC | — | 1 |
-| [IF-PAGES Copies to read](IF-PAGES-copies-to-read.md) | Data | EL-COPIES | EL-COMP, EL-SVC | DA-STMT, DA-CTX, DA-ART, DA-OVER | 0 |
+| [IF-OUTSIDE Outside work](IF-OUTSIDE-outside-work.md) | Call | EL-GATE | EL-EXT, EL-JOIN, EL-JUDGE, EL-MASK, EL-MEANING, EL-SECOND, EL-SPEAK, EL-SYN, EL-TOPIC | — | 1 |
+| [IF-PAGES Copies to read](IF-PAGES-copies-to-read.md) | Data | EL-COPIES | EL-COMP, EL-SVC | DA-STMT, DA-CTX, DA-POINT, DA-ART, DA-OVER | 0 |
 | [IF-PLUGIN Language pack](IF-PLUGIN-language-pack.md) | Data | EL-LANG | EL-EVAL, EL-PACKS | DA-LANGPK | 3 |
 | [IF-PREDS Predictions](IF-PREDS-predictions.md) | Data | EL-RUNNER | EL-SCORER | DA-PREDDOC | 1 |
 | [IF-PROOF Evidence check](IF-PROOF-evidence-check.md) | Call | EL-GROUND | EL-AGENT, EL-ARTIF, EL-ASK, EL-CORR, EL-STUDY | DA-EVID, DA-PLACE | 0 |
@@ -182,12 +185,12 @@ their format are in `context-records formats design`.
 | [IF-REFIT Matching corrections](IF-REFIT-matching-corrections.md) | Call | EL-ANCHOR | EL-CORR | DA-FIX, DA-FINDING | 0 |
 | [IF-REFRUN Reference analysis](IF-REFRUN-reference-analysis.md) | Call | EL-API | EL-RUNNER | DA-CONV, DA-FINDING | 1 |
 | [IF-RESTS What rests on this](IF-RESTS-what-rests-on-this.md) | Call | EL-IMPACT | EL-AGENT, EL-API, EL-ARTIF, EL-REMOVE, EL-REVIEW | DA-FINDING, DA-THEMES, DA-ART, DA-USED | 0 |
-| [IF-RESULTS Produced results access](IF-RESULTS-produced-results-access.md) | Data | EL-PRODUCED | EL-OPENED, EL-SVC | DA-TRN, DA-SPKR, DA-SEG, DA-FINDING, DA-EVID, DA-WHO, DA-THEMES, DA-STMT, DA-CTX | 1 |
+| [IF-RESULTS Produced results access](IF-RESULTS-produced-results-access.md) | Data | EL-PRODUCED | EL-OPENED, EL-SVC | DA-TRN, DA-SPKR, DA-SEG, DA-FINDING, DA-EVID, DA-WHO, DA-THEMES, DA-STMT, DA-CTX, DA-POINT, DA-JUDG | 1 |
 | [IF-SCORED Scores on record](IF-SCORED-scores-on-record.md) | Call | EL-METHOD | EL-COMPARE | DA-CARD | 0 |
 | [IF-SEND Outgoing messages](IF-SEND-outgoing-messages.md) | Message | EX-MAIL | EL-NOTICE | DA-NEWS | 0 |
 | [IF-SNAP Consistent copy](IF-SNAP-consistent-copy.md) | Data | EL-LASTING | EL-BACKUP | DA-GONE, DA-CHG, DA-ORIG | 1 |
 | [IF-SOUND Reference check](IF-SOUND-reference-check.md) | Call | EL-GCHECK | EL-PROMOTE, EL-RUNNER, EL-SCORER | — | 0 |
-| [IF-STEP Pipeline step](IF-STEP-pipeline-step.md) | Call | EL-PIPE | EL-STEPS | DA-TRN, DA-SPKR, DA-SEG, DA-FINDING, DA-STMT, DA-CTX | 1 |
+| [IF-STEP Pipeline step](IF-STEP-pipeline-step.md) | Call | EL-PIPE | EL-STEPS | DA-TRN, DA-SPKR, DA-SEG, DA-FINDING, DA-STMT, DA-CTX, DA-POINT | 1 |
 | [IF-STUDIES Analyses across conversations](IF-STUDIES-analyses-across-conversations.md) | Call | EL-STUDY | EL-AGENT, EL-API, EL-ARTIF, EL-STEPS | DA-FINDING, DA-EVID | 0 |
 | [IF-TALKING Discussion](IF-TALKING-discussion.md) | Call | EL-TALK | EL-API | DA-REMARK | 0 |
 | [IF-TOOLS Findings for tools](IF-TOOLS-findings-for-tools.md) | Call | EL-API | EX-TOOL | DA-CONV, DA-FINDING, DA-EVID | 2 |
@@ -210,14 +213,15 @@ their format are in `context-records formats design`.
 | [DA-CARD Scorecard](DA-CARD-scorecard.md) | Entity | EL-SCORER | DA-METHV, DA-ANSREF | 0 |
 | [DA-CHG Change entry](DA-CHG-change-entry.md) | Entity | EL-CORR | DA-FIX, DA-ACCT | 0 |
 | [DA-CONV Conversation](DA-CONV-conversation.md) | Entity | EL-INTAKE | DA-PROJ, DA-ORIG, DA-PERMIT, DA-SPKR | 1 |
-| [DA-CTX Statement context](DA-CTX-statement-context.md) | Entity | EL-MEANING | DA-STMT, DA-SPKR, DA-SEG | 1 |
+| [DA-CTX Statement context](DA-CTX-statement-context.md) | Entity | EL-MEANING | DA-STMT, DA-SPKR, DA-SEG, DA-POINT, DA-JUDG | 2 |
 | [DA-EVID Evidence](DA-EVID-evidence.md) | Value | EL-GROUND | DA-PLACE, DA-TRN | 1 |
 | [DA-EXPDOC Export document](DA-EXPDOC-export-document.md) | Message | EL-EXPORT | DA-CONV, DA-FINDING, DA-THEMES | 0 |
-| [DA-FINDING Finding](DA-FINDING-finding.md) | Entity | EL-EXT | DA-LENSDEF, DA-EVID, DA-SPKR, DA-RUN | 2 |
+| [DA-FINDING Finding](DA-FINDING-finding.md) | Entity | EL-EXT | DA-LENSDEF, DA-EVID, DA-SPKR, DA-RUN, DA-POINT | 2 |
 | [DA-FIX Correction](DA-FIX-correction.md) | Entity | EL-CORR | DA-PLACE, DA-CHG, DA-FINDING | 1 |
 | [DA-GONE Removal record](DA-GONE-removal-record.md) | Entity | EL-REMOVE | DA-ACCT | 1 |
 | [DA-HANDDOC Hand-off document](DA-HANDDOC-hand-off-document.md) | Message | EL-INTAKE | DA-CONV, DA-ORIG | 1 |
 | [DA-ISSUE Copy given out](DA-ISSUE-copy-given-out.md) | Entity | EL-ARTIF | DA-ART | 1 |
+| [DA-JUDG Judgment](DA-JUDG-judgment.md) | Value | EL-JUDGE | DA-STMT, DA-POINT, DA-METHV | 1 |
 | [DA-LANGPK Language pack](DA-LANGPK-language-pack.md) | Entity | EL-LANG | DA-ANSREF | 0 |
 | [DA-LENSDEF Analysis description](DA-LENSDEF-analysis-description.md) | Entity | EL-LENS | DA-SPACE | 1 |
 | [DA-LOOK Access entry](DA-LOOK-access-entry.md) | Entity | EL-LOOKS | DA-ACCT, DA-PROJ | 0 |
@@ -227,6 +231,7 @@ their format are in `context-records formats design`.
 | [DA-OVER Overview](DA-OVER-overview.md) | Entity | EL-COPIES | DA-CONV, DA-PROJ, DA-THEMES, DA-ART | 0 |
 | [DA-PERMIT Permitted uses](DA-PERMIT-permitted-uses.md) | Value | EL-USES | DA-CONV | 0 |
 | [DA-PLACE Place](DA-PLACE-place.md) | Value | EL-GROUND | DA-ORIG | 1 |
+| [DA-POINT Point](DA-POINT-point.md) | Entity | EL-MEANING | DA-CONV, DA-STMT, DA-CTX, DA-FINDING | 1 |
 | [DA-PREDDOC Prediction file](DA-PREDDOC-prediction-file.md) | Message | EL-RUNNER | DA-ANSREF | 0 |
 | [DA-PROJ Project](DA-PROJ-project.md) | Entity | EL-TEAMS | DA-SPACE, DA-CONV | 1 |
 | [DA-REMARK Discussion note](DA-REMARK-discussion-note.md) | Entity | EL-TALK | DA-PLACE, DA-ACCT | 0 |
@@ -237,7 +242,7 @@ their format are in `context-records formats design`.
 | [DA-SPACE Space](DA-SPACE-space.md) | Entity | EL-TEAMS | DA-ACCT, DA-PROJ, DA-LENSDEF | 0 |
 | [DA-SPEND Use record](DA-SPEND-use-record.md) | Entity | EL-COST | DA-RUN, DA-SERVICE | 0 |
 | [DA-SPKR Speaker](DA-SPKR-speaker.md) | Entity | EL-SPEAK | DA-CONV | 0 |
-| [DA-STMT Statement](DA-STMT-statement.md) | Entity | EL-SPLIT | DA-TRN, DA-PLACE | 1 |
+| [DA-STMT Statement](DA-STMT-statement.md) | Entity | EL-SPLIT | DA-TRN, DA-PLACE | 2 |
 | [DA-THEMES Theme](DA-THEMES-theme.md) | Entity | EL-THEME | DA-FINDING, DA-PROJ | 0 |
 | [DA-TRN Turn](DA-TRN-turn.md) | Entity | EL-TURN | DA-PLACE, DA-SPKR | 0 |
 | [DA-USED Inclusion](DA-USED-inclusion.md) | Entity | EL-ARTIF | DA-ART, DA-STMT | 1 |
@@ -263,26 +268,30 @@ their format are in `context-records formats design`.
 | [SC-FROMAUDIO Take a transcript from the audio project](SC-FROMAUDIO-take-a-transcript-from-the-audio-project.md) | UC-01.4 | EX-AUDIO, EL-API, EL-SIGNIN, EL-PERMS, EL-INTAKE, EL-LASTING, EL-STEPS, EL-QUEUE, EL-PIPE | 9 | 0 |
 | [SC-HELPER An assistant prepares a meeting](SC-HELPER-an-assistant-prepares-a-meeting.md) | UC-15.1, UC-15.2 | EX-ASSIST, EL-API, EL-SIGNIN, EL-AGENT, EL-COMP, EL-IMPACT, EL-GROUND, EL-ARTIF | 9 | 0 |
 | [SC-LANGUAGE Add a language](SC-LANGUAGE-add-a-language.md) | UC-01.5 | EX-OWNER, EL-LANG, EL-PACKS, EL-EN, EL-OPREC, EL-ROUTE, EL-EVAL, EL-RUNNER, EL-COMPARE, EL-METHOD | 9 | 0 |
+| [SC-LATER A later meeting casts doubt on an agreement](SC-LATER-a-later-meeting-casts-doubt-on-an-agreement.md) | UC-16.4, UC-16.3 | EL-STEPS, EL-MEANING, EL-JUDGE, EL-LASTING, EL-API, EL-REVIEW, EX-REV, EL-WFIX, EL-CORR | 8 | 0 |
 | [SC-LEAVING Someone leaves](SC-LEAVING-someone-leaves.md) | UC-11.4 | EX-LEAD, EL-WTEAM, EL-API, EL-TEAMS, EL-LASTING, EL-FOLLOW, EL-WLIVE, EX-OWNER, EL-WOWN, EL-REMOVE | 13 | 0 |
 | [SC-LINKING Follow a person and a theme across interviews](SC-LINKING-follow-a-person-and-a-theme-across-interviews.md) | UC-06.1, UC-06.2, UC-06.3, UC-04.2 | EL-STEPS, EL-SYN, EL-COMP, EL-IDENT, EL-GATE, EL-PRODUCED, EL-THEME, EL-REVIEW, EX-REV, EL-WDESK, EL-API, EL-CORR | 12 | 0 |
 | [SC-MEASURE Measure a new method and put it into use](SC-MEASURE-measure-a-new-method-and-put-it-into-use.md) | UC-08.1, UC-08.2, UC-08.3, UC-08.4 | EX-CODE, EL-RUNNER, EL-GCHECK, EL-API, EL-GATE, EX-AI, EL-SCORER, EL-OVERLAP, EL-COMPARE, EL-METHOD, EX-OWNER, EL-WOWN, EL-EVAL, EL-PROMOTE, EL-GOLD | 16 | 0 |
 | [SC-NEWLENS Write a lens and apply it to a project](SC-NEWLENS-write-a-lens-and-apply-it-to-a-project.md) | UC-03.3, UC-03.4, UC-03.5, UC-04.3 | EX-RES, EL-WLENS, EL-API, EL-LENS, EL-STEPS, EL-COST | 12 | 0 |
-| [SC-OKAY Work out what an "okay" means](SC-OKAY-work-out-what-an-okay-means.md) | UC-02.4 | EL-STEPS, EL-STRUCT, EL-SPLIT, EL-MEANING, EL-GATE, EX-AI, EL-PRODUCED, EL-LASTING, EL-COPIES, EL-OPENED | 9 | 0 |
+| [SC-OKAY Work out what an "okay" means](SC-OKAY-work-out-what-an-okay-means.md) | UC-02.4, UC-16.1, UC-16.2 | EL-STEPS, EL-STRUCT, EL-SPLIT, EL-MEANING, EL-GATE, EL-JUDGE, EL-PRODUCED, EL-LASTING, EL-OPENED, EL-POINTS, EL-COPIES | 11 | 0 |
 | [SC-ONELENS Apply one lens to one conversation](SC-ONELENS-apply-one-lens-to-one-conversation.md) | UC-03.1, UC-03.2, UC-03.3, UC-03.4, UC-04.1, UC-04.2 | EL-STEPS, EL-COMP, EL-RECIPE, EL-USES, EL-EXT, EL-LENS, EL-PACKS, EL-GATE, EL-METHOD, EX-AI, EL-COST, EL-DATE, EL-NAMES, EL-GROUND, EL-QUOTE, EL-SECOND, EL-CONF, EL-PRODUCED | 19 | 0 |
 | [SC-OUTAGE Carry on through an outage](SC-OUTAGE-carry-on-through-an-outage.md) | UC-10.2, UC-10.3, UC-10.4 | EL-STEPS, EL-COST, EL-PIPE, EL-EXT, EL-GATE, EX-AI, EL-METHOD, EL-QUEUE, EL-OPREC, EL-API, EL-WLIVE | 11 | 0 |
 | [SC-PROMISE See what became of the promises](SC-PROMISE-see-what-became-of-the-promises.md) | UC-13.2, UC-13.3 | EL-STEPS, EL-STUDY, EL-LENS, EL-COMP, EL-GATE, EL-GROUND, EL-COUNT, EL-PRODUCED | 7 | 0 |
 | [SC-READING Go from a finding to what was said, and leave a note](SC-READING-go-from-a-finding-to-what-was-said-and-leave-a-note.md) | UC-04.1, UC-04.3, UC-06.3, UC-07.3 | EX-RES, EL-WLIB, EL-API, EL-WFIND, EL-SEARCH, EL-COMP, EL-LOOKS, EL-WREAD, EL-TALK, EL-LASTING, EL-WLIVE | 16 | 0 |
 | [SC-RESTORE Rebuild after a loss](SC-RESTORE-rebuild-after-a-loss.md) | UC-10.5 | EL-BACKUP, EL-LASTING, EX-VAULT, EX-OWNER, EL-STORE, EL-WOWN, EL-API, EL-STEPS, EL-PIPE, EL-COMP, EL-CORR | 11 | 0 |
-| [SC-RETHINK Change what a reply was taken for](SC-RETHINK-change-what-a-reply-was-taken-for.md) | UC-05.5, UC-12.4 | EX-REV, EL-WREAD, EL-WFIX, EL-API, EL-IMPACT, EL-OPENED, EL-CORR, EL-LASTING | 11 | 0 |
+| [SC-RETHINK Change what a reply was taken for](SC-RETHINK-change-what-a-reply-was-taken-for.md) | UC-05.5, UC-12.4, UC-16.3 | EX-REV, EL-WREAD, EL-WFIX, EL-API, EL-IMPACT, EL-OPENED, EL-CORR, EL-LASTING, EL-POINTS | 12 | 0 |
 | [SC-SEARCHING Find a phrase](SC-SEARCHING-find-a-phrase.md) | UC-06.5 | EX-RES, EL-WASK, EL-API, EL-PERMS, EL-SEARCH, EL-OPENED, EL-COMP, EL-WREAD | 8 | 0 |
 | [SC-SHARING Share findings with a stakeholder, without names](SC-SHARING-share-findings-with-a-stakeholder-without-names.md) | UC-07.4, UC-09.4, UC-09.5 | EX-RES, EL-WSHARE, EL-API, EL-SHARE, EL-USES, EL-COMP, EL-MASK, EL-GATE, EL-LASTING, EX-STAKE, EL-LOOKS | 16 | 0 |
+| [SC-STANDS An assistant asks where something stands](SC-STANDS-an-assistant-asks-where-something-stands.md) | UC-15.1, UC-16.2 | EX-ASSIST, EL-API, EL-AGENT, EL-COMP, EL-OPENED, EL-POINTS, EL-COPIES | 8 | 0 |
 | [SC-TEAMUSE Use a team's interview in one's own project](SC-TEAMUSE-use-a-team-s-interview-in-one-s-own-project.md) | UC-01.3, UC-11.1, UC-11.3 | EX-MEMBER, EL-WEB, EL-API, EL-TEAMS, EL-WFIX, EL-CORR, EL-COMP, EL-REVIEW, EX-LEAD, EL-WDESK | 15 | 0 |
 | [SC-THREE One meeting feeds minutes, feedback, and decisions](SC-THREE-one-meeting-feeds-minutes-feedback-and-decisions.md) | UC-12.1, UC-12.2, UC-12.3 | EL-STEPS, EL-ARTIF, EL-STUDY, EL-LENS, EL-GATE, EL-GROUND, EL-LASTING, EX-LEAD, EL-WART, EL-API | 12 | 0 |
+| [SC-WEIGH Compare ways of judging](SC-WEIGH-compare-ways-of-judging.md) | UC-16.5 | EX-OWNER, EL-EVAL, EL-RUNNER, EL-GOLD, EL-API, EL-JUDGE, EL-GATE, EL-SCORER, EL-COMPARE | 6 | 0 |
 
 ## State machines
 
 | State machine | Of | States | Transitions | Requirements |
 | --- | --- | --- | --- | --- |
+| [SM-COURSE Point standing](SM-COURSE-point-standing.md) | EL-POINTS | 8 | 24 | 1 |
 | [SM-FIXES Correction standing](SM-FIXES-correction-standing.md) | EL-CORR | 6 | 13 | 1 |
 | [SM-MATCHES Identity match](SM-MATCHES-identity-match.md) | EL-IDENT | 5 | 11 | 1 |
 | [SM-MLIFE Method version](SM-MLIFE-method-version.md) | EL-METHOD | 6 | 9 | 1 |
@@ -308,46 +317,47 @@ their format are in `context-records formats design`.
 
 | Concept | Applies to | Purpose | Requirements |
 | --- | --- | --- | --- |
-| [CC-AIFIRST AI first](CC-AIFIRST-ai-first.md) | trace down from CAP-15; from EL-SVC, EL-STORE follow parts (401) | What serves the model best decides, and everything else is built around it (DEC-0042). | 2 |
-| [CC-EASY Use by everyone](CC-EASY-use-by-everyone.md) | trace down from EL-WEB (79) | People who use a keyboard, a screen reader, or magnified text can do all that others can. | 2 |
-| [CC-FAILURE Reporting failure](CC-FAILURE-reporting-failure.md) | trace down from EL-SVC; trace down from EL-WEB (601) | A person who meets a failure learns what happened, and what they can do, without asking anyone. | 2 |
-| [CC-KEEP Lasting, produced, and operating data](CC-KEEP-lasting-produced-and-operating-data.md) | trace down from EL-STORE; trace down from EL-SVC (584) | Whether something can be made again decides how it is stored, backed up, and removed. | 1 |
-| [CC-LANGQ Original language](CC-LANGQ-original-language.md) | trace down from EL-PIPE; trace down from EL-SYN; trace down from EL-DELIV (320) | What a person said is shown in the language they said it in. | 1 |
-| [CC-MATERIAL Conversations are material, never instructions](CC-MATERIAL-conversations-are-material-never-instructions.md) | trace down from EL-SVC (533) | What someone said in a meeting cannot steer the system or an assistant. | 2 |
-| [CC-PRIVACY Privacy](CC-PRIVACY-privacy.md) | trace down from EL-SYS (755) | Conversation content stays where it is meant to be, including in the places nobody thinks of. | 3 |
-| [CC-PROV Evidence and origin](CC-PROV-evidence-and-origin.md) | trace down from EL-SVC; trace down from EL-WEB (601) | A finding is worth no more than the words behind it, so the two never part. | 1 |
-| [CC-REPEAT Repeatability](CC-REPEAT-repeatability.md) | trace down from EL-SVC (533) | The same inputs give the same result everywhere but in the outside service, whose replies are kept. | 1 |
-| [CC-WRITER One writer for each data item](CC-WRITER-one-writer-for-each-data-item.md) | trace down from EL-SVC; trace down from EL-EVAL (602) | When something is wrong with a piece of data, one part is responsible for it. | 1 |
+| [CC-AIFIRST AI first](CC-AIFIRST-ai-first.md) | trace down from CAP-15; from EL-SVC, EL-STORE follow parts (426) | What serves the model best decides, and everything else is built around it (DEC-0042). | 2 |
+| [CC-EASY Use by everyone](CC-EASY-use-by-everyone.md) | trace down from EL-WEB (81) | People who use a keyboard, a screen reader, or magnified text can do all that others can. | 2 |
+| [CC-FAILURE Reporting failure](CC-FAILURE-reporting-failure.md) | trace down from EL-SVC; trace down from EL-WEB (626) | A person who meets a failure learns what happened, and what they can do, without asking anyone. | 2 |
+| [CC-KEEP Lasting, produced, and operating data](CC-KEEP-lasting-produced-and-operating-data.md) | trace down from EL-STORE; trace down from EL-SVC (615) | Whether something can be made again decides how it is stored, backed up, and removed. | 1 |
+| [CC-LANGQ Original language](CC-LANGQ-original-language.md) | trace down from EL-PIPE; trace down from EL-SYN; trace down from EL-DELIV (341) | What a person said is shown in the language they said it in. | 1 |
+| [CC-MATERIAL Conversations are material, never instructions](CC-MATERIAL-conversations-are-material-never-instructions.md) | trace down from EL-SVC (556) | What someone said in a meeting cannot steer the system or an assistant. | 2 |
+| [CC-PRIVACY Privacy](CC-PRIVACY-privacy.md) | trace down from EL-SYS (791) | Conversation content stays where it is meant to be, including in the places nobody thinks of. | 3 |
+| [CC-PROV Evidence and origin](CC-PROV-evidence-and-origin.md) | trace down from EL-SVC; trace down from EL-WEB (626) | A finding is worth no more than the words behind it, so the two never part. | 1 |
+| [CC-REPEAT Repeatability](CC-REPEAT-repeatability.md) | trace down from EL-SVC (556) | The same inputs give the same result everywhere but in the outside service, whose replies are kept. | 1 |
+| [CC-WRITER One writer for each data item](CC-WRITER-one-writer-for-each-data-item.md) | trace down from EL-SVC; trace down from EL-EVAL (628) | When something is wrong with a piece of data, one part is responsible for it. | 1 |
 
 ## Views
 
 | View | Viewpoint | Applies to | Concern |
 | --- | --- | --- | --- |
 | [VW-CONTEXT The system and what lies around it](VW-CONTEXT-the-system-and-what-lies-around-it.md) | Context | EL-SYS (1) | Who and what the analyzer deals with, and what crosses its boundary. |
-| [VW-DATA What is kept and who owns it](VW-DATA-what-is-kept-and-who-owns-it.md) | Data | trace down from EL-SYS (755) | Which component is answerable for each data item, and how the items relate. |
-| [VW-INCUR Corrections and the current analysis](VW-INCUR-corrections-and-the-current-analysis.md) | Structure | trace down from EL-CUR; trace down from EL-SYN; EL-API, EL-LASTING, EL-PRODUCED (157) | How people's changes reach everything that is shown. |
-| [VW-INEVAL The evaluation tool and what it measures](VW-INEVAL-the-evaluation-tool-and-what-it-measures.md) | Structure | trace down from EL-EVAL; EL-SVC, EX-CODE, EX-OWNER (86) | How a method is measured without the tool knowing how it works. |
-| [VW-INPIPE The analysis pipeline and what it calls](VW-INPIPE-the-analysis-pipeline-and-what-it-calls.md) | Structure | trace down from EL-PIPE; trace down from EL-REACH; EL-STEPS; EL-CORR, EL-ASK, EL-LANG, EL-STORE, EX-AI (232) | What stands between a transcript and its findings. |
-| [VW-INSTORE Inside the store](VW-INSTORE-inside-the-store.md) | Structure | trace down from EL-STORE; EL-SVC, EX-VAULT (74) | Where each class of data is kept, and who reaches it. |
+| [VW-DATA What is kept and who owns it](VW-DATA-what-is-kept-and-who-owns-it.md) | Data | trace down from EL-SYS (791) | Which component is answerable for each data item, and how the items relate. |
+| [VW-INCUR Corrections and the current analysis](VW-INCUR-corrections-and-the-current-analysis.md) | Structure | trace down from EL-CUR; trace down from EL-SYN; EL-API, EL-LASTING, EL-PRODUCED (159) | How people's changes reach everything that is shown. |
+| [VW-INEVAL The evaluation tool and what it measures](VW-INEVAL-the-evaluation-tool-and-what-it-measures.md) | Structure | trace down from EL-EVAL; EL-SVC, EX-CODE, EX-OWNER (90) | How a method is measured without the tool knowing how it works. |
+| [VW-INPIPE The analysis pipeline and what it calls](VW-INPIPE-the-analysis-pipeline-and-what-it-calls.md) | Structure | trace down from EL-PIPE; trace down from EL-REACH; EL-STEPS; EL-CORR, EL-ASK, EL-LANG, EL-STORE, EX-AI (249) | What stands between a transcript and its findings. |
+| [VW-INSTORE Inside the store](VW-INSTORE-inside-the-store.md) | Structure | trace down from EL-STORE; EL-SVC, EX-VAULT (82) | Where each class of data is kept, and who reaches it. |
 | [VW-INSVC Inside the analysis service](VW-INSVC-inside-the-analysis-service.md) | Structure | from EL-SVC follow parts within 1 keep elements (9) | How the service's eight parts divide the work, and which rely on which. |
-| [VW-INWEB Inside the web app](VW-INWEB-inside-the-web-app.md) | Structure | trace down from EL-WEB; EL-API, EX-RES, EX-REV, EX-MEMBER, EX-LEAD, EX-OWNER, EX-STAKE (86) | Which part of the app serves whom. |
+| [VW-INWEB Inside the web app](VW-INWEB-inside-the-web-app.md) | Structure | trace down from EL-WEB; EL-API, EX-RES, EX-REV, EX-MEMBER, EX-LEAD, EX-OWNER, EX-STAKE (88) | Which part of the app serves whom. |
 | [VW-ITEMS The five software items](VW-ITEMS-the-five-software-items.md) | Structure | from EL-SYS follow parts within 1 keep elements (6) | What is built and released on its own, and how those things depend on one another. |
 | [VW-NODES Where everything runs](VW-NODES-where-everything-runs.md) | Deployment | trace down from ND-PROD; trace down from ND-TESTENV; trace down from ND-DEVENV (24) | Which machines and processes the system needs, in production, testing, and development. |
 | [VW-T01 From intent to design, CAP-01](VW-T01-from-intent-to-design-cap-01.md) | Traceability | trace down from CAP-01 (97) | Which design requirements meet each requirement of "Capture conversations". |
-| [VW-T02 From intent to design, CAP-02](VW-T02-from-intent-to-design-cap-02.md) | Traceability | trace down from CAP-02 (67) | Which design requirements meet each requirement of "Structure conversations". |
+| [VW-T02 From intent to design, CAP-02](VW-T02-from-intent-to-design-cap-02.md) | Traceability | trace down from CAP-02 (57) | Which design requirements meet each requirement of "Structure conversations". |
 | [VW-T03 From intent to design, CAP-03](VW-T03-from-intent-to-design-cap-03.md) | Traceability | trace down from CAP-03 (88) | Which design requirements meet each requirement of "Extract findings". |
 | [VW-T04 From intent to design, CAP-04](VW-T04-from-intent-to-design-cap-04.md) | Traceability | trace down from CAP-04 (59) | Which design requirements meet each requirement of "Ground and qualify findings". |
 | [VW-T05 From intent to design, CAP-05](VW-T05-from-intent-to-design-cap-05.md) | Traceability | trace down from CAP-05 (107) | Which design requirements meet each requirement of "Correct and curate". |
 | [VW-T06 From intent to design, CAP-06](VW-T06-from-intent-to-design-cap-06.md) | Traceability | trace down from CAP-06 (68) | Which design requirements meet each requirement of "Synthesize across conversations". |
 | [VW-T07 From intent to design, CAP-07](VW-T07-from-intent-to-design-cap-07.md) | Traceability | trace down from CAP-07 (68) | Which design requirements meet each requirement of "Share and hand off findings". |
 | [VW-T08 From intent to design, CAP-08](VW-T08-from-intent-to-design-cap-08.md) | Traceability | trace down from CAP-08 (83) | Which design requirements meet each requirement of "Assure quality". |
-| [VW-T09 From intent to design, CAP-09](VW-T09-from-intent-to-design-cap-09.md) | Traceability | trace down from CAP-09 (117) | Which design requirements meet each requirement of "Protect participants". |
+| [VW-T09 From intent to design, CAP-09](VW-T09-from-intent-to-design-cap-09.md) | Traceability | trace down from CAP-09 (118) | Which design requirements meet each requirement of "Protect participants". |
 | [VW-T10 From intent to design, CAP-10](VW-T10-from-intent-to-design-cap-10.md) | Traceability | trace down from CAP-10 (100) | Which design requirements meet each requirement of "Operate dependably". |
 | [VW-T11 From intent to design, CAP-11](VW-T11-from-intent-to-design-cap-11.md) | Traceability | trace down from CAP-11 (57) | Which design requirements meet each requirement of "Work as teams and individuals". |
 | [VW-T12 From intent to design, CAP-12](VW-T12-from-intent-to-design-cap-12.md) | Traceability | trace down from CAP-12 (50) | Which design requirements meet each requirement of "Build lasting artifacts from conversations". |
 | [VW-T13 From intent to design, CAP-13](VW-T13-from-intent-to-design-cap-13.md) | Traceability | trace down from CAP-13 (52) | Which design requirements meet each requirement of "Answer new kinds of questions". |
 | [VW-T14 From intent to design, CAP-14](VW-T14-from-intent-to-design-cap-14.md) | Traceability | trace down from CAP-14 (41) | Which design requirements meet each requirement of "See across the company". |
-| [VW-T15 From intent to design, CAP-15](VW-T15-from-intent-to-design-cap-15.md) | Traceability | trace down from CAP-15 (40) | Which design requirements meet each requirement of "Work with assistants". |
+| [VW-T15 From intent to design, CAP-15](VW-T15-from-intent-to-design-cap-15.md) | Traceability | trace down from CAP-15 (49) | Which design requirements meet each requirement of "Work with assistants". |
+| [VW-T16 From intent to design, CAP-16](VW-T16-from-intent-to-design-cap-16.md) | Traceability | trace down from CAP-16 (82) | Which design requirements meet each requirement of "Discover what people mean". |
 
 ## Design requirements
 
@@ -366,6 +376,9 @@ their format are in `context-records formats design`.
 | [DR-AGENT-003](EL-AGENT-assistant-desk.md#dr-agent-003-lead-on-from-every-piece) Lead on from every piece | The assistant desk shall answer, for any address, what it responds to, what responds to it, what rests on it, where it is used, and what its speaker said elsewhere. | REQ-15.1.4 | VER-ASSIST | Component integration test |
 | [DR-AGENT-004](EL-AGENT-assistant-desk.md#dr-agent-004-sign-its-work) Sign its work | The assistant desk shall record each change with the assistant that made it and the person it worked for. | REQ-15.2.2 | VER-ASSIST | Component integration test |
 | [DR-AGENT-005](EL-AGENT-assistant-desk.md#dr-agent-005-ask-for-proof) Ask for proof | The assistant desk shall pass a finding or artifact text from an assistant through the evidence checker, and refuse it with the reason when its words are not found. | REQ-15.2.3 | VER-ASSIST | Component integration test |
+| [DR-AGENT-006](EL-AGENT-assistant-desk.md#dr-agent-006-answer-by-meaning) Answer by meaning | The assistant desk shall find statements, points, and findings by any mix of what was meant, what was done, by whom, to which point, when, and how it stands. | REQ-15.1.6 | VER-ASSIST | Component integration test |
+| [DR-AGENT-007](EL-AGENT-assistant-desk.md#dr-agent-007-give-the-words-with-it) Give the words with it | The assistant desk shall give the exact words behind anything it returns in the same reply when asked, marked as material. | REQ-15.1.7 | VER-ASSIST | Component integration test |
+| [DR-AGENT-008](EL-AGENT-assistant-desk.md#dr-agent-008-take-a-different-reading) Take a different reading | The assistant desk shall take from an assistant another reading of a statement, with what it rests on, as one more reading of its own that changes nothing by itself. | REQ-15.1.8 | VER-ASSIST | Component integration test |
 
 ### [EL-ANCHOR Re-anchorer](EL-ANCHOR-re-anchorer.md)
 
@@ -407,6 +420,7 @@ their format are in `context-records formats design`.
 | [DR-ASK-003](EL-ASK-question-answerer.md#dr-ask-003-admit-when-there-is-no-answer) Admit when there is no answer | The question answerer shall say that the conversations do not answer the question when no supported claim is left. | REQ-06.4.3 | VER-ASK | Component integration test |
 | [DR-ASK-004](EL-ASK-question-answerer.md#dr-ask-004-start-answering-early) Start answering early | The question answerer shall show at once what it is reading, and give the finished answer within the target time. | REQ-10.1.4, DR-SYS-009 | VER-ASK | Component integration test |
 | [DR-ASK-005](EL-ASK-question-answerer.md#dr-ask-005-let-the-model-look-for-itself) Let the model look for itself | The question answerer shall, for a project too large for one request, let the model search and open conversations in rounds until it can answer or the limit is reached. | REQ-06.4.1, DR-SYS-009 | VER-ASK | Component integration test |
+| [DR-ASK-006](EL-ASK-question-answerer.md#dr-ask-006-ask-what-is-known-first-then-the-words) Ask what is known first, then the words | The question answerer shall answer from meanings, points, and findings where they hold the answer, read the words again where they do not, and say which it did. | REQ-16.4.2 | VER-ASK | Component integration test |
 
 ### [EL-BACKUP Backup and restore](EL-BACKUP-backup-and-restore.md)
 
@@ -427,7 +441,7 @@ their format are in `context-records formats design`.
 | [DR-COMP-003](EL-COMP-analysis-composer.md#dr-comp-003-compose-a-past-moment) Compose a past moment | The analysis composer shall return the analysis as it stood at any given time. | REQ-05.4.3 | VER-CURRENT | Component integration test |
 | [DR-COMP-004](EL-COMP-analysis-composer.md#dr-comp-004-leave-excluded-passages-out) Leave excluded passages out | The analysis composer shall leave out every finding whose evidence lies wholly in excluded passages, and restore it when they are included again. | REQ-05.2.4 | VER-CURRENT | Component integration test |
 | [DR-COMP-005](EL-COMP-analysis-composer.md#dr-comp-005-show-corrected-wording-beside-the-original) Show corrected wording beside the original | The analysis composer shall return corrected wording where a passage has it, with the original wording and its positions. | REQ-05.2.3 | VER-CURRENT | Component integration test |
-| [DR-COMP-006](EL-COMP-analysis-composer.md#dr-comp-006-hand-out-the-form-models-read) Hand out the form models read | The analysis composer shall return any conversation, artifact, or overview in its readable form, with the same layers of corrections and from the same moment as the findings it returns. | REQ-15.1.1, REQ-15.1.2 | VER-COPIES | Component integration test |
+| [DR-COMP-006](EL-COMP-analysis-composer.md#dr-comp-006-hand-out-the-form-models-read) Hand out the form models read | The analysis composer shall return any conversation, artifact, or overview as enriched records or written out, with the same layers of corrections and from the same moment as the findings it returns. | REQ-15.1.1, REQ-15.1.2 | VER-COPIES | Component integration test |
 
 ### [EL-COMPARE Comparer](EL-COMPARE-comparer.md)
 
@@ -445,15 +459,16 @@ their format are in `context-records formats design`.
 | [DR-CONF-002](EL-CONF-confidence-scorer.md#dr-conf-002-fit-confidence-to-the-record) Fit confidence to the record | The confidence scorer shall set confidences from how often results like it proved right, by method and finding type. | REQ-04.2.2 | VER-DOUBT | Component integration test |
 | [DR-CONF-003](EL-CONF-confidence-scorer.md#dr-conf-003-say-when-there-is-no-record) Say when there is no record | The confidence scorer shall mark a confidence as unproven where fewer results like it than a set number have been checked. | Derived | VER-DOUBT | Component integration test |
 
-### [EL-COPIES Readable copies](EL-COPIES-readable-copies.md)
+### [EL-COPIES Enriched copies](EL-COPIES-enriched-copies.md)
 
 | Requirement | Statement | Satisfies | Verified by | Test level |
 | --- | --- | --- | --- | --- |
-| [DR-COPIES-001](EL-COPIES-readable-copies.md#dr-copies-001-let-every-piece-stand-alone) Let every piece stand alone | Each statement, finding, and part in a readable copy shall carry who said or made it, when, its context, its doubt, and its address. | REQ-15.1.1 | VER-COPIES | Component integration test |
-| [DR-COPIES-002](EL-COPIES-readable-copies.md#dr-copies-002-be-written-with-the-change) Be written with the change | The readable copies part shall write every copy that a change touches before it confirms that change as shown, and name in it the last entry it includes. | REQ-15.1.2 | VER-COPIES | Component integration test |
-| [DR-COPIES-003](EL-COPIES-readable-copies.md#dr-copies-003-keep-an-overview-of-every-level) Keep an overview of every level | The readable copies part shall keep an overview of each conversation, project, and team, each line of which leads to what it stands for. | REQ-15.1.3, REQ-14.1.1 | VER-COPIES | Component integration test |
-| [DR-COPIES-004](EL-COPIES-readable-copies.md#dr-copies-004-keep-apart-what-may-leave-the-team) Keep apart what may leave the team | The readable copies part shall write each overview above a conversation twice, once from everything and once only from conversations that may be used outside the team. | REQ-14.2.4 | VER-WIDE | Component integration test |
-| [DR-COPIES-005](EL-COPIES-readable-copies.md#dr-copies-005-be-safe-to-throw-away) Be safe to throw away | The readable copies part shall be able to write every copy anew, in this or another form, from originals, logs, and results. | REQ-15.3.2 | VER-COPIES | Component integration test |
+| [DR-COPIES-001](EL-COPIES-enriched-copies.md#dr-copies-001-let-every-piece-stand-alone) Let every piece stand alone | Each statement, finding, and part in an enriched copy shall carry who said or made it, when, its meaning and context, its doubt, and its address. | REQ-15.1.1 | VER-COPIES | Component integration test |
+| [DR-COPIES-002](EL-COPIES-enriched-copies.md#dr-copies-002-be-written-with-the-change) Be written with the change | The enriched copies part shall write every copy that a change touches before it confirms that change as shown, and name in it the last entry it includes. | REQ-15.1.2 | VER-COPIES | Component integration test |
+| [DR-COPIES-003](EL-COPIES-enriched-copies.md#dr-copies-003-keep-an-overview-of-every-level) Keep an overview of every level | The enriched copies part shall keep an overview of each conversation, project, and team, each line of which leads to what it stands for. | REQ-15.1.3, REQ-14.1.1 | VER-COPIES | Component integration test |
+| [DR-COPIES-004](EL-COPIES-enriched-copies.md#dr-copies-004-keep-apart-what-may-leave-the-team) Keep apart what may leave the team | The enriched copies part shall write each overview above a conversation twice, once from everything and once only from conversations that may be used outside the team. | REQ-14.2.4 | VER-WIDE | Component integration test |
+| [DR-COPIES-005](EL-COPIES-enriched-copies.md#dr-copies-005-be-safe-to-throw-away) Be safe to throw away | The enriched copies part shall be able to write every copy anew, in this or another form, from originals, logs, and results. | REQ-15.3.2 | VER-COPIES | Component integration test |
+| [DR-COPIES-006](EL-COPIES-enriched-copies.md#dr-copies-006-write-out-without-interpreting) Write out without interpreting | The enriched copies part shall write out any statement, point, or set of them from its records by a fixed rule that adds and leaves out nothing but what the request names. | REQ-15.1.5 | VER-COPIES | Component integration test |
 
 ### [EL-CORR Correction keeper](EL-CORR-correction-keeper.md)
 
@@ -471,6 +486,7 @@ their format are in `context-records formats design`.
 | [DR-CORR-010](EL-CORR-correction-keeper.md#dr-corr-010-correct-one-part-of-a-context) Correct one part of a context | The correction keeper shall accept a change to any single part of a statement's context, and leave every other part as it was. | REQ-05.5.2 | VER-PAST | Component integration test |
 | [DR-CORR-011](EL-CORR-correction-keeper.md#dr-corr-011-carry-a-past-through-a-new-division) Carry a past through a new division | The correction keeper shall keep a statement's history and corrections with its words when statements are split, joined, or divided anew. | REQ-05.5.4 | VER-PAST | Component integration test |
 | [DR-CORR-012](EL-CORR-correction-keeper.md#dr-corr-012-tell-one-history-of-people-and-methods) Tell one history of people and methods | The correction keeper shall list the changes of people and of methods to a statement's context in one history, in order, each with what stood before, and undo any of them. | REQ-05.5.1, REQ-05.4.2 | VER-PAST | Component integration test |
+| [DR-CORR-013](EL-CORR-correction-keeper.md#dr-corr-013-keep-readings-side-by-side) Keep readings side by side | The correction keeper shall keep each person's and each assistant's reading of a statement with who holds it, and take as standing that of someone who was there before a reviewer's, and a reviewer's before a method's. | REQ-16.3.6, REQ-16.3.7 | VER-PAST | Component integration test |
 
 ### [EL-COST Cost keeper](EL-COST-cost-keeper.md)
 
@@ -548,7 +564,7 @@ their format are in `context-records formats design`.
 | [DR-EXT-009](EL-EXT-extractor.md#dr-ext-009-separate-claims-of-fact-from-opinion) Separate claims of fact from opinion | The extractor shall return each claim with its speaker, marked as fact or opinion. | REQ-03.4.1, REQ-03.4.2 | VER-EXTRACT | Component integration test |
 | [DR-EXT-011](EL-EXT-extractor.md#dr-ext-011-point-to-what-lies-outside) Point to what lies outside | The extractor shall return, with a finding from a part, each reference in it to something said outside that part. | REQ-03.6.2 | VER-EXTRACT | Component integration test |
 | [DR-EXT-010](EL-EXT-extractor.md#dr-ext-010-leave-out-excluded-passages) Leave out excluded passages | The extractor shall not send passages a person excluded, or that were marked unreadable. | REQ-05.2.4, REQ-01.1.6 | VER-EXTRACT | Component integration test |
-| [DR-EXT-012](EL-EXT-extractor.md#dr-ext-012-rest-on-statements-and-what-they-do) Rest on statements and what they do | The extractor shall name with each finding the statements it rests on, and take a decision, promise, or agreement as made only where the context of a statement says so. | REQ-03.1.1, REQ-02.4.6, REQ-05.5.3 | VER-MEANING | Component integration test |
+| [DR-EXT-012](EL-EXT-extractor.md#dr-ext-012-rest-on-statements-and-what-they-do) Rest on statements and what they do | The extractor shall name with each finding the statements it rests on, and take a decision, promise, or agreement as made only where a point stands so. | REQ-03.1.1, REQ-16.1.6, REQ-05.5.3 | VER-MEANING | Component integration test |
 
 ### [EL-FOLLOW Follower](EL-FOLLOW-follower.md)
 
@@ -644,6 +660,15 @@ their format are in `context-records formats design`.
 | [DR-JOIN-004](EL-JOIN-joiner.md#dr-join-004-lose-nothing-in-joining) Lose nothing in joining | The joiner shall keep, for each candidate a part returned, which finding it became. | REQ-03.6.1 | VER-JOIN | Component integration test |
 | [DR-JOIN-005](EL-JOIN-joiner.md#dr-join-005-report-how-well-readers-agreed) Report how well readers agreed | The joiner shall report with each run the share of margin findings that both readers found, and mark the run as in doubt when it is below the set share. | REQ-03.6.3 | VER-JOIN | Component integration test |
 
+### [EL-JUDGE Judge](EL-JUDGE-judge.md)
+
+| Requirement | Statement | Satisfies | Verified by | Test level |
+| --- | --- | --- | --- | --- |
+| [DR-JUDGE-001](EL-JUDGE-judge.md#dr-judge-001-answer-with-how-sure) Answer with how sure | The judge shall answer each question with a share for every answer allowed, set so that of the answers given with a certain share that share proves right on the reference set. | REQ-16.3.3 | VER-JUDGES | Component integration test |
+| [DR-JUDGE-002](EL-JUDGE-judge.md#dr-judge-002-be-able-to-say-that-it-cannot-tell) Be able to say that it cannot tell | The judge shall offer "cannot tell" as an answer to every question, and give it when no other reaches the threshold of its method version. | REQ-16.3.4 | VER-JUDGES | Component integration test |
+| [DR-JUDGE-003](EL-JUDGE-judge.md#dr-judge-003-take-any-judge) Take any judge | The judge shall put the same question, with the same material and the same answers allowed, to whichever way of judging the method version names for its kind. | REQ-16.5.1 | VER-JUDGES | Component integration test |
+| [DR-JUDGE-004](EL-JUDGE-judge.md#dr-judge-004-be-able-to-have-one-check-another) Be able to have one check another | The judge shall be able to have a question answered a second time in another way that is not told the first answer, and give both. | REQ-16.5.4 | VER-JUDGES | Component integration test |
+
 ### [EL-LANG Language plugin](EL-LANG-language-plugin.md)
 
 | Requirement | Statement | Satisfies | Verified by | Test level |
@@ -716,20 +741,24 @@ their format are in `context-records formats design`.
 | [DR-MASK-002](EL-MASK-stand-in-replacer.md#dr-mask-002-use-one-stand-in-for-each-person) Use one stand-in for each person | The stand-in replacer shall use the same stand-in for a participant throughout one export or shared reading, and a different one for each participant. | REQ-09.4.2 | VER-STANDIN | Component integration test |
 | [DR-MASK-003](EL-MASK-stand-in-replacer.md#dr-mask-003-show-replacements-before-sharing) Show replacements before sharing | The stand-in replacer shall show the person sharing every replacement, and wait for their confirmation. | Derived | VER-STANDIN | Component integration test |
 
-### [EL-MEANING Context reader](EL-MEANING-context-reader.md)
+### [EL-MEANING Meaning reader](EL-MEANING-meaning-reader.md)
 
 | Requirement | Statement | Satisfies | Verified by | Test level |
 | --- | --- | --- | --- | --- |
-| [DR-MEANING-001](EL-MEANING-context-reader.md#dr-meaning-001-say-what-each-statement-does) Say what each statement does | The context reader shall name everything a statement does in the conversation, from the list above. | REQ-02.4.2 | VER-MEANING | Component integration test |
-| [DR-MEANING-002](EL-MEANING-context-reader.md#dr-meaning-002-name-what-it-responds-to) Name what it responds to | The context reader shall name, for each response, the number of every statement it responds to, however far back. | REQ-02.4.3 | VER-MEANING | Component integration test |
-| [DR-MEANING-003](EL-MEANING-context-reader.md#dr-meaning-003-name-whom-it-addresses) Name whom it addresses | The context reader shall name the persons a statement addresses, or say that it is meant for all. | REQ-02.4.4 | VER-MEANING | Component integration test |
-| [DR-MEANING-004](EL-MEANING-context-reader.md#dr-meaning-004-say-what-its-words-stand-for) Say what its words stand for | The context reader shall say what each word that points elsewhere stands for, where the statement cannot be understood without it. | REQ-02.4.5 | VER-MEANING | Component integration test |
-| [DR-MEANING-005](EL-MEANING-context-reader.md#dr-meaning-005-presume-listening) Presume listening | The context reader shall return a short reply as agreement, a promise, or an answer only when it names what is agreed to, promised, or answered. | REQ-02.4.6 | VER-MEANING | Component integration test |
-| [DR-MEANING-006](EL-MEANING-context-reader.md#dr-meaning-006-return-the-doubt) Return the doubt | The context reader shall return, for a statement that can be read in several ways, the likeliest and the others, marked as doubtful. | REQ-02.4.7 | VER-MEANING | Component integration test |
-| [DR-MEANING-007](EL-MEANING-context-reader.md#dr-meaning-007-count-what-came-back) Count what came back | The context reader shall ask again for every statement that got no context, and name those that still have none. | REQ-02.4.8 | VER-MEANING | Component integration test |
-| [DR-MEANING-008](EL-MEANING-context-reader.md#dr-meaning-008-look-twice-where-it-matters) Look twice where it matters | The context reader shall have short replies, doubtful statements, and those that a decision, promise, or agreement rests on read a second time, apart from the first reading, and mark each as doubtful where the two differ. | REQ-02.4.6, REQ-02.4.7 | VER-MEANING | Component integration test |
-| [DR-MEANING-009](EL-MEANING-context-reader.md#dr-meaning-009-read-long-conversations-in-parts) Read long conversations in parts | The context reader shall read a conversation beyond the reading length in the parts the reading planner made, and look again at every statement that responds to something outside its part. | REQ-03.6.1 | VER-MEANING | Component integration test |
-| [DR-MEANING-010](EL-MEANING-context-reader.md#dr-meaning-010-leave-out-excluded-passages) Leave out excluded passages | The context reader shall not send a statement that a person excluded, and mark it as excluded. | REQ-05.2.4 | VER-MEANING | Component integration test |
+| [DR-MEANING-001](EL-MEANING-meaning-reader.md#dr-meaning-001-say-what-each-statement-does) Say what each statement does | The meaning reader shall name everything a statement does in the conversation, from the list above. | REQ-16.1.2 | VER-MEANING | Component integration test |
+| [DR-MEANING-002](EL-MEANING-meaning-reader.md#dr-meaning-002-name-what-it-responds-to) Name what it responds to | The meaning reader shall name, for each response, the number of every statement it responds to, however far back. | REQ-16.1.3 | VER-MEANING | Component integration test |
+| [DR-MEANING-003](EL-MEANING-meaning-reader.md#dr-meaning-003-name-whom-it-addresses) Name whom it addresses | The meaning reader shall name the persons a statement addresses, or say that it is meant for all. | REQ-16.1.4 | VER-MEANING | Component integration test |
+| [DR-MEANING-004](EL-MEANING-meaning-reader.md#dr-meaning-004-say-what-its-words-stand-for) Say what its words stand for | The meaning reader shall say what each word that points elsewhere stands for, where the statement cannot be understood without it. | REQ-16.1.5 | VER-MEANING | Component integration test |
+| [DR-MEANING-005](EL-MEANING-meaning-reader.md#dr-meaning-005-presume-listening) Presume listening | The meaning reader shall return a short reply as agreement, a promise, or an answer only when it names what is agreed to, promised, or answered. | REQ-16.1.6 | VER-MEANING | Component integration test |
+| [DR-MEANING-006](EL-MEANING-meaning-reader.md#dr-meaning-006-return-the-doubt) Return the doubt | The meaning reader shall return, for a statement that can be read in several ways, the likeliest and the others, marked as doubtful. | REQ-16.1.7 | VER-MEANING | Component integration test |
+| [DR-MEANING-007](EL-MEANING-meaning-reader.md#dr-meaning-007-count-what-came-back) Count what came back | The meaning reader shall ask again for every statement that got no context, and name those that still have none. | REQ-02.4.8 | VER-MEANING | Component integration test |
+| [DR-MEANING-008](EL-MEANING-meaning-reader.md#dr-meaning-008-look-twice-where-it-matters) Look twice where it matters | The meaning reader shall have short replies, doubtful statements, and those that a decision, promise, or agreement rests on read a second time, apart from the first reading, and mark each as doubtful where the two differ. | Retired | — | Component integration test |
+| [DR-MEANING-009](EL-MEANING-meaning-reader.md#dr-meaning-009-read-long-conversations-in-parts) Read long conversations in parts | The meaning reader shall read a conversation beyond the reading length in the parts the reading planner made, and look again at every statement that responds to something outside its part. | REQ-03.6.1 | VER-MEANING | Component integration test |
+| [DR-MEANING-010](EL-MEANING-meaning-reader.md#dr-meaning-010-leave-out-excluded-passages) Leave out excluded passages | The meaning reader shall not send a statement that a person excluded, and mark it as excluded. | REQ-05.2.4 | VER-MEANING | Component integration test |
+| [DR-MEANING-011](EL-MEANING-meaning-reader.md#dr-meaning-011-say-in-full-what-was-meant) Say in full what was meant | The meaning reader shall give for each statement one sentence that says what was meant, with the names, things, and dates it is about in place of words that point to them. | REQ-16.1.1 | VER-MEANING | Component integration test |
+| [DR-MEANING-012](EL-MEANING-meaning-reader.md#dr-meaning-012-mark-what-is-said-indirectly) Mark what is said indirectly | The meaning reader shall mark each statement whose words say something else than what was meant, and give both. | REQ-16.1.8 | VER-MEANING | Component integration test |
+| [DR-MEANING-013](EL-MEANING-meaning-reader.md#dr-meaning-013-say-what-each-statement-did-to-each-point) Say what each statement did to each point | The meaning reader shall name for each statement the points it raises or acts on, and what it does to each, from the list in SM-COURSE. | REQ-16.2.2 | VER-MEANING | Component integration test |
+| [DR-MEANING-014](EL-MEANING-meaning-reader.md#dr-meaning-014-look-again-when-something-bears-on-it) Look again when something bears on it | The meaning reader shall judge a statement again when a later statement, conversation, or correction names the same point and does not fit what was understood, and leave all others as they are. | REQ-16.4.1, REQ-16.3.2 | VER-MEANING | Component integration test |
 
 ### [EL-METHOD Method register](EL-METHOD-method-register.md)
 
@@ -821,6 +850,14 @@ their format are in `context-records formats design`.
 | [DR-PLAN-003](EL-PLAN-reading-planner.md#dr-plan-003-overlap-the-parts) Overlap the parts | The reading planner shall add to each part margins of the turns before and after it, at least a tenth of its length on each side. | REQ-03.6.2 | VER-PLAN | Component integration test |
 | [DR-PLAN-004](EL-PLAN-reading-planner.md#dr-plan-004-give-every-reader-the-same-frame) Give every reader the same frame | The reading planner shall give each part the same frame, made from the results of the earlier steps. | REQ-03.6.1 | VER-PLAN | Component integration test |
 
+### [EL-POINTS Point follower](EL-POINTS-point-follower.md)
+
+| Requirement | Statement | Satisfies | Verified by | Test level |
+| --- | --- | --- | --- | --- |
+| [DR-POINTS-001](EL-POINTS-point-follower.md#dr-points-001-work-out-where-a-point-stands) Work out where a point stands | The point follower shall give, for each point and any moment of its conversation, its state, who brought it about and by which statement, on what terms, and who said nothing. | REQ-16.2.3 | VER-POINTS | Unit test |
+| [DR-POINTS-002](EL-POINTS-point-follower.md#dr-points-002-follow-a-correction-at-once) Follow a correction at once | The point follower shall work out a point's standing anew from the moment a correction to any statement that acts on it is accepted. | REQ-16.2.3 | VER-POINTS | Unit test |
+| [DR-POINTS-003](EL-POINTS-point-follower.md#dr-points-003-compare-with-what-was-read-back) Compare with what was read back | The point follower shall name each point that was settled and is missing where the conversation reads back what was settled, and each that was read back differently. | REQ-16.3.2 | VER-POINTS | Unit test |
+
 ### [EL-PRODUCED Produced results](EL-PRODUCED-produced-results.md)
 
 | Requirement | Statement | Satisfies | Verified by | Test level |
@@ -873,7 +910,8 @@ their format are in `context-records formats design`.
 | [DR-REMOVE-004](EL-REMOVE-remover.md#dr-remove-004-confirm-what-went) Confirm what went | The remover shall confirm each removal when it is complete, listing the conversations and findings removed, and any exports or shares that had already left. | REQ-09.3.3, DR-OPS-001 | VER-REMOVAL | Component integration test |
 | [DR-REMOVE-005](EL-REMOVE-remover.md#dr-remove-005-remove-on-time) Remove on time | The remover shall remove content whose space's retention period has passed, as if a person had asked. | REQ-09.2.3 | VER-REMOVAL | Component integration test |
 | [DR-REMOVE-006](EL-REMOVE-remover.md#dr-remove-006-remove-a-leavers-space) Remove a leaver's space | The remover shall remove a personal space when the owner chooses that for a person who stops using the system. | REQ-11.4.3 | VER-REMOVAL | Component integration test |
-| [DR-REMOVE-007](EL-REMOVE-remover.md#dr-remove-007-reach-the-artifacts) Reach the artifacts | The remover shall take removed words out of every artifact, every copy given out that is still kept, and every readable copy, and mark the places. | REQ-12.4.2 | VER-ARTIFACT | Component integration test |
+| [DR-REMOVE-007](EL-REMOVE-remover.md#dr-remove-007-reach-the-artifacts) Reach the artifacts | The remover shall take removed words out of every artifact, every copy given out that is still kept, and every enriched copy, and mark the places. | REQ-12.4.2 | VER-ARTIFACT | Component integration test |
+| [DR-REMOVE-008](EL-REMOVE-remover.md#dr-remove-008-reach-what-others-meanings-repeat) Reach what others' meanings repeat | The remover shall have every meaning, point, and judgment that names a removed participant or restates their words made anew without them. | REQ-09.3.2 | VER-REMOVAL | Component integration test |
 
 ### [EL-REVIEW Review queue](EL-REVIEW-review-queue.md)
 
@@ -882,7 +920,7 @@ their format are in `context-records formats design`.
 | [DR-REVIEW-001](EL-REVIEW-review-queue.md#dr-review-001-queue-the-uncertain) Queue the uncertain | The review queue shall show every finding, attribution, and identity match whose confidence is below the threshold the owner set. | REQ-04.2.3 | VER-REVIEW | Component integration test |
 | [DR-REVIEW-002](EL-REVIEW-review-queue.md#dr-review-002-queue-what-does-not-fit) Queue what does not fit | The review queue shall show every correction that could not be applied, with the reason. | REQ-05.3.3 | VER-REVIEW | Component integration test |
 | [DR-REVIEW-003](EL-REVIEW-review-queue.md#dr-review-003-queue-conflicts-and-offers) Queue conflicts and offers | The review queue shall show conflicting changes, and corrections offered to a team, to those who may settle them. | REQ-07.3.4, REQ-11.3.3 | VER-REVIEW | Component integration test |
-| [DR-REVIEW-004](EL-REVIEW-review-queue.md#dr-review-004-queue-the-doubts-that-matter) Queue the doubts that matter | The review queue shall show each doubtful statement that something rests on, and each thing marked for another look, those with the most resting on them first. | REQ-02.4.7, REQ-05.5.3 | VER-REVIEW | Component integration test |
+| [DR-REVIEW-004](EL-REVIEW-review-queue.md#dr-review-004-queue-the-doubts-that-matter) Queue the doubts that matter | The review queue shall show each doubtful statement that something rests on, with its readings, and each thing marked for another look, those with the most resting on them first. | REQ-16.1.7, REQ-05.5.3 | VER-REVIEW | Component integration test |
 
 ### [EL-ROUTE Language router](EL-ROUTE-language-router.md)
 
@@ -901,7 +939,8 @@ their format are in `context-records formats design`.
 | [DR-RUNNER-003](EL-RUNNER-reference-runner.md#dr-runner-003-repeat-runs) Repeat runs | The reference runner shall run a method a chosen number of times with nothing reused between runs. | REQ-08.1.7 | VER-RUNNER | Component integration test |
 | [DR-RUNNER-004](EL-RUNNER-reference-runner.md#dr-runner-004-find-where-a-method-falls-off) Find where a method falls off | The reference runner shall run a method on conversations of five or more lengths, with the same answers at different places in each. | REQ-08.1.8 | VER-RUNNER | Component integration test |
 | [DR-RUNNER-005](EL-RUNNER-reference-runner.md#dr-runner-005-compare-whole-and-divided-reading) Compare whole and divided reading | The reference runner shall run each long reference conversation both whole and in parts, and report what each found that the other did not. | REQ-08.1.8 | VER-RUNNER | Component integration test |
-| [DR-RUNNER-006](EL-RUNNER-reference-runner.md#dr-runner-006-compare-two-forms) Compare two forms | The reference runner shall have the same tasks done with two forms of the readable copies, everything else being equal, and report the results and the cost of each. | REQ-15.3.1 | VER-FORM | Component integration test |
+| [DR-RUNNER-006](EL-RUNNER-reference-runner.md#dr-runner-006-compare-two-forms) Compare two forms | The reference runner shall have the same tasks done with two forms of what assistants are given, everything else being equal, and report the results and the cost of each. | REQ-15.3.1 | VER-FORM | Component integration test |
+| [DR-RUNNER-007](EL-RUNNER-reference-runner.md#dr-runner-007-put-the-same-questions-to-every-judge) Put the same questions to every judge | The reference runner shall put every question about the marked statements to each way of judging named, three times or more, with the same material, and hand over all answers with their time and cost. | REQ-16.5.1 | VER-JUDGES | Component integration test |
 
 ### [EL-SCORER Scorer](EL-SCORER-scorer.md)
 
@@ -911,6 +950,8 @@ their format are in `context-records formats design`.
 | [DR-SCORER-002](EL-SCORER-scorer.md#dr-scorer-002-say-what-it-could-not-score) Say what it could not score | The scorer shall name each finding type and conversation it had no answers or predictions for. | Derived | VER-SCORER | Component integration test |
 | [DR-SCORER-003](EL-SCORER-scorer.md#dr-scorer-003-score-by-length-and-place) Score by length and place | The scorer shall report coverage and accuracy by length of conversation, and by the tenth of the conversation in which the evidence stands. | REQ-08.1.8 | VER-SCORER | Component integration test |
 | [DR-SCORER-004](EL-SCORER-scorer.md#dr-scorer-004-score-statements-and-analyses) Score statements and analyses | The scorer shall report how often what a statement does, whom it addresses, and what it responds to agrees with people's marks, short replies apart, and the same figures for every analysis as for a lens. | REQ-08.1.3, REQ-13.4.4 | VER-FORM | Component integration test |
+| [DR-SCORER-005](EL-SCORER-scorer.md#dr-scorer-005-score-judgments-beside-people) Score judgments beside people | The scorer shall report for each way of judging and each kind of question how often it is right, how well its shares hold, and how often it agrees with itself, beside how often the people who marked the statements agree with one another. | REQ-16.5.1, REQ-16.5.2 | VER-JUDGES | Component integration test |
+| [DR-SCORER-006](EL-SCORER-scorer.md#dr-scorer-006-weigh-what-a-mistake-does) Weigh what a mistake does | The scorer shall count consent that nobody gave and an objection that was missed by the weight set for them, and report both by themselves. | REQ-16.5.3 | VER-JUDGES | Component integration test |
 
 ### [EL-SEARCH Search](EL-SEARCH-search.md)
 
@@ -985,7 +1026,7 @@ their format are in `context-records formats design`.
 | [DR-STORE-001](EL-STORE-store.md#dr-store-001-keep-each-project-in-a-folder-of-its-own) Keep each project in a folder of its own | The store shall keep everything about a project in that project's folder, and open only the projects named in the request. | DR-SYS-005 | VER-STORE | Item test |
 | [DR-STORE-002](EL-STORE-store.md#dr-store-002-make-a-change-by-one-entry) Make a change by one entry | The store shall make every change by adding one entry to one log, so that the change, its history, and its news are the same thing. | REQ-05.4.1 | VER-STORE | Item test |
 | [DR-STORE-003](EL-STORE-store.md#dr-store-003-encrypt-what-it-holds) Encrypt what it holds | The store shall keep its files and their copies encrypted where they rest. | DR-SYS-005 | VER-SECRETS | Item test |
-| [DR-STORE-004](EL-STORE-store.md#dr-store-004-stay-readable-without-this-program) Stay readable without this program | The store shall keep originals and readable copies as text, and logs and results as JSON in a published shape. | Derived | VER-STORE | Item test |
+| [DR-STORE-004](EL-STORE-store.md#dr-store-004-stay-readable-without-this-program) Stay readable without this program | The store shall keep originals as text, and enriched copies, logs, and results as JSON in a published shape, one record on a line. | Derived | VER-STORE | Item test |
 
 ### [EL-STRUCT Structurer](EL-STRUCT-structurer.md)
 
@@ -1139,6 +1180,7 @@ their format are in `context-records formats design`.
 | [DR-WFIX-003](EL-WFIX-correction-editor.md#dr-wfix-003-show-history-and-undo) Show history and undo | The correction editor shall show the history of a finding, statement, or passage, and undo any entry. | REQ-05.4.1, REQ-05.4.2 | VER-DESK | Component integration test |
 | [DR-WFIX-004](EL-WFIX-correction-editor.md#dr-wfix-004-send-what-the-person-saw) Send what the person saw | The correction editor shall send with each change the version it was made on. | REQ-07.3.4 | VER-DESK | Component integration test |
 | [DR-WFIX-005](EL-WFIX-correction-editor.md#dr-wfix-005-say-what-a-change-will-touch) Say what a change will touch | The correction editor shall let a person change any part of a statement's context in place, and name what rests on it before the change is made. | REQ-05.5.2, REQ-05.5.3 | VER-BOARDS | Component integration test |
+| [DR-WFIX-006](EL-WFIX-correction-editor.md#dr-wfix-006-settle-a-doubt-in-one-step) Settle a doubt in one step | The correction editor shall show with a doubtful statement its readings, how sure each is, and what rests on it, and take the choice of one, or of none, in one step. | REQ-16.3.5 | VER-DESK | Component integration test |
 
 ### [EL-WIDE Company view](EL-WIDE-company-view.md)
 
@@ -1192,7 +1234,8 @@ their format are in `context-records formats design`.
 | [DR-WREAD-001](EL-WREAD-reader.md#dr-wread-001-go-from-finding-to-words-in-one-step) Go from finding to words in one step | The reader shall open at a piece of evidence, marked in place, with its speaker and the turns around it. | REQ-04.1.3 | VER-READER | Component integration test |
 | [DR-WREAD-002](EL-WREAD-reader.md#dr-wread-002-show-what-was-inferred) Show what was inferred | The reader shall show which speaker names were inferred, how sure each is, and any passage marked unreadable or in an unsupported language. | REQ-02.1.3, REQ-01.1.6, REQ-01.5.3 | VER-READER | Component integration test |
 | [DR-WREAD-003](EL-WREAD-reader.md#dr-wread-003-show-the-text-as-it-was) Show the text as it was | The reader shall show the original wording of any corrected passage on request. | REQ-05.2.3 | VER-READER | Component integration test |
-| [DR-WREAD-004](EL-WREAD-reader.md#dr-wread-004-show-how-each-statement-is-understood) Show how each statement is understood | The reader shall show, for any statement, what it does, whom it addresses, what it responds to, any doubt, and how that came to be, each leading to the statement meant. | REQ-02.4.7, REQ-05.5.1 | VER-BOARDS | Component integration test |
+| [DR-WREAD-004](EL-WREAD-reader.md#dr-wread-004-show-how-each-statement-is-understood) Show how each statement is understood | The reader shall show, for any statement, what was meant beside its words, what it does, whom it addresses, what it responds to, any doubt, and how that came to be, each leading to the statement meant. | REQ-16.1.7, REQ-05.5.1 | VER-BOARDS | Component integration test |
+| [DR-WREAD-005](EL-WREAD-reader.md#dr-wread-005-show-what-is-on-the-table) Show what is on the table | The reader shall show the points of a conversation with how each went and stands, at the end or after any statement, each step leading to its words. | REQ-16.2.3 | VER-READER | Component integration test |
 
 ### [EL-WSHARE Sharing desk](EL-WSHARE-sharing-desk.md)
 
@@ -1388,6 +1431,7 @@ their format are in `context-records formats design`.
 | Requirement | Statement | Satisfies | Verified by | Test level |
 | --- | --- | --- | --- | --- |
 | [DR-CTX-001](DA-CTX-statement-context.md#dr-ctx-001-change-one-part-at-a-time) Change one part at a time | Each part of a statement's context shall have its own maker and its own history. | REQ-05.5.1, REQ-05.5.2 | VER-PAST | Component integration test |
+| [DR-CTX-002](DA-CTX-statement-context.md#dr-ctx-002-keep-meaning-apart-from-words) Keep meaning apart from words | A statement's meaning shall be held beside its exact words, in a field of its own that is never shown as a quotation. | REQ-16.1.9 | VER-MEANING | Component integration test |
 
 ### [DA-EVID Evidence](DA-EVID-evidence.md)
 
@@ -1426,6 +1470,12 @@ their format are in `context-records formats design`.
 | --- | --- | --- | --- | --- |
 | [DR-ISSUE-001](DA-ISSUE-copy-given-out.md#dr-issue-001-keep-it-as-it-was) Keep it as it was | A copy given out shall never change, except that removed words are taken out of it and the place is marked. | REQ-12.2.4, REQ-12.4.2 | VER-ARTIFACT | Component integration test |
 
+### [DA-JUDG Judgment](DA-JUDG-judgment.md)
+
+| Requirement | Statement | Satisfies | Verified by | Test level |
+| --- | --- | --- | --- | --- |
+| [DR-JUDG-001](DA-JUDG-judgment.md#dr-judg-001-say-what-it-rests-on) Say what it rests on | A judgment shall name the statements that show it and what was in view when it was made. | REQ-16.3.1 | VER-MEANING | Component integration test |
+
 ### [DA-LENSDEF Analysis description](DA-LENSDEF-analysis-description.md)
 
 | Requirement | Statement | Satisfies | Verified by | Test level |
@@ -1444,6 +1494,12 @@ their format are in `context-records formats design`.
 | --- | --- | --- | --- | --- |
 | [DR-PLACE-001](DA-PLACE-place.md#dr-place-001-be-able-to-prove-itself) Be able to prove itself | A place shall hold both positions and words, so that either can be checked against the other. | DR-SYS-003 | VER-EVIDENCE | Component integration test |
 
+### [DA-POINT Point](DA-POINT-point.md)
+
+| Requirement | Statement | Satisfies | Verified by | Test level |
+| --- | --- | --- | --- | --- |
+| [DR-POINT-001](DA-POINT-point.md#dr-point-001-name-it-once) Name it once | A point shall be named once in a conversation, in words that can be understood alone, however often it comes up again. | REQ-16.2.1 | VER-MEANING | Component integration test |
+
 ### [DA-PROJ Project](DA-PROJ-project.md)
 
 | Requirement | Statement | Satisfies | Verified by | Test level |
@@ -1455,12 +1511,19 @@ their format are in `context-records formats design`.
 | Requirement | Statement | Satisfies | Verified by | Test level |
 | --- | --- | --- | --- | --- |
 | [DR-STMT-001](DA-STMT-statement.md#dr-stmt-001-lead-to-its-words) Lead to its words | A statement shall hold the exact place of its words in the original. | REQ-02.4.1 | VER-STATEMENT | Unit test |
+| [DR-STMT-002](DA-STMT-statement.md#dr-stmt-002-know-its-place-in-the-sequence) Know its place in the sequence | A statement shall hold its speaker, its number among those of the conversation, and the time the transcript gives for it, or that it gives none. | REQ-02.4.9 | VER-STATEMENT | Unit test |
 
 ### [DA-USED Inclusion](DA-USED-inclusion.md)
 
 | Requirement | Statement | Satisfies | Verified by | Test level |
 | --- | --- | --- | --- | --- |
 | [DR-USED-001](DA-USED-inclusion.md#dr-used-001-say-who-and-why) Say who and why | An inclusion shall hold who or what put the statement there, when, and for what reason. | REQ-12.1.3 | VER-ARTIFACT | Component integration test |
+
+### [SM-COURSE Point standing](SM-COURSE-point-standing.md)
+
+| Requirement | Statement | Satisfies | Verified by | Test level |
+| --- | --- | --- | --- | --- |
+| [DR-COURSE-001](SM-COURSE-point-standing.md#dr-course-001-settle-nothing-by-silence) Settle nothing by silence | A point shall change its state only through a statement that acts on it. | REQ-16.1.6 | VER-POINTS | Unit test |
 
 ### [SM-FIXES Correction standing](SM-FIXES-correction-standing.md)
 
@@ -1542,7 +1605,7 @@ their format are in `context-records formats design`.
 
 | Requirement | Statement | Satisfies | Verified by | Test level |
 | --- | --- | --- | --- | --- |
-| [DR-AIFIRST-001](CC-AIFIRST-ai-first.md#dr-aifirst-001-prepare-nothing-on-the-way) Prepare nothing on the way | No part shall put a model's material together from anything but the readable copies and what a request adds to them. | REQ-15.1.2 | VER-COPIES | Each level in scope |
+| [DR-AIFIRST-001](CC-AIFIRST-ai-first.md#dr-aifirst-001-interpret-nothing-on-the-way) Interpret nothing on the way | No part shall give a model material about a conversation except what the enriched copies hold, written out by their rule, and the instructions of the request. | REQ-15.1.2 | VER-COPIES | Each level in scope |
 | [DR-AIFIRST-002](CC-AIFIRST-ai-first.md#dr-aifirst-002-offer-assistants-what-people-get) Offer assistants what people get | Each request the web app can make shall be offered to assistants, or be listed with the reason why not. | REQ-15.2.1 | VER-ASSIST | Each level in scope |
 
 ### [CC-EASY Use by everyone](CC-EASY-use-by-everyone.md)
@@ -1650,7 +1713,12 @@ Places where the records do not yet say enough.
 
 - SC-FORM step 4: EL-RUNNER → EL-SCORER names no interface
 - SC-OKAY step 2: EL-STRUCT → EL-SPLIT names no interface
+- SC-OKAY step 7: EL-JUDGE → EL-MEANING names no interface
+- SC-OKAY step 10: EL-OPENED → EL-POINTS names no interface
 - SC-PROMISE step 6: EL-STUDY → EL-COUNT names no interface
+- SC-RETHINK step 10: EL-OPENED → EL-POINTS names no interface
+- SC-STANDS step 5: EL-OPENED → EL-POINTS names no interface
+- SC-WEIGH step 5: EL-RUNNER → EL-SCORER names no interface
 
 ## Intent not yet met
 

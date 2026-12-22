@@ -12,9 +12,10 @@
 | --- | --- |
 | Find | overviews, conversations, statements, and artifacts that fit, in lines |
 | Open | any address, whole or within a given length |
+| Ask by meaning | statements, points, and findings that fit: "what did Sam take on?", "what was settled and not read back?" |
 | Follow | what a piece responds to, what rests on it, where it is used, what its speaker said elsewhere |
 | Ask | an answer with its evidence, or an analysis run |
-| Correct, include, write | the same changes a person can make, with the same checks |
+| Correct, include, write | the same changes a person can make, with the same checks; or another reading of a statement, beside what stands |
 
 ## DR-AGENT-001 Do what the person may
 
@@ -50,3 +51,24 @@ The assistant desk shall pass a finding or artifact text from an assistant throu
 
 - **Satisfies:** REQ-15.2.3
 - **Acceptance:** A finding resting on invented words is refused, naming them.
+
+## DR-AGENT-006 Answer by meaning
+
+The assistant desk shall find statements, points, and findings by any mix of what was meant, what was done, by whom, to which point, when, and how it stands.
+
+- **Satisfies:** REQ-15.1.6
+- **Acceptance:** Ten questions about the reference meeting, such as what Sam took on and what was settled and not read back, take one request each and return what a person marked.
+
+## DR-AGENT-007 Give the words with it
+
+The assistant desk shall give the exact words behind anything it returns in the same reply when asked, marked as material.
+
+- **Satisfies:** REQ-15.1.7
+- **Acceptance:** Each of the ten replies comes with its words when they are asked for, and they equal the original.
+
+## DR-AGENT-008 Take a different reading
+
+The assistant desk shall take from an assistant another reading of a statement, with what it rests on, as one more reading of its own that changes nothing by itself.
+
+- **Satisfies:** REQ-15.1.8
+- **Acceptance:** The reading stands beside the present one under the assistant's name, the point stands as before, and a reviewer finds it in the queue.

@@ -6,12 +6,12 @@ do not edit by hand (`context-records check` reports it when out of date).
 Rationale, acceptance criteria, and sources are in the capability files: follow the links.
 The method, actors, terms, and open questions are in the [README](README.md).
 
-**15 capabilities, 63 use cases, 225 requirements (105 Must, 99 Should, 21 Could); 1 retired; 32 with a TBD.**
+**16 capabilities, 68 use cases, 249 requirements (125 Must, 103 Should, 21 Could); 7 retired; 35 with a TBD.**
 
 | Capability | Use cases | Requirements |
 | --- | --- | --- |
 | [CAP-01 Capture conversations](#cap-01-capture-conversations) | 5 | 21 |
-| [CAP-02 Structure conversations](#cap-02-structure-conversations) | 4 | 17 |
+| [CAP-02 Structure conversations](#cap-02-structure-conversations) | 4 | 12 |
 | [CAP-03 Extract findings](#cap-03-extract-findings) | 6 | 22 |
 | [CAP-04 Ground and qualify findings](#cap-04-ground-and-qualify-findings) | 3 | 9 |
 | [CAP-05 Correct and curate](#cap-05-correct-and-curate) | 5 | 17 |
@@ -24,7 +24,8 @@ The method, actors, terms, and open questions are in the [README](README.md).
 | [CAP-12 Build lasting artifacts from conversations](#cap-12-build-lasting-artifacts-from-conversations) | 4 | 14 |
 | [CAP-13 Answer new kinds of questions](#cap-13-answer-new-kinds-of-questions) | 4 | 21 |
 | [CAP-14 See across the company](#cap-14-see-across-the-company) | 2 | 12 |
-| [CAP-15 Work with assistants](#cap-15-work-with-assistants) | 3 | 10 |
+| [CAP-15 Work with assistants](#cap-15-work-with-assistants) | 3 | 14 |
+| [CAP-16 Discover what people mean](#cap-16-discover-what-people-mean) | 5 | 25 |
 
 ## CAP-01 Capture conversations
 
@@ -90,7 +91,7 @@ Bring transcripts of conversations into the system with what is known about them
 
 ## CAP-02 Structure conversations
 
-Turn a transcript into an ordered account of who said what, in which turns, about which topics, and what each statement does there, without altering a word, so that a conversation can be read by speaker and by subject, and any one statement can be understood by itself. [Full text](CAP-02-structure-conversations.md).
+Turn a transcript into an ordered account of who said what, when, in which turns and statements, and about which topics, without altering a word, so that a conversation can be read by speaker and by subject, and any one statement can be picked out. What the statements mean is found out in CAP-16. [Full text](CAP-02-structure-conversations.md).
 
 ### [UC-02.1 Identify who spoke](CAP-02-structure-conversations.md#uc-021-identify-who-spoke)
 
@@ -122,20 +123,21 @@ Turn a transcript into an ordered account of who said what, in which turns, abou
 | [REQ-02.3.1](CAP-02-structure-conversations.md#req-0231-segment-by-topic) Segment by topic | The system shall divide a conversation into consecutive topic segments, each with a short descriptive label. | Should |
 | [REQ-02.3.2](CAP-02-structure-conversations.md#req-0232-keep-segments-separate-from-the-text) Keep segments separate from the text | The system shall keep topic segments as a layer over the conversation that never reorders, removes, or changes its text. | Must |
 
-### [UC-02.4 Understand each statement by itself](CAP-02-structure-conversations.md#uc-024-understand-each-statement-by-itself)
+### [UC-02.4 Have every statement by itself](CAP-02-structure-conversations.md#uc-024-have-every-statement-by-itself)
 
-**Researcher:** Know what any one statement means without reading everything around it.
+**Researcher:** Pick out any one statement, with who said it, when, and where it comes, and know that none is missing.
 
 | Requirement | Statement | Priority |
 | --- | --- | --- |
 | [REQ-02.4.1](CAP-02-structure-conversations.md#req-0241-divide-turns-into-statements) Divide turns into statements | The system shall divide each turn into statements in their original order, each tied to its exact position in the original text, leaving out no spoken word. | Must |
-| [REQ-02.4.2](CAP-02-structure-conversations.md#req-0242-say-what-each-statement-does) Say what each statement does | The system shall state what each statement does in the conversation, such as making a point, asking, answering, agreeing, objecting, deciding, promising, or only showing that someone is listening, and allow one statement to do several things. | Must |
-| [REQ-02.4.3](CAP-02-structure-conversations.md#req-0243-tie-each-statement-to-what-it-responds-to) Tie each statement to what it responds to | The system shall name what each responding statement responds to: the earlier statement, proposal, person, or topic that it answers, accepts, rejects, corrects, or takes further. | Must |
-| [REQ-02.4.4](CAP-02-structure-conversations.md#req-0244-say-whom-a-statement-addresses) Say whom a statement addresses | The system shall state whether a statement is addressed to one person, to several, or to the whole group. | Should |
-| [REQ-02.4.5](CAP-02-structure-conversations.md#req-0245-say-what-words-such-as-that-stand-for) Say what words such as "that" stand for | The system shall state, for each statement that cannot be understood without it, what its words for people and things mentioned elsewhere stand for. | Should |
-| [REQ-02.4.6](CAP-02-structure-conversations.md#req-0246-never-take-a-listening-sound-for-consent) Never take a listening sound for consent | The system shall treat a short reply as agreement, a promise, or an answer only where the conversation shows that it is one. | Must |
-| [REQ-02.4.7](CAP-02-structure-conversations.md#req-0247-say-when-a-statement-can-be-read-in-more-than-one-way) Say when a statement can be read in more than one way | The system shall give the likeliest understanding of a statement that allows several, name the others, and mark it as uncertain. | Must |
+| [REQ-02.4.2](CAP-02-structure-conversations.md#req-0242-say-what-each-statement-does) Say what each statement does | The system shall state what each statement does in the conversation, such as making a point, asking, answering, agreeing, objecting, deciding, promising, or only showing that someone is listening, and allow one statement to do several things. | Retired |
+| [REQ-02.4.3](CAP-02-structure-conversations.md#req-0243-tie-each-statement-to-what-it-responds-to) Tie each statement to what it responds to | The system shall name what each responding statement responds to: the earlier statement, proposal, person, or topic that it answers, accepts, rejects, corrects, or takes further. | Retired |
+| [REQ-02.4.4](CAP-02-structure-conversations.md#req-0244-say-whom-a-statement-addresses) Say whom a statement addresses | The system shall state whether a statement is addressed to one person, to several, or to the whole group. | Retired |
+| [REQ-02.4.5](CAP-02-structure-conversations.md#req-0245-say-what-words-such-as-that-stand-for) Say what words such as "that" stand for | The system shall state, for each statement that cannot be understood without it, what its words for people and things mentioned elsewhere stand for. | Retired |
+| [REQ-02.4.6](CAP-02-structure-conversations.md#req-0246-never-take-a-listening-sound-for-consent) Never take a listening sound for consent | The system shall treat a short reply as agreement, a promise, or an answer only where the conversation shows that it is one. | Retired |
+| [REQ-02.4.7](CAP-02-structure-conversations.md#req-0247-say-when-a-statement-can-be-read-in-more-than-one-way) Say when a statement can be read in more than one way | The system shall give the likeliest understanding of a statement that allows several, name the others, and mark it as uncertain. | Retired |
 | [REQ-02.4.8](CAP-02-structure-conversations.md#req-0248-account-for-every-statement) Account for every statement | The system shall give the context of every statement in a conversation, or name each statement for which it could not. | Must |
+| [REQ-02.4.9](CAP-02-structure-conversations.md#req-0249-give-each-statement-its-place) Give each statement its place | The system shall give each statement who said it, when, as closely as the transcript tells, and which statements come before and after it. | Must |
 
 
 ## CAP-03 Extract findings
@@ -734,11 +736,11 @@ Let a few trusted people ask what all of the company's conversations show togeth
 
 ## CAP-15 Work with assistants
 
-Put assistants at the center. Everything the system knows is always in the form an assistant works with best, and an assistant can do whatever the person it works for may do. What people see and use is built around that, not the other way around. [Full text](CAP-15-work-with-assistants.md).
+Put assistants at the center. Everything the system knows is always in the form an assistant works with best: understood already, connected, and ready to be asked, and not a text to be worked out anew by each of them. An assistant can do whatever the person it works for may do. What people see and use is built around that, not the other way around. [Full text](CAP-15-work-with-assistants.md).
 
 ### [UC-15.1 Give an assistant what it needs](CAP-15-work-with-assistants.md#uc-151-give-an-assistant-what-it-needs)
 
-**Assistant:** Understand what a task needs at the first reading, and find the rest without guessing.
+**Assistant:** Get what a task needs already understood, and find the rest without guessing.
 
 | Requirement | Statement | Priority |
 | --- | --- | --- |
@@ -746,6 +748,10 @@ Put assistants at the center. Everything the system knows is always in the form 
 | [REQ-15.1.2](CAP-15-work-with-assistants.md#req-1512-be-ready-at-all-times) Be ready at all times | The system shall have every conversation, finding, and artifact in the form meant for assistants as soon as it is added or changed, with no step to prepare it. | Must |
 | [REQ-15.1.3](CAP-15-work-with-assistants.md#req-1513-fit-what-the-assistant-can-take-in) Fit what the assistant can take in | The system shall give an overview first and more detail on request, within an amount the assistant states, and say what was left out. | Must |
 | [REQ-15.1.4](CAP-15-work-with-assistants.md#req-1514-lead-on-to-what-is-connected) Lead on to what is connected | The system shall lead an assistant from any piece to those connected with it: what it responds to, what rests on it, where else it is used, and what its speaker said elsewhere. | Must |
+| [REQ-15.1.5](CAP-15-work-with-assistants.md#req-1515-hand-over-what-was-understood) Hand over what was understood | The system shall give an assistant what was meant, what it did, and where things stand as something already worked out, so that the assistant need not interpret the conversation to use it. | Must |
+| [REQ-15.1.6](CAP-15-work-with-assistants.md#req-1516-answer-questions-about-meaning) Answer questions about meaning | The system shall find statements, points, and findings by what was meant, what was done, who did it, and where things stand, and not only by the words used. | Must |
+| [REQ-15.1.7](CAP-15-work-with-assistants.md#req-1517-keep-the-words-at-hand) Keep the words at hand | The system shall give the exact words behind anything understood in the same reply when they are asked for. | Must |
+| [REQ-15.1.8](CAP-15-work-with-assistants.md#req-1518-let-an-assistant-disagree) Let an assistant disagree | The system shall let an assistant say that it understands a statement differently, keep that beside what stands, and bring it to a person where something rests on it. | Should |
 
 ### [UC-15.2 Have an assistant do the work](CAP-15-work-with-assistants.md#uc-152-have-an-assistant-do-the-work)
 
@@ -766,3 +772,68 @@ Put assistants at the center. Everything the system knows is always in the form 
 | --- | --- | --- |
 | [REQ-15.3.1](CAP-15-work-with-assistants.md#req-1531-measure-the-form) Measure the form | The system shall measure how well an assistant does set tasks with what it is given, and at what cost, so that two forms can be compared. | Should |
 | [REQ-15.3.2](CAP-15-work-with-assistants.md#req-1532-change-the-form-without-losing-anything) Change the form without losing anything | The system shall be able to put everything it holds into a new form without losing any original, correction, or history. | Must |
+
+
+## CAP-16 Discover what people mean
+
+Find out what people are actually saying, which is often not what their words say, and check that it was understood rightly. This is the heart of the system. A decision, a promise, a theme, or a report is worth no more than the understanding of the statements under it, so everything else rests on this, and nothing else may weaken it. [Full text](CAP-16-discover-what-people-mean.md).
+
+### [UC-16.1 Know what a statement means](CAP-16-discover-what-people-mean.md#uc-161-know-what-a-statement-means)
+
+**Researcher:** Know what a speaker meant, and not only which words were used. *(Scope: Open (OQ-9))*
+
+| Requirement | Statement | Priority |
+| --- | --- | --- |
+| [REQ-16.1.1](CAP-16-discover-what-people-mean.md#req-1611-say-in-full-what-was-meant) Say in full what was meant | The system shall state what was meant by each statement, in words that can be understood by someone who has not read the conversation. | Must |
+| [REQ-16.1.2](CAP-16-discover-what-people-mean.md#req-1612-say-what-each-statement-does) Say what each statement does | The system shall state what each statement does in the conversation, such as making a point, asking, answering, agreeing, objecting, deciding, promising, or only showing that someone is listening, and allow one statement to do several things. | Must |
+| [REQ-16.1.3](CAP-16-discover-what-people-mean.md#req-1613-tie-each-statement-to-what-it-responds-to) Tie each statement to what it responds to | The system shall name what each responding statement responds to: the earlier statement, proposal, person, or topic that it answers, accepts, rejects, corrects, or takes further. | Must |
+| [REQ-16.1.4](CAP-16-discover-what-people-mean.md#req-1614-say-whom-a-statement-addresses) Say whom a statement addresses | The system shall state whether a statement is addressed to one person, to several, or to the whole group. | Should |
+| [REQ-16.1.5](CAP-16-discover-what-people-mean.md#req-1615-say-what-words-such-as-that-stand-for) Say what words such as "that" stand for | The system shall state, for each statement that cannot be understood without it, what its words for people and things mentioned elsewhere stand for. | Should |
+| [REQ-16.1.6](CAP-16-discover-what-people-mean.md#req-1616-never-take-a-listening-sound-for-consent) Never take a listening sound for consent | The system shall treat a short reply as agreement, a promise, or an answer only where the conversation shows that it is one. | Must |
+| [REQ-16.1.7](CAP-16-discover-what-people-mean.md#req-1617-say-when-a-statement-can-be-read-in-more-than-one-way) Say when a statement can be read in more than one way | The system shall give the likeliest understanding of a statement that allows several, name the others, and mark it as uncertain. | Must |
+| [REQ-16.1.8](CAP-16-discover-what-people-mean.md#req-1618-find-what-is-said-indirectly) Find what is said indirectly | The system shall recognize a statement whose words say less than, more than, or something other than what the speaker meant, such as a hint, a polite refusal, a softened objection, irony, or an answer that avoids the question, and state both what the words say and what was meant. | Must |
+| [REQ-16.1.9](CAP-16-discover-what-people-mean.md#req-1619-keep-what-was-said-apart-from-what-was-meant) Keep what was said apart from what was meant | The system shall always show what it understood as its own understanding, with the exact words beside it, and never as something the speaker said. | Must |
+
+### [UC-16.2 Follow what is on the table](CAP-16-discover-what-people-mean.md#uc-162-follow-what-is-on-the-table)
+
+**Team lead:** Know what was raised, how it went, and where it stands, without following the talk again.
+
+| Requirement | Statement | Priority |
+| --- | --- | --- |
+| [REQ-16.2.1](CAP-16-discover-what-people-mean.md#req-1621-name-each-point) Name each point | The system shall name each point that a conversation puts on the table, such as a question, request, proposal, offer, promise, decision, or problem, once, in words that can be understood alone. | Must |
+| [REQ-16.2.2](CAP-16-discover-what-people-mean.md#req-1622-say-what-each-statement-did-to-it) Say what each statement did to it | The system shall state which points each statement acts on, and what it does to each: raise, explain, support, object, change, soften, accept, settle, drop, or repeat it. | Must |
+| [REQ-16.2.3](CAP-16-discover-what-people-mean.md#req-1623-say-where-each-point-stands) Say where each point stands | The system shall state where each point stands at any moment of the conversation and at its end: open, answered, promised, accepted, decided, or dropped, by whom, on what terms, and who said nothing. | Must |
+
+### [UC-16.3 Check that it was understood rightly](CAP-16-discover-what-people-mean.md#uc-163-check-that-it-was-understood-rightly)
+
+**Reviewer:** Trust an understanding because it was checked, and not because it sounds right. *(Scope: Open (OQ-9))*
+
+| Requirement | Statement | Priority |
+| --- | --- | --- |
+| [REQ-16.3.1](CAP-16-discover-what-people-mean.md#req-1631-show-what-an-understanding-rests-on) Show what an understanding rests on | The system shall name, for each understanding, the statements that show it. | Must |
+| [REQ-16.3.2](CAP-16-discover-what-people-mean.md#req-1632-check-it-against-how-people-took-it) Check it against how people took it | The system shall compare its understanding of a statement with how the others responded to it and with what is said about it later, such as a correction or a reading back, and name each place where the two do not fit. | Must |
+| [REQ-16.3.3](CAP-16-discover-what-people-mean.md#req-1633-say-how-sure-it-is-and-mean-it) Say how sure it is, and mean it | The system shall state how likely each understanding is, such that of those given the same likelihood that share proves right. | Must |
+| [REQ-16.3.4](CAP-16-discover-what-people-mean.md#req-1634-leave-open-what-the-conversation-does-not-show) Leave open what the conversation does not show | The system shall say that it cannot tell what was meant where the conversation does not show it, instead of choosing. | Must |
+| [REQ-16.3.5](CAP-16-discover-what-people-mean.md#req-1635-let-people-settle-it-in-one-step) Let people settle it in one step | The system shall let a person who took part, or a reviewer, confirm, correct, or reject an understanding in one step from where it is shown. | Must |
+| [REQ-16.3.6](CAP-16-discover-what-people-mean.md#req-1636-keep-apart-what-people-see-differently) Keep apart what people see differently | The system shall keep each person's understanding where careful people differ, name who holds which, and not count one of them as a mistake. | Should |
+| [REQ-16.3.7](CAP-16-discover-what-people-mean.md#req-1637-give-the-word-of-those-who-were-there-the-most-weight) Give the word of those who were there the most weight | The system shall prefer what a person who took part says was meant to every other judgment, and what a reviewer says to every judgment of its own. | Must |
+
+### [UC-16.4 Keep the understanding true](CAP-16-discover-what-people-mean.md#uc-164-keep-the-understanding-true)
+
+**Researcher:** Rely on what was understood last month, although more has been said since.
+
+| Requirement | Statement | Priority |
+| --- | --- | --- |
+| [REQ-16.4.1](CAP-16-discover-what-people-mean.md#req-1641-look-again-when-more-is-known) Look again when more is known | The system shall look again at a statement when a later statement, a later conversation, or a correction bears on what was meant by it, and keep what was understood before in its history. | Should |
+| [REQ-16.4.2](CAP-16-discover-what-people-mean.md#req-1642-go-back-to-the-words-when-a-question-needs-it) Go back to the words when a question needs it | The system shall look at the words again when a question asks about something that no kept understanding answers, and say that it did. | Must |
+
+### [UC-16.5 Find the best way to judge](CAP-16-discover-what-people-mean.md#uc-165-find-the-best-way-to-judge)
+
+**Owner:** Choose how meaning is judged by results, and choose again when a better way appears. *(Scope: Open (OQ-9))*
+
+| Requirement | Statement | Priority |
+| --- | --- | --- |
+| [REQ-16.5.1](CAP-16-discover-what-people-mean.md#req-1651-put-the-same-questions-to-every-way-of-judging) Put the same questions to every way of judging | The system shall put the same questions about the same statements to each way of judging meaning, and report for each kind of question how often it is right, how often its certainty holds, how often it agrees with itself, how long it takes, and what it costs. | Must |
+| [REQ-16.5.2](CAP-16-discover-what-people-mean.md#req-1652-know-how-far-people-agree) Know how far people agree | The system shall report, beside each result, how often two careful people agree on the same questions. | Must |
+| [REQ-16.5.3](CAP-16-discover-what-people-mean.md#req-1653-weigh-mistakes-by-what-they-do) Weigh mistakes by what they do | The system shall count a consent that nobody gave, and an objection that was missed, as worse than a doubt too many. | Must |
+| [REQ-16.5.4](CAP-16-discover-what-people-mean.md#req-1654-have-one-judgment-checked-by-another) Have one judgment checked by another | The system shall be able to have a judgment made in one way checked in another that does not know the first, and mark the statement as uncertain where they differ. | Should |

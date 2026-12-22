@@ -1,0 +1,52 @@
+Requests about one meeting, and the replies. Each reply is written by a rule from the records in enriched.jsonl. No model is asked.
+What a point's standing says is worked out from what the statements did to it, and is stored nowhere.
+
+> Where do budgets as a range stand?
+
+point 10, request: A budget as a range, for bills that change with the season
+  stands: decided by Priya (s54), as an objective that may come
+  how it went: s30 Maya raised; s34 Priya explained; s36 Priya decided (as a stretch goal); s37 Priya explained; s52 Ravi proposed (as a third objective); s53 Ravi softened; s54 Priya decided (as an objective that may come)
+  said nothing on it: Sam
+
+> And where did they stand after s36?
+
+point 10, request: A budget as a range, for bills that change with the season
+  stands: decided by Priya (s36), as a stretch goal
+
+> What does "Perfect." mean at s26?
+
+[s26] Priya Nandan to Ravi Okafor, Sam Lindqvist
+    "Perfect."
+    means: Priya accepts that Ravi writes the design document for remembering categories by 2026-03-27, and approves Sam's note of it.
+    does: accepts s23, s24 (point 8: accepted); approves s25
+
+> What did Sam take on?
+
+point 13, promise: Sam makes a rough estimate for the range-budget screen
+  stands: promised by Sam (s41), by 2026-04-03; accepted by Priya (s42); confirmed when read back (s78)
+point 22, promise: Sam links Maya's interview notes into the Q2 planning document
+  stands: promised by Sam (s67), by 2026-03-19; accepted by Priya (s68); confirmed when read back (s78)
+
+> What was settled, and left out when the decisions and actions were read back?
+
+point 10, request: A budget as a range, for bills that change with the season
+  stands: decided by Priya (s54), as an objective that may come
+point 17, offer: Maya watches for seasonal budgets in later interviews
+  stands: accepted by Priya (s56)
+
+> What stands about the design document?
+
+point 8, promise: Ravi writes the design document for remembering categories
+  stands: promised by Ravi (s24), by 2026-03-27; accepted by Priya (s26); confirmed when read back (s78)
+
+> And if s26 was only listening?
+
+point 8, promise: Ravi writes the design document for remembering categories
+  stands: promised by Ravi (s24), by 2026-03-27; confirmed when read back (s78)
+
+> What was said there, word for word?
+
+[s23] Ravi Okafor: "I can own the technical design for that."
+[s24] Ravi Okafor: "Let's say I'll have a design doc by next Friday, the twenty-seventh."
+[s25] Sam Lindqvist: "Got it, action item, Ravi, design doc, due March twenty-seventh."
+[s26] Priya Nandan: "Perfect."

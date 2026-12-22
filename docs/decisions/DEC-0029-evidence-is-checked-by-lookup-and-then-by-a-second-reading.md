@@ -18,6 +18,8 @@ second request, which sees the finding, its quotes, and the turns around them, b
 first one reached it, says whether the words support the finding, partly support it, or do not.
 What is not supported is held for review and not shown as a finding.
 
+Who gives the second answer is one of the questions in DEC-0051: "do these words support this?" is what decision models are made for.
+
 ## Alternatives considered
 
 - **Lookup alone**: free and certain, but it catches only invented quotes.

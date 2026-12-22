@@ -49,7 +49,7 @@ The analysis composer shall return corrected wording where a passage has it, wit
 
 ## DR-COMP-006 Hand out the form models read
 
-The analysis composer shall return any conversation, artifact, or overview in its readable form, with the same layers of corrections and from the same moment as the findings it returns.
+The analysis composer shall return any conversation, artifact, or overview as enriched records or written out, with the same layers of corrections and from the same moment as the findings it returns.
 
 - **Satisfies:** REQ-15.1.1, REQ-15.1.2
-- **Acceptance:** For the team and for a personal project with corrections of its own, the readable form and the findings agree on every statement.
+- **Acceptance:** For the team and for a personal project with corrections of its own, the enriched copy and the findings agree on every statement.

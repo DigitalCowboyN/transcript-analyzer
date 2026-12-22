@@ -8,7 +8,8 @@ transcripts into research data (goals, pain points, decisions, action items, quo
 entities) where every item points back to the exact words in the transcript and a human can
 correct anything. Input is transcripts; audio is a separate project. Users are teams and the
 individuals in them, and their assistants: what is kept is in the form AI works with best, and the rest is built around it
-(DEC-0042). Every statement carries its context, with a history (DEC-0043). Early stage: the repo holds the sample corpus, the extraction-quality eval,
+(DEC-0042). **The heart is finding out, and checking, what people mean** (CAP-16): every statement carries its meaning and what it does to the points on the
+table, with a history (DEC-0043, DEC-0044, DEC-0052). How meaning is judged is open until a trial settles it (DEC-0051): assume nothing about it. Early stage: the repo holds the sample corpus, the extraction-quality eval,
 the solution-agnostic requirements, the decisions, a first full design, and the cases that will verify
 it. Of the design only part of the evaluation tool is built, and most of its decisions are Proposed: check a decision's status
 before building on it. Where to begin reading: `docs/design/README.md`. How the design came

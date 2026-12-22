@@ -1,7 +1,7 @@
 # SC-FORM Compare two forms of the enriched copy
 
 - **Realizes:** UC-15.3
-- **Purpose:** Show the form being chosen by results.
+- **Purpose:** Show the form in which assistants get things being chosen by results.
 
 ## Steps
 

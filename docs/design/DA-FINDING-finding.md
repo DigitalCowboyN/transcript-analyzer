@@ -2,7 +2,7 @@
 
 - **Kind:** Entity
 - **Owner:** EL-EXT
-- **Relates to:** DA-LENSDEF, DA-EVID, DA-SPKR, DA-RUN
+- **Relates to:** DA-LENSDEF, DA-EVID, DA-SPKR, DA-RUN, DA-POINT
 - **Meaning:** One thing drawn out of a conversation.
 
 ## Fields
@@ -14,7 +14,7 @@
 | Fields | those of its type, such as owner, due date, committed, fact or opinion, name forms |
 | Belongs to | the speaker it is attributed to |
 | Evidence | one or more |
-| Rests on | the statements, each with the history entry it stood at, and results of other analyses |
+| Rests on | the points and statements, each with the history entry it stood at, and results of other analyses |
 | Second reading | supported, partly supported, or not, and what is missing |
 | Confidence | from 0 to 1, and whether it is proven |
 | Made by | run, method version, lens version, time; or the person who added it |

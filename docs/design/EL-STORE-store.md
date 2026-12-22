@@ -9,7 +9,7 @@
 
 One small program. Files hold everything, and the store alone opens them. When a project is asked about, the store reads its files and
 links what they hold in memory. What people did is a log that is only added to. What the system produced is
-kept beside it and can be discarded. So can the readable copies, which are what models and people read (DEC-0043).
+kept beside it and can be discarded. So can the enriched copies, which hold what every statement means (DEC-0043, DEC-0044).
 
 ## Where things are
 
@@ -19,7 +19,7 @@ kept beside it and can be discarded. So can the readable copies, which are what 
 | a space | its members, defaults, and lenses, in a log |
 | a project | the space it belongs to, its lenses, notes, and decisions on people and themes, in a log; identities and themes, as results; its overviews |
 | a conversation, inside its project | the original; a log of what is known about it, corrections, changes to statements' context, notes, and runs; its results, each named by its recipe key; its enriched copy |
-| an artifact, inside its project | a log of what went in and out and what people wrote; the copies given out; its readable copy |
+| an artifact, inside its project | a log of what went in and out and what people wrote; the copies given out; its enriched copy |
 | operating, inside each space | who looked at what, what went out, and what it cost, in a log without content |
 
 ## DR-STORE-001 Keep each project in a folder of its own
@@ -47,7 +47,7 @@ The store shall keep its files and their copies encrypted where they rest.
 
 ## DR-STORE-004 Stay readable without this program
 
-The store shall keep originals and readable copies as text, and logs and results as JSON in a published shape.
+The store shall keep originals as text, and enriched copies, logs, and results as JSON in a published shape, one record on a line.
 
 - **Derived:** What people gave has to outlive the system. A model can also read the files as they are.
 - **Met by:** every part

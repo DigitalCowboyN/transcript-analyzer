@@ -50,7 +50,12 @@ requirement here, while how it cites is design.
 | Passage | Any contiguous stretch of a conversation's text |
 | Turn | A passage spoken by one speaker without interruption |
 | Statement | The smallest stretch of a turn that does something in the conversation: makes a point, asks, answers, agrees |
-| Context (of a statement) | What one has to know to understand it alone: who said it, when, to whom, about what, what it does, and what it responds to |
+| Context (of a statement) | What one has to know to understand it alone: who said it, when, to whom, about what, what was meant, what it does, and what it responds to |
+| Meaning | What a speaker wanted to say with a statement, as far as the conversation shows it. It is always somebody's understanding, never the speaker's words |
+| Point | Something a conversation puts on the table that others can take up: a question, request, proposal, offer, promise, decision, or problem |
+| Standing (of a point) | Where it is at a given moment: open, answered, promised, accepted, decided, or dropped |
+| Reading (of a statement) | One of the ways in which it can be understood |
+| Judgment | A choice between readings, by a person or by the system, with how sure it is and what it rests on |
 | Speaker | Whoever said a passage; may be named, generic ("Speaker 1"), or inferred |
 | Finding | One thing extracted from a conversation: a goal, decision, action item, quote, … |
 | Finding type | A kind of finding (goal, pain point, decision, …), with a definition |
@@ -82,6 +87,7 @@ no source in the old project.
 | OQ-4 | Targets: accuracy per finding type, speaker attribution, time, cost, project size. The owner confirmed these are the targets to set (2026-12-20); the numbers are not set yet. Proposal: set each from the first measured baseline. | every TBD |
 | OQ-6 | How long may outside services keep conversation content, and how long does the system keep it? | UC-09.2 |
 | OQ-7 | When a participant's words are removed (REQ-09.3.2), may the original of a conversation change, which REQ-01.1.2 forbids while the conversation is kept? Proposal: yes, for a removal and nothing else, and REQ-01.1.2 says so. | UC-09.3, REQ-01.1.2 |
+| OQ-9 | How is meaning judged? What is asked about each statement, who or what answers, what it sees when it does, when it should say that it cannot tell, and what counts as right where careful people differ. The owner wants this left open as the very next step, and tested (2026-12-22). | UC-16.1, UC-16.3, UC-16.5 |
 | OQ-8 | When someone loses access to team material, what happens to the notes, findings, and corrections they added to it for themselves (REQ-11.3.2, REQ-11.3.4)? Proposal: they go with the material, since they quote it, after the person is offered them without the quotes. | UC-11.3 |
 
 ## Answered questions
@@ -116,6 +122,9 @@ requirements here state only the needs that followed, in their own words.
 | [CAP-13](CAP-13-answer-new-kinds-of-questions.md) | Answer new kinds of questions |
 | [CAP-14](CAP-14-see-across-the-company.md) | See across the company |
 | [CAP-15](CAP-15-work-with-assistants.md) | Work with assistants |
+| [CAP-16](CAP-16-discover-what-people-mean.md) | Discover what people mean |
+
+CAP-16 is the heart of the system: every other capability rests on what it finds out.
 
 Which kinds of analysis were considered, and what each asks of the system, is in
 [the kinds of analysis](reviews/2026-12-22-kinds-of-analysis.md). [INDEX.md](INDEX.md) lists every use case and

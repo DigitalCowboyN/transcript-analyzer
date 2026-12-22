@@ -1,6 +1,6 @@
 # SC-RETHINK Change what a reply was taken for
 
-- **Realizes:** UC-05.5, UC-12.4
+- **Realizes:** UC-05.5, UC-12.4, UC-16.3
 - **Purpose:** Show one part of one statement's context being put right, and what rests on it being marked.
 
 ## Steps
@@ -14,5 +14,6 @@
 7. EL-WFIX → EL-API: sends the change with the version seen (IF-APP)
 8. EL-API → EL-CORR: change this one part (IF-CHANGE)
 9. EL-CORR → EL-LASTING: add the entry (IF-RECS)
-10. EL-API → EL-IMPACT: what waits for another look? (IF-RESTS)
-11. EL-API → EL-WFIX: the decision and the minutes that hold it (IF-APP)
+10. EL-OPENED → EL-POINTS: where does the point stand without this reply? It is open again
+11. EL-API → EL-IMPACT: what waits for another look? (IF-RESTS)
+12. EL-API → EL-WFIX: the decision, now not accepted, and the minutes that hold it (IF-APP)

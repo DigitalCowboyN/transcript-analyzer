@@ -7,7 +7,7 @@
 ## Rules
 
 - A statement ends where a sentence does, by the writing conventions of its language, and at the end of its turn.
-- A sentence is cut further only by a person, or when the context reader says that it does two things to two different statements.
+- A sentence is cut further only by a person, or when the meaning reader says that it does two things to two different statements.
 - Numbers run through the whole conversation. A number once given is never given to other words: a statement that is split keeps its number and
   adds a letter to each part, and one made by joining keeps the first.
 

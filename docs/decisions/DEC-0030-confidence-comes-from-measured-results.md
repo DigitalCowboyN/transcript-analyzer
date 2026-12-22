@@ -16,6 +16,8 @@ The confidence of a finding is how often findings like it proved right on the re
 method, same type, same verdict of the second reading. As people review real findings, their
 corrections refine the figure for that team.
 
+The same holds for judgments of what was meant (DR-JUDGE-001). A model's own share is where this starts, and it is set right by results. DEC-0051 tries that out.
+
 ## Alternatives considered
 
 - **Ask the model how sure it is**: simple. But the number means nothing until it is compared with

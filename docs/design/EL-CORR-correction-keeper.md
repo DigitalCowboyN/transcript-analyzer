@@ -101,3 +101,10 @@ The correction keeper shall list the changes of people and of methods to a state
 
 - **Satisfies:** REQ-05.5.1, REQ-05.4.2
 - **Acceptance:** A statement that a method read, a person changed, and another method read again shows all three.
+
+## DR-CORR-013 Keep readings side by side
+
+The correction keeper shall keep each person's and each assistant's reading of a statement with who holds it, and take as standing that of someone who was there before a reviewer's, and a reviewer's before a method's.
+
+- **Satisfies:** REQ-16.3.6, REQ-16.3.7
+- **Acceptance:** A reviewer, a participant, and two methods read one statement differently: the participant's stands, all four are listed, and with it undone the reviewer's stands.

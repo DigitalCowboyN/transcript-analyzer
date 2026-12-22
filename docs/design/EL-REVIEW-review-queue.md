@@ -35,7 +35,7 @@ The review queue shall show conflicting changes, and corrections offered to a te
 
 ## DR-REVIEW-004 Queue the doubts that matter
 
-The review queue shall show each doubtful statement that something rests on, and each thing marked for another look, those with the most resting on them first.
+The review queue shall show each doubtful statement that something rests on, with its readings, and each thing marked for another look, those with the most resting on them first.
 
-- **Satisfies:** REQ-02.4.7, REQ-05.5.3
+- **Satisfies:** REQ-16.1.7, REQ-05.5.3
 - **Acceptance:** A doubtful reply under a decision is in the queue, and one that nothing rests on is not.

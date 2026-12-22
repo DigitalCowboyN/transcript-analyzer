@@ -17,7 +17,7 @@ of them nobody needs the history. For the context of a statement the owner does:
 
 What people give, change, and ask for is kept as the original text and a log of entries. So is every change an
 analysis makes to the context of a statement, with the method that made it. The log is the
-record. How things stand now is worked out from it when a project is opened. The enriched copy shows it to whoever reads the files, and is
+record. How things stand now is worked out from it when a project is opened. The enriched copy holds it for whoever opens the files, and is
 written anew rather than kept in step (DEC-0043). The log is
 only ever added to, except when a removal erases content (REQ-09.3.1). Produced results are kept
 apart, each under a key made from everything that went into it. They can be thrown away and

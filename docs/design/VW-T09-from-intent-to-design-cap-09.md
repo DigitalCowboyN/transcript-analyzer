@@ -195,6 +195,9 @@ intent:
       DR-REMOVE-002:
         title: "Remove a participant's words"
         record: EL-REMOVE
+      DR-REMOVE-008:
+        title: "Reach what others' meanings repeat"
+        record: EL-REMOVE
       DR-SYS-012:
         title: Remove completely
         record: EL-SYS

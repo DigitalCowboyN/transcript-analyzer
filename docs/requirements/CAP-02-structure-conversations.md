@@ -1,8 +1,9 @@
 # CAP-02 Structure conversations
 
-**Intent.** Turn a transcript into an ordered account of who said what, in which turns, about
-which topics, and what each statement does there, without altering a word, so that a conversation can
-be read by speaker and by subject, and any one statement can be understood by itself.
+**Intent.** Turn a transcript into an ordered account of who said what, when, in which turns and
+statements, and about which topics, without altering a word, so that a conversation can be read by
+speaker and by subject, and any one statement can be picked out. What the statements mean is found
+out in CAP-16.
 
 **Sources.** UC:structure-the-raw-transcript; CAP:infer-speakers; CAP:stitch-utterances;
 CAP:segment-conversation; ADR-0006; MANIFEST.
@@ -106,11 +107,11 @@ removes, or changes its text.
 - **Priority:** Must
 - **Source:** ADR-0006
 
-## UC-02.4 Understand each statement by itself
+## UC-02.4 Have every statement by itself
 
 - **Actor:** Researcher
-- **Goal:** Know what any one statement means without reading everything around it.
-- **Outcome:** Every statement carries its context: who said it, when, to whom, about what, what it does, and what it responds to; every doubt is marked.
+- **Goal:** Pick out any one statement, with who said it, when, and where it comes, and know that none is missing.
+- **Outcome:** The conversation is a sequence of statements, each with its speaker, time, place, and topic, and each accounted for.
 
 ### REQ-02.4.1 Divide turns into statements
 
@@ -129,17 +130,18 @@ listening, and allow one statement to do several things.
 
 - **Acceptance:** On the reference meeting, "Yes, please log that" is shown to answer a question, approve a wording, and ask for something to be recorded; accuracy over all statements meets the target (TBD).
 - **Priority:** Must
-- **Source:** OWNER (2026-12-22)
+- **Source:** OWNER (2026-12-22). Now REQ-16.1.2, with everything else about what people mean
+- **Status:** retired
 
 ### REQ-02.4.3 Tie each statement to what it responds to
 
 The system shall name what each responding statement responds to: the earlier statement, proposal,
 person, or topic that it answers, accepts, rejects, corrects, or takes further.
 
-- **Rationale:** "Okay" says nothing until one knows what it answers. The previous project labeled such a sentence "Answer" and never said to what.
 - **Acceptance:** On the reference meeting, each of the two replies "Perfect" is tied to the promise it accepts; accuracy over all responding statements meets the target (TBD).
 - **Priority:** Must
-- **Source:** OWNER (2026-12-22)
+- **Source:** OWNER (2026-12-22). Now REQ-16.1.3, with everything else about what people mean
+- **Status:** retired
 
 ### REQ-02.4.4 Say whom a statement addresses
 
@@ -148,7 +150,8 @@ group.
 
 - **Acceptance:** On the reference meeting, each request made to one person names that person.
 - **Priority:** Should
-- **Source:** OWNER (2026-12-22)
+- **Source:** OWNER (2026-12-22). Now REQ-16.1.4, with everything else about what people mean
+- **Status:** retired
 
 ### REQ-02.4.5 Say what words such as "that" stand for
 
@@ -157,17 +160,18 @@ for people and things mentioned elsewhere stand for.
 
 - **Acceptance:** On the reference meeting, "I can own the technical design for that" names the work it is about.
 - **Priority:** Should
-- **Source:** OWNER (2026-12-22)
+- **Source:** OWNER (2026-12-22). Now REQ-16.1.5, with everything else about what people mean
+- **Status:** retired
 
 ### REQ-02.4.6 Never take a listening sound for consent
 
 The system shall treat a short reply as agreement, a promise, or an answer only where the
 conversation shows that it is one.
 
-- **Rationale:** A decision nobody made, resting on somebody's "mm-hm", is worse than a missed one.
 - **Acceptance:** In a reference set of short replies marked by a person, none that only shows listening is counted as agreement, and no finding rests on one.
 - **Priority:** Must
-- **Source:** OWNER (2026-12-22)
+- **Source:** OWNER (2026-12-22). Now REQ-16.1.6, with everything else about what people mean
+- **Status:** retired
 
 ### REQ-02.4.7 Say when a statement can be read in more than one way
 
@@ -176,7 +180,8 @@ others, and mark it as uncertain.
 
 - **Acceptance:** On reference statements that two careful people read differently, the system marks doubt and names both readings.
 - **Priority:** Must
-- **Source:** OWNER (2026-12-22)
+- **Source:** OWNER (2026-12-22). Now REQ-16.1.7, with everything else about what people mean
+- **Status:** retired
 
 ### REQ-02.4.8 Account for every statement
 
@@ -187,3 +192,12 @@ which it could not.
 - **Acceptance:** For every reference conversation, including the longest, the statements with context and those named as missing it add up to all of them.
 - **Priority:** Must
 - **Source:** OWNER (2026-12-22)
+
+### REQ-02.4.9 Give each statement its place
+
+The system shall give each statement who said it, when, as closely as the transcript tells, and which
+statements come before and after it.
+
+- **Acceptance:** Any statement of a reference conversation, taken alone, says who, when, and which number it has among how many; where the transcript gives no time, it says so.
+- **Priority:** Must
+- **Source:** OWNER (2026-12-22, "who, when, context, sequence")

@@ -79,12 +79,16 @@ owners:
         kind: Entity
         relates: [DA-CONV]
   EL-MEANING:
-    title: Context reader
+    title: Meaning reader
     data:
       DA-CTX:
         title: Statement context
         kind: Entity
-        relates: [DA-STMT, DA-SPKR, DA-SEG]
+        relates: [DA-STMT, DA-SPKR, DA-SEG, DA-POINT, DA-JUDG]
+      DA-POINT:
+        title: Point
+        kind: Entity
+        relates: [DA-CONV, DA-STMT, DA-CTX, DA-FINDING]
   EL-GROUND:
     title: Evidence checker
     data:
@@ -109,7 +113,7 @@ owners:
       DA-FINDING:
         title: Finding
         kind: Entity
-        relates: [DA-LENSDEF, DA-EVID, DA-SPKR, DA-RUN]
+        relates: [DA-LENSDEF, DA-EVID, DA-SPKR, DA-RUN, DA-POINT]
   EL-REMOVE:
     title: Remover
     data:
@@ -117,6 +121,13 @@ owners:
         title: Removal record
         kind: Entity
         relates: [DA-ACCT]
+  EL-JUDGE:
+    title: Judge
+    data:
+      DA-JUDG:
+        title: Judgment
+        kind: Value
+        relates: [DA-STMT, DA-POINT, DA-METHV]
   EL-LANG:
     title: Language plugin
     data:
@@ -153,7 +164,7 @@ owners:
         kind: Message
         relates: [DA-RUN, DA-FIX]
   EL-COPIES:
-    title: Readable copies
+    title: Enriched copies
     data:
       DA-OVER:
         title: Overview

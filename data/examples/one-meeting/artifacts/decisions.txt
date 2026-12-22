@@ -6,9 +6,9 @@ draws on: 1 conversation so far; grows with each new one
    decided by: Priya Nandan, ledgerline-team/2026-03-18-weekly-planning s17
    because: users distrust it (s12, s19), and support hears the same (s13)
    silent on it: nobody. Sam Lindqvist recorded it without saying what he thought (s20, s25)
-2. 2026-03-18: range budgets are a stretch goal for Q2, not a commitment
-   stands: yes
-   decided by: Priya Nandan, ledgerline-team/2026-03-18-weekly-planning s36
+2. 2026-03-18: range budgets are no commitment for Q2, but an objective that may come (point 10)
+   stands: yes; not read back at the end
+   decided by: Priya Nandan, ledgerline-team/2026-03-18-weekly-planning s54; in s36 it was a stretch goal
    because: Ravi Okafor has enough to do (s37)
 3. 2026-03-18: a sortable list of transactions in the Q2 sprint
    stands: yes

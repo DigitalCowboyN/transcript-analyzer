@@ -13,7 +13,7 @@ should need code written for this system.
 ## Decision
 
 The front door speaks the [Model Context Protocol](https://modelcontextprotocol.io), the common way for assistants to find and use outside tools and material. Conversations,
-artifacts, and overviews are offered as material to read, in the enriched form. What a person can do is offered as a small number of tools: find, open, follow a link, ask, correct, include, and
+artifacts, and overviews are offered as material, and a few lines at a time (DEC-0044). What a person can do is offered as a small number of tools: ask by meaning, find, open, follow a link, ask, correct, include, and
 run an analysis. The assistant signs in for a person and has that person's rights.
 
 The web interface stays what it was, for the web app and for programs that do not reason (DEC-0022). Both lead to the same parts behind the door.

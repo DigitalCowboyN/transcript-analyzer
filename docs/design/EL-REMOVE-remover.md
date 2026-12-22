@@ -13,7 +13,7 @@
    removed, by whom, and when.
 4. Remove the original, or a participant's passages within it.
 5. Take the words out of artifacts and of the copies given out that are still kept.
-6. Build again what rested on it in part, such as themes, and write the readable copies anew.
+6. Build again what rested on it in part, such as themes, and write the enriched copies anew.
 7. Confirm, listing what was removed and what had already left the system.
 
 ## DR-REMOVE-001 Remove a conversation with everything from it
@@ -62,7 +62,15 @@ The remover shall remove a personal space when the owner chooses that for a pers
 
 ## DR-REMOVE-007 Reach the artifacts
 
-The remover shall take removed words out of every artifact, every copy given out that is still kept, and every readable copy, and mark the places.
+The remover shall take removed words out of every artifact, every copy given out that is still kept, and every enriched copy, and mark the places.
 
 - **Satisfies:** REQ-12.4.2
 - **Acceptance:** After a participant is removed, their words are in none of these, and each place where they stood says that something was removed.
+
+## DR-REMOVE-008 Reach what others' meanings repeat
+
+The remover shall have every meaning, point, and judgment that names a removed participant or restates their words made anew without them.
+
+- **Satisfies:** REQ-09.3.2
+- **Rationale:** "Priya accepts that Ravi writes the design" stands with Priya's words and tells what Ravi said.
+- **Acceptance:** After Ravi is removed from the reference meeting, neither his name nor anything only he said is found in any record.

@@ -18,7 +18,8 @@ question of what serves the model comes first. Another way is possible where som
 
 In practice:
 
-- A model can read what is kept as it is. No step prepares it.
+- What is kept is what was understood, and not a text in which it has to be found again. An agent asks and gets the answer.
+- The words stay one step away, since an understanding can be wrong, or silent on what is asked.
 - Each piece carries its own context, so that it can be understood alone.
 - An overview comes first, and leads to the detail.
 - Whatever a person can do here, an assistant can do for them.
@@ -30,8 +31,13 @@ In practice:
   build and keep right, and it decides what the model never sees.
 - **Let the model work on the raw transcript every time**: nothing to keep in shape. But it then works out again, in each
   task and never twice the same way, who meant what.
+- **Give the model an enriched text to read**: what this record said at first. The text is better, and it is still a text: every agent has to read all of it and work out what it adds up to.
 
 ## Consequences
 
-- A program reads the form too, so it has a strict shape (DEC-0044).
+- What is kept has a strict shape, and text is written from it when someone asks (DEC-0044).
 - What a screen needs and the form lacks, such as counts by month, is worked out from it and never the other way around.
+
+## Revisions
+
+- 2026-12-22: it said that a model can read what is kept as it is. The owner pointed out that this alone leaves every agent to work out "what the whole blob means".

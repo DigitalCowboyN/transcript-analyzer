@@ -1,6 +1,6 @@
 # VER-STATEMENT Statements cover the turns
 
-- **Verifies:** DR-SPLIT-001, DR-SPLIT-002, DR-STMT-001
+- **Verifies:** DR-SPLIT-001, DR-SPLIT-002, DR-STMT-001, DR-STMT-002
 - **Method:** Test
 - **Level:** Unit test
 - **Relies on:** REF-ANSWERS
@@ -12,4 +12,4 @@ Split every reference conversation and ten thousand generated texts. Then split,
 
 ## Pass when
 
-The statements always join to every word, each place cuts its own words, and every number ever given leads to the words it was given to.
+The statements always join to every word, each place cuts its own words, and every number ever given leads to the words it was given to, and each statement says who, which of how many, and when or that nobody knows.

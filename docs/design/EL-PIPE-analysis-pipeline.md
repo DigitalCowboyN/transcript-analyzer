@@ -2,7 +2,7 @@
 
 - **Level:** Component
 - **Parent:** EL-SVC
-- **Responsibility:** Turn a transcript into turns, speakers, topics, statements that can be understood alone, and grounded findings, one step at a time.
+- **Responsibility:** Turn a transcript into turns, speakers, topics, statements whose meaning is known, and grounded findings, one step at a time.
 
 ## Steps
 
@@ -14,7 +14,7 @@
 | 4 | Work out who spoke | EL-SPEAK |
 | 5 | Mark topics | EL-TOPIC |
 | 6 | Decide whether to read it whole or in parts | EL-PLAN |
-| 7 | Give every statement its context | EL-MEANING |
+| 7 | Find out what every statement means, and what it does to the points on the table | EL-MEANING, EL-JUDGE |
 | 8 | Apply each lens asked for, lenses and parts side by side, and group the forms of each name | EL-EXT, EL-NAMES |
 | 9 | Look up every quote and drop what has none | EL-GROUND |
 | 10 | Where there were parts, join what they gave | EL-JOIN |

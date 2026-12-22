@@ -2,9 +2,9 @@
 
 Turn interview transcripts into research data you can defend: every goal, pain point,
 decision, action item, and quote points back to the exact words someone said, and a human can
-correct anything the model got wrong. Every single statement can be understood alone: who said it, to whom,
-about what, and what it answers, with a history of how that came to be known.
-[This meeting](data/examples/one-meeting/enriched.txt) shows what that looks like.
+correct anything the model got wrong. At its heart it finds out what people mean, which is often not what their words say, and
+checks that it understood. An "okay" is kept as what it did: whose promise it accepted, about what, and by when.
+[These requests about one meeting](data/examples/one-meeting/asked.txt) show what that looks like.
 
 This is a fresh start on the transcript side of
 [interview_analyzer_chaining](https://github.com/DigitalCowboyN/interview_analyzer_chaining).
@@ -16,7 +16,7 @@ hand-checked answers come first, so anything built here is measured from day one
 | Part | State |
 | --- | --- |
 | Sample corpus (`data/samples/`) | 5 authored transcripts; `MANIFEST.md` says what each one tests |
-| An example (`data/examples/`) | one meeting as the system is to keep it: the enriched copy, a history, and three artifacts drawn from it; made by hand |
+| An example (`data/examples/`) | one meeting as the system is to keep it: what each statement means, the points on the table, a history, three artifacts, and [some requests with their replies](data/examples/one-meeting/asked.txt); made by hand |
 | Extraction-quality eval (`evals/extraction/`) | answer files + scorer; perfect answers score 100% |
 | Requirements (`docs/requirements/`) | first draft, solution-agnostic: [every capability, use case, and requirement](docs/requirements/INDEX.md) |
 | Design (`docs/design/`) | [first full design](docs/design/README.md), for review: the System, its five software items, their components, and the units that need records, with the interfaces, data, scenarios, state machines, deployment, and crosscutting concepts; every requirement of intent is met by a design requirement; only part of the evaluation tool is built |
@@ -52,12 +52,14 @@ To score a system, write one JSON file per transcript in the format described in
 [`docs/requirements/`](docs/requirements/README.md) says what the system must do, without
 saying how. [`docs/design/`](docs/design/README.md) holds the solution proposed for it. Next:
 
-1. Settle the Proposed [decisions](docs/decisions/INDEX.md) and the
+1. **Find out how meaning is best judged**, by [a trial](docs/design/reviews/2026-12-22-what-people-mean.md#the-trial) that sets a language model, a decision model, and people side by side
+   ([DEC-0051](docs/decisions/DEC-0051-how-meaning-is-judged-is-settled-by-a-trial.md)). Everything else rests on it.
+2. Settle the Proposed [decisions](docs/decisions/INDEX.md) and the
    [open questions](docs/requirements/README.md#open-questions).
-2. Build the smallest part that can be scored: from a transcript to findings whose quotes are
+3. Build the smallest part that can be scored: from a transcript to findings whose quotes are
    checked, run by the evaluation tool. The [design review](docs/design/reviews/2026-12-21-first-full-design.md#where-to-begin-building)
    names its parts.
-3. Add real transcripts to the reference set, kept private, and score it on those too.
+4. Add real transcripts to the reference set, kept private, and score it on those too.
 
 [`docs/rebuild-notes.md`](docs/rebuild-notes.md) keeps the starting principles the design grew from.
 
