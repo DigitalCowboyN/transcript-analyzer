@@ -608,7 +608,7 @@ impl Card {
     }
 
     /// A figure of the names, added up over all files.
-    pub fn names(&self, figure: impl Fn(&NamesScore) -> usize) -> usize {
+    pub fn names<F: Fn(&NamesScore) -> usize>(&self, figure: F) -> usize {
         self.files.iter().filter_map(|f| f.names.as_ref()).map(figure).sum()
     }
 }

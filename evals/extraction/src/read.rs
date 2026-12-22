@@ -299,10 +299,10 @@ fn required(value: &Value, at: &str) -> Result<bool, String> {
     }
 }
 
-fn each<T>(
+fn each<T, F: Fn(&Value, &str) -> Result<T, String>>(
     held: &Value,
     at: &str,
-    read: impl Fn(&Value, &str) -> Result<T, String>,
+    read: F,
 ) -> Result<Vec<T>, String> {
     if !matches!(held, Value::List(_)) {
         return Err(format!("{at}: a list belongs here"));
@@ -314,11 +314,11 @@ fn each<T>(
     Ok(out)
 }
 
-fn items<T>(
+fn items<T, F: Fn(&Value, &str) -> Result<T, String>>(
     held: &Value,
     at: &str,
     kinds: [&str; 3],
-    read: impl Fn(&Value, &str) -> Result<T, String>,
+    read: F,
 ) -> Result<[Vec<T>; 3], String> {
     let of = |kind: &str| match given(held, kind) {
         None => Ok(Vec::new()),

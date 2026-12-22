@@ -33,15 +33,15 @@ cargo extraction oracle predictions/oracle            # write perfect prediction
 cargo extraction score predictions/oracle             # scorecard
 cargo test
 
-pip install vendor/context_records-*.whl
+tar -xzf vendor/context-records-0.4.0.crate -C /tmp && cargo install --locked --path /tmp/context-records-0.4.0
 context-records tree                                 # capabilities → use cases → requirements
 context-records about EL-SCORER                      # what a part is linked to, and what governs it
 context-records code                                 # how the code's parts interact, beside the design
-context-records index                                # regenerate the indexes
+context-records index                                # rewrite the indexes that changed
 ```
 
-The eval needs [Rust](https://rustup.rs) 1.88 or later and nothing else. It is written in what Rust and
-[Rattle](https://github.com/anthropics/rattle) have in common, so either can compile it.
+Both programs need [Rust](https://rustup.rs) 1.88 or later and nothing else. They are written in what Rust and
+[Rattle](https://github.com/anthropics/rattle) have in common.
 
 To score a system, write one JSON file per transcript in the format described in
 [`evals/extraction/README.md`](evals/extraction/README.md), then run

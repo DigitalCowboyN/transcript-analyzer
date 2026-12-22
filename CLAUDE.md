@@ -18,8 +18,8 @@ about, and where to begin building: `docs/design/reviews/`.
 - Tests: `cargo test`
 - Eval: `cargo extraction check` (gold vs transcripts), `cargo extraction score <pred_dir> [-v]`,
   `cargo extraction oracle <dir>` (the name is an alias in `.cargo/config.toml`)
-- Records tool: `pip install vendor/context_records-*.whl`
-- Records: `context-records check`, `context-records tree`, `context-records index` (regenerates the index of every domain; run it after
+- Records tool: `vendor/README.md` says how to install it
+- Records: `context-records check`, `context-records tree`, `context-records index` (rewrites the indexes and maps that changed; run it after
   editing any record, or `check` reports an index as out of date).
   `check` prints policy warnings and still passes; only errors fail it
 - `context-records about ID` prints what an item is linked to and what governs it; consult it before

@@ -45,7 +45,11 @@ The web app is not part of this: it runs in the browser (DEC-0019).
 - Rattle's compiler has to be built from its source, which takes many hours, and not every machine can run it. So what exists is written in
   the part of Rust that Rattle reads as it is: the standard library alone and nothing unsafe. Rust compiles that anywhere today,
   and Rattle later without a change. What is to be proved gets its contracts when Rattle compiles it.
-- Until then nothing is proved, and the four promises rest on tests.
+- That was tried with the evaluation tool. Rattle's repository also holds a simple reference compiler that needs only its
+  proof assistant. It built the whole tool, about 2,200 lines, and the result gives the same output, files, and exit codes
+  as the one Rust builds on all 14 sets of answers it was run on. Four things at the edge of the system had to change: how a
+  folder is listed, how one is made, paths, and what `main` returns. That compiler proves nothing and does not optimize.
+- Until contracts are written and checked nothing is proved, and the four promises rest on tests.
 
 ## Revisions
 

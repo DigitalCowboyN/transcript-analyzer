@@ -193,7 +193,7 @@ fn maybe(said: Option<&str>) -> Value {
     said.map_or(Value::Null, text)
 }
 
-fn texts<'a>(items: impl Iterator<Item = &'a str>) -> Value {
+fn texts<'a, I: Iterator<Item = &'a str>>(items: I) -> Value {
     Value::List(items.map(text).collect())
 }
 
@@ -251,7 +251,7 @@ fn speakers(s: &SpeakerScore) -> Vec<(&'static str, Value)> {
     ]
 }
 
-fn names(figure: impl Fn(fn(&NamesScore) -> usize) -> usize) -> Vec<(&'static str, Value)> {
+fn names<F: Fn(fn(&NamesScore) -> usize) -> usize>(figure: F) -> Vec<(&'static str, Value)> {
     let (required, found) = (figure(NamesScore::required), figure(NamesScore::found));
     let (forms, covered) = (figure(NamesScore::forms), figure(NamesScore::covered));
     vec![

@@ -1,11 +1,6 @@
 # What the compilers make
 target/
 
-# Python, until the records tool in vendor/ is replaced
-__pycache__/
-.venv/
-venv/
-
 # Secrets
 .env
 

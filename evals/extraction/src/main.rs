@@ -45,7 +45,8 @@ struct Asked {
     detail: bool,
 }
 
-fn asked(mut words: impl Iterator<Item = String>) -> Result<Asked, String> {
+fn asked(words: Vec<String>) -> Result<Asked, String> {
+    let mut words = words.into_iter();
     let mut asked = Asked {
         command: String::new(),
         folder: String::new(),
@@ -125,7 +126,7 @@ fn run(asked: &Asked) -> Result<bool, String> {
 }
 
 fn main() -> ExitCode {
-    let asked = match asked(env::args().skip(1)) {
+    let asked = match asked(env::args().skip(1).collect()) {
         Ok(asked) => asked,
         Err(problem) => {
             eprint!("{problem}\n\n{USAGE}");

@@ -123,7 +123,7 @@ scope, run `context-records about ID`.
 - reference set: 10
 - result: 3
 - policy: 12
-- code unit: 10
+- code unit: 17
 
 ## context-records:POL-0011 Everything is complete for its kind
 
@@ -153,4 +153,4 @@ scope, run `context-records about ID`.
 
 `domain Code`
 
-- code unit: evals/extraction/src/main.rs, evals/extraction/src/read.rs, evals/extraction/src/report.rs, evals/extraction/src/score.rs, evals/extraction/src/sound.rs, evals/extraction/src/tests/overlap.rs, evals/extraction/src/tests/reading.rs, evals/extraction/src/tests/scoring.rs, evals/extraction/src/tests/sound.rs, evals/extraction/src/text.rs
+- code unit: evals/extraction/src/main.rs, evals/extraction/src/main.rs#run, evals/extraction/src/read.rs#Prediction, evals/extraction/src/read.rs#Reference, evals/extraction/src/read.rs#answers, evals/extraction/src/read.rs#predictions, evals/extraction/src/report.rs, evals/extraction/src/score.rs, evals/extraction/src/score.rs#Card, evals/extraction/src/score.rs#score_all, evals/extraction/src/sound.rs#check, evals/extraction/src/tests/overlap.rs, evals/extraction/src/tests/reading.rs, evals/extraction/src/tests/scoring.rs, evals/extraction/src/tests/sound.rs, evals/extraction/src/text.rs, evals/extraction/src/text.rs#hits

@@ -30,7 +30,8 @@ pub fn check(gold: &[Reference], root: &str) -> Result<Vec<String>, String> {
             check_speakers(&raw, speakers, g.file(), &mut problems);
         }
         if let Some(names) = &g.names {
-            twice(names.iter().map(|n| &n.id), &format!("{} entities", g.file()), &mut problems);
+            let ids = names.iter().map(|n| &n.id).collect();
+            twice(ids, &format!("{} entities", g.file()), &mut problems);
             for name in names {
                 let at = format!("{} entities.{}", g.file(), name.id);
                 for form in name.forms.iter().filter(|form| !stands_in(form, &raw)) {
@@ -51,8 +52,7 @@ pub fn check(gold: &[Reference], root: &str) -> Result<Vec<String>, String> {
     Ok(problems)
 }
 
-fn twice<'a>(ids: impl Iterator<Item = &'a String>, at: &str, problems: &mut Vec<String>) {
-    let mut ids: Vec<&String> = ids.collect();
+fn twice(mut ids: Vec<&String>, at: &str, problems: &mut Vec<String>) {
     ids.sort();
     let mut last = None;
     for pair in ids.windows(2) {
@@ -64,7 +64,7 @@ fn twice<'a>(ids: impl Iterator<Item = &'a String>, at: &str, problems: &mut Vec
 }
 
 fn check_items(transcript: &Plain, answers: &[Answer], at: &str, problems: &mut Vec<String>) {
-    twice(answers.iter().map(|a| &a.id), at, problems);
+    twice(answers.iter().map(|a| &a.id).collect(), at, problems);
     for answer in answers {
         if answer.evidence.is_empty() {
             problems.push(format!("{at}.{}: no evidence", answer.id));

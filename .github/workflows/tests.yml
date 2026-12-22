@@ -5,17 +5,14 @@ on:
 
 jobs:
   test:
-    # Pinned: ubuntu-latest moved to 26.04, where setup-python lacked some prebuilt versions.
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
       - name: Install the records tool
         run: |
           (cd vendor && sha256sum -c SHA256SUMS)
-          pip install vendor/context_records-*.whl
+          tar -xzf vendor/context-records-0.4.0.crate -C "$RUNNER_TEMP"
+          cargo install --locked --path "$RUNNER_TEMP/context-records-0.4.0"
       - name: Gold answers match their transcripts
         run: cargo extraction check
       - name: Records and marks in code are well formed
