@@ -11,7 +11,7 @@ hand. The items themselves are in [SCOPES.md](SCOPES.md), and the format is in
 | [DEC-0002 Separate access to outside services for testing](DEC-0002-separate-access-to-outside-services-for-testing.md) | Accepted | from UC-08.4 follow parts, satisfied by; REQ-09.2.1 (11) |
 | [DEC-0003 Transcripts arrive from the separate audio project](DEC-0003-transcripts-arrive-from-the-separate-audio-project.md) | Accepted | from UC-01.4 follow parts, satisfied by (16) |
 | [DEC-0004 Take transcripts; audio is its own project](DEC-0004-take-transcripts-audio-is-its-own-project.md) | Accepted | trace down from UC-01.4 (20) |
-| [DEC-0005 Serve teams and the individuals in them](DEC-0005-serve-teams-and-the-individuals-in-them.md) | Accepted | trace down from CAP-11; trace down from UC-07.3; REQ-01.2.3; REQ-01.1.5 (76) |
+| [DEC-0005 Serve teams and the individuals in them](DEC-0005-serve-teams-and-the-individuals-in-them.md) | Accepted | trace down from CAP-11; trace down from UC-07.3; REQ-01.2.3; REQ-01.1.5 (77) |
 | [DEC-0014 Five software items make up the system](DEC-0014-five-software-items-make-up-the-system.md) | Accepted | from EL-SYS follow parts within 1 keep elements (6) |
 | [DEC-0015 The log of changes is the record, and results are replaceable](DEC-0015-the-log-of-changes-is-the-record-and-results-are-replaceable.md) | Proposed | from EL-STORE, EL-CORR, CC-KEEP follow parts (52) |
 | [DEC-0016 Corrections are matched to new results by position and quote](DEC-0016-corrections-are-matched-to-new-results-by-position-and-quote.md) | Proposed | from EL-CORR follow parts, owns; from DA-PLACE follow parts (18) |
