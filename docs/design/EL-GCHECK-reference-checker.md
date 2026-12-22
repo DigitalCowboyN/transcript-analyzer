@@ -3,7 +3,7 @@
 - **Level:** Component
 - **Parent:** EL-EVAL
 - **Uses:** IF-ANSWERS, IF-HITS
-- **Technology:** Python
+- **Technology:** Rattle (DEC-0018)
 - **Responsibility:** Check that every reference answer agrees with its conversation.
 
 ## DR-GCHECK-001 Find answers that do not fit

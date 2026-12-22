@@ -17,8 +17,8 @@ hand-checked answers come first, so anything built here is measured from day one
 | Extraction-quality eval (`evals/extraction/`) | answer files + scorer; perfect answers score 100% |
 | Requirements (`docs/requirements/`) | first draft, solution-agnostic: [every capability, use case, and requirement](docs/requirements/INDEX.md) |
 | Design (`docs/design/`) | [first full design](docs/design/README.md), for review: the System, its five software items, their components, and the units that need records, with the interfaces, data, scenarios, state machines, deployment, and crosscutting concepts; every requirement of intent is met by a design requirement; only part of the evaluation tool is built |
-| Decisions (`docs/decisions/`) | [32](docs/decisions/INDEX.md), each stating what it applies to: the owner's answers (Accepted), and 26 choices the design rests on, each with its recommendation, waiting for the owner (Proposed) |
-| Policies (`docs/policies/`) | [the nine standard ones](docs/policies/INDEX.md), all set to warn |
+| Decisions (`docs/decisions/`) | [every one](docs/decisions/INDEX.md) states what it applies to: the owner's own choices (Accepted), and those still being worked out, each with a recommendation (Proposed) |
+| Policies (`docs/policies/`) | [the standard ones](docs/policies/INDEX.md), all set to warn |
 | Verification and validation (`docs/vv/`) | [cases for every design requirement and capability](docs/vv/INDEX.md), written before the code; three have tests so far |
 | Extractor | not started |
 

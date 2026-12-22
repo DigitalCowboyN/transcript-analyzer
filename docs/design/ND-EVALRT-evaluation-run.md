@@ -3,7 +3,7 @@
 - **Kind:** Runtime
 - **Parent:** ND-HOST
 - **Hosts:** EL-EVAL
-- **Technology:** Python (DEC-0018, proposed)
+- **Technology:** Rattle (DEC-0018)
 - **Responsibility:** Score methods on the private part of the reference set, when the owner asks.
 
 ## DR-EVALRT-001 Keep the private part here

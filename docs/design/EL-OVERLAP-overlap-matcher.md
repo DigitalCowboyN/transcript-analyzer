@@ -2,7 +2,7 @@
 
 - **Level:** Unit
 - **Parent:** EL-SCORER
-- **Technology:** Python
+- **Technology:** Rattle (DEC-0018)
 - **Responsibility:** Decide whether a predicted finding and a reference answer rest on the same words.
 
 ## Rules

@@ -2,7 +2,7 @@
 
 - **Level:** Software item
 - **Parent:** EL-SYS
-- **Technology:** Rust, files (DEC-0017, DEC-0041, proposed)
+- **Technology:** Rattle (DEC-0018), files (DEC-0017, proposed)
 - **Responsibility:** Hold everything the system knows, durably, keep projects apart, and answer questions about each.
 
 ## Overview

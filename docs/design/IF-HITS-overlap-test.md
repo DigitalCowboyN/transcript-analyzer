@@ -2,7 +2,7 @@
 
 - **Kind:** Call
 - **Provided by:** EL-OVERLAP
-- **Technology:** Python
+- **Technology:** Rattle (DEC-0018)
 - **Responsibility:** Say which predictions match which reference answers.
 
 ## Definition

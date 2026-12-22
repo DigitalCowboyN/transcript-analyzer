@@ -16,7 +16,7 @@ hand. The items themselves are in [SCOPES.md](SCOPES.md), and the format is in
 | [DEC-0015 The log of changes is the record, and results are replaceable](DEC-0015-the-log-of-changes-is-the-record-and-results-are-replaceable.md) | Proposed | from EL-STORE, EL-CORR, CC-KEEP follow parts (52) |
 | [DEC-0016 Corrections are matched to new results by position and quote](DEC-0016-corrections-are-matched-to-new-results-by-position-and-quote.md) | Proposed | from EL-CORR follow parts, owns; from DA-PLACE follow parts (18) |
 | [DEC-0017 Files and a log hold everything, and a graph in memory answers](DEC-0017-files-and-a-log-hold-everything-and-a-graph-in-memory-answers.md) | Proposed | trace down from EL-STORE (62) |
-| [DEC-0018 Python for the analysis service and the evaluation tool](DEC-0018-python-for-the-analysis-service-and-the-evaluation-tool.md) | Proposed | from EL-SVC, EL-EVAL follow parts (285) |
+| [DEC-0018 Rattle wherever it can go, and Rust where it cannot yet](DEC-0018-rattle-wherever-it-can-go-and-rust-where-it-cannot-yet.md) | Accepted | from EL-SVC, EL-EVAL, EL-STORE follow parts (322) |
 | [DEC-0019 The web app is TypeScript and React, delivered as plain files](DEC-0019-the-web-app-is-typescript-and-react-delivered-as-plain-files.md) | Proposed | trace down from EL-WEB (67) |
 | [DEC-0020 A lens reads a conversation whole up to a measured length](DEC-0020-a-lens-reads-a-conversation-whole-up-to-a-measured-length.md) | Proposed | trace down from EL-PIPE; EL-GATE, EL-METHOD, EL-RUNNER, EL-GOLD, EL-ASK (163) |
 | [DEC-0021 Claude is the first outside analysis service](DEC-0021-claude-is-the-first-outside-analysis-service.md) | Proposed | from EX-AI follow provides, used by (54) |
@@ -39,4 +39,4 @@ hand. The items themselves are in [SCOPES.md](SCOPES.md), and the format is in
 | [DEC-0038 Real conversations are measured in a private part of the reference set](DEC-0038-real-conversations-are-measured-in-a-private-part-of-the-reference-set.md) | Proposed | from EL-GOLD, EL-PROMOTE, EL-RUNNER, ND-EVALRT, ND-TESTENV follow parts; IF-AIT (20) |
 | [DEC-0039 The analysis service is built in layers that depend downward only](DEC-0039-the-analysis-service-is-built-in-layers-that-depend-downward-only.md) | Proposed | from EL-SVC follow parts within 1 keep elements (9) |
 | [DEC-0040 The log is also the news](DEC-0040-the-log-is-also-the-news.md) | Proposed | from EL-FOLLOW follow parts, provides, owns; from EL-NOTICE, EL-API follow parts (17) |
-| [DEC-0041 The store is one small program in Rust](DEC-0041-the-store-is-one-small-program-in-rust.md) | Proposed | from EL-STORE follow hosted by (4) |
+| [DEC-0041 The store is a program of its own that calls no foreign code](DEC-0041-the-store-is-a-program-of-its-own-that-calls-no-foreign-code.md) | Proposed | from EL-STORE follow hosted by (4) |

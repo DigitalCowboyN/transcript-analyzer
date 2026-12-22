@@ -100,7 +100,7 @@ elements:
   EL-STORE:
     title: Store
     level: Software item
-    technology: "Rust, files (DEC-0017, DEC-0041, proposed)"
+    technology: "Rattle (DEC-0018), files (DEC-0017, proposed)"
 externals:
   EX-AI:
     title: Outside analysis service

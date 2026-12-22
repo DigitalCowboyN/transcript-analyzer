@@ -43,26 +43,26 @@ nodes:
           ND-EVALRT:
             title: Evaluation run
             kind: Runtime
-            technology: "Python (DEC-0018, proposed)"
+            technology: Rattle (DEC-0018)
             hosts:
               EL-EVAL: Evaluation tool
           ND-REQRT:
             title: Request process
             kind: Runtime
-            technology: "Python (DEC-0018, proposed)"
+            technology: "Rattle, Rust (DEC-0018)"
             hosts:
               EL-SVC: Analysis service
               EL-LANG: Language plugin
           ND-STORERT:
             title: Store process
             kind: Runtime
-            technology: "Rust (DEC-0041, proposed)"
+            technology: Rattle (DEC-0018)
             hosts:
               EL-STORE: Store
           ND-WORKRT:
             title: Worker process
             kind: Runtime
-            technology: "Python (DEC-0018, proposed)"
+            technology: "Rattle, Rust (DEC-0018)"
             hosts:
               EL-SVC: Analysis service
               EL-LANG: Language plugin

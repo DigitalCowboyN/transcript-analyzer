@@ -3,7 +3,7 @@
 - **Level:** Component
 - **Parent:** EL-EVAL
 - **Uses:** IF-ANSWERS, IF-HITS, IF-PREDS, IF-SOUND
-- **Technology:** Python
+- **Technology:** Rattle (DEC-0018)
 - **Responsibility:** Turn predictions and reference answers into a scorecard.
 
 ## DR-SCORER-001 Score what matters

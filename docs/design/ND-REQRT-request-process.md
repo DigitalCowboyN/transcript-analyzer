@@ -3,5 +3,5 @@
 - **Kind:** Runtime
 - **Parent:** ND-HOST
 - **Hosts:** EL-SVC, EL-LANG
-- **Technology:** Python (DEC-0018, proposed)
+- **Technology:** Rattle, Rust (DEC-0018)
 - **Responsibility:** Answer people and programs, and push changes to viewers.

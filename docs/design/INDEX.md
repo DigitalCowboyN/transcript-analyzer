@@ -26,19 +26,19 @@ their format are in `context-records formats design`.
 ## Elements
 
 - [EL-SYS Transcript analyzer](EL-SYS-transcript-analyzer.md) (System, 14 design requirements): Turn transcripts of conversations into findings people can check, correct, and share.
-  - [EL-EVAL Evaluation tool](EL-EVAL-evaluation-tool.md) (Software item, Python (DEC-0018, proposed), 2 design requirements): Say how good a method is, in numbers, without knowing how it works.
+  - [EL-EVAL Evaluation tool](EL-EVAL-evaluation-tool.md) (Software item, Rattle (DEC-0018), 2 design requirements): Say how good a method is, in numbers, without knowing how it works.
     - [EL-COMPARE Comparer](EL-COMPARE-comparer.md) (Component, 3 design requirements): Set scorecards side by side: method against method, new against current, run against run.
-    - [EL-GCHECK Reference checker](EL-GCHECK-reference-checker.md) (Component, Python, 2 design requirements): Check that every reference answer agrees with its conversation.
+    - [EL-GCHECK Reference checker](EL-GCHECK-reference-checker.md) (Component, Rattle (DEC-0018), 2 design requirements): Check that every reference answer agrees with its conversation.
     - [EL-GOLD Reference set](EL-GOLD-reference-set.md) (Component, JSON, 4 design requirements): Hold the conversations and hand-checked answers that methods are measured against.
     - [EL-PROMOTE Promoter](EL-PROMOTE-promoter.md) (Component, 2 design requirements): Turn a reviewed conversation into reference answers.
     - [EL-RUNNER Reference runner](EL-RUNNER-reference-runner.md) (Component, 5 design requirements): Have the analysis service analyze the reference set, and collect its predictions.
-    - [EL-SCORER Scorer](EL-SCORER-scorer.md) (Component, Python, 3 design requirements): Turn predictions and reference answers into a scorecard.
-      - [EL-OVERLAP Overlap matcher](EL-OVERLAP-overlap-matcher.md) (Unit, Python, 2 design requirements): Decide whether a predicted finding and a reference answer rest on the same words.
+    - [EL-SCORER Scorer](EL-SCORER-scorer.md) (Component, Rattle (DEC-0018), 3 design requirements): Turn predictions and reference answers into a scorecard.
+      - [EL-OVERLAP Overlap matcher](EL-OVERLAP-overlap-matcher.md) (Unit, Rattle (DEC-0018), 2 design requirements): Decide whether a predicted finding and a reference answer rest on the same words.
   - [EL-LANG Language plugin](EL-LANG-language-plugin.md) (Software item, A folder of text and JSON files (DEC-0028, proposed), 3 design requirements): Give the pipeline what it needs to analyze one language.
     - [EL-LCONV Writing conventions](EL-LCONV-writing-conventions.md) (Component, 1 design requirement): Say how the language is written, where that affects matching words.
     - [EL-LGUIDE Extraction guidance](EL-LGUIDE-extraction-guidance.md) (Component, 1 design requirement): Show what a good finding looks like in the language: worked examples and cautions.
     - [EL-LREF Reference conversations of the language](EL-LREF-reference-conversations-of-the-language.md) (Component, 1 design requirement): Hold the conversations and hand-checked answers that measure the language.
-  - [EL-STORE Store](EL-STORE-store.md) (Software item, Rust, files (DEC-0017, DEC-0041, proposed), 4 design requirements): Hold everything the system knows, durably, keep projects apart, and answer questions about each.
+  - [EL-STORE Store](EL-STORE-store.md) (Software item, Rattle (DEC-0018), files (DEC-0017, proposed), 4 design requirements): Hold everything the system knows, durably, keep projects apart, and answer questions about each.
     - [EL-BACKUP Backup and restore](EL-BACKUP-backup-and-restore.md) (Component, 5 design requirements): Keep a copy elsewhere, and bring it back.
     - [EL-FOLLOW Follower](EL-FOLLOW-follower.md) (Component, 2 design requirements): Give what happened in each project, in order, to everyone who has to hear of it.
     - [EL-LASTING Lasting records](EL-LASTING-lasting-records.md) (Component, 7 design requirements): Hold what people gave, changed, and asked for, as original texts and logs of entries.
@@ -46,7 +46,7 @@ their format are in `context-records formats design`.
     - [EL-OPREC Operating records](EL-OPREC-operating-records.md) (Component, 1 design requirement): Hold access records, use of outside services, cost, methods, and scores.
     - [EL-PRODUCED Produced results](EL-PRODUCED-produced-results.md) (Component, 3 design requirements): Hold what the analysis made, each result under its recipe key.
     - [EL-QUEUE Work queue](EL-QUEUE-work-queue.md) (Component, 2 design requirements): Hand out analysis work until it is done.
-  - [EL-SVC Analysis service](EL-SVC-analysis-service.md) (Software item, Python (DEC-0018, proposed), 5 design requirements): Do all analysis, apply every rule, and stand between everyone and the data.
+  - [EL-SVC Analysis service](EL-SVC-analysis-service.md) (Software item, Rattle, Rust (DEC-0018), 5 design requirements): Do all analysis, apply every rule, and stand between everyone and the data.
     - [EL-ACCESS Access](EL-ACCESS-access.md) (Component, 1 design requirement): Know who is asking, which spaces and projects they belong to, and what they and each conversation's participants allow.
       - [EL-LOOKS Access recorder](EL-LOOKS-access-recorder.md) (Component, 1 design requirement): Record who viewed or exported what, and when.
       - [EL-PERMS Permission check](EL-PERMS-permission-check.md) (Component, 4 design requirements): Say whether a person or program may do one thing to one item.
@@ -262,10 +262,10 @@ their format are in `context-records formats design`.
 - [ND-PROD Production](ND-PROD-production.md) (Environment, Containers (DEC-0027, proposed)): Serve the teams that use the system.
   - [ND-BROWSER Person's browser](ND-BROWSER-person-s-browser.md) (Node, Current desktop and mobile browsers): Run the web app on a person's own device. Hosts EL-WEB.
   - [ND-HOST Application host](ND-HOST-application-host.md) (Node, Linux, containers (DEC-0027, proposed)): Run the analysis service and, when asked, the evaluation tool.
-    - [ND-EVALRT Evaluation run](ND-EVALRT-evaluation-run.md) (Runtime, Python (DEC-0018, proposed)): Score methods on the private part of the reference set, when the owner asks. Hosts EL-EVAL.
-    - [ND-REQRT Request process](ND-REQRT-request-process.md) (Runtime, Python (DEC-0018, proposed)): Answer people and programs, and push changes to viewers. Hosts EL-SVC, EL-LANG.
-    - [ND-STORERT Store process](ND-STORERT-store-process.md) (Runtime, Rust (DEC-0041, proposed)): Run the store, apart from the processes of the service. Hosts EL-STORE.
-    - [ND-WORKRT Worker process](ND-WORKRT-worker-process.md) (Runtime, Python (DEC-0018, proposed)): Do analysis, removals, and scheduled work. There can be several. Hosts EL-SVC, EL-LANG.
+    - [ND-EVALRT Evaluation run](ND-EVALRT-evaluation-run.md) (Runtime, Rattle (DEC-0018)): Score methods on the private part of the reference set, when the owner asks. Hosts EL-EVAL.
+    - [ND-REQRT Request process](ND-REQRT-request-process.md) (Runtime, Rattle, Rust (DEC-0018)): Answer people and programs, and push changes to viewers. Hosts EL-SVC, EL-LANG.
+    - [ND-STORERT Store process](ND-STORERT-store-process.md) (Runtime, Rattle (DEC-0018)): Run the store, apart from the processes of the service. Hosts EL-STORE.
+    - [ND-WORKRT Worker process](ND-WORKRT-worker-process.md) (Runtime, Rattle, Rust (DEC-0018)): Do analysis, removals, and scheduled work. There can be several. Hosts EL-SVC, EL-LANG.
 - [ND-TESTENV Unattended testing](ND-TESTENV-unattended-testing.md) (Environment, Containers (DEC-0027, proposed)): Test every change and score methods on the public part, with no person present.
   - [ND-TESTNODE Test runner](ND-TESTNODE-test-runner.md) (Node, Linux, containers (DEC-0027, proposed)): Start the whole system for one run, then discard it. Hosts EL-SVC, EL-LANG, EL-STORE, EL-EVAL, EL-WEB.
 

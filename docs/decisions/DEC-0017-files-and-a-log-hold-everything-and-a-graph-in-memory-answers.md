@@ -2,7 +2,7 @@
 
 - **Status:** Proposed
 - **Date:** 2026-12-22
-- **Decided by:** Not yet decided
+- **Decided by:** Not yet decided; being talked through with the owner
 - **Applies to:** trace down from EL-STORE
 
 ## Context
@@ -94,6 +94,9 @@ The name covers five different things.
 | **Search by meaning** (LanceDB, turbopuffer, Qdrant) | Passages like this one, among millions | No requirement needs it: a project is read whole, or searched by a model that tries other words itself (DEC-0032). In LanceDB, eight people saving at once waited 31 ms, and removed words stayed in earlier versions until those were cleaned away | Measured answers that miss what other wording would have found. LanceDB is then the first to try, as an index made from the files, which can be thrown away |
 | **Many shapes in one engine** (SurrealDB) | Documents, links, and search behind one language | One more product to run, and slower at every question but word search | Projects too large to hold in memory, with links of unknown length |
 | **The knowledge inside the model** (training on the conversations) | Tone and habits | It cannot show the words a claim rests on, and nothing can be taken out of it again | Nothing foreseen |
+
+**The languages weigh in too** (DEC-0018). PostgreSQL and KurrentDB are servers in other languages. LanceDB and SurrealDB are Rust and could be
+linked. Any of them would hold the promise that nothing confirmed is lost, and Rattle could not vouch for it there.
 
 ## Alternatives considered
 

@@ -3,7 +3,7 @@
 - **Kind:** Runtime
 - **Parent:** ND-HOST
 - **Hosts:** EL-STORE
-- **Technology:** Rust (DEC-0041, proposed)
+- **Technology:** Rattle (DEC-0018)
 - **Responsibility:** Run the store, apart from the processes of the service.
 
 ## DR-STORERT-001 Keep the files from everyone else

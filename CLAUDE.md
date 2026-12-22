@@ -44,6 +44,9 @@ tests for the eval. `docs/rebuild-notes.md` —
 direction and open questions.
 
 ## Rules
+- New code is in Rattle, or in Rust where Rattle cannot do it yet (DEC-0018); the web app is in TypeScript. Write
+  no new Python: the eval is the last of it, and is to be written again in Rattle.
+- Decisions are in progress. `Accepted` means the owner chose it, not that it can no longer change.
 - Every extracted item carries verbatim quotes from its transcript. The eval only credits
   items whose quotes are found in the transcript.
 - Never change gold answers to make a system pass. Change gold only when the transcript

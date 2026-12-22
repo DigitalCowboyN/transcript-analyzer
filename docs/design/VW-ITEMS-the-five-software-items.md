@@ -16,7 +16,7 @@ elements:
       EL-EVAL:
         title: Evaluation tool
         level: Software item
-        technology: "Python (DEC-0018, proposed)"
+        technology: Rattle (DEC-0018)
       EL-LANG:
         title: Language plugin
         level: Software item
@@ -24,11 +24,11 @@ elements:
       EL-STORE:
         title: Store
         level: Software item
-        technology: "Rust, files (DEC-0017, DEC-0041, proposed)"
+        technology: "Rattle (DEC-0018), files (DEC-0017, proposed)"
       EL-SVC:
         title: Analysis service
         level: Software item
-        technology: "Python (DEC-0018, proposed)"
+        technology: "Rattle, Rust (DEC-0018)"
       EL-WEB:
         title: Web app
         level: Software item

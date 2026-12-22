@@ -12,7 +12,7 @@ elements:
   EL-SVC:
     title: Analysis service
     level: Software item
-    technology: "Python (DEC-0018, proposed)"
+    technology: "Rattle, Rust (DEC-0018)"
     parts:
       EL-ACCESS:
         title: Access

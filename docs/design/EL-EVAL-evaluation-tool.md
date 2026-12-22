@@ -3,12 +3,12 @@
 - **Level:** Software item
 - **Parent:** EL-SYS
 - **Uses:** IF-PLUGIN
-- **Technology:** Python (DEC-0018, proposed)
+- **Technology:** Rattle (DEC-0018)
 - **Responsibility:** Say how good a method is, in numbers, without knowing how it works.
 
 ## Overview
 
-Its reference check and scorer exist, in `evals/extraction/`. The runner, the comparison, and
+Its reference check and scorer exist in Python, in `evals/extraction/`, until they are written again in Rattle. The runner, the comparison, and
 promotion do not yet.
 
 ## DR-EVAL-001 Know nothing of the methods it scores

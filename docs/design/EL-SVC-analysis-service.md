@@ -3,7 +3,7 @@
 - **Level:** Software item
 - **Parent:** EL-SYS
 - **Uses:** IF-OPLOG, IF-RECS, IF-RESULTS
-- **Technology:** Python (DEC-0018, proposed)
+- **Technology:** Rattle, Rust (DEC-0018)
 - **Responsibility:** Do all analysis, apply every rule, and stand between everyone and the data.
 
 ## Overview
@@ -35,7 +35,8 @@ The analysis service shall be the only software item that reads or writes the st
 The analysis service shall do analysis in a process apart from the one that answers requests.
 
 - **Satisfies:** DR-SYS-009
-- **Acceptance:** With ten analyses running, request times stay within target.
+- **Rationale:** An analysis that fails badly ends the program it runs in, and people should not notice.
+- **Acceptance:** With ten analyses running, request times stay within target. Ending one of them by force stops no request.
 
 ## DR-SVC-003 Take its surroundings from settings
 

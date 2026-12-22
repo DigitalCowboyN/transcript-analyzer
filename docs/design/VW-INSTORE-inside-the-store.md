@@ -12,7 +12,7 @@ elements:
   EL-STORE:
     title: Store
     level: Software item
-    technology: "Rust, files (DEC-0017, DEC-0041, proposed)"
+    technology: "Rattle (DEC-0018), files (DEC-0017, proposed)"
     parts:
       EL-BACKUP:
         title: Backup and restore
@@ -38,7 +38,7 @@ elements:
   EL-SVC:
     title: Analysis service
     level: Software item
-    technology: "Python (DEC-0018, proposed)"
+    technology: "Rattle, Rust (DEC-0018)"
 externals:
   EX-VAULT:
     title: Backup storage

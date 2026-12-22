@@ -12,7 +12,7 @@ elements:
   EL-EVAL:
     title: Evaluation tool
     level: Software item
-    technology: "Python (DEC-0018, proposed)"
+    technology: Rattle (DEC-0018)
     parts:
       EL-COMPARE:
         title: Comparer
@@ -20,7 +20,7 @@ elements:
       EL-GCHECK:
         title: Reference checker
         level: Component
-        technology: Python
+        technology: Rattle (DEC-0018)
       EL-GOLD:
         title: Reference set
         level: Component
@@ -34,16 +34,16 @@ elements:
       EL-SCORER:
         title: Scorer
         level: Component
-        technology: Python
+        technology: Rattle (DEC-0018)
         parts:
           EL-OVERLAP:
             title: Overlap matcher
             level: Unit
-            technology: Python
+            technology: Rattle (DEC-0018)
   EL-SVC:
     title: Analysis service
     level: Software item
-    technology: "Python (DEC-0018, proposed)"
+    technology: "Rattle, Rust (DEC-0018)"
 externals:
   EX-CODE:
     title: Code host

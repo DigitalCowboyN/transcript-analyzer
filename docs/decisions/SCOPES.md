@@ -84,12 +84,12 @@ scope, run `context-records about ID`.
 - design requirement: DR-BACKUP-001, DR-BACKUP-002, DR-BACKUP-003, DR-BACKUP-004, DR-BACKUP-005, DR-COPY-001, DR-FOLLOW-001, DR-FOLLOW-002, DR-LASTING-001, DR-LASTING-002, DR-LASTING-003, DR-LASTING-004, DR-LASTING-005, DR-LASTING-006, DR-LASTING-007, DR-LINKED-001, DR-OPENED-001, DR-OPENED-002, DR-OPENED-003, DR-OPENED-004, DR-OPENED-005, DR-OPREC-001, DR-PRODUCED-001, DR-PRODUCED-002, DR-PRODUCED-003, DR-QUEUE-001, DR-QUEUE-002, DR-RECS-001, DR-RECS-002, DR-RESULTS-001, DR-SNAP-001, DR-STORE-001, DR-STORE-002, DR-STORE-003, DR-STORE-004, DR-STORERT-002
 - verification case: VER-INSTALL, VER-LAYERS, VER-NEWS, VER-OPENED, VER-RESTORE, VER-RUNS, VER-SECRETS, VER-STORE
 
-## DEC-0018 Python for the analysis service and the evaluation tool
+## DEC-0018 Rattle wherever it can go, and Rust where it cannot yet
 
-`from EL-SVC, EL-EVAL follow parts`
+`from EL-SVC, EL-EVAL, EL-STORE follow parts`
 
-- element: 59
-- design requirement: 226
+- element: 67
+- design requirement: 255
 
 ## DEC-0019 The web app is TypeScript and React, delivered as plain files
 
@@ -277,7 +277,7 @@ scope, run `context-records about ID`.
 - data item: DA-NEWS
 - design requirement: DR-API-001, DR-API-002, DR-API-003, DR-API-004, DR-API-005, DR-FOLLOW-001, DR-FOLLOW-002, DR-NOTICE-001, DR-NOTICE-002, DR-NOTICE-003, DR-NOTICE-004, DR-NOTICE-005
 
-## DEC-0041 The store is one small program in Rust
+## DEC-0041 The store is a program of its own that calls no foreign code
 
 `from EL-STORE follow hosted by`
 
