@@ -11,7 +11,7 @@ scope, run `context-records about ID`.
 
 - capability: 17
 - use case: 74
-- requirement: 306
+- requirement: 309
 
 ## context-records:POL-0002 Intent stands on its own
 
@@ -19,7 +19,7 @@ scope, run `context-records about ID`.
 
 - capability: 17
 - use case: 74
-- requirement: 306
+- requirement: 309
 
 ## context-records:POL-0003 Needs are stated as requirements
 
@@ -29,12 +29,12 @@ scope, run `context-records about ID`.
 - external: 15
 - interface: 72
 - data item: 45
-- scenario: 36
+- scenario: 37
 - state machine: 8
 - deployment node: 11
 - crosscutting concept: 10
 - view: 27
-- design requirement: 553
+- design requirement: 555
 - decision: 46
 
 ## context-records:POL-0004 Decisions hold no implementation
@@ -51,12 +51,12 @@ scope, run `context-records about ID`.
 - external: 15
 - interface: 72
 - data item: 45
-- scenario: 36
+- scenario: 37
 - state machine: 8
 - deployment node: 11
 - crosscutting concept: 10
 - view: 27
-- design requirement: 553
+- design requirement: 555
 
 ## context-records:POL-0006 Policies rest on decisions
 
@@ -72,12 +72,12 @@ scope, run `context-records about ID`.
 - external: 15
 - interface: 72
 - data item: 45
-- scenario: 36
+- scenario: 37
 - state machine: 8
 - deployment node: 11
 - crosscutting concept: 10
 - view: 27
-- design requirement: 553
+- design requirement: 555
 
 ## context-records:POL-0008 Scopes grow with the project
 
@@ -94,12 +94,12 @@ scope, run `context-records about ID`.
 - external: 15
 - interface: 72
 - data item: 45
-- scenario: 36
+- scenario: 37
 - state machine: 8
 - deployment node: 11
 - crosscutting concept: 10
 - view: 27
-- design requirement: 553
+- design requirement: 555
 
 ## context-records:POL-0010 Everything leads to an origin
 
@@ -107,17 +107,17 @@ scope, run `context-records about ID`.
 
 - capability: 17
 - use case: 74
-- requirement: 306
+- requirement: 309
 - element: 98
 - external: 15
 - interface: 72
 - data item: 45
-- scenario: 36
+- scenario: 37
 - state machine: 8
 - deployment node: 11
 - crosscutting concept: 10
 - view: 27
-- design requirement: 553
+- design requirement: 555
 - verification case: 78
 - validation case: 14
 - reference set: 12
@@ -131,17 +131,17 @@ scope, run `context-records about ID`.
 
 - capability: 17
 - use case: 74
-- requirement: 306
+- requirement: 309
 - element: 98
 - external: 15
 - interface: 72
 - data item: 45
-- scenario: 36
+- scenario: 37
 - state machine: 8
 - deployment node: 11
 - crosscutting concept: 10
 - view: 27
-- design requirement: 553
+- design requirement: 555
 - verification case: 78
 - validation case: 14
 - reference set: 12

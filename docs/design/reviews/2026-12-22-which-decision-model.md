@@ -57,9 +57,38 @@ The people who marked could hear the voices. Reading alone therefore cannot reac
 2. The third it is surest of is right at least 15 points more often than the third it is least sure of.
 3. The same answer in at least 85% when the options are turned around.
 
-All three: fit for the trial. The first only: its answers may be used, its shares not. Not the first: not fit for that kind of question.
+These three came first, and they mostly count right and wrong. The owner on the first practice results:
+
+> Even a false positive can be routed if it comes with a probability. One of the possibilities for routing is simply to have an LLM pass over content below a certain threshold. [...] "I dont know" say 20% or "maybe" say 40%, gives you more data than yes or no.
+
+So two more were added. The 4B had begun seconds before; none of its answers had been read.
+
+4. **It steers.** Sorted by how sure it is, the surer half holds at most a third of all its mistakes. Shares that say nothing would leave half of them there.
+5. **It holds.** After one correction learned on other meetings, what it says and what proves right differ by at most 10 points on average.
+
+| What it passes | What it is good for |
+| --- | --- |
+| 3 and 4 | going first, and sending what is unsure to somebody else |
+| 5 as well | shares that may be shown to people and handed on as they are |
+| 1 as well | answers that may stand without being passed on |
+
+Failing the first mark no longer rules a model out. It does not need the last word to be of use. Reported besides: every threshold with how much it lets stand and how many mistakes it passes on; the mistakes made with
+certainty, which nothing can pass on; and what comes out when the unsure ones go to a language model.
 
 **Wording.** Forty questions from other meetings showed that the wording decides a lot. Asked one way, decider 4B took listening for agreeing in 17 cases of 20, the mistake this project fears most. Asked another way, in 9 of 20. So every model gets four wordings on those forty, and takes its best into the check.
+
+## What practice shows
+
+Decider 4B on questions from other meetings. The lines were drawn while looking at these same answers, so they flatter. The check draws them on other meetings.
+
+| Question | Right in all | Line | Stand | Of those right | Passed on | Mistakes among them |
+| --- | --- | --- | --- | --- | --- | --- |
+| Which earlier statement does it answer? | 29 of 40 | 60% | 17 | 16 | 23 | 10 of 11 |
+| What does it do? | 29 of 36 | 70% | 18 | 17 | 18 | 6 of 7 |
+| Agree, or only listen? (best wording) | 26 of 40 | 80% | 23 | 16 | 17 | 7 of 14 |
+
+By right and wrong, the first two look middling. By their shares they are useful: about half of the questions can stand, nearly all of them right, and nearly every mistake is in the other half. The third is the other way round. Its shares
+point to a mistake no better than a coin would, and it is often wrong while sure.
 
 ## Results
 

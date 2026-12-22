@@ -207,6 +207,24 @@ reviewer says to every judgment of its own.
 - **Priority:** Must
 - **Source:** NEW (consistency with REQ-05.3.4)
 
+### REQ-16.3.8 Look harder where it is less sure
+
+The system shall put more effort into understanding a statement the less sure it is what was meant.
+
+- **Rationale:** A plain yes or no hides which answers are worth a second look. How sure it is shows where more thinking pays, and where it would be wasted.
+- **Acceptance:** On the reference statements, with the same effort in all, more mistakes are found than when every statement gets an equal part of it.
+- **Priority:** Must
+- **Source:** OWNER (2026-12-22, "we spend additional effort in places where it is needed and not where it isn't")
+
+### REQ-16.3.9 Hand on how likely each reading was
+
+The system shall give whoever looks at a statement next how likely each reading was found to be, unless they are meant to judge without knowing.
+
+- **Rationale:** "Agrees 45%, only listens 40%" tells the next one far more than "agrees" does. It is one more thing to go by.
+- **Acceptance:** For a doubtful reference statement, the second look and every finding that rests on it have the likelihood of each reading, and not only the likeliest one.
+- **Priority:** Must
+- **Source:** OWNER (2026-12-22, "another reference point")
+
 ## UC-16.4 Keep the understanding true
 
 - **Actor:** Researcher
@@ -275,3 +293,12 @@ first, and mark the statement as uncertain where they differ.
 - **Acceptance:** Of mistakes planted in the first judgments, the share marked as uncertain is reported for each pair of ways.
 - **Priority:** Should
 - **Source:** OWNER (2026-12-22, "discovers and validates")
+
+### REQ-16.5.5 Choose what happens at each degree of doubt
+
+The system shall let the owner set, for each kind of question, what is done at each degree of certainty, such as
+letting an understanding stand, looking again with more of the conversation, having another judge it, asking a person, or leaving it open.
+
+- **Acceptance:** After the owner raises the certainty at which a consent stands by itself, the reference statements that now fall below it are looked at again, and no others.
+- **Priority:** Must
+- **Source:** OWNER (2026-12-22, "one of many possibilities we can set up")

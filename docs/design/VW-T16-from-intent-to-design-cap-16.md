@@ -150,6 +150,18 @@ intent:
       DR-CORR-013:
         title: Keep readings side by side
         record: EL-CORR
+  REQ-16.3.8:
+    title: Look harder where it is less sure
+    satisfied_by:
+      DR-JUDGE-005:
+        title: Send each answer where its shares say
+        record: EL-JUDGE
+  REQ-16.3.9:
+    title: Hand on how likely each reading was
+    satisfied_by:
+      DR-JUDGE-006:
+        title: Pass the shares along
+        record: EL-JUDGE
   REQ-16.4.1:
     title: Look again when more is known
     satisfied_by:
@@ -191,6 +203,12 @@ intent:
     satisfied_by:
       DR-JUDGE-004:
         title: Be able to have one check another
+        record: EL-JUDGE
+  REQ-16.5.5:
+    title: Choose what happens at each degree of doubt
+    satisfied_by:
+      DR-JUDGE-005:
+        title: Send each answer where its shares say
         record: EL-JUDGE
 standalone: {}
 ```

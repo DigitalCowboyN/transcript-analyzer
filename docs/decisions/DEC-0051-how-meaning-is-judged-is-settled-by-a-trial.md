@@ -22,7 +22,9 @@ How meaning is judged stays open until a trial has compared the ways below on th
 2. Who or what answers each kind of question.
 3. What is in view when it answers: the whole conversation, the points open at that moment, an earlier answer or not.
 4. When it should say that it cannot tell.
-5. What counts as right where careful people differ. In [one study](https://arxiv.org/pdf/2104.04470) people mostly agreed on what a reply does, and differed on
+5. What is done with an answer that is unsure: let it stand, look again with more in view, pass it to another judge, ask a person, or leave it open, and at which shares.
+6. Whether the next judge is told the shares of the first. They are one more thing to go by, and may also pull it along.
+7. What counts as right where careful people differ. In [one study](https://arxiv.org/pdf/2104.04470) people mostly agreed on what a reply does, and differed on
    what it was meant to do in more than half of the cases.
 
 Wherever the design judges meaning, it waits for this:
@@ -44,12 +46,15 @@ Where a point stands, what was left out of a read-back, and what rests on what a
 A kind of model that came out in the autumn of 2026. It writes no text. It takes material and a closed question, and returns a share for each answer allowed: yes or no, one of a list, or a
 score. That is what most of the questions in IF-CHOOSE ask for.
 
+**The shares are the point of it, more than the answer.** The owner: "Even a false positive can be routed if it comes with a probability", so that "we spend additional effort in places where it is needed and not where it isn't."
+A judge that is right less often but knows when it is unsure can be worth more than one that is right more often and never says so.
+
 | | A language model | A decision model |
 | --- | --- | --- |
 | Finds what is not on a list, such as a new point or what was meant in full | yes | no, it chooses among answers it is given |
 | Follows several steps, such as "that" leading to s17, and s17 to s8 | yes | weak at it: on hard questions nobody could look up, [an outside benchmark](../design/reviews/2026-12-22-which-decision-model.md#what-there-is) has every one of them, Jev included, close to guessing |
 | Many questions about the same material | one long reply, less careful the longer it is | read once, each question by itself |
-| Says how sure it is | in words or numbers it makes up | as a share, which still has to be checked. [NVIDIA says of its own](https://www.techtimes.com/articles/332658/20261216/nvidia-nemotron-35-decision-ships-model-card-warns-confidence-not-probability-correctness.htm) that it is not the chance of being right |
+| Says how sure it is | in words or numbers that it writes like any other text, and that no measurement stands behind. They may hold all the same: [the outside benchmark](https://github.com/fstandhartinger/jevbench/tree/main/results/v1.4.2.2) gives the written numbers of one, DeepSeek V4.1 Flash, 96 of 100 for holding, and the shares of Jev 76. So the trial asks for them too | as a share, which still has to be checked. [NVIDIA says of its own](https://www.techtimes.com/articles/332658/20261216/nvidia-nemotron-35-decision-ships-model-card-warns-confidence-not-probability-correctness.htm) that it is not the chance of being right |
 | Cost and time for each question | higher | far lower |
 
 There are many, and the open ones of a few gigabytes are [level with Jev](../design/reviews/2026-12-22-which-decision-model.md), which was the first. An open one is tried first: it runs on one's own
@@ -66,12 +71,13 @@ machine, so no word leaves it and no account is needed. Being small and open is 
 | C | A language model names the points, says each meaning, and proposes the readings. A decision model weighs them without knowing which was preferred | one discovers, the other validates | two models, and a reading that nobody proposes is never weighed |
 | D | As C, and where the shares are close, a language model or a person is asked once more | effort goes where the doubt is | more steps |
 | E | People | the measure for all the others | slow |
+| F | A decision model goes first over every statement. What it is sure of stands, and the rest goes to a language model with more of the conversation in view, with or without the shares | the costly judge reads only what needs it, and has one more thing to go by | what it gets wrong while sure is never looked at again |
 
 C is how the owner's own words can be read: "it discovers and validates". That makes it worth trying and settles nothing.
 
 ## What settles it
 
-For each kind of question by itself, on statements that two people have marked apart: how often it is right, how well its shares hold, how often it agrees with itself, time, and cost, beside how
+For each kind of question by itself, on statements that two people have marked apart: how often it is right, how well its shares hold, how many of its mistakes they point to, how often it agrees with itself, time, and cost, beside how
 often the two people agree (REQ-16.5.1, REQ-16.5.2). A yes that nobody said and a no that was missed weigh more than a doubt too many (REQ-16.5.3). Different kinds of question may go to different judges.
 
 The [plan of the trial](../design/reviews/2026-12-22-what-people-mean.md#the-trial) says what is needed to begin.

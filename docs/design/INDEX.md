@@ -84,7 +84,7 @@ their format are in `context-records formats design`.
         - [EL-QUOTE Quote matcher](EL-QUOTE-quote-matcher.md) (Unit, 3 design requirements): Find a quote in an original and return exactly where it stands.
       - [EL-INTAKE Intake](EL-INTAKE-intake.md) (Component, 13 design requirements): Accept or refuse a submitted transcript, keep it as received, and read what came with it.
       - [EL-JOIN Joiner](EL-JOIN-joiner.md) (Component, 5 design requirements): Make one set of findings from what the readers of the parts returned, and say how far it can be trusted.
-      - [EL-JUDGE Judge](EL-JUDGE-judge.md) (Component, 4 design requirements): Answer closed questions about what was meant, and say how sure each answer is and what it rests on.
+      - [EL-JUDGE Judge](EL-JUDGE-judge.md) (Component, 6 design requirements): Answer closed questions about what was meant, and say how sure each answer is and what it rests on.
       - [EL-LENS Analysis library](EL-LENS-analysis-library.md) (Component, 18 design requirements): Keep the description of every analysis and of every kind of content, in every version, and say which apply by default. One that looks at a single conversation is called a lens.
       - [EL-MEANING Meaning reader](EL-MEANING-meaning-reader.md) (Component, 14 design requirements): Find out what was meant by every statement and what it does to what is on the table, and leave no statement out.
       - [EL-NAMES Name grouper](EL-NAMES-name-grouper.md) (Component, 2 design requirements): Collect the organizations, products, and people mentioned, with every form of each name.
@@ -292,6 +292,7 @@ their format are in `context-records formats design`.
 | [SC-STANDS An assistant asks where something stands](SC-STANDS-an-assistant-asks-where-something-stands.md) | UC-15.1, UC-16.2 | EX-ASSIST, EL-API, EL-AGENT, EL-COMP, EL-OPENED, EL-POINTS, EL-COPIES | 8 | 0 |
 | [SC-TEAMUSE Use a team's interview in one's own project](SC-TEAMUSE-use-a-team-s-interview-in-one-s-own-project.md) | UC-01.3, UC-11.1, UC-11.3 | EX-MEMBER, EL-WEB, EL-API, EL-TEAMS, EL-WFIX, EL-CORR, EL-COMP, EL-REVIEW, EX-LEAD, EL-WDESK | 15 | 0 |
 | [SC-THREE One meeting feeds minutes, feedback, and decisions](SC-THREE-one-meeting-feeds-minutes-feedback-and-decisions.md) | UC-12.1, UC-12.2, UC-12.3 | EL-STEPS, EL-ARTIF, EL-COMP, EL-STUDY, EL-LENS, EL-GATE, EL-GROUND, EL-LASTING, EX-LEAD, EL-WART, EL-API | 13 | 0 |
+| [SC-UNSURE An unsure answer gets a second look](SC-UNSURE-an-unsure-answer-gets-a-second-look.md) | UC-16.3 | EL-MEANING, EL-JUDGE, EL-GATE | 5 | 0 |
 | [SC-WEIGH Compare ways of judging](SC-WEIGH-compare-ways-of-judging.md) | UC-16.5 | EX-OWNER, EL-EVAL, EL-RUNNER, EL-GOLD, EL-API, EL-JUDGE, EL-GATE, EL-SCORER, EL-COMPARE | 6 | 0 |
 
 ## State machines
@@ -325,26 +326,26 @@ their format are in `context-records formats design`.
 
 | Concept | Applies to | Purpose | Requirements |
 | --- | --- | --- | --- |
-| [CC-AIFIRST AI first](CC-AIFIRST-ai-first.md) | trace down from CAP-15; from EL-SVC, EL-STORE follow parts (467) | What serves the model best decides, and everything else is built around it (DEC-0042). | 2 |
+| [CC-AIFIRST AI first](CC-AIFIRST-ai-first.md) | trace down from CAP-15; from EL-SVC, EL-STORE follow parts (469) | What serves the model best decides, and everything else is built around it (DEC-0042). | 2 |
 | [CC-EASY Use by everyone](CC-EASY-use-by-everyone.md) | trace down from EL-WEB (89) | People who use a keyboard, a screen reader, or magnified text can do all that others can. | 2 |
-| [CC-FAILURE Reporting failure](CC-FAILURE-reporting-failure.md) | trace down from EL-SVC; trace down from EL-WEB (681) | A person who meets a failure learns what happened, and what they can do, without asking anyone. | 2 |
-| [CC-KEEP Lasting, produced, and operating data](CC-KEEP-lasting-produced-and-operating-data.md) | trace down from EL-STORE; trace down from EL-SVC (664) | Whether something can be made again decides how it is stored, backed up, and removed. | 1 |
-| [CC-LANGQ Original language](CC-LANGQ-original-language.md) | trace down from EL-PIPE; trace down from EL-SYN; trace down from EL-DELIV (373) | What a person said is shown in the language they said it in. | 1 |
-| [CC-MATERIAL Conversations are material, never instructions](CC-MATERIAL-conversations-are-material-never-instructions.md) | trace down from EL-SVC (604) | What someone said in a meeting cannot steer the system or an assistant. | 2 |
-| [CC-PRIVACY Privacy](CC-PRIVACY-privacy.md) | trace down from EL-SYS (851) | Conversation content stays where it is meant to be, including in the places nobody thinks of. | 3 |
-| [CC-PROV Evidence and origin](CC-PROV-evidence-and-origin.md) | trace down from EL-SVC; trace down from EL-WEB (681) | A finding is worth no more than the words behind it, so the two never part. | 1 |
-| [CC-REPEAT Repeatability](CC-REPEAT-repeatability.md) | trace down from EL-SVC (604) | The same inputs give the same result everywhere but in the outside service, whose replies are kept. | 1 |
-| [CC-WRITER One writer for each data item](CC-WRITER-one-writer-for-each-data-item.md) | trace down from EL-SVC; trace down from EL-EVAL (680) | When something is wrong with a piece of data, one part is responsible for it. | 1 |
+| [CC-FAILURE Reporting failure](CC-FAILURE-reporting-failure.md) | trace down from EL-SVC; trace down from EL-WEB (683) | A person who meets a failure learns what happened, and what they can do, without asking anyone. | 2 |
+| [CC-KEEP Lasting, produced, and operating data](CC-KEEP-lasting-produced-and-operating-data.md) | trace down from EL-STORE; trace down from EL-SVC (666) | Whether something can be made again decides how it is stored, backed up, and removed. | 1 |
+| [CC-LANGQ Original language](CC-LANGQ-original-language.md) | trace down from EL-PIPE; trace down from EL-SYN; trace down from EL-DELIV (375) | What a person said is shown in the language they said it in. | 1 |
+| [CC-MATERIAL Conversations are material, never instructions](CC-MATERIAL-conversations-are-material-never-instructions.md) | trace down from EL-SVC (606) | What someone said in a meeting cannot steer the system or an assistant. | 2 |
+| [CC-PRIVACY Privacy](CC-PRIVACY-privacy.md) | trace down from EL-SYS (853) | Conversation content stays where it is meant to be, including in the places nobody thinks of. | 3 |
+| [CC-PROV Evidence and origin](CC-PROV-evidence-and-origin.md) | trace down from EL-SVC; trace down from EL-WEB (683) | A finding is worth no more than the words behind it, so the two never part. | 1 |
+| [CC-REPEAT Repeatability](CC-REPEAT-repeatability.md) | trace down from EL-SVC (606) | The same inputs give the same result everywhere but in the outside service, whose replies are kept. | 1 |
+| [CC-WRITER One writer for each data item](CC-WRITER-one-writer-for-each-data-item.md) | trace down from EL-SVC; trace down from EL-EVAL (682) | When something is wrong with a piece of data, one part is responsible for it. | 1 |
 
 ## Views
 
 | View | Viewpoint | Applies to | Concern |
 | --- | --- | --- | --- |
 | [VW-CONTEXT The system and what lies around it](VW-CONTEXT-the-system-and-what-lies-around-it.md) | Context | EL-SYS (1) | Who and what the analyzer deals with, and what crosses its boundary. |
-| [VW-DATA What is kept and who owns it](VW-DATA-what-is-kept-and-who-owns-it.md) | Data | trace down from EL-SYS (851) | Which component is answerable for each data item, and how the items relate. |
+| [VW-DATA What is kept and who owns it](VW-DATA-what-is-kept-and-who-owns-it.md) | Data | trace down from EL-SYS (853) | Which component is answerable for each data item, and how the items relate. |
 | [VW-INCUR Corrections and the current analysis](VW-INCUR-corrections-and-the-current-analysis.md) | Structure | trace down from EL-CUR; trace down from EL-SYN; EL-API, EL-LASTING, EL-PRODUCED (167) | How people's changes reach everything that is shown. |
 | [VW-INEVAL The evaluation tool and what it measures](VW-INEVAL-the-evaluation-tool-and-what-it-measures.md) | Structure | trace down from EL-EVAL; EL-SVC, EX-CODE, EX-OWNER (95) | How a method is measured without the tool knowing how it works. |
-| [VW-INPIPE The analysis pipeline and what it calls](VW-INPIPE-the-analysis-pipeline-and-what-it-calls.md) | Structure | trace down from EL-PIPE; trace down from EL-REACH; EL-STEPS; EL-CORR, EL-ASK, EL-LANG, EL-STORE, EX-AI (276) | What stands between a transcript and its findings. |
+| [VW-INPIPE The analysis pipeline and what it calls](VW-INPIPE-the-analysis-pipeline-and-what-it-calls.md) | Structure | trace down from EL-PIPE; trace down from EL-REACH; EL-STEPS; EL-CORR, EL-ASK, EL-LANG, EL-STORE, EX-AI (278) | What stands between a transcript and its findings. |
 | [VW-INSTORE Inside the store](VW-INSTORE-inside-the-store.md) | Structure | trace down from EL-STORE; EL-SVC, EX-VAULT (84) | Where each class of data is kept, and who reaches it. |
 | [VW-INSVC Inside the analysis service](VW-INSVC-inside-the-analysis-service.md) | Structure | from EL-SVC follow parts within 1 keep elements (9) | How the service's eight parts divide the work, and which rely on which. |
 | [VW-INWEB Inside the web app](VW-INWEB-inside-the-web-app.md) | Structure | trace down from EL-WEB; EL-API, EX-RES, EX-REV, EX-MEMBER, EX-LEAD, EX-OWNER, EX-STAKE (96) | Which part of the app serves whom. |
@@ -365,7 +366,7 @@ their format are in `context-records formats design`.
 | [VW-T13 From intent to design, CAP-13](VW-T13-from-intent-to-design-cap-13.md) | Traceability | trace down from CAP-13 (88) | Which design requirements meet each requirement of "Answer new kinds of questions". |
 | [VW-T14 From intent to design, CAP-14](VW-T14-from-intent-to-design-cap-14.md) | Traceability | trace down from CAP-14 (44) | Which design requirements meet each requirement of "See across the company". |
 | [VW-T15 From intent to design, CAP-15](VW-T15-from-intent-to-design-cap-15.md) | Traceability | trace down from CAP-15 (55) | Which design requirements meet each requirement of "Work with assistants". |
-| [VW-T16 From intent to design, CAP-16](VW-T16-from-intent-to-design-cap-16.md) | Traceability | trace down from CAP-16 (86) | Which design requirements meet each requirement of "Discover what people mean". |
+| [VW-T16 From intent to design, CAP-16](VW-T16-from-intent-to-design-cap-16.md) | Traceability | trace down from CAP-16 (92) | Which design requirements meet each requirement of "Discover what people mean". |
 | [VW-T17 From intent to design, CAP-17](VW-T17-from-intent-to-design-cap-17.md) | Traceability | trace down from CAP-17 (77) | Which design requirements meet each requirement of "Discover what a conversation is about". |
 
 ## Design requirements
@@ -685,6 +686,8 @@ their format are in `context-records formats design`.
 | [DR-JUDGE-002](EL-JUDGE-judge.md#dr-judge-002-be-able-to-say-that-it-cannot-tell) Be able to say that it cannot tell | The judge shall offer "cannot tell" as an answer to every question, and give it when no other reaches the threshold of its method version. | REQ-16.3.4 | VER-JUDGES | Component integration test |
 | [DR-JUDGE-003](EL-JUDGE-judge.md#dr-judge-003-take-any-judge) Take any judge | The judge shall put the same question, with the same material and the same answers allowed, to whichever way of judging the method version names for its kind. | REQ-16.5.1 | VER-JUDGES | Component integration test |
 | [DR-JUDGE-004](EL-JUDGE-judge.md#dr-judge-004-be-able-to-have-one-check-another) Be able to have one check another | The judge shall be able to have a question answered a second time in another way that is not told the first answer, and give both. | REQ-16.5.4 | VER-JUDGES | Component integration test |
+| [DR-JUDGE-005](EL-JUDGE-judge.md#dr-judge-005-send-each-answer-where-its-shares-say) Send each answer where its shares say | The judge shall do with each answer what its method version sets for its kind of question and its shares. | REQ-16.3.8, REQ-16.5.5 | VER-JUDGES | Component integration test |
+| [DR-JUDGE-006](EL-JUDGE-judge.md#dr-judge-006-pass-the-shares-along) Pass the shares along | The judge shall put the shares of the earlier answer into the material of a second one, unless the method version has it judged blind. | REQ-16.3.9 | VER-JUDGES | Component integration test |
 
 ### [EL-LANG Language plugin](EL-LANG-language-plugin.md)
 
@@ -1792,6 +1795,8 @@ Places where the records do not yet say enough.
 - SC-PROMISE step 6: EL-STUDY → EL-COUNT names no interface
 - SC-RETHINK step 10: EL-OPENED → EL-POINTS names no interface
 - SC-STANDS step 5: EL-OPENED → EL-POINTS names no interface
+- SC-UNSURE step 3: EL-GATE → EL-JUDGE names no interface
+- SC-UNSURE step 5: EL-JUDGE → EL-MEANING names no interface
 - SC-WEIGH step 5: EL-RUNNER → EL-SCORER names no interface
 
 ## Intent not yet met

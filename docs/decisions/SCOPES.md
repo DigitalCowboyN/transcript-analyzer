@@ -90,7 +90,7 @@ scope, run `context-records about ID`.
 `from EL-SVC, EL-EVAL, EL-STORE follow parts`
 
 - element: 79
-- design requirement: 390
+- design requirement: 392
 
 ## DEC-0019 The web app is TypeScript and React, delivered as plain files
 
@@ -108,7 +108,7 @@ scope, run `context-records about ID`.
 - element: 28
 - interface: 16
 - data item: 16
-- design requirement: 149
+- design requirement: 151
 - verification case: 26
 
 ## DEC-0021 Claude is the first outside analysis service
@@ -294,7 +294,7 @@ scope, run `context-records about ID`.
 - requirement: 14
 - element: 71
 - scenario: 3
-- design requirement: 362
+- design requirement: 364
 - verification case: 5
 - validation case: 2
 - result: 6
@@ -388,11 +388,11 @@ scope, run `context-records about ID`.
 `from EL-MEANING, EL-JUDGE follow parts, provides; trace down from UC-16.1; trace down from UC-16.3; trace down from UC-17.2`
 
 - use case: 3
-- requirement: 23
+- requirement: 25
 - element: 2
 - interface: 1
-- scenario: 4
-- design requirement: 39
+- scenario: 5
+- design requirement: 41
 - verification case: 11
 
 ## DEC-0052 What is on the table is followed point by point

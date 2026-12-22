@@ -6,7 +6,7 @@ do not edit by hand (`context-records check` reports it when out of date).
 Rationale, acceptance criteria, and sources are in the capability files: follow the links.
 The method, actors, terms, and open questions are in the [README](README.md).
 
-**17 capabilities, 74 use cases, 298 requirements (155 Must, 121 Should, 22 Could); 8 retired; 37 with a TBD.**
+**17 capabilities, 74 use cases, 301 requirements (158 Must, 121 Should, 22 Could); 8 retired; 37 with a TBD.**
 
 | Capability | Use cases | Requirements |
 | --- | --- | --- |
@@ -25,7 +25,7 @@ The method, actors, terms, and open questions are in the [README](README.md).
 | [CAP-13 Answer new kinds of questions](#cap-13-answer-new-kinds-of-questions) | 5 | 33 |
 | [CAP-14 See across the company](#cap-14-see-across-the-company) | 2 | 12 |
 | [CAP-15 Work with assistants](#cap-15-work-with-assistants) | 3 | 14 |
-| [CAP-16 Discover what people mean](#cap-16-discover-what-people-mean) | 5 | 25 |
+| [CAP-16 Discover what people mean](#cap-16-discover-what-people-mean) | 5 | 28 |
 | [CAP-17 Discover what a conversation is about](#cap-17-discover-what-a-conversation-is-about) | 5 | 23 |
 
 ## CAP-01 Capture conversations
@@ -852,6 +852,8 @@ Find out what people are actually saying, which is often not what their words sa
 | [REQ-16.3.5](CAP-16-discover-what-people-mean.md#req-1635-let-people-settle-it-in-one-step) Let people settle it in one step | The system shall let a person who took part, or a reviewer, confirm, correct, or reject an understanding in one step from where it is shown. | Must |
 | [REQ-16.3.6](CAP-16-discover-what-people-mean.md#req-1636-keep-apart-what-people-see-differently) Keep apart what people see differently | The system shall keep each person's understanding where careful people differ, name who holds which, and not count one of them as a mistake. | Should |
 | [REQ-16.3.7](CAP-16-discover-what-people-mean.md#req-1637-give-the-word-of-those-who-were-there-the-most-weight) Give the word of those who were there the most weight | The system shall prefer what a person who took part says was meant to every other judgment, and what a reviewer says to every judgment of its own. | Must |
+| [REQ-16.3.8](CAP-16-discover-what-people-mean.md#req-1638-look-harder-where-it-is-less-sure) Look harder where it is less sure | The system shall put more effort into understanding a statement the less sure it is what was meant. | Must |
+| [REQ-16.3.9](CAP-16-discover-what-people-mean.md#req-1639-hand-on-how-likely-each-reading-was) Hand on how likely each reading was | The system shall give whoever looks at a statement next how likely each reading was found to be, unless they are meant to judge without knowing. | Must |
 
 ### [UC-16.4 Keep the understanding true](CAP-16-discover-what-people-mean.md#uc-164-keep-the-understanding-true)
 
@@ -872,6 +874,7 @@ Find out what people are actually saying, which is often not what their words sa
 | [REQ-16.5.2](CAP-16-discover-what-people-mean.md#req-1652-know-how-far-people-agree) Know how far people agree | The system shall report, beside each result, how often two careful people agree on the same questions. | Must |
 | [REQ-16.5.3](CAP-16-discover-what-people-mean.md#req-1653-weigh-mistakes-by-what-they-do) Weigh mistakes by what they do | The system shall count a consent that nobody gave, and an objection that was missed, as worse than a doubt too many. | Must |
 | [REQ-16.5.4](CAP-16-discover-what-people-mean.md#req-1654-have-one-judgment-checked-by-another) Have one judgment checked by another | The system shall be able to have a judgment made in one way checked in another that does not know the first, and mark the statement as uncertain where they differ. | Should |
+| [REQ-16.5.5](CAP-16-discover-what-people-mean.md#req-1655-choose-what-happens-at-each-degree-of-doubt) Choose what happens at each degree of doubt | The system shall let the owner set, for each kind of question, what is done at each degree of certainty, such as letting an understanding stand, looking again with more of the conversation, having another judge it, asking a person, or leaving it open. | Must |
 
 
 ## CAP-17 Discover what a conversation is about

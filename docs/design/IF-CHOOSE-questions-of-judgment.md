@@ -7,7 +7,7 @@
 
 ## Definition
 
-Takes a kind of question, what it is about, the answers allowed, and the material in view. Returns a judgment (DA-JUDG). Many questions about the same material go in one request.
+Takes a kind of question, what it is about, the answers allowed, and the material in view. Returns a judgment (DA-JUDG), with a share for every answer allowed and not only the likeliest. Many questions about the same material go in one request.
 
 | Kind of question | Answers allowed | On "Perfect." (s26) |
 | --- | --- | --- |
