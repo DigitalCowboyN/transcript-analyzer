@@ -1,0 +1,4 @@
+# REF-MEETINGS Real meetings marked by people
+
+- **Holds:** Seventy-five real research meetings of about an hour, 108,000 statements, each marked by trained people: what it does, whether it only shows that somebody is listening, and which earlier statement it responds to. They are the [Meeting Recorder Dialog Act Corpus](https://github.com/NathanDuran/MRDA-Corpus) of ICSI, whose meetings are [published under CC BY 4.0](https://groups.inf.ed.ac.uk/ami/icsi/license.shtml). Not copied here. The people who marked them could hear the voices, and say that listening and agreeing look alike in writing and sound different. One group, one trade, English, around the year 2000. Nobody marked what was meant, or whether the words said it.
+- **Changes when:** Never. A mark that looks wrong stays, and is counted as one on which people differ.

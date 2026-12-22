@@ -48,27 +48,21 @@ whose words say something else than what was meant are too few in them, and have
 
 It holds the questions of the [map of a conversation](2026-12-22-what-a-conversation-is-about.md) too: they are closed questions about the same words, and marking them costs little once a conversation has been read closely.
 
-**The measure.** Two people mark the same statements apart from each other, without seeing what any model said: what it does, to which point, whether it is more than listening, whether the
+**The measure.** For whether a reply is more than listening, what it does, and what it responds to, real meetings marked by people are at hand (REF-MEETINGS), so these three can begin at once.
+For the rest, two people mark the same statements apart from each other, without seeing what any model said: what it does, to which point, whether it is more than listening, whether the
 words say what was meant, and how sure they are. "Cannot tell" is an answer. The hand-made records of the reference meeting are not used, since a model wrote them. A model cannot be the measure of models.
 
-**Who judges.** The ways A to D of DEC-0051. A is Claude, run headless under the owner's licence. For B, C, and D a decision model joins it:
-
-| | Nemotron 3.5 Decision | Jev |
-| --- | --- | --- |
-| Where it runs | on the machine at hand or the owner's; it is open | with its maker |
-| Do words leave? | no | yes, so made-up conversations only until the owner approves the service |
-| What it needs | leave to fetch it, some gigabytes, and time: without a graphics card it is slow | an account and a key |
-| Speaks for it | it could judge conversations that may not leave | it is said to be made so that its shares hold |
-
-Beginning with Nemotron is suggested, since it needs no account and could be used for real conversations too.
+**Who judges.** The ways A to D of DEC-0051. A is Claude, run headless under the owner's licence. For B, C, and D a decision model joins it. An open one is tried first, on the
+machine at hand, so that no word leaves. Which one, and whether it is good enough to be worth trying at all, is settled by [a check of its own](2026-12-22-which-decision-model.md).
 
 **In what order.**
 
-1. Agree on the questions and write one page on how to mark. Mark twenty statements together, and change what was unclear.
-2. Each marks the rest apart. How often the two agree is the first result, and shows which questions make sense at all.
-3. Put the questions to each way of judging, three times each.
-4. Look at each kind of question by itself: right, sure when right, the same each time, time, cost. Read every yes that nobody said, and every no that was missed.
-5. Choose for each kind of question, write it into DEC-0051, and then try real conversations.
+1. Check the decision model on REF-MEETINGS. One that fails a kind of question there is not asked it here.
+2. Agree on the questions and write one page on how to mark. Mark twenty statements together, and change what was unclear.
+3. Each marks the rest apart. How often the two agree is the first result, and shows which questions make sense at all.
+4. Put the questions to each way of judging, three times each.
+5. Look at each kind of question by itself: right, sure when right, the same each time, time, cost. Read every yes that nobody said, and every no that was missed.
+6. Choose for each kind of question, write it into DEC-0051, and then try real conversations.
 
 **What would be a surprise worth having.** A decision model that does as well as a language model at "is this more than listening?" and "which open point?" could judge every statement by itself, at
 little cost, and run where nothing leaves. One that is always sure of itself is of no use here, however often it is right.

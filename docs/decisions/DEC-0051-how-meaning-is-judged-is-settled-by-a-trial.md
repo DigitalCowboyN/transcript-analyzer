@@ -47,13 +47,15 @@ score. That is what most of the questions in IF-CHOOSE ask for.
 | | A language model | A decision model |
 | --- | --- | --- |
 | Finds what is not on a list, such as a new point or what was meant in full | yes | no, it chooses among answers it is given |
-| Follows several steps, such as "that" leading to s17, and s17 to s8 | yes | [said to be weak at it](https://arxiv.org/pdf/2610.33775) |
+| Follows several steps, such as "that" leading to s17, and s17 to s8 | yes | weak at it: on hard questions nobody could look up, [an outside benchmark](../design/reviews/2026-12-22-which-decision-model.md#what-there-is) has every one of them, Jev included, close to guessing |
 | Many questions about the same material | one long reply, less careful the longer it is | read once, each question by itself |
 | Says how sure it is | in words or numbers it makes up | as a share, which still has to be checked. [NVIDIA says of its own](https://www.techtimes.com/articles/332658/20261216/nvidia-nemotron-35-decision-ships-model-card-warns-confidence-not-probability-correctness.htm) that it is not the chance of being right |
 | Cost and time for each question | higher | far lower |
 
-Two to try, as known from outside descriptions and not tried here: [Jev](https://spice.ai/learn/typesafe-jev), a service from TypeSafe AI; and
-[Nemotron 3.5 Decision](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16) from NVIDIA, which is open and runs on one's own machine, so that no word leaves it.
+There are many, and the open ones of a few gigabytes are [level with Jev](../design/reviews/2026-12-22-which-decision-model.md), which was the first. An open one is tried first: it runs on one's own
+machine, so no word leaves it and no account is needed. Being small and open is no proof that it works, so a model has to pass
+[a check on real meetings that people have marked](../design/reviews/2026-12-22-which-decision-model.md#the-check) before the trial uses it. [Jev](https://spice.ai/learn/typesafe-jev), a service, and
+[Nemotron 3.5 Decision](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16), open but larger, stay in reserve.
 
 ## What will be compared
 
@@ -84,4 +86,5 @@ The [plan of the trial](../design/reviews/2026-12-22-what-people-mean.md#the-tri
 
 - One part answers all such questions (EL-JUDGE), so the rest can be designed without the answer.
 - A service that is new here has to be approved by the owner before it gets anything but made-up conversations (DEC-0021).
-- Marked statements come first. Without them no result means anything (REF-SHORT).
+- Marked statements come first. Without them no result means anything. For three kinds of question, whether a reply is more than listening, what it does, and what it responds to, people have
+  marked enough already (REF-MEETINGS). What was meant, and which point it acts on, still has to be marked (REF-SHORT).

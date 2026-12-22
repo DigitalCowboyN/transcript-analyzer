@@ -52,7 +52,8 @@ To score a system, write one JSON file per transcript in the format described in
 [`docs/requirements/`](docs/requirements/README.md) says what the system must do, without
 saying how. [`docs/design/`](docs/design/README.md) holds the solution proposed for it. Next:
 
-1. **Find out how meaning is best judged**, by [a trial](docs/design/reviews/2026-12-22-what-people-mean.md#the-trial) that sets a language model, a decision model, and people side by side
+1. **Find out how meaning is best judged**, by [a trial](docs/design/reviews/2026-12-22-what-people-mean.md#the-trial) that sets a language model, a decision model, and people side by side,
+   after [a check](docs/design/reviews/2026-12-22-which-decision-model.md) that the decision model is good enough to be tried
    ([DEC-0051](docs/decisions/DEC-0051-how-meaning-is-judged-is-settled-by-a-trial.md)). Everything else rests on it.
 2. Settle the [open questions](docs/requirements/README.md#open-questions), and two proposed decisions:
    [DEC-0053](docs/decisions/DEC-0053-a-conversation-is-mapped-before-it-is-analyzed-kind-by-kind.md), on finding out what a conversation is about, and
