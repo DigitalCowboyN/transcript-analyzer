@@ -50,7 +50,7 @@ scope, run `context-records about ID`.
 - design requirement: 32
 - verification case: 15
 - validation case: 2
-- result: 5
+- result: 6
 
 ## DEC-0014 Five software items make up the system
 
@@ -297,7 +297,7 @@ scope, run `context-records about ID`.
 - design requirement: 362
 - verification case: 5
 - validation case: 2
-- result: 5
+- result: 6
 
 ## DEC-0043 A conversation is an original, an enriched copy, and a history
 
@@ -337,7 +337,7 @@ scope, run `context-records about ID`.
 - design requirement: 46
 - verification case: 5
 - validation case: 2
-- result: 5
+- result: 6
 
 ## DEC-0047 What can be counted is counted by the program
 
@@ -359,7 +359,7 @@ scope, run `context-records about ID`.
 - design requirement: DR-ARTIF-001, DR-ARTIF-002, DR-ARTIF-003, DR-ARTIF-004, DR-ARTIF-005, DR-ARTIF-006, DR-ARTIF-007, DR-ARTIF-008, DR-ARTIF-009, DR-ARTIF-010, DR-IMPACT-001, DR-IMPACT-002, DR-IMPACT-004, DR-ISSUE-001, DR-LENS-014, DR-PARTS-001, DR-REMOVE-007, DR-USED-001, DR-WART-001, DR-WART-002, DR-WART-003
 - verification case: VER-ARTIFACT, VER-BOARDS, VER-IMPACT, VER-KINDS
 - validation case: VAL-MANYUSES, VAL-ONPAPER
-- result: RES-ONPAPER1, RES-ONPAPER2, RES-ONPAPER3, RES-ONPAPER4, RES-ONPAPER5
+- result: RES-ONPAPER1, RES-ONPAPER2, RES-ONPAPER3, RES-ONPAPER4, RES-ONPAPER5, RES-ONPAPER6
 
 ## DEC-0049 The company is seen through overviews
 
@@ -373,7 +373,7 @@ scope, run `context-records about ID`.
 - design requirement: DR-COPIES-001, DR-COPIES-002, DR-COPIES-003, DR-COPIES-004, DR-COPIES-005, DR-COPIES-006, DR-LOOKS-002, DR-PERMS-005, DR-PERMS-006, DR-TEAMS-010, DR-USES-003, DR-WIDE-001, DR-WIDE-002, DR-WIDE-003, DR-WIDE-004, DR-WIDE-005, DR-WIDE-006, DR-WIDE-007, DR-WIDE-008, DR-WWIDE-001, DR-WWIDE-002
 - verification case: VER-BOARDS, VER-COPIES, VER-WIDE
 - validation case: VAL-COMPANY, VAL-ONPAPER
-- result: RES-ONPAPER1, RES-ONPAPER2, RES-ONPAPER3, RES-ONPAPER4, RES-ONPAPER5
+- result: RES-ONPAPER1, RES-ONPAPER2, RES-ONPAPER3, RES-ONPAPER4, RES-ONPAPER5, RES-ONPAPER6
 
 ## DEC-0050 Assistants come in through the Model Context Protocol
 
@@ -420,7 +420,7 @@ scope, run `context-records about ID`.
 - design requirement: DR-AGENT-009, DR-CONTENT-001, DR-CORR-014, DR-COUNT-005, DR-GOLD-005, DR-LENS-015, DR-LENS-016, DR-MAP-001, DR-MAP-002, DR-PLAN-005, DR-SCORER-007, DR-SEARCH-004, DR-STEPS-011, DR-STEPS-012, DR-STEPS-013, DR-STEPS-014, DR-SURVEY-001, DR-SURVEY-002, DR-SURVEY-003, DR-SURVEY-004, DR-SURVEY-005, DR-SURVEY-006, DR-SURVEY-007, DR-SURVEY-008, DR-SURVEY-009, DR-SURVEY-010, DR-WFIX-007, DR-WLIB-004, DR-WLIB-005, DR-WREAD-006
 - verification case: VER-ASSIST, VER-CORRECT, VER-DESK, VER-FORM, VER-PASS, VER-READER, VER-SHOWN, VER-SURVEY
 - validation case: VAL-GLANCE, VAL-ONPAPER
-- result: RES-ONPAPER1, RES-ONPAPER2, RES-ONPAPER3, RES-ONPAPER4, RES-ONPAPER5
+- result: RES-ONPAPER1, RES-ONPAPER2, RES-ONPAPER3, RES-ONPAPER4, RES-ONPAPER5, RES-ONPAPER6
 
 ## DEC-0054 Past conversations are looked through as one piece of work
 

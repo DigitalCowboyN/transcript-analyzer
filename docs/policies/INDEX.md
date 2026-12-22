@@ -17,6 +17,6 @@ hand. The items themselves are in [SCOPES.md](SCOPES.md), and the format is in
 | context-records:POL-0007 Views are produced from the records | Active | Warn | domain Design (875) | views-from-records | Standard |
 | context-records:POL-0008 Scopes grow with the project | Active | Warn | domain Decisions; domain Policies (58) | scopes-grow | Standard |
 | context-records:POL-0009 Every design requirement has a case | Active | Warn | domain Design (875) | has-a-case | Standard |
-| context-records:POL-0010 Everything leads to an origin | Active | Warn | domain Intent; domain Design; domain Policies; domain V&V; domain Code (1409) | traces-to-origin | Standard |
-| context-records:POL-0011 Everything is complete for its kind | Active | Warn | domain Intent; domain Design; domain Decisions; domain Policies; domain V&V (1438) | complete-for-its-kind | Standard |
+| context-records:POL-0010 Everything leads to an origin | Active | Warn | domain Intent; domain Design; domain Policies; domain V&V; domain Code (1410) | traces-to-origin | Standard |
+| context-records:POL-0011 Everything is complete for its kind | Active | Warn | domain Intent; domain Design; domain Decisions; domain Policies; domain V&V (1439) | complete-for-its-kind | Standard |
 | context-records:POL-0012 Functions are finished | Active | Warn | domain Code (17) | functions-finished | Standard |
