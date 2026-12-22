@@ -57,3 +57,11 @@ The speaker resolver shall keep labels that came from a transcriber unless the t
 - **Satisfies:** REQ-01.4.3
 - **Verification:** Test
 - **Acceptance:** In a sample hand-off, every uncontradicted label is unchanged.
+
+## DR-SPEAK-007 Keep one handle through a long conversation
+
+The speaker resolver shall match speakers between overlapping stretches of a long conversation by the turns the stretches share.
+
+- **Satisfies:** REQ-03.6.1
+- **Verification:** Test
+- **Acceptance:** On an unlabeled conversation of several stretches, each voice has one handle from start to end.

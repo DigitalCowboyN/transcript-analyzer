@@ -159,6 +159,54 @@ intent:
       DR-LENSDEF-001:
         title: Fix a version once used
         record: DA-LENSDEF
+  REQ-03.6.1:
+    title: Miss no more in a long conversation
+    satisfied_by:
+      DR-JOIN-001:
+        title: Account for every turn
+        record: EL-JOIN
+      DR-JOIN-004:
+        title: Lose nothing in joining
+        record: EL-JOIN
+      DR-METHOD-005:
+        title: Know how far each method reads
+        record: EL-METHOD
+      DR-PLAN-001:
+        title: Read whole while that is safe
+        record: EL-PLAN
+      DR-PLAN-002:
+        title: Give each turn to one part
+        record: EL-PLAN
+      DR-PLAN-004:
+        title: Give every reader the same frame
+        record: EL-PLAN
+      DR-SPEAK-007:
+        title: Keep one handle through a long conversation
+        record: EL-SPEAK
+      DR-TOPIC-003:
+        title: Mark a long conversation in stretches
+        record: EL-TOPIC
+  REQ-03.6.2:
+    title: Bring together what was said far apart
+    satisfied_by:
+      DR-EXT-011:
+        title: Point to what lies outside
+        record: EL-EXT
+      DR-JOIN-002:
+        title: Join what rests on the same words
+        record: EL-JOIN
+      DR-JOIN-003:
+        title: Link what was said apart
+        record: EL-JOIN
+      DR-PLAN-003:
+        title: Overlap the parts
+        record: EL-PLAN
+  REQ-03.6.3:
+    title: Say when length puts findings in doubt
+    satisfied_by:
+      DR-JOIN-005:
+        title: Report how well readers agreed
+        record: EL-JOIN
 standalone: {}
 ```
 <!-- end map -->

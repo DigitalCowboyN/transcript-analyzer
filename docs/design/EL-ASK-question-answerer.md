@@ -6,7 +6,8 @@
 
 ## How it works
 
-While the project fits in one request, all of it goes out with the question. Once it does not, the model
+While the project is within the reading length measured for answering (DR-METHOD-005), all of it goes out
+with the question. Once it is not, the model
 is given means to look: search the words, list findings and themes, open a conversation. It uses
 them for as many rounds as it needs, up to a limit. Either way the answer comes back as separate
 claims with quotes, and every quote is looked up as for a finding.

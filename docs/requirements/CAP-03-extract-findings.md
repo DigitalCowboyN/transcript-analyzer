@@ -203,3 +203,38 @@ each finding.
 - **Acceptance:** After a lens is changed, findings produced before and after name different versions, and both versions can be read.
 - **Priority:** Should
 - **Source:** NEW (intent review, 2026-12-20)
+
+## UC-03.6 Read a very long conversation
+
+- **Actor:** Researcher
+- **Goal:** Rely on the findings of an all-day workshop as much as on those of a half-hour interview.
+- **Outcome:** Findings from every part of the conversation, with what was said hours apart brought together.
+
+### REQ-03.6.1 Miss no more in a long conversation
+
+The system shall find what a long conversation holds as completely as it does in a short one,
+wherever in the conversation it was said.
+
+- **Rationale:** Something said in the fifth hour is as easily needed as something said in the first minute, and nobody reads a whole day again to see what was missed.
+- **Acceptance:** On reference conversations of up to a full day, coverage and accuracy in every stretch are within TBD of those on conversations of an hour or less.
+- **Priority:** Must
+- **Source:** OWNER (2026-12-22)
+
+### REQ-03.6.2 Bring together what was said far apart
+
+The system shall give one finding, with all its evidence, for something said, completed, or
+reversed at different times in one conversation.
+
+- **Rationale:** A decision made in the morning may be undone in the afternoon, and showing it as standing would be worse than missing it.
+- **Acceptance:** In a reference conversation where a decision is reversed hours later, and an owner is named long after the action, each gives one finding in its final form that cites both moments.
+- **Priority:** Must
+- **Source:** OWNER (2026-12-22)
+
+### REQ-03.6.3 Say when length puts findings in doubt
+
+The system shall tell the researcher when a conversation is longer than any on which its findings
+have been measured, or when its own checks suggest that something was missed.
+
+- **Acceptance:** A conversation longer than the longest measured one shows so with its findings, and so does one whose checks were made to fail.
+- **Priority:** Should
+- **Source:** NEW (design review, 2026-12-22)

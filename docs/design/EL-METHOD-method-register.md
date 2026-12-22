@@ -40,3 +40,12 @@ The method register shall report how often people change, reject, or add finding
 - **Satisfies:** REQ-08.3.1
 - **Verification:** Test
 - **Acceptance:** After a scripted set of corrections, the rates equal those made.
+
+## DR-METHOD-005 Know how far each method reads
+
+The method register shall keep for each method version and lens its reading length: the longest measured length at which coverage and accuracy, in every tenth of the conversation, stay within the tolerance of those on short ones.
+
+- **Satisfies:** REQ-08.1.8, REQ-03.6.1
+- **Rationale:** No published number answers this. It differs by model, by what is looked for, and with each new version of either.
+- **Verification:** Test
+- **Acceptance:** From made-up scores that fall at a known length, it gives that length; a version with none measured gets the starting value and is marked as unmeasured.

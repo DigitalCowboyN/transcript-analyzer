@@ -13,11 +13,15 @@
 | 3 | Divide into turns | EL-STRUCT, EL-TURN |
 | 4 | Work out who spoke | EL-SPEAK |
 | 5 | Mark topics | EL-TOPIC |
-| 6 | Apply each lens asked for, side by side | EL-EXT |
-| 7 | Look up every quote and drop what has none | EL-GROUND |
-| 8 | Judge whether the quotes support what is left | EL-SECOND |
-| 9 | Give each result a confidence | EL-CONF |
-Steps 2 to 5 run once for each conversation. Steps 6 to 9 run for each lens.
+| 6 | Decide whether to read it whole or in parts | EL-PLAN |
+| 7 | Apply each lens asked for, lenses and parts side by side | EL-EXT |
+| 8 | Look up every quote and drop what has none | EL-GROUND |
+| 9 | Where there were parts, join what they gave | EL-JOIN |
+| 10 | Judge whether the quotes support what is left | EL-SECOND |
+| 11 | Give each result a confidence | EL-CONF |
+
+Steps 2 to 5 run once for each conversation. Steps 6 to 11 run for each lens. Most conversations are
+read whole, and for them steps 6 and 9 change nothing.
 
 ## DR-PIPE-001 Keep steps separate
 

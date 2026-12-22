@@ -50,11 +50,17 @@ elements:
       EL-INTAKE:
         title: Intake
         level: Component
+      EL-JOIN:
+        title: Joiner
+        level: Component
       EL-LENS:
         title: Lens library
         level: Component
       EL-PACKS:
         title: Language shelf
+        level: Component
+      EL-PLAN:
+        title: Reading planner
         level: Component
       EL-ROUTE:
         title: Language router
@@ -144,12 +150,12 @@ interfaces:
     title: Method questions
     kind: Call
     provider: EL-METHOD
-    users: [EL-STEPS, EL-GATE, EL-CONF]
+    users: [EL-STEPS, EL-GATE, EL-PLAN, EL-TOPIC, EL-SPEAK, EL-CONF]
   IF-OUTSIDE:
     title: Outside work
     kind: Call
     provider: EL-GATE
-    users: [EL-SPEAK, EL-TOPIC, EL-EXT, EL-SECOND]
+    users: [EL-SPEAK, EL-TOPIC, EL-EXT, EL-JOIN, EL-SECOND]
   IF-PLUGIN:
     title: Language pack
     kind: Data

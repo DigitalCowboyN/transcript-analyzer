@@ -2,7 +2,7 @@
 
 - **Kind:** Call
 - **Provided by:** EL-GATE
-- **Used by:** EL-SPEAK, EL-TOPIC, EL-EXT, EL-SECOND, EL-SYN, EL-MASK
+- **Used by:** EL-SPEAK, EL-TOPIC, EL-EXT, EL-JOIN, EL-SECOND, EL-SYN, EL-MASK
 - **Responsibility:** Have an outside service do one piece of analysis.
 
 ## Definition

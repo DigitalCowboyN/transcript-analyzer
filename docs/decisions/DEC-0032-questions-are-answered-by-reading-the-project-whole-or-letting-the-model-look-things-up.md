@@ -8,12 +8,13 @@
 ## Context
 
 A question is answered from a project's conversations, with every claim cited, or not at all
-(REQ-06.4.1 to REQ-06.4.3). Some tens of hour-long conversations fit in one request.
+(REQ-06.4.1 to REQ-06.4.3). Some tens of hour-long conversations fit in one request, though what fits is
+more than what is read well (DEC-0020).
 
 ## Decision
 
-While a project fits, the request holds all of it, and the answer rests on everything said. Beyond
-that, the model is given the means to search the project's words, read its findings and themes, and
+While a project is within the reading length measured for answering, the request holds all of it, and the
+answer rests on everything said. Beyond that, the model is given the means to search the project's words, read its findings and themes, and
 open conversations, and does so for as many rounds as it needs, up to a limit. Either way it returns
 claims with quotes, which are looked up.
 

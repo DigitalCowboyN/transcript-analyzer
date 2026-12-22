@@ -10,8 +10,8 @@
 
 Takes the step's name, the conversation as corrected, earlier steps' results, and the lens,
 method, and language versions. Returns the step's results, or a failure marked short or lasting,
-with a reason. Steps: language, turns, speakers, topics, and for each lens extraction, evidence,
-second reading, confidence.
+with a reason. Steps: language, turns, speakers, topics, and for each lens division into parts,
+extraction, evidence, joining, second reading, confidence.
 
 ## DR-STEP-001 Fail in two ways
 

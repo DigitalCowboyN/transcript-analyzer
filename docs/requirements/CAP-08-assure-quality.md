@@ -78,6 +78,16 @@ on the same conversation.
 - **Priority:** Should
 - **Source:** NEW (intent review, 2026-12-20)
 
+### REQ-08.1.8 Measure by length
+
+The system shall measure how the quality of findings changes with the length of a conversation and
+with where in it they were said.
+
+- **Rationale:** Quality can fall long before anything fails, and nothing in the result would show it. The present reference conversations are too short to tell: the longest is about twenty minutes of talk.
+- **Acceptance:** For each method, coverage and accuracy are reported at five or more lengths up to a full day, and for each tenth of a conversation.
+- **Priority:** Must
+- **Source:** OWNER (2026-12-22)
+
 ## UC-08.2 Choose and change methods safely
 
 - **Actor:** Owner

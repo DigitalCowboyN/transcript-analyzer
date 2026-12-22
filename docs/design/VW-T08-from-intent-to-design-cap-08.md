@@ -73,6 +73,24 @@ intent:
       DR-RUNNER-003:
         title: Repeat runs
         record: EL-RUNNER
+  REQ-08.1.8:
+    title: Measure by length
+    satisfied_by:
+      DR-GOLD-004:
+        title: Hold long conversations
+        record: EL-GOLD
+      DR-METHOD-005:
+        title: Know how far each method reads
+        record: EL-METHOD
+      DR-RUNNER-004:
+        title: Find where a method falls off
+        record: EL-RUNNER
+      DR-RUNNER-005:
+        title: Compare whole and divided reading
+        record: EL-RUNNER
+      DR-SCORER-003:
+        title: Score by length and place
+        record: EL-SCORER
   REQ-08.2.1:
     title: Compare methods side by side
     satisfied_by:

@@ -7,12 +7,13 @@
 ## How it works
 
 It sends the conversation's turns, with speakers, and the lens definition to the outside
-service, and gets back findings in a fixed shape (DEC-0020). What comes back is a candidate until
+service, and gets back findings in a fixed shape (DEC-0020). For a very long conversation it does so
+once for each part the reading planner prepared (EL-PLAN). What comes back is a candidate until
 the evidence checker has found its quotes.
 
 ## DR-EXT-001 Read the whole conversation
 
-The extractor shall give each lens the whole conversation at once, dividing it only when it is too long for one request.
+The extractor shall read each part it is given in one request for each lens, the whole conversation being one part unless the reading planner divided it.
 
 - **Satisfies:** REQ-03.5.3, DR-SYS-008
 - **Rationale:** Context decides what a sentence means.
@@ -26,6 +27,7 @@ The extractor shall divide a conversation too long for one request where topics 
 - **Derived:** A conversation longer than one request would otherwise fail or lose its end.
 - **Verification:** Test
 - **Acceptance:** Cutting the request limit to a quarter gives no duplicate findings on the reference set and recall within the tolerance.
+- **Status:** retired
 
 ## DR-EXT-003 Return typed findings with quotes
 
@@ -82,6 +84,15 @@ The extractor shall return each claim with its speaker, marked as fact or opinio
 - **Satisfies:** REQ-03.4.1, REQ-03.4.2
 - **Verification:** Test
 - **Acceptance:** Every claim returned carries both; accuracy waits for reference answers.
+
+## DR-EXT-011 Point to what lies outside
+
+The extractor shall return, with a finding from a part, each reference in it to something said outside that part.
+
+- **Satisfies:** REQ-03.6.2
+- **Rationale:** "As we agreed this morning" is a loose end that only the joiner can tie.
+- **Verification:** Test
+- **Acceptance:** On the long reference conversations, each planted reference to an earlier part is returned with the words that make it.
 
 ## DR-EXT-010 Leave out excluded passages
 

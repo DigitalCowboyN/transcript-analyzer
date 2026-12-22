@@ -27,3 +27,30 @@ The reference runner shall run a method a chosen number of times with nothing re
 - **Satisfies:** REQ-08.1.7
 - **Verification:** Test
 - **Acceptance:** Five runs make five sets of fresh requests.
+
+## How length is measured
+
+1. **Longer and longer.** Reference conversations with known answers are set inside others of the
+   same kind, to make 10, 25, 50, 100, and 200 thousand tokens, about one hour to two days of
+   talk. Each answer appears early, midway, and late. Each length is read whole.
+2. **Whole against parts.** The same conversations are read again in parts. Where the whole reading
+   still holds up, the parts have to find the same.
+3. **Natural long ones.** Both ways are run on the long conversations of the reference set, whose
+   parts belong together in ways that a made-up mixture does not.
+
+## DR-RUNNER-004 Find where a method falls off
+
+The reference runner shall run a method on conversations of five or more lengths, with the same answers at different places in each.
+
+- **Satisfies:** REQ-08.1.8
+- **Verification:** Test
+- **Acceptance:** With a stand-in that ignores everything after a set length, the reading length found is that length.
+
+## DR-RUNNER-005 Compare whole and divided reading
+
+The reference runner shall run each long reference conversation both whole and in parts, and report what each found that the other did not.
+
+- **Satisfies:** REQ-08.1.8
+- **Rationale:** It shows what dividing costs, and it is the test the joiner has to pass before parts are used at all.
+- **Verification:** Test
+- **Acceptance:** With a joiner made to drop reversals, the report lists each one.

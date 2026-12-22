@@ -2,7 +2,7 @@
 
 - **Kind:** Call
 - **Provided by:** EL-METHOD
-- **Used by:** EL-API, EL-STEPS, EL-GATE, EL-CONF
+- **Used by:** EL-API, EL-STEPS, EL-GATE, EL-PLAN, EL-TOPIC, EL-SPEAK, EL-CONF
 - **Carries:** DA-METHV, DA-CARD
 - **Responsibility:** Say which method to use, and what is known about it.
 

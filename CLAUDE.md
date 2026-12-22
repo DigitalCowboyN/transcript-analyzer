@@ -57,8 +57,9 @@ direction and open questions.
   findings: fix them or say why not.
 - Record each choice as it is made, in its own decision record
   (`docs/decisions/DEC-NNNN-<slug>.md`), with `Applies to` naming its scope: a domain, items,
-  `trace up from`/`trace down from` an item, or a `neighborhood of` one. Never rewrite an
-  accepted decision: supersede it with a new record. A choice the owner has not made is
+  `trace up from`/`trace down from` an item, or a `neighborhood of` one. Edit a
+  decision in place until the owner declares a baseline, a state others rely on; none is declared
+  yet. After one, supersede it with a new record. A choice the owner has not made is
   recorded as Proposed.
 - Each design requirement names what it satisfies (intent requirements, or design requirements
   of a record that covers its own: an element above it, or an interface, data item, scenario,

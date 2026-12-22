@@ -11,21 +11,21 @@ hand. The format is in [the decisions README](README.md).
 | [DEC-0003 Transcripts arrive from the separate audio project](DEC-0003-transcripts-arrive-from-the-separate-audio-project.md) | Accepted | REQ-01.4.2, REQ-01.4.3, REQ-01.4.4, REQ-01.4.5 (4) |
 | [DEC-0004 Take transcripts; audio is its own project](DEC-0004-take-transcripts-audio-is-its-own-project.md) | Accepted | trace down from UC-01.4 (17) |
 | [DEC-0005 Serve teams and the individuals in them](DEC-0005-serve-teams-and-the-individuals-in-them.md) | Accepted | trace down from CAP-11; trace down from UC-07.3; REQ-01.2.3; REQ-01.1.5 (58) |
-| [DEC-0006 Intent, design, decisions, and policies as separate domains](DEC-0006-intent-design-decisions-and-policies-as-separate-domains.md) | Accepted | domain Intent; domain Design; domain Decisions; domain Policies (868) |
+| [DEC-0006 Intent, design, decisions, and policies as separate domains](DEC-0006-intent-design-decisions-and-policies-as-separate-domains.md) | Accepted | domain Intent; domain Design; domain Decisions; domain Policies (894) |
 | [DEC-0007 Decisions and policies state their scope](DEC-0007-decisions-and-policies-state-their-scope.md) | Accepted | domain Decisions; domain Policies (47) |
 | [DEC-0008 Policy records name scope, mode, status, and grounds](DEC-0008-policy-records-name-scope-mode-status-and-grounds.md) | Accepted | domain Policies (7) |
-| [DEC-0009 Design documents are element and interface specifications](DEC-0009-design-documents-are-element-and-interface-specifications.md) | Superseded | domain Design (610) |
-| [DEC-0010 Design breaks down by level and by aspect](DEC-0010-design-breaks-down-by-level-and-by-aspect.md) | Accepted | domain Design (610) |
-| [DEC-0011 Diagrams are drawn from the records](DEC-0011-diagrams-are-drawn-from-the-records.md) | Superseded | domain Design (610) |
-| [DEC-0012 Units get records where code and tests say too little](DEC-0012-units-get-records-where-code-and-tests-say-too-little.md) | Accepted | domain Design (610) |
-| [DEC-0013 Views are YAML maps written from the records](DEC-0013-views-are-yaml-maps-written-from-the-records.md) | Accepted | domain Design (610) |
+| [DEC-0009 Design documents are element and interface specifications](DEC-0009-design-documents-are-element-and-interface-specifications.md) | Superseded | domain Design (631) |
+| [DEC-0010 Design breaks down by level and by aspect](DEC-0010-design-breaks-down-by-level-and-by-aspect.md) | Accepted | domain Design (631) |
+| [DEC-0011 Diagrams are drawn from the records](DEC-0011-diagrams-are-drawn-from-the-records.md) | Superseded | domain Design (631) |
+| [DEC-0012 Units get records where code and tests say too little](DEC-0012-units-get-records-where-code-and-tests-say-too-little.md) | Accepted | domain Design (631) |
+| [DEC-0013 Views are YAML maps written from the records](DEC-0013-views-are-yaml-maps-written-from-the-records.md) | Accepted | domain Design (631) |
 | [DEC-0014 Five software items make up the system](DEC-0014-five-software-items-make-up-the-system.md) | Accepted | EL-SYS, EL-SVC, EL-WEB, EL-STORE, EL-LANG, EL-EVAL (6) |
 | [DEC-0015 Lasting records are logged as changes and results are replaceable](DEC-0015-lasting-records-are-logged-as-changes-and-results-are-replaceable.md) | Proposed | EL-STORE, EL-LASTING, EL-PRODUCED, EL-CORR, CC-KEEP (5) |
 | [DEC-0016 Corrections are matched to new results by position and quote](DEC-0016-corrections-are-matched-to-new-results-by-position-and-quote.md) | Proposed | EL-CORR, EL-ANCHOR, DA-PLACE, DA-FIX (4) |
-| [DEC-0017 One relational database holds records, results, search, and the work queue](DEC-0017-one-relational-database-holds-records-results-search-and-the-work-queue.md) | Proposed | trace down from EL-STORE (45) |
+| [DEC-0017 One relational database holds records, results, search, and the work queue](DEC-0017-one-relational-database-holds-records-results-search-and-the-work-queue.md) | Proposed | trace down from EL-STORE (46) |
 | [DEC-0018 Python for the analysis service and the evaluation tool](DEC-0018-python-for-the-analysis-service-and-the-evaluation-tool.md) | Proposed | EL-SVC, EL-EVAL (2) |
 | [DEC-0019 The web app is TypeScript and React, delivered as plain files](DEC-0019-the-web-app-is-typescript-and-react-delivered-as-plain-files.md) | Proposed | trace down from EL-WEB (61) |
-| [DEC-0020 A lens reads the whole conversation in one pass](DEC-0020-a-lens-reads-the-whole-conversation-in-one-pass.md) | Proposed | EL-PIPE, EL-EXT, EL-SPEAK, EL-TOPIC, EL-GATE (5) |
+| [DEC-0020 A lens reads a conversation whole up to a measured length](DEC-0020-a-lens-reads-a-conversation-whole-up-to-a-measured-length.md) | Proposed | trace down from EL-PIPE; EL-GATE, EL-METHOD, EL-RUNNER, EL-GOLD, EL-ASK (144) |
 | [DEC-0021 Claude is the first outside analysis service](DEC-0021-claude-is-the-first-outside-analysis-service.md) | Proposed | EX-AI, IF-AIP, IF-AIT, EL-GATE (4) |
 | [DEC-0022 One web interface serves the web app and other tools](DEC-0022-one-web-interface-serves-the-web-app-and-other-tools.md) | Proposed | EL-API, IF-APP, IF-LIVE, IF-TOOLS, IF-HAND (5) |
 | [DEC-0023 The transcript hand-off is one JSON document](DEC-0023-the-transcript-hand-off-is-one-json-document.md) | Proposed | IF-HAND, DA-HANDDOC, EX-AUDIO (3) |

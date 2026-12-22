@@ -20,3 +20,11 @@ The scorer shall name each finding type and conversation it had no answers or pr
 - **Derived:** A missing score is otherwise easily read as a good one.
 - **Verification:** Test
 - **Acceptance:** Leaving out one prediction file shows it as not scored, and never as zero or full marks.
+
+## DR-SCORER-003 Score by length and place
+
+The scorer shall report coverage and accuracy by length of conversation, and by the tenth of the conversation in which the evidence stands.
+
+- **Satisfies:** REQ-08.1.8
+- **Verification:** Test
+- **Acceptance:** A made-up prediction that misses everything in the seventh tenth of long conversations shows exactly that.

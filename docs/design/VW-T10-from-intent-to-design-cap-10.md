@@ -46,6 +46,9 @@ intent:
       DR-ASK-004:
         title: Start answering early
         record: EL-ASK
+      DR-INDEX-002:
+        title: Keep to the project inside the search
+        record: EL-INDEX
       DR-SYS-009:
         title: Stay quick on large projects
         record: EL-SYS

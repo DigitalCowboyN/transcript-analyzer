@@ -7,7 +7,7 @@ project's code.
 
 ## How it was worked out
 
-The design starts from the 152 requirements of intent, not from the previous project. The first
+The design started from the 152 requirements of intent there were then, not from the previous project. The first
 draft followed the [order of work](../README.md#order-of-work). It was then checked again for
 three things:
 
@@ -21,7 +21,7 @@ The answers changed the draft in several places, listed below.
 
 | | Previous project | This design | Why | Decision |
 | --- | --- | --- | --- | --- |
-| Reading | one request per sentence and question, about 1,500 for one short interview | one request per lens, holding the whole conversation | meaning comes from context | DEC-0020 |
+| Reading | one request per sentence and question, about 1,500 for one short interview | one request per lens, holding the whole conversation, or a part of a very long one | meaning comes from context | DEC-0020 |
 | Checking | a finding carried the passage that was read, or none when it came from a whole document; nothing checked that the passage bore it out | every quote looked up by the service, then a second reading judges whether it supports the finding | a real quote can stand under a wrong conclusion | DEC-0029 |
 | Confidence | a number the model gave with its answer | how often findings like it proved right | only that means anything | DEC-0030 |
 | Languages | English only, loaded by the code | a folder of data that a speaker of the language can write | the model already knows the language; what is missing is guidance and proof | DEC-0028 |
@@ -79,6 +79,20 @@ agrees, they belong in intent:
 | DR-TALK-002 | Notes survive re-analysis, as corrections do |
 | DR-GATE-007 | Words in a conversation cannot steer its analysis |
 | DR-WLENS-002 | A lens can be tried before it is kept |
+
+## Added on 2026-12-22
+
+The owner asked two questions of this design. Each answer is in the decision named, which was edited in
+place, since nothing is built on it yet.
+
+- **Very long conversations** (DEC-0020). The first form read everything whole and called dividing rare. It
+  had no way to tell when a conversation was too long to be read well, and the reference set, whose longest
+  conversation is about twenty minutes of talk, could not have shown it. Now the length each method reads
+  well is measured, longer conversations are read in overlapping parts, and what the readers return is joined
+  and checked (EL-PLAN, EL-JOIN, SC-ALLDAY). Intent gained UC-03.6 and REQ-08.1.8.
+- **Why one relational database** (DEC-0017). The choice stands. It is now argued from the work, with measurements at
+  ten times the expected size against a graph database, and says for each alternative what would change it. The
+  measurements also found a trap in word search (DR-INDEX-002).
 
 ## Considered and left out
 

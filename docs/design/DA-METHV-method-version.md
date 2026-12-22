@@ -13,5 +13,6 @@
 | Service and model | which outside service, and which of its models |
 | Guidance | fingerprint and text of the instructions used |
 | Settings | those that change results |
+| Reading length | for each lens, the longest conversation it reads whole, and whether that was measured |
 | Standing | see SM-MLIFE |
 | Scorecards | those made with it |

@@ -19,3 +19,12 @@ The topic marker shall place boundaries within the target distance of those a pe
 - **Satisfies:** REQ-02.3.1
 - **Verification:** Test
 - **Acceptance:** On the user interview, boundaries fall within target (OQ-4) of its five marked phases, once the reference answers mark them.
+
+## DR-TOPIC-003 Mark a long conversation in stretches
+
+The topic marker shall read a conversation longer than its reading length in stretches that overlap by a quarter, taking each boundary from the stretch in which it lies farther from an edge.
+
+- **Satisfies:** REQ-03.6.1
+- **Rationale:** Parts are cut at topics, so topics have to be found before there are parts. Where a subject changes can be told from the talk around it.
+- **Verification:** Test
+- **Acceptance:** On the long reference conversations, boundaries are as close to a person's as on the short ones, within the tolerance.

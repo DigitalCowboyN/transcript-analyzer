@@ -7,7 +7,8 @@
 ## How it works
 
 One request for each lens holds all candidates whose quotes were found, each with the turns around
-its quotes, and nothing of how it was reached. It returns for each: supported, partly supported, or not,
+its quotes, and nothing of how it was reached. When that is longer than the reading length, it is
+several requests: each finding is judged by itself, so dividing them loses nothing. It returns for each: supported, partly supported, or not,
 and for the last two, what is missing.
 
 ## DR-SECOND-001 Judge apart from the finding

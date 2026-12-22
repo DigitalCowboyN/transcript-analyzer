@@ -48,6 +48,9 @@ intent:
             title: Mark every row with its project
             record: EL-STORE
             satisfied_by:
+              DR-INDEX-002:
+                title: Keep to the project inside the search
+                record: EL-INDEX
               DR-RECS-001:
                 title: Name the project
                 record: IF-RECS

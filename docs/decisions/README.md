@@ -61,8 +61,10 @@ later.
 ## Rules
 
 - **One decision per record.** A record that needs "and" in its title is probably two.
-- **Never rewrite an accepted choice.** Write a new record that supersedes it, and record the
-  link on both sides. Clarifying wording is fine; changing what was decided is not.
+- **Until a baseline, edit.** A decision has one record, and it says what is decided now. Note a
+  change of choice in a line under `## Revisions`; the project's history keeps the old text. Once
+  the owner declares a baseline, a state others rely on, write a new record that supersedes the old
+  one, and record the link on both sides. No baseline is declared yet.
 - **Proposed is not decided.** A proposed record is a recommendation waiting for its decider,
   and no policy can rest on it.
 - **A decision states no need of its own.** Every need a decision serves is also a requirement,

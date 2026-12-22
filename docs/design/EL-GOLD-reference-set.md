@@ -35,3 +35,12 @@ The reference set shall hold real conversations only in its private part.
 - **Rationale:** The repository is public, and what is published cannot be taken back.
 - **Verification:** Inspection
 - **Acceptance:** Every conversation in the public part is listed in the manifest as written for it.
+
+## DR-GOLD-004 Hold long conversations
+
+The reference set shall hold at least three conversations of two hours to a full day, each written as one.
+
+- **Satisfies:** REQ-08.1.8
+- **Rationale:** The five present ones run from six to twenty minutes of talk, so no length problem could show in them.
+- **Verification:** Inspection
+- **Acceptance:** Each long conversation has a decision reversed hours later, an owner named long after the action, a decision said twice in different words, a statement that crosses a likely cut, and a reference back to something said much earlier.

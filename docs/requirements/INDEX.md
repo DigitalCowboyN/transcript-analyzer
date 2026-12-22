@@ -6,18 +6,18 @@ do not edit by hand (`python -m tools.requirements check` reports it when out of
 Rationale, acceptance criteria, and sources are in the capability files: follow the links.
 The method, actors, terms, and open questions are in the [README](README.md).
 
-**11 capabilities, 47 use cases, 152 requirements (62 Must, 75 Should, 15 Could); 1 retired; 29 with a TBD.**
+**11 capabilities, 48 use cases, 156 requirements (65 Must, 76 Should, 15 Could); 1 retired; 30 with a TBD.**
 
 | Capability | Use cases | Requirements |
 | --- | --- | --- |
 | [CAP-01 Capture conversations](#cap-01-capture-conversations) | 5 | 21 |
 | [CAP-02 Structure conversations](#cap-02-structure-conversations) | 3 | 9 |
-| [CAP-03 Extract findings](#cap-03-extract-findings) | 5 | 19 |
+| [CAP-03 Extract findings](#cap-03-extract-findings) | 6 | 22 |
 | [CAP-04 Ground and qualify findings](#cap-04-ground-and-qualify-findings) | 3 | 9 |
 | [CAP-05 Correct and curate](#cap-05-correct-and-curate) | 4 | 13 |
 | [CAP-06 Synthesize across conversations](#cap-06-synthesize-across-conversations) | 5 | 12 |
 | [CAP-07 Share and hand off findings](#cap-07-share-and-hand-off-findings) | 4 | 14 |
-| [CAP-08 Assure quality](#cap-08-assure-quality) | 4 | 14 |
+| [CAP-08 Assure quality](#cap-08-assure-quality) | 4 | 15 |
 | [CAP-09 Protect participants](#cap-09-protect-participants) | 5 | 13 |
 | [CAP-10 Operate dependably](#cap-10-operate-dependably) | 5 | 14 |
 | [CAP-11 Work as teams and individuals](#cap-11-work-as-teams-and-individuals) | 4 | 14 |
@@ -176,6 +176,16 @@ Pull out what people need from a conversation (decisions, action items, goals, p
 | [REQ-03.5.2](CAP-03-extract-findings.md#req-0352-define-every-finding-type) Define every finding type | The system shall require each finding type in a lens to have a one-line definition and at least one example. | Should |
 | [REQ-03.5.3](CAP-03-extract-findings.md#req-0353-apply-any-lens-on-demand) Apply any lens on demand | The system shall apply any defined lens to any conversation when asked, including conversations added before the lens existed. | Must |
 | [REQ-03.5.4](CAP-03-extract-findings.md#req-0354-keep-every-version-of-a-lens) Keep every version of a lens | The system shall keep every version of a lens's definition and record which version produced each finding. | Should |
+
+### [UC-03.6 Read a very long conversation](CAP-03-extract-findings.md#uc-036-read-a-very-long-conversation)
+
+**Researcher:** Rely on the findings of an all-day workshop as much as on those of a half-hour interview.
+
+| Requirement | Statement | Priority |
+| --- | --- | --- |
+| [REQ-03.6.1](CAP-03-extract-findings.md#req-0361-miss-no-more-in-a-long-conversation) Miss no more in a long conversation | The system shall find what a long conversation holds as completely as it does in a short one, wherever in the conversation it was said. | Must |
+| [REQ-03.6.2](CAP-03-extract-findings.md#req-0362-bring-together-what-was-said-far-apart) Bring together what was said far apart | The system shall give one finding, with all its evidence, for something said, completed, or reversed at different times in one conversation. | Must |
+| [REQ-03.6.3](CAP-03-extract-findings.md#req-0363-say-when-length-puts-findings-in-doubt) Say when length puts findings in doubt | The system shall tell the researcher when a conversation is longer than any on which its findings have been measured, or when its own checks suggest that something was missed. | Should |
 
 
 ## CAP-04 Ground and qualify findings
@@ -375,6 +385,7 @@ Know how good the findings are, in numbers, before trusting them or changing how
 | [REQ-08.1.5](CAP-08-assure-quality.md#req-0815-never-fit-the-answers-to-the-method) Never fit the answers to the method | The system shall change reference answers only to correct them against their conversation, never to make a method score better. | Must |
 | [REQ-08.1.6](CAP-08-assure-quality.md#req-0816-measure-every-supported-language) Measure every supported language | The system shall offer analysis in a language only once the reference set has conversations in that language with hand-checked answers. | Should |
 | [REQ-08.1.7](CAP-08-assure-quality.md#req-0817-measure-consistency-between-runs) Measure consistency between runs | The system shall measure how much the findings differ between repeated runs of the same method on the same conversation. | Should |
+| [REQ-08.1.8](CAP-08-assure-quality.md#req-0818-measure-by-length) Measure by length | The system shall measure how the quality of findings changes with the length of a conversation and with where in it they were said. | Must |
 
 ### [UC-08.2 Choose and change methods safely](CAP-08-assure-quality.md#uc-082-choose-and-change-methods-safely)
 
