@@ -29,7 +29,6 @@ Each pipeline step shall take only recorded inputs and return its result to the 
 
 - **Satisfies:** REQ-10.5.2, REQ-10.2.2
 - **Rationale:** A step that depends on nothing hidden can be run again, or skipped when its inputs have not changed.
-- **Verification:** Test
 - **Acceptance:** Running any step twice on the same recorded inputs with a scripted outside service gives the same result.
 
 ## DR-PIPE-002 Work on the corrected conversation
@@ -37,5 +36,4 @@ Each pipeline step shall take only recorded inputs and return its result to the 
 The pipeline shall take turns, speakers, wording, and exclusions as people have corrected them.
 
 - **Satisfies:** REQ-05.2.1, REQ-05.2.3
-- **Verification:** Test
 - **Acceptance:** After a passage is reattributed and the lens run again, its findings carry the new speaker.

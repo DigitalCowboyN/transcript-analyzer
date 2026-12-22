@@ -3,7 +3,7 @@
 - **Status:** Proposed
 - **Date:** 2026-12-21
 - **Decided by:** Not yet decided
-- **Applies to:** EL-STEPS, EL-RECIPE, EL-PRODUCED, IF-RESULTS, IF-KEYED
+- **Applies to:** from EL-STEPS, EL-PRODUCED follow parts, provides
 
 ## Context
 

@@ -13,5 +13,4 @@ Every link is stored, and none is worked out afterward.
 Every part that stores, shows, sends, or exports a finding shall keep its evidence and origin with it.
 
 - **Satisfies:** REQ-04.1.1, REQ-04.3.1
-- **Verification:** Test
 - **Acceptance:** Each way a finding leaves the service is tested, and both are present in each.

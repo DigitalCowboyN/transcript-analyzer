@@ -20,5 +20,4 @@
 A project shall tell a conversation that lives in it from one included by reference.
 
 - **Satisfies:** REQ-01.3.1, REQ-11.3.1
-- **Verification:** Test
 - **Acceptance:** Removing an included conversation from a project leaves it in its home.

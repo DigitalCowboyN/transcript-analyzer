@@ -17,67 +17,13 @@ rationale, acceptance criteria, and sources.
 The system starts from transcripts. Turning audio into transcripts is a separate project with
 capabilities of its own; it hands this system transcripts like any other source (UC-01.4).
 
-## Levels
-
-| Level | ID | What it says |
-| --- | --- | --- |
-| Capability | `CAP-NN` | A lasting ability the system provides, and why it matters |
-| Use case | `UC-NN.N` | One actor's goal within a capability, and the outcome that ends it |
-| Requirement | `REQ-NN.N.N` | One verifiable "shall" statement the use case needs |
-
-This is one of four domains, each a folder of records with its own rules and index:
-
-| Domain | Folder | Holds |
-| --- | --- | --- |
-| Intent | `docs/requirements/` (here) | What the system must let people do and what must be true of it, with no solution |
-| Design | [`docs/design/`](../design/README.md) | The chosen solution, by level (System to Unit) and by aspect (elements, externals, interfaces, data, behavior, deployment, crosscutting concepts, views), with design requirements traced up to what they satisfy |
-| Decisions | [`docs/decisions/`](../decisions/README.md) | One record per decision: its context, the choice, the alternatives, the consequences, and what it applies to |
-| Policies | [`docs/policies/`](../policies/README.md) | One record per rule: what it applies to, the check that finds violations, whether it warns or blocks, and the decision it rests on |
-
-Intent points at nothing outside itself. Design points up to intent; decisions and policies say
-what they apply to, which may be anything in any domain.
-
-## Rules
-
-- **Solution-agnostic.** Capabilities, use cases, and requirements name no technology,
-  product, storage, format, interface, or algorithm, and hold no code. "The system shall cite
-  the passage a finding rests on" is a requirement; how it cites is design. When an answer or a
-  need chooses a solution, the choice goes in a decision record and the requirement stays
-  abstract. [POL-0001](../policies/POL-0001-intent-names-no-solution.md) warns on a list of
-  solution terms, and no term can be allowed back. Source lines are checked too; only the names
-  of the old project's records, such as `CAP:<slug>`, are skipped.
-- **Intent stands on its own.** A requirement states its need in its own words and never
-  refers to a design record, decision, or policy
-  ([POL-0002](../policies/POL-0002-intent-stands-on-its-own.md)). Having a decision is no
-  reason to leave a requirement out: every need a decision serves is also a requirement here.
-- **One requirement, one testable statement**, using "shall". `Acceptance` says how we would
-  know it is met; most point at the reference conversations in `data/samples/`.
-- **Undecided numbers are written TBD** and tracked under [open questions](#open-questions).
-- **IDs are permanent.** Never renumber. To drop a requirement, add `Status: retired`.
-- **Priority is provisional**: Must, Should, or Could.
-- **Scope: Open (OQ-n)** on a use case means it depends on an open question.
-
 ## Format
 
-```markdown
-# CAP-01 Capture conversations
-**Intent.** One paragraph: what this capability provides and why.
-**Sources.** Where it was extracted from (key below).
-
-## UC-01.1 Add a conversation
-- **Actor:** Researcher
-- **Goal:** What the actor wants.
-- **Outcome:** What is true when the use case succeeds.
-- **Scope:** Open (OQ-1)              (optional)
-
-### REQ-01.1.1 Accept transcripts in any labeling state
-The system shall …
-- **Rationale:** Why.                 (optional)
-- **Acceptance:** How we would know it is met.
-- **Priority:** Must | Should | Could
-- **Source:** Where it came from.
-- **Status:** retired                 (optional)
-```
+The levels, the rules, and the format come from the `context-records` tool:
+`context-records formats intent` prints them, and `context-records formats domains` says what each of
+the five domains holds. Two notes for this project: most `Acceptance` lines point at the reference
+conversations in `data/samples/`, and "the system shall cite the passage a finding rests on" is a
+requirement here, while how it cites is design.
 
 ## Actors
 

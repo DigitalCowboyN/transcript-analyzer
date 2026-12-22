@@ -2,7 +2,6 @@
 
 - **Kind:** Data
 - **Provided by:** EL-RUNNER
-- **Used by:** EL-SCORER
 - **Carries:** DA-PREDDOC
 - **Technology:** JSON files
 - **Responsibility:** Carry what a method found, in a shape any method can write.
@@ -18,5 +17,4 @@ name groups.
 Predictions shall need nothing specific to the analysis service.
 
 - **Satisfies:** DR-EVAL-001
-- **Verification:** Test
 - **Acceptance:** A prediction file written by hand is scored.

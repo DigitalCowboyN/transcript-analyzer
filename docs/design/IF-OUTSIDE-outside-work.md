@@ -2,7 +2,6 @@
 
 - **Kind:** Call
 - **Provided by:** EL-GATE
-- **Used by:** EL-SPEAK, EL-TOPIC, EL-EXT, EL-JOIN, EL-SECOND, EL-SYN, EL-MASK
 - **Responsibility:** Have an outside service do one piece of analysis.
 
 ## Definition
@@ -19,5 +18,4 @@ spending limit, unavailable, refused by the service, reply does not fit.
 Each request for outside work shall name every conversation whose content it holds.
 
 - **Satisfies:** DR-GATE-002, DR-GATE-003
-- **Verification:** Test
 - **Acceptance:** A request with content it does not account for is refused.

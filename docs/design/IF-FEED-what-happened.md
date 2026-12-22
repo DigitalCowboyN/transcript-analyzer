@@ -2,7 +2,6 @@
 
 - **Kind:** Stream
 - **Provided by:** EL-OUTBOX
-- **Used by:** EL-API, EL-NOTICE
 - **Carries:** DA-NEWS
 - **Technology:** SQL (DEC-0017, proposed)
 - **Responsibility:** Give everything that happened, in order, to those who pass it on.

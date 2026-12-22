@@ -2,7 +2,6 @@
 
 - **Kind:** Call
 - **Provided by:** EL-TALK
-- **Used by:** EL-API
 - **Carries:** DA-REMARK
 - **Responsibility:** Leave, list, and remove notes on findings and passages.
 

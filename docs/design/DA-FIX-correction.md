@@ -22,5 +22,4 @@
 A correction shall hold enough to be understood when the finding it changed no longer exists.
 
 - **Satisfies:** REQ-05.3.2
-- **Verification:** Test
 - **Acceptance:** With all produced results discarded, the review queue still shows each correction's words, type, and change.

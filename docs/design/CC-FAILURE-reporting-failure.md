@@ -13,7 +13,6 @@ and reports only when it stops.
 Every failure that reaches a person or program shall say what failed, why, and what can be done.
 
 - **Satisfies:** REQ-10.2.1, REQ-01.1.4
-- **Verification:** Test
 - **Acceptance:** Each failure in the published list is produced on purpose and shows all three.
 
 ## DR-FAILURE-002 Never return less in silence
@@ -21,5 +20,4 @@ Every failure that reaches a person or program shall say what failed, why, and w
 A part that can do only some of what was asked shall say what it left out.
 
 - **Derived:** Missing findings look the same as nothing to find.
-- **Verification:** Test
 - **Acceptance:** With one lens of three failing, the conversation says which findings are missing.

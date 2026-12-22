@@ -15,5 +15,4 @@ time, the person, or the kind of access used.
 The recipe key shall be equal for two steps with equal inputs, and different when any input differs.
 
 - **Satisfies:** DR-STEPS-002, REQ-10.5.2
-- **Verification:** Test
 - **Acceptance:** Building it twice gives the same key; changing each input in turn changes it; changing the time or person does not.

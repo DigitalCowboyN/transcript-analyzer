@@ -3,7 +3,7 @@
 - **Status:** Proposed
 - **Date:** 2026-12-21
 - **Decided by:** Not yet decided
-- **Applies to:** EL-CORR, EL-ANCHOR, DA-PLACE, DA-FIX
+- **Applies to:** from EL-CORR follow parts, owns; from DA-PLACE follow parts
 
 ## Context
 

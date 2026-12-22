@@ -2,7 +2,6 @@
 
 - **Kind:** Call
 - **Provided by:** EL-USES
-- **Used by:** EL-API, EL-STEPS, EL-GATE, EL-EXPORT, EL-SHARE
 - **Carries:** DA-PERMIT
 - **Responsibility:** Say whether participants agreed to one use of a conversation.
 

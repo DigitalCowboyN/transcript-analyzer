@@ -2,7 +2,6 @@
 
 - **Kind:** User
 - **Provided by:** EL-WEB
-- **Used by:** EX-RES, EX-REV, EX-MEMBER, EX-LEAD, EX-OWNER
 - **Carries:** DA-CONV, DA-FINDING, DA-FIX, DA-LENSDEF, DA-ANSWER
 - **Responsibility:** Everything a signed-in person does with the system.
 
@@ -27,7 +26,6 @@ colleague and opens only for those allowed.
 The web app interface shall give each conversation, turn, and finding a lasting address.
 
 - **Derived:** Colleagues point one another to things, and email notices link to them.
-- **Verification:** Test
 - **Acceptance:** An address copied before a new analysis opens the same passage after it.
 
 ## DR-UI-002 Never act on content unasked
@@ -35,5 +33,4 @@ The web app interface shall give each conversation, turn, and finding a lasting 
 The web app interface shall state before an action which content it will remove, share, or send outside, and wait for a yes.
 
 - **Satisfies:** DR-SYS-006, DR-SYS-012
-- **Verification:** Demonstration
 - **Acceptance:** Each such action asks first, naming the content.

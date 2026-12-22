@@ -2,7 +2,6 @@
 
 - **Kind:** Call
 - **Provided by:** EL-NAMES
-- **Used by:** EL-EXT
 - **Responsibility:** Group the forms of each name in one conversation.
 
 ## Definition

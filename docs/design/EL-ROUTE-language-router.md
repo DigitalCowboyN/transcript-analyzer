@@ -2,6 +2,7 @@
 
 - **Level:** Component
 - **Parent:** EL-PIPE
+- **Uses:** IF-LANGS
 - **Responsibility:** Identify the language of each passage and choose what analyzes it.
 
 ## How it works
@@ -14,7 +15,6 @@ find out, since whether anything may leave is not settled yet.
 The language router shall identify the language of every passage, and of the conversation as a whole.
 
 - **Satisfies:** REQ-01.5.3, REQ-01.5.5
-- **Verification:** Test
 - **Acceptance:** Every passage of the reference conversations is identified as English, and of a mixed sample as its own language.
 
 ## DR-ROUTE-002 Flag what is not supported
@@ -22,7 +22,6 @@ The language router shall identify the language of every passage, and of the con
 The language router shall send passages to analysis only where a language is supported, and flag the others with their language.
 
 - **Satisfies:** REQ-01.5.3, REQ-01.5.5
-- **Verification:** Test
 - **Acceptance:** An unsupported conversation gives no findings and names its language; in a mixed one, only supported passages give findings.
 
 ## DR-ROUTE-003 Mark unmeasured languages
@@ -30,5 +29,4 @@ The language router shall send passages to analysis only where a language is sup
 The language router shall mark every finding made in a language with no reference conversations as unmeasured.
 
 - **Satisfies:** REQ-08.1.6
-- **Verification:** Test
 - **Acceptance:** With an unmeasured trial plugin, each of its findings says so.

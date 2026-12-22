@@ -2,7 +2,6 @@
 
 - **Kind:** Call
 - **Provided by:** EL-CORR
-- **Used by:** EL-API, EL-REVIEW, EL-COMP
 - **Carries:** DA-FIX, DA-CHG
 - **Responsibility:** Make, undo, and list people's changes.
 

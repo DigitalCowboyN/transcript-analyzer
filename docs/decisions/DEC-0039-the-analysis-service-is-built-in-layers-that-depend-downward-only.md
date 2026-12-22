@@ -3,7 +3,7 @@
 - **Status:** Proposed
 - **Date:** 2026-12-21
 - **Decided by:** Not yet decided
-- **Applies to:** EL-SVC, EL-API, EL-OPS, EL-DELIV, EL-SYN, EL-CUR, EL-PIPE, EL-REACH, EL-ACCESS
+- **Applies to:** from EL-SVC follow parts within 1 keep elements
 
 ## Context
 

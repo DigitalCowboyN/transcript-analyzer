@@ -2,7 +2,6 @@
 
 - **Kind:** Call
 - **Provided by:** EL-COST
-- **Used by:** EL-API, EL-STEPS, EL-GATE
 - **Carries:** DA-SPEND
 - **Responsibility:** Estimate, record, and limit spending.
 

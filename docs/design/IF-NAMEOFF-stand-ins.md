@@ -2,7 +2,6 @@
 
 - **Kind:** Call
 - **Provided by:** EL-MASK
-- **Used by:** EL-EXPORT, EL-SHARE
 - **Responsibility:** Replace identifying details in what goes out.
 
 ## Definition

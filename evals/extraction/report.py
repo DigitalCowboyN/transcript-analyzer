@@ -1,5 +1,7 @@
 """Render a `score_all` result as a plain-text scorecard."""
 
+# ce: implements EL-SCORER
+
 from __future__ import annotations
 
 from typing import Dict, List, Optional

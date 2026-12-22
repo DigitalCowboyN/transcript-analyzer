@@ -18,5 +18,4 @@
 A place shall hold both positions and words, so that either can be checked against the other.
 
 - **Satisfies:** DR-SYS-003
-- **Verification:** Test
 - **Acceptance:** For every stored place, the original cut at its positions equals its quote.

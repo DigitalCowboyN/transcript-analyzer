@@ -1,8 +1,8 @@
 # Requirements index
 
 Every capability, use case, and requirement, with each requirement's statement and
-priority. Generated from the capability files by `python -m tools.requirements index`;
-do not edit by hand (`python -m tools.requirements check` reports it when out of date).
+priority. Generated from the capability files by `context-records index`;
+do not edit by hand (`context-records check` reports it when out of date).
 Rationale, acceptance criteria, and sources are in the capability files: follow the links.
 The method, actors, terms, and open questions are in the [README](README.md).
 

@@ -2,7 +2,6 @@
 
 - **Kind:** Call
 - **Provided by:** EL-RUNNER
-- **Used by:** EX-CODE
 - **Technology:** Command line
 - **Responsibility:** Start a reference run on a change or a schedule.
 

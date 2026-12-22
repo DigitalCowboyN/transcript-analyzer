@@ -2,6 +2,7 @@
 
 - **Level:** Component
 - **Parent:** EL-EVAL
+- **Uses:** IF-ANSWERS, IF-REFRUN, IF-SOUND
 - **Responsibility:** Have the analysis service analyze the reference set, and collect its predictions.
 
 ## DR-RUNNER-001 Run the whole set unattended
@@ -9,7 +10,6 @@
 The reference runner shall submit every reference conversation, wait for the results, score them, and end with an exit status, asking nothing.
 
 - **Satisfies:** DR-EVAL-002
-- **Verification:** Test
 - **Acceptance:** A run started by the code host ends with a scorecard and a status.
 
 ## DR-RUNNER-002 Record the access used
@@ -17,7 +17,6 @@ The reference runner shall submit every reference conversation, wait for the res
 The reference runner shall record in each scorecard the method version and whether testing or production access was used.
 
 - **Satisfies:** REQ-08.4.2
-- **Verification:** Test
 - **Acceptance:** Scorecards of two runs that differ only in access name each.
 
 ## DR-RUNNER-003 Repeat runs
@@ -25,7 +24,6 @@ The reference runner shall record in each scorecard the method version and wheth
 The reference runner shall run a method a chosen number of times with nothing reused between runs.
 
 - **Satisfies:** REQ-08.1.7
-- **Verification:** Test
 - **Acceptance:** Five runs make five sets of fresh requests.
 
 ## How length is measured
@@ -43,7 +41,6 @@ The reference runner shall run a method a chosen number of times with nothing re
 The reference runner shall run a method on conversations of five or more lengths, with the same answers at different places in each.
 
 - **Satisfies:** REQ-08.1.8
-- **Verification:** Test
 - **Acceptance:** With a stand-in that ignores everything after a set length, the reading length found is that length.
 
 ## DR-RUNNER-005 Compare whole and divided reading
@@ -52,5 +49,4 @@ The reference runner shall run each long reference conversation both whole and i
 
 - **Satisfies:** REQ-08.1.8
 - **Rationale:** It shows what dividing costs, and it is the test the joiner has to pass before parts are used at all.
-- **Verification:** Test
 - **Acceptance:** With a joiner made to drop reversals, the report lists each one.

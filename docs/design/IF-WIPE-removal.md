@@ -2,7 +2,6 @@
 
 - **Kind:** Call
 - **Provided by:** EL-REMOVE
-- **Used by:** EL-API
 - **Carries:** DA-GONE
 - **Responsibility:** Remove content completely, and confirm it.
 

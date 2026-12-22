@@ -2,7 +2,6 @@
 
 - **Kind:** User
 - **Provided by:** EL-SYS
-- **Used by:** EX-OWNER
 - **Technology:** Settings files, command line
 - **Responsibility:** Let the owner install, configure, upgrade, and start the system and its language plugins.
 
@@ -24,5 +23,4 @@ Settings hold where a secret is found, never the secret.
 The system shall check its settings at start, and name each one that is missing or wrong instead of starting half ready.
 
 - **Derived:** A wrong setting otherwise shows up later, as a failure somewhere else.
-- **Verification:** Test
 - **Acceptance:** Each setting made wrong in turn is named at start.

@@ -2,7 +2,6 @@
 
 - **Kind:** Call
 - **Provided by:** EL-DATE
-- **Used by:** EL-EXT
 - **Responsibility:** Turn a date as said into a calendar date.
 
 ## Definition

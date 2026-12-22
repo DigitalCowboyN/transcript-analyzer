@@ -11,5 +11,4 @@
 A worker process shall be startable alongside others with no change to any of them.
 
 - **Satisfies:** DR-SVC-002
-- **Verification:** Test
 - **Acceptance:** Two workers finish the reference set with every step done once.

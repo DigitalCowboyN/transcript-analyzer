@@ -1,0 +1,3 @@
+# What this project is called. The standard policies of context-records apply as they come; its
+# records and formats are described by `context-records formats`.
+name = "transcript-analyzer"

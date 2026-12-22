@@ -2,7 +2,6 @@
 
 - **Kind:** Call
 - **Provided by:** EL-INDEX
-- **Used by:** EL-SEARCH
 - **Technology:** SQL (DEC-0017, proposed)
 - **Responsibility:** Find the passages that contain given words.
 

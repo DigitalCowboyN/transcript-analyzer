@@ -2,7 +2,6 @@
 
 - **Kind:** User
 - **Provided by:** EL-EVAL
-- **Used by:** EX-OWNER
 - **Carries:** DA-CARD
 - **Technology:** Command line
 - **Responsibility:** Let the owner check, run, score, compare, and promote.

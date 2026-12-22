@@ -2,7 +2,6 @@
 
 - **Kind:** Call
 - **Provided by:** EL-INDEX
-- **Used by:** EL-LASTING
 - **Responsibility:** Keep the word index in step with the text.
 
 ## Definition

@@ -22,5 +22,4 @@ The hand-off document shall tie each passage to the text by position, and repeat
 
 - **Satisfies:** REQ-01.4.2
 - **Rationale:** Two copies of the words could disagree.
-- **Verification:** Test
 - **Acceptance:** Every passage of a sample cuts the right words from its text.

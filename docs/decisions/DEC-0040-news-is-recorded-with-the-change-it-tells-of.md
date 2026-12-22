@@ -3,7 +3,7 @@
 - **Status:** Proposed
 - **Date:** 2026-12-21
 - **Decided by:** Not yet decided
-- **Applies to:** EL-OUTBOX, EL-NOTICE, EL-API, IF-TELL, IF-FEED, DA-NEWS
+- **Applies to:** from EL-OUTBOX follow parts, provides, owns; from EL-NOTICE, EL-API follow parts
 
 ## Context
 

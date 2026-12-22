@@ -2,7 +2,6 @@
 
 - **Kind:** Call
 - **Provided by:** EL-GCHECK
-- **Used by:** EL-RUNNER, EL-PROMOTE, EL-SCORER
 - **Responsibility:** Say whether reference answers agree with their conversations.
 
 ## Definition

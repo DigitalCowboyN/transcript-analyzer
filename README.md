@@ -16,20 +16,23 @@ hand-checked answers come first, so anything built here is measured from day one
 | Sample corpus (`data/samples/`) | 5 authored transcripts; `MANIFEST.md` says what each one tests |
 | Extraction-quality eval (`evals/extraction/`) | answer files + scorer; perfect answers score 100% |
 | Requirements (`docs/requirements/`) | first draft, solution-agnostic: [every capability, use case, and requirement](docs/requirements/INDEX.md) |
-| Design (`docs/design/`) | [first full design](docs/design/README.md), for review: the System, its five software items, their components, and the units that need records, with the interfaces, data, scenarios, state machines, deployment, and crosscutting concepts; every requirement of intent is met by a design requirement; nothing is built yet |
-| Decisions (`docs/decisions/`) | [forty](docs/decisions/INDEX.md), each stating what it applies to: the owner's answers and how the records work (Accepted), and 26 choices the design rests on, each with its recommendation, waiting for the owner (Proposed) |
-| Policies (`docs/policies/`) | [seven, all set to warn](docs/policies/INDEX.md), each scoped and resting on a decision |
+| Design (`docs/design/`) | [first full design](docs/design/README.md), for review: the System, its five software items, their components, and the units that need records, with the interfaces, data, scenarios, state machines, deployment, and crosscutting concepts; every requirement of intent is met by a design requirement; only part of the evaluation tool is built |
+| Decisions (`docs/decisions/`) | [32](docs/decisions/INDEX.md), each stating what it applies to: the owner's answers (Accepted), and 26 choices the design rests on, each with its recommendation, waiting for the owner (Proposed) |
+| Policies (`docs/policies/`) | [the nine standard ones](docs/policies/INDEX.md), all set to warn |
+| Verification and validation (`docs/vv/`) | [cases for every design requirement and capability](docs/vv/INDEX.md), written before the code; three have tests so far |
 | Extractor | not started |
 
 ## Quick start
 
 ```bash
-pip install -e ".[dev]"
+pip install -e ".[dev]" vendor/context_records-*.whl
 python -m evals.extraction check                     # gold answers match their transcripts
 python -m evals.extraction oracle predictions/oracle  # write perfect predictions (format example)
 python -m evals.extraction score predictions/oracle   # scorecard
-python -m tools.requirements tree                    # capabilities → use cases → requirements
-python -m tools.requirements index                   # regenerate the indexes
+context-records tree                                 # capabilities → use cases → requirements
+context-records about EL-SCORER                      # what a part is linked to, and what governs it
+context-records code                                 # how the code's parts interact, beside the design
+context-records index                                # regenerate the indexes
 pytest
 ```
 

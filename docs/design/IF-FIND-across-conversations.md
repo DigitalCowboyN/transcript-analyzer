@@ -2,7 +2,6 @@
 
 - **Kind:** Call
 - **Provided by:** EL-SYN
-- **Used by:** EL-API, EL-STEPS
 - **Carries:** DA-WHO, DA-THEMES, DA-ANSWER
 - **Responsibility:** Search, compare, link, group, and ask across a project.
 

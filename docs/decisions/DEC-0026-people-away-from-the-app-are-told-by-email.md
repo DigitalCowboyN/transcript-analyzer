@@ -3,7 +3,7 @@
 - **Status:** Proposed
 - **Date:** 2026-12-21
 - **Decided by:** Not yet decided
-- **Applies to:** EL-NOTICE, EX-MAIL, IF-SEND
+- **Applies to:** from EX-MAIL follow provides, used by
 
 ## Context
 

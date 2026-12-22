@@ -8,35 +8,39 @@ transcripts into research data (goals, pain points, decisions, action items, quo
 entities) where every item points back to the exact words in the transcript and a human can
 correct anything. Input is transcripts; audio is a separate project. Users are teams and the
 individuals in them. Early stage: the repo holds the sample corpus, the extraction-quality eval,
-the solution-agnostic requirements, the decisions and policies, and a first full design. Nothing
-in the design is built yet, and most of its decisions are Proposed: check a decision's status
+the solution-agnostic requirements, the decisions, a first full design, and the cases that will verify
+it. Of the design only part of the evaluation tool is built, and most of its decisions are Proposed: check a decision's status
 before building on it. Where to begin reading: `docs/design/README.md`. How the design came
 about, and where to begin building: `docs/design/reviews/`.
 
 ## Commands
-- Install: `pip install -e ".[dev]"`
+- Install: `pip install -e ".[dev]" vendor/context_records-*.whl`
 - Tests: `pytest`
 - Eval: `python -m evals.extraction check` (gold vs transcripts),
   `python -m evals.extraction score <pred_dir> [-v]`, `python -m evals.extraction oracle <dir>`
-- Requirements: `python -m tools.requirements check`, `python -m tools.requirements tree`,
-  `python -m tools.requirements index` (regenerates the index of every domain; run it after
+- Records: `context-records check`, `context-records tree`, `context-records index` (regenerates the index of every domain; run it after
   editing any record, or `check` reports an index as out of date).
   `check` prints policy warnings and still passes; only errors fail it
+- `context-records about ID` prints what an item is linked to and what governs it; consult it before
+  changing a record or marked code. `context-records shape "from EL-PIPE follow parts"` prints what a
+  scope takes in, and `context-records code` how the code's parts interact, beside the design
 - Format: `black .` (line length 100)
 
 ## Layout
 `data/samples/` — sample transcripts and `MANIFEST.md` (what each one is designed to test).
 `evals/extraction/` — gold answers (`gold/*.yaml`) and the scorer; its README documents the
-prediction format. Knowledge is kept in four domains, each a folder of records with its own README (format and
-rules) and generated `INDEX.md`: `docs/requirements/` (intent: capabilities → use cases →
+prediction format. Knowledge is kept in five domains, each a folder of records with its own README and
+generated `INDEX.md`; `context-records formats` lists how each kind is written (read `links` first): `docs/requirements/` (intent: capabilities → use cases →
 requirements, solution-agnostic); `docs/design/` (the chosen solution by level, System to Unit,
 and by aspect, in nine record kinds: elements `EL`, externals `EX`, interfaces `IF`, data items
 `DA`, scenarios `SC`, state machines `SM`, deployment nodes `ND`, crosscutting concepts `CC`, and
 views `VW`, most holding design requirements `DR-<CODE>-NNN` traced up to what they satisfy); `docs/decisions/`
-(one record per decision, `DEC-NNNN`, each stating what it applies to); `docs/policies/` (one
-record per rule, `POL-NNNN`: scope, check, Warn or Block, and the decision it rests on).
-`tools/requirements/` — the checker for all four (shared with context-engine; keep the two
-copies identical). `tests/` — tests for the eval and the tools. `docs/rebuild-notes.md` —
+(one record per decision, `DEC-NNNN`, each stating what it applies to); `docs/policies/` (rules for
+this project alone, none yet; the standard ones come with the tool); `docs/vv/` (verification and
+validation cases, `VER` and `VAL`, and the reference sets `REF` they rely on). `docs/project.toml` —
+the project's name and any change to a standard policy. `vendor/` — the released `context-records`
+tool; it is built in the context-engine project, so never edit it or copy its source here. `tests/` —
+tests for the eval. `docs/rebuild-notes.md` —
 direction and open questions.
 
 ## Rules
@@ -56,13 +60,19 @@ direction and open questions.
   any sentence in it saying what must or shall be cites one. Treat policy warnings as real
   findings: fix them or say why not.
 - Record each choice as it is made, in its own decision record
-  (`docs/decisions/DEC-NNNN-<slug>.md`), with `Applies to` naming its scope: a domain, items,
-  `trace up from`/`trace down from` an item, or a `neighborhood of` one. Edit a
+  (`docs/decisions/DEC-NNNN-<slug>.md`), with `Applies to` naming its scope as a shape
+  (`from EL-PIPE follow parts`), not a list of items, so that it grows with the project. Edit a
   decision in place until the owner declares a baseline, a state others rely on; none is declared
   yet. After one, supersede it with a new record. A choice the owner has not made is
   recorded as Proposed.
 - Each design requirement names what it satisfies (intent requirements, or design requirements
   of a record that covers its own: an element above it, or an interface, data item, scenario,
   state machine, node, or crosscutting concept attached to it or above it) or is marked Derived
-  with the reason. Views are YAML maps written from the records by the index command, never by
+  with the reason, says in `Acceptance` what would be true if it were met, and is verified by a case in
+  `docs/vv/`. Views are YAML maps written from the records by the index command, never by
   hand, and no diagram notation goes in the records.
+- Write a link once, on the newer or more detailed item, by identifier and never by path, and never one
+  that can be worked out. Code says what it carries out in a mark, a comment on its own line above the
+  largest piece that wholly serves one part: `# ce: implements EL-SCORER`; a test file says
+  `# ce: carries out VER-SCORER`. When code gains or loses an interaction, look at `context-records code`
+  and bring the design's `Uses` lines along, or fix the code.

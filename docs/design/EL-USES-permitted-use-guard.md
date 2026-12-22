@@ -16,7 +16,6 @@ the owner makes.
 The permitted-use guard shall record for each conversation which uses its participants agreed to, starting every use as not yet known.
 
 - **Satisfies:** REQ-09.5.1
-- **Verification:** Test
 - **Acceptance:** A new conversation shows each use as not yet known until someone records it.
 
 ## DR-USES-002 Refuse what was not agreed
@@ -24,5 +23,4 @@ The permitted-use guard shall record for each conversation which uses its partic
 The permitted-use guard shall refuse a use a conversation does not permit, naming the conversation and the use.
 
 - **Satisfies:** REQ-09.5.2
-- **Verification:** Test
 - **Acceptance:** Sharing, quoting, sending out, and promoting a conversation that forbids each are refused with that reason.

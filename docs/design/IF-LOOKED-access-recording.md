@@ -2,7 +2,6 @@
 
 - **Kind:** Message
 - **Provided by:** EL-LOOKS
-- **Used by:** EL-API, EL-DELIV
 - **Carries:** DA-LOOK
 - **Responsibility:** Take note of a view or an export.
 

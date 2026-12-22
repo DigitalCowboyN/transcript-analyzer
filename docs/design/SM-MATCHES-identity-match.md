@@ -22,5 +22,4 @@
 The identity linker shall never move a match out of Confirmed or Separated by itself.
 
 - **Satisfies:** DR-SYS-004
-- **Verification:** Test
 - **Acceptance:** After each reference decision, adding a conversation changes none of them.

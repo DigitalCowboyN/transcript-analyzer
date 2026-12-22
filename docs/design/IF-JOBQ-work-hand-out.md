@@ -2,7 +2,6 @@
 
 - **Kind:** Call
 - **Provided by:** EL-QUEUE
-- **Used by:** EL-STEPS, EL-INTAKE
 - **Carries:** DA-RUN
 - **Technology:** SQL (DEC-0017, proposed)
 - **Responsibility:** Hand out analysis work, one piece to one worker.

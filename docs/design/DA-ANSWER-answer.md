@@ -20,5 +20,4 @@
 An answer shall say whether it drew on every conversation asked about or on a selection.
 
 - **Derived:** A reader otherwise takes silence for absence.
-- **Verification:** Test
 - **Acceptance:** On a project too large for one request, the answer says how many conversations it drew on.

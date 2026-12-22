@@ -3,7 +3,7 @@
 - **Status:** Proposed
 - **Date:** 2026-12-21
 - **Decided by:** Not yet decided
-- **Applies to:** EL-LANG, EL-EN, EL-PACKS, EL-DATE, EL-TURN, IF-PLUGIN, DA-LANGPK
+- **Applies to:** from EL-LANG follow parts, provides, owns; from EL-EN, EL-PACKS, EL-DATE, EL-TURN follow parts
 
 ## Context
 

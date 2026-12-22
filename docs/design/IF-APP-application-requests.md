@@ -2,7 +2,6 @@
 
 - **Kind:** Call
 - **Provided by:** EL-API
-- **Used by:** EL-WEB
 - **Carries:** DA-CONV, DA-TRN, DA-SPKR, DA-SEG, DA-FINDING, DA-FIX, DA-LENSDEF, DA-THEMES, DA-ANSWER, DA-REMARK
 - **Technology:** HTTP, JSON (DEC-0022, proposed)
 - **Responsibility:** Everything the web app asks of the analysis service.
@@ -30,7 +29,6 @@ the limit, unavailable), a sentence for the person, and what they can do about i
 Every refusal by the application interface shall carry its kind, a reason in plain words, and what can be done.
 
 - **Satisfies:** DR-WEB-003, REQ-01.1.4
-- **Verification:** Test
 - **Acceptance:** Every refusal in the test suite has all three.
 
 ## DR-APP-002 Hide what exists
@@ -38,7 +36,6 @@ Every refusal by the application interface shall carry its kind, a reason in pla
 The application interface shall answer the same for something that does not exist and something the asker may not see.
 
 - **Satisfies:** DR-SYS-005
-- **Verification:** Test
 - **Acceptance:** The two replies are equal but for the address asked about.
 
 ## DR-APP-003 Carry the version a change was made on
@@ -46,7 +43,6 @@ The application interface shall answer the same for something that does not exis
 Each change sent through the application interface shall name the version it was made on.
 
 - **Satisfies:** REQ-07.3.4
-- **Verification:** Test
 - **Acceptance:** A change without one is refused, and one made on an old version is kept as a conflict.
 
 ## DR-APP-004 Return long work at once
@@ -54,5 +50,4 @@ Each change sent through the application interface shall name the version it was
 The application interface shall return a run to follow, rather than wait, for anything that needs an outside service.
 
 - **Satisfies:** DR-SVC-002
-- **Verification:** Test
 - **Acceptance:** Applying a lens returns within the time of an ordinary request. Asking a question is the exception, and shows that work has begun.

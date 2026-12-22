@@ -17,7 +17,6 @@ knowledge of the language itself.
 A language plugin shall install, upgrade, and uninstall without a change to any other software item.
 
 - **Satisfies:** DR-SYS-013
-- **Verification:** Test
 - **Acceptance:** Doing each with a trial plugin leaves every other item's files and settings unchanged.
 
 ## DR-LANG-002 Name its reference conversations
@@ -25,7 +24,6 @@ A language plugin shall install, upgrade, and uninstall without a change to any 
 A language plugin shall name the reference conversations that measure its language.
 
 - **Satisfies:** REQ-08.1.6
-- **Verification:** Test
 - **Acceptance:** A plugin naming none is loaded as unmeasured.
 
 ## DR-LANG-003 Hold no code
@@ -33,5 +31,4 @@ A language plugin shall name the reference conversations that measure its langua
 A language plugin shall hold nothing that the service, or the machine it is installed on, runs.
 
 - **Derived:** Whoever knows a language can then write a plugin, and installing one needs no trust in its author's code.
-- **Verification:** Test
 - **Acceptance:** A plugin with a program added to it is refused at start, naming the file.

@@ -3,7 +3,7 @@
 - **Status:** Proposed
 - **Date:** 2026-12-21
 - **Decided by:** Not yet decided
-- **Applies to:** EL-SIGNIN, EX-IDP, IF-LOGIN
+- **Applies to:** from EL-SIGNIN follow parts; from EX-IDP follow provides
 
 ## Context
 

@@ -2,7 +2,6 @@
 
 - **Kind:** Call
 - **Provided by:** EL-SIGNIN
-- **Used by:** EL-API
 - **Carries:** DA-ACCT
 - **Responsibility:** Turn a credential into a known person or program.
 

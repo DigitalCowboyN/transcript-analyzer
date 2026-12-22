@@ -3,7 +3,7 @@
 - **Status:** Accepted
 - **Date:** 2026-12-21
 - **Decided by:** Owner (2026-12-21: approved the proposed split into five)
-- **Applies to:** EL-SYS, EL-SVC, EL-WEB, EL-STORE, EL-LANG, EL-EVAL
+- **Applies to:** from EL-SYS follow parts within 1 keep elements
 
 ## Context
 

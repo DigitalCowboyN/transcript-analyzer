@@ -2,7 +2,6 @@
 
 - **Kind:** Stream
 - **Provided by:** EL-WLIVE
-- **Used by:** EL-WLIB, EL-WREAD, EL-WFIND, EL-WDESK
 - **Carries:** DA-NEWS
 - **Responsibility:** Give each part of the app the changes to what it is showing.
 

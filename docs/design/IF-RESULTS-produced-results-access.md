@@ -2,7 +2,6 @@
 
 - **Kind:** Data
 - **Provided by:** EL-PRODUCED
-- **Used by:** EL-SVC
 - **Carries:** DA-TRN, DA-SPKR, DA-SEG, DA-FINDING, DA-EVID, DA-WHO, DA-THEMES
 - **Technology:** SQL (DEC-0017, proposed)
 - **Responsibility:** Store and look up results by recipe key.
@@ -17,5 +16,4 @@ set in use at a time; discard a set.
 Produced results shall be written once under each key, and never changed after.
 
 - **Satisfies:** REQ-10.5.2
-- **Verification:** Test
 - **Acceptance:** A second write under the same key leaves the first in place.

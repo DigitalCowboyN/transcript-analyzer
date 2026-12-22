@@ -24,5 +24,4 @@
 A correction shall become undone or declined only by a person's action.
 
 - **Satisfies:** REQ-05.3.3, DR-SYS-004
-- **Verification:** Test
 - **Acceptance:** After ten re-analyses by different methods, every reference correction is in force or in review.

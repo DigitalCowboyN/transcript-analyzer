@@ -64,6 +64,7 @@ class GoldEntity(_Strict):
     required: bool = True
 
 
+# ce: implements DA-ANSREF
 class GoldFile(_Strict):
     transcript: str  # repo-relative path
     persona: Optional[GoldPersona] = None
@@ -110,6 +111,7 @@ class PredEntity(_Lenient):
     mentions: List[str] = Field(default_factory=list)  # surface forms seen in the transcript
 
 
+# ce: implements DA-PREDDOC
 class Prediction(_Lenient):
     """One transcript's extractions. A missing section means the task was not attempted."""
 
@@ -121,6 +123,8 @@ class Prediction(_Lenient):
     entities: Optional[List[PredEntity]] = None
 
 
+# ce: implements EL-GOLD
+# ce: entrance of IF-ANSWERS
 def load_gold(gold_dir: str = GOLD_DIR) -> List[GoldFile]:
     out = []
     for path in sorted(glob.glob(os.path.join(gold_dir, "*.yaml"))):
@@ -129,6 +133,8 @@ def load_gold(gold_dir: str = GOLD_DIR) -> List[GoldFile]:
     return out
 
 
+# ce: implements EL-SCORER
+# ce: receives IF-PREDS
 def load_predictions(pred_dir: str, gold: List[GoldFile]) -> Dict[str, Optional[Prediction]]:
     """Map each gold transcript's stem to its prediction (None if no `<stem>.json` exists)."""
     out: Dict[str, Optional[Prediction]] = {}
@@ -142,6 +148,7 @@ def load_predictions(pred_dir: str, gold: List[GoldFile]) -> Dict[str, Optional[
     return out
 
 
+# ce: implements EL-GOLD
 def read_transcript(gold: GoldFile, root: str = ".") -> str:
     with open(os.path.join(root, gold.transcript), encoding="utf-8") as fh:
         return fh.read()

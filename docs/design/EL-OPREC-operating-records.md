@@ -10,5 +10,4 @@ The operating records part shall hold identifiers and amounts, and no words from
 
 - **Satisfies:** DR-SYS-012
 - **Rationale:** Records of use then outlive a removal without keeping what was removed.
-- **Verification:** Inspection
 - **Acceptance:** No field in it can hold conversation text.

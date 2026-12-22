@@ -2,7 +2,6 @@
 
 - **Kind:** Call
 - **Provided by:** EL-WFIX
-- **Used by:** EL-WREAD, EL-WFIND, EL-WDESK
 - **Carries:** DA-PLACE, DA-FINDING
 - **Responsibility:** Open the right correction for what the person has in front of them.
 

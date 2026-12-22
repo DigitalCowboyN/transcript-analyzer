@@ -2,7 +2,6 @@
 
 - **Kind:** Call
 - **Provided by:** EL-INTAKE
-- **Used by:** EL-API
 - **Carries:** DA-HANDDOC, DA-CONV
 - **Responsibility:** Accept a transcript into a project.
 

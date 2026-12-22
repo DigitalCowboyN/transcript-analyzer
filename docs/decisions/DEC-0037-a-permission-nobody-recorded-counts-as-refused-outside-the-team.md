@@ -3,7 +3,7 @@
 - **Status:** Proposed
 - **Date:** 2026-12-21
 - **Decided by:** Not yet decided
-- **Applies to:** EL-USES, EL-DELIV, EL-GATE, DA-PERMIT, IF-USECHK
+- **Applies to:** from EL-USES follow parts, provides, owns; from EL-DELIV, EL-GATE follow parts
 
 ## Context
 

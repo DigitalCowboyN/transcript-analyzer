@@ -13,11 +13,13 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install
-        run: pip install -e ".[dev]"
+        run: |
+          (cd vendor && sha256sum -c SHA256SUMS)
+          pip install -e ".[dev]" vendor/context_records-*.whl
       - name: Gold answers match their transcripts
         run: python -m evals.extraction check
-      - name: Requirements are well formed
-        run: python -m tools.requirements check
+      - name: Records and marks in code are well formed
+        run: context-records check
       - name: Tests
         run: pytest -q
       - name: Formatting

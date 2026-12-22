@@ -2,7 +2,6 @@
 
 - **Kind:** Call
 - **Provided by:** EL-PIPE
-- **Used by:** EL-STEPS
 - **Carries:** DA-TRN, DA-SPKR, DA-SEG, DA-FINDING
 - **Responsibility:** Do one step of analysis on recorded inputs.
 
@@ -18,5 +17,4 @@ extraction, evidence, joining, second reading, confidence.
 A failed step shall say whether trying again can help, and why it failed.
 
 - **Satisfies:** DR-STEPS-007, DR-STEPS-004
-- **Verification:** Test
 - **Acceptance:** Every planted failure is marked as the test expects.

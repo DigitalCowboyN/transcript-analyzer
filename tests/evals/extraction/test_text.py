@@ -1,5 +1,7 @@
 """Quote location: tolerant of case and punctuation, strict about words and their order."""
 
+# ce: carries out VER-OVERLAP
+
 from evals.extraction.text import (
     LOCATED,
     MAX_QUOTE_CHARS,

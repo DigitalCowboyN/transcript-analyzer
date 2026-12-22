@@ -2,6 +2,7 @@
 
 - **Level:** Component
 - **Parent:** EL-PIPE
+- **Uses:** IF-OUTSIDE
 - **Responsibility:** Make one set of findings from what the readers of the parts returned, and say how far it can be trusted.
 
 ## How it works
@@ -29,7 +30,6 @@ several places is judged against all its quotes.
 The joiner shall stop a run in which any turn was not read by the part that owns it, and name the turns.
 
 - **Satisfies:** REQ-03.6.1
-- **Verification:** Test
 - **Acceptance:** With one part's reply left out, the run stops and names that part's turns.
 
 ## DR-JOIN-002 Join what rests on the same words
@@ -37,7 +37,6 @@ The joiner shall stop a run in which any turn was not read by the part that owns
 The joiner shall make one finding of candidates of one type whose evidence overlaps in the original.
 
 - **Satisfies:** REQ-03.6.2
-- **Verification:** Test
 - **Acceptance:** No two findings of one type on the long reference conversations rest on the same words.
 
 ## DR-JOIN-003 Link what was said apart
@@ -45,7 +44,6 @@ The joiner shall make one finding of candidates of one type whose evidence overl
 The joiner shall link findings from different parts that repeat, complete, or reverse one another, and give the one that results the evidence of all.
 
 - **Satisfies:** REQ-03.6.2
-- **Verification:** Test
 - **Acceptance:** On the long reference conversations, each planted reversal, late owner, and restated decision gives one finding in its final form.
 
 ## DR-JOIN-004 Lose nothing in joining
@@ -53,7 +51,6 @@ The joiner shall link findings from different parts that repeat, complete, or re
 The joiner shall keep, for each candidate a part returned, which finding it became.
 
 - **Satisfies:** REQ-03.6.1
-- **Verification:** Test
 - **Acceptance:** Every candidate of a run is a finding, is named by the finding it joined, or is held with a reason.
 
 ## DR-JOIN-005 Report how well readers agreed
@@ -62,5 +59,4 @@ The joiner shall report with each run the share of margin findings that both rea
 
 - **Satisfies:** REQ-03.6.3
 - **Rationale:** It is a warning and not a score. Readers of one kind tend to miss the same things, so agreement makes a reader look better than it is.
-- **Verification:** Test
 - **Acceptance:** With one reader made to return half its findings, the run is marked.

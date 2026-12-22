@@ -9,5 +9,4 @@
 The extraction guidance shall hold at least one example in its language for each finding type of the standard lenses.
 
 - **Satisfies:** DR-PLUGIN-001
-- **Verification:** Test
 - **Acceptance:** A pack missing one is reported at start, with the type named.

@@ -2,7 +2,6 @@
 
 - **Kind:** Call
 - **Provided by:** EL-DELIV
-- **Used by:** EL-API
 - **Carries:** DA-SHARED, DA-EXPDOC
 - **Responsibility:** Export, import, and share.
 

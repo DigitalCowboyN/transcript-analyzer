@@ -2,6 +2,7 @@
 
 - **Level:** Component
 - **Parent:** EL-PIPE
+- **Uses:** IF-METHODS
 - **Responsibility:** Decide whether a conversation is read whole or in parts, and prepare the parts.
 
 ## How it works
@@ -28,7 +29,6 @@ The reading planner shall have a conversation read whole when it is no longer th
 
 - **Satisfies:** REQ-03.6.1
 - **Rationale:** Every cut can lose something. It is made only when not cutting is measured to lose more.
-- **Verification:** Test
 - **Acceptance:** A conversation one turn under the reading length makes one part, and one a turn over makes two.
 
 ## DR-PLAN-002 Give each turn to one part
@@ -36,7 +36,6 @@ The reading planner shall have a conversation read whole when it is no longer th
 The reading planner shall place every turn in exactly one part, each part being consecutive whole topics that fit the reading length with frame and margins.
 
 - **Satisfies:** REQ-03.6.1
-- **Verification:** Test
 - **Acceptance:** For a hundred made-up conversations, parts cover every turn once and none is too long; a topic too long by itself is cut at its longest pause between turns.
 
 ## DR-PLAN-003 Overlap the parts
@@ -45,7 +44,6 @@ The reading planner shall add to each part margins of the turns before and after
 
 - **Satisfies:** REQ-03.6.2
 - **Rationale:** The share is a first guess, to be tuned by measurement.
-- **Verification:** Test
 - **Acceptance:** A statement of up to twenty turns that crosses a cut lies whole within at least one part and its margins.
 
 ## DR-PLAN-004 Give every reader the same frame
@@ -54,5 +52,4 @@ The reading planner shall give each part the same frame, made from the results o
 
 - **Satisfies:** REQ-03.6.1
 - **Rationale:** A reader who joins in the fifth hour needs to know who is talking and what about.
-- **Verification:** Test
 - **Acceptance:** The frame is the same in every part of a conversation, and names every participant and topic.

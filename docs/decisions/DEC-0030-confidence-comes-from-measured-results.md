@@ -3,7 +3,7 @@
 - **Status:** Proposed
 - **Date:** 2026-12-21
 - **Decided by:** Not yet decided
-- **Applies to:** EL-CONF, EL-METHOD, EL-REVIEW
+- **Applies to:** from EL-CONF, EL-METHOD, EL-REVIEW follow parts
 
 ## Context
 

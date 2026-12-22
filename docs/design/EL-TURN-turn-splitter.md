@@ -18,7 +18,6 @@
 The turn splitter shall return turns that are in order, do not overlap, and leave out no spoken word.
 
 - **Satisfies:** DR-STRUCT-001, REQ-02.2.1
-- **Verification:** Test
 - **Acceptance:** For each reference conversation, the turns joined in order reproduce every word; generated texts of random labels and line breaks do too.
 
 ## DR-TURN-002 Give exact positions
@@ -26,5 +25,4 @@ The turn splitter shall return turns that are in order, do not overlap, and leav
 The turn splitter shall give each turn the start and end of its own words in the original.
 
 - **Satisfies:** REQ-02.2.1
-- **Verification:** Test
 - **Acceptance:** The original cut at each turn's positions equals the turn's words.

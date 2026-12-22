@@ -3,7 +3,7 @@
 - **Status:** Proposed
 - **Date:** 2026-12-21
 - **Decided by:** Not yet decided
-- **Applies to:** EL-CORR, EL-WFIX, IF-APP, IF-CHANGE
+- **Applies to:** from EL-CORR, EL-WFIX follow parts, provides; IF-APP
 
 ## Context
 

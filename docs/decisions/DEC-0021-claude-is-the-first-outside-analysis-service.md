@@ -3,7 +3,7 @@
 - **Status:** Proposed
 - **Date:** 2026-12-21
 - **Decided by:** Not yet decided
-- **Applies to:** EX-AI, IF-AIP, IF-AIT, EL-GATE
+- **Applies to:** from EX-AI follow provides, used by
 
 ## Context
 

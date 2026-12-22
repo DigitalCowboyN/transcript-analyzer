@@ -2,7 +2,6 @@
 
 - **Kind:** Call
 - **Provided by:** EL-ANCHOR
-- **Used by:** EL-CORR
 - **Carries:** DA-FIX, DA-FINDING
 - **Responsibility:** Say which correction belongs to which new finding.
 

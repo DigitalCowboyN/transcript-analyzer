@@ -7,6 +7,8 @@ order"; a dropped comma or a curly-vs-straight apostrophe does not break a match
 does. A quote may elide text with an ellipsis; each piece is located separately.
 """
 
+# ce: implements EL-OVERLAP
+
 from __future__ import annotations
 
 import re
@@ -116,6 +118,7 @@ def overlap(a: Span, b: Span) -> int:
     return max(0, min(a[1], b[1]) - max(a[0], b[0]))
 
 
+# ce: entrance of IF-HITS
 def hits(quote_span: Span, evidence_span: Span) -> int:
     """Overlap in characters if it covers at least half of the shorter span, else 0."""
     ov = overlap(quote_span, evidence_span)

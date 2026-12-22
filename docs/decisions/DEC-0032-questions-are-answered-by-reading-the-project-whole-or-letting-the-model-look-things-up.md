@@ -3,7 +3,7 @@
 - **Status:** Proposed
 - **Date:** 2026-12-21
 - **Decided by:** Not yet decided
-- **Applies to:** EL-ASK, EL-SEARCH, IF-OUTSIDE
+- **Applies to:** from EL-ASK, EL-SEARCH follow parts, owns; IF-OUTSIDE
 
 ## Context
 

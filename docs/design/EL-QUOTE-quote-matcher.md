@@ -20,7 +20,6 @@
 The quote matcher shall find a quote whose words stand in the original in the same order, whatever its case, spacing, or punctuation, and return exact start and end positions.
 
 - **Satisfies:** DR-GROUND-001
-- **Verification:** Test
 - **Acceptance:** Every evidence quote in the reference answers is found, and each returned span holds the quoted words.
 
 ## DR-QUOTE-002 Find nothing else
@@ -28,7 +27,6 @@ The quote matcher shall find a quote whose words stand in the original in the sa
 The quote matcher shall report not found for a quote that adds, drops, or replaces a word.
 
 - **Satisfies:** DR-GROUND-002
-- **Verification:** Test
 - **Acceptance:** Changing one word in each reference quote makes it not found, unless the changed quote also occurs in the text.
 
 ## DR-QUOTE-003 Find corrected words at their original place
@@ -37,5 +35,4 @@ The quote matcher shall find a quote in a passage's corrected wording, and retur
 
 - **Satisfies:** REQ-05.2.3, DR-GROUND-001
 - **Rationale:** Methods read the corrected wording, so their quotes hold words the original does not.
-- **Verification:** Test
 - **Acceptance:** After a word in a reference quote is corrected, both forms of the quote give the same place.

@@ -2,7 +2,6 @@
 
 - **Kind:** Call
 - **Provided by:** EL-TURN
-- **Used by:** EL-STRUCT, EL-SPEAK
 - **Carries:** DA-TRN
 - **Responsibility:** Cut a transcript into turns.
 

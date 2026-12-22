@@ -11,5 +11,4 @@
 The database host shall accept connections from the application host alone.
 
 - **Satisfies:** DR-STORE-001
-- **Verification:** Test
 - **Acceptance:** A connection from anywhere else is refused.

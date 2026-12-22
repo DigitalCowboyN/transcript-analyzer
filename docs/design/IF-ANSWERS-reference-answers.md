@@ -2,7 +2,6 @@
 
 - **Kind:** Data
 - **Provided by:** EL-GOLD
-- **Used by:** EL-GCHECK, EL-SCORER, EL-RUNNER, EL-PROMOTE
 - **Carries:** DA-ANSREF
 - **Technology:** JSON files
 - **Responsibility:** Give the conversations and their hand-checked answers, public and private.

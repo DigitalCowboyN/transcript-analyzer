@@ -3,7 +3,7 @@
 - **Status:** Proposed
 - **Date:** 2026-12-21
 - **Decided by:** Not yet decided
-- **Applies to:** EL-API, IF-APP, IF-LIVE, IF-TOOLS, IF-HAND
+- **Applies to:** from EL-API follow parts, provides
 
 ## Context
 

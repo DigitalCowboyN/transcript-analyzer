@@ -3,7 +3,7 @@
 - **Status:** Proposed
 - **Date:** 2026-12-21
 - **Decided by:** Not yet decided
-- **Applies to:** EL-EXPORT, DA-EXPDOC, IF-BUNDLE
+- **Applies to:** from EL-EXPORT follow parts, provides, owns
 
 ## Context
 

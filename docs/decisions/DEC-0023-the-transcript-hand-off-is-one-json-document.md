@@ -3,7 +3,7 @@
 - **Status:** Proposed
 - **Date:** 2026-12-21
 - **Decided by:** Not yet decided
-- **Applies to:** IF-HAND, DA-HANDDOC, EX-AUDIO
+- **Applies to:** from IF-HAND follow parts, carries, used by
 
 ## Context
 

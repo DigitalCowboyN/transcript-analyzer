@@ -3,7 +3,7 @@
 - **Status:** Proposed
 - **Date:** 2026-12-21
 - **Decided by:** Not yet decided
-- **Applies to:** EL-COMP, EL-CORR, EL-TEAMS, DA-FIX, DA-REMARK
+- **Applies to:** from EL-COMP, EL-CORR, EL-TEAMS follow parts, owns; DA-REMARK
 
 ## Context
 

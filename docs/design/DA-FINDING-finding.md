@@ -25,7 +25,6 @@ Status is worked out by the composer, not stored with a produced finding.
 A finding shall name its conversation, lens version, method version, and the time it was made.
 
 - **Satisfies:** REQ-04.3.1
-- **Verification:** Test
 - **Acceptance:** All four can be read from any finding, in the app and in an export.
 
 ## DR-FINDING-002 Keep the words said for a date
@@ -33,5 +32,4 @@ A finding shall name its conversation, lens version, method version, and the tim
 A finding with a date worked out from a relative expression shall hold the expression as said beside it.
 
 - **Satisfies:** REQ-03.1.3
-- **Verification:** Test
 - **Acceptance:** "This Thursday" and 2026-03-19 are both on the action item.

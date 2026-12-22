@@ -2,7 +2,6 @@
 
 - **Kind:** Call
 - **Provided by:** EL-WREAD
-- **Used by:** EL-WFIND, EL-WDESK, EL-WASK, EL-WLIB
 - **Carries:** DA-PLACE
 - **Responsibility:** Show a conversation at given words.
 

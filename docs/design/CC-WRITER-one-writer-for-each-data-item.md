@@ -8,5 +8,4 @@
 Each data item shall be created and changed only by the element that owns it.
 
 - **Derived:** Rules kept by one writer, such as evidence checks and history, fail when another writes around it.
-- **Verification:** Inspection
 - **Acceptance:** Each table and message is written in the code of one component.

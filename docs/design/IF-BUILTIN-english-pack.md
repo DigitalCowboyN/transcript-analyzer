@@ -2,7 +2,6 @@
 
 - **Kind:** Data
 - **Provided by:** EL-EN
-- **Used by:** EL-PACKS
 - **Carries:** DA-LANGPK
 - **Technology:** Text and JSON files (DEC-0028, proposed)
 - **Responsibility:** Give English in the same shape as any other language.

@@ -18,5 +18,4 @@
 Evidence shall hold the original's words, and corrected words only beside them.
 
 - **Satisfies:** REQ-04.1.1, REQ-05.2.3
-- **Verification:** Test
 - **Acceptance:** Evidence on a corrected passage holds both, and the original words equal the original.

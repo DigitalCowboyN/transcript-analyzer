@@ -2,7 +2,6 @@
 
 - **Kind:** Call
 - **Provided by:** EL-SVC
-- **Used by:** EL-RUNNER
 - **Carries:** DA-CONV, DA-FINDING
 - **Responsibility:** Analyze one reference conversation with one method version, reusing nothing.
 
@@ -18,5 +17,4 @@ A reference analysis shall run an unscored method, and only in a trial project.
 
 - **Satisfies:** REQ-08.2.2
 - **Rationale:** A method has to run somewhere before it has a score.
-- **Verification:** Test
 - **Acceptance:** The same request for a real project is refused.

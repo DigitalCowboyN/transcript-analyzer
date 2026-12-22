@@ -2,7 +2,6 @@
 
 - **Kind:** Call
 - **Provided by:** EL-GROUND
-- **Used by:** EL-CORR, EL-ASK
 - **Carries:** DA-EVID, DA-PLACE
 - **Responsibility:** Find a quote in an original, or say that it is not there.
 

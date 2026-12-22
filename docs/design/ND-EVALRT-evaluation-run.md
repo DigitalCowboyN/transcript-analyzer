@@ -12,5 +12,4 @@ The private part of the reference set shall be read only from an evaluation run 
 
 - **Satisfies:** REQ-09.1.1, REQ-09.5.2
 - **Rationale:** It holds real conversations, and the code host runs anything a contributor changes.
-- **Verification:** Inspection
 - **Acceptance:** No test environment or code host has a path or credential to it.

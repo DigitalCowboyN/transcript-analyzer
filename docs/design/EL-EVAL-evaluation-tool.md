@@ -2,6 +2,7 @@
 
 - **Level:** Software item
 - **Parent:** EL-SYS
+- **Uses:** IF-PLUGIN
 - **Technology:** Python (DEC-0018, proposed)
 - **Responsibility:** Say how good a method is, in numbers, without knowing how it works.
 
@@ -16,7 +17,6 @@ The evaluation tool shall score a method only from the predictions it writes, an
 
 - **Satisfies:** REQ-08.2.1
 - **Rationale:** A tool that shares code with what it measures shares its mistakes.
-- **Verification:** Inspection
 - **Acceptance:** The tool imports nothing from the service and scores a hand-written prediction file.
 
 ## DR-EVAL-002 Work without a person
@@ -24,5 +24,4 @@ The evaluation tool shall score a method only from the predictions it writes, an
 The evaluation tool shall run the reference set, score it, and finish with a scorecard and an exit status, asking nothing.
 
 - **Satisfies:** REQ-08.4.1
-- **Verification:** Test
 - **Acceptance:** A run started by a schedule, with no terminal attached, ends with a scorecard.

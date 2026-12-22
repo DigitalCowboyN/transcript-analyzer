@@ -1,5 +1,7 @@
 """Scoring rules, plus naive baselines on the real gold to show the scores discriminate."""
 
+# ce: carries out VER-SCORER
+
 import datetime
 from pathlib import Path
 

@@ -20,5 +20,4 @@
 A lens version shall never change once a finding names it.
 
 - **Satisfies:** REQ-03.5.4, REQ-10.5.2
-- **Verification:** Test
 - **Acceptance:** An edit to a used version makes a new version.

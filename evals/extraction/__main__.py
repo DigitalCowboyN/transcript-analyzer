@@ -18,6 +18,7 @@ from .report import scorecard
 from .score import check_gold, oracle, score_all
 
 
+# ce: entrance of IF-EVALCMD
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(
         prog="python -m evals.extraction", description=__doc__.splitlines()[0]

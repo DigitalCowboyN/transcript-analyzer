@@ -3,7 +3,7 @@
 - **Status:** Proposed
 - **Date:** 2026-12-21
 - **Decided by:** Not yet decided
-- **Applies to:** EL-REMOVE, EL-LASTING, DA-ORIG, DA-GONE
+- **Applies to:** from EL-REMOVE, EL-LASTING follow parts, provides, owns; from DA-ORIG follow parts
 
 ## Context
 

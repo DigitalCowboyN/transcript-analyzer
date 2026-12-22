@@ -2,7 +2,6 @@
 
 - **Kind:** Call
 - **Provided by:** EL-QUOTE
-- **Used by:** EL-GROUND
 - **Carries:** DA-PLACE
 - **Responsibility:** Find where a quote stands in an original.
 

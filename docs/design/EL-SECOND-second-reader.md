@@ -2,6 +2,7 @@
 
 - **Level:** Component
 - **Parent:** EL-PIPE
+- **Uses:** IF-OUTSIDE
 - **Responsibility:** Judge whether the words quoted support the finding they stand under.
 
 ## How it works
@@ -17,7 +18,6 @@ The second reader shall have each finding judged against its quotes in a request
 
 - **Satisfies:** REQ-04.1.4
 - **Rationale:** A real quote can stand under a wrong conclusion, and whoever drew it is the worst judge of that.
-- **Verification:** Test
 - **Acceptance:** Of findings given another finding's quotes on purpose, the share judged supported stays below the target (OQ-4).
 
 ## DR-SECOND-002 Hold back what is not supported
@@ -25,5 +25,4 @@ The second reader shall have each finding judged against its quotes in a request
 The second reader shall mark a finding judged not supported as held, which keeps it out of the analysis and in the review queue until a person accepts it.
 
 - **Satisfies:** DR-SYS-003
-- **Verification:** Test
 - **Acceptance:** A finding with a mismatched quote does not appear among findings, and is in the queue with the reason.

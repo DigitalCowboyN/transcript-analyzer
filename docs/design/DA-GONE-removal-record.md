@@ -20,5 +20,4 @@
 A removal record shall hold no words, names, or titles from what was removed.
 
 - **Satisfies:** REQ-09.3.1, REQ-09.3.2
-- **Verification:** Test
 - **Acceptance:** A search of removal records for any text or name removed finds nothing.

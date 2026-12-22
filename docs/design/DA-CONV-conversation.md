@@ -21,5 +21,4 @@
 A conversation shall keep its title, date, kind, participants, and recording as lasting records, with changes logged.
 
 - **Satisfies:** REQ-10.5.1, REQ-01.4.5
-- **Verification:** Test
 - **Acceptance:** Discarding all produced results leaves the five fields and their history unchanged.

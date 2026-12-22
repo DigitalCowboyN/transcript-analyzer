@@ -15,5 +15,4 @@ The writing conventions shall say whether the language writes words apart.
 
 - **Satisfies:** DR-PLUGIN-001
 - **Rationale:** Quotes are matched and passages searched word by word, or character by character where words are not written apart.
-- **Verification:** Test
 - **Acceptance:** With a trial pack for a language that does not write words apart, every reference quote is found.

@@ -2,7 +2,6 @@
 
 - **Kind:** Stream
 - **Provided by:** EL-API
-- **Used by:** EL-WLIVE
 - **Carries:** DA-NEWS
 - **Technology:** Server-sent events (DEC-0022, proposed)
 - **Responsibility:** Push changes in a project to those viewing it.
@@ -18,7 +17,6 @@ note, theme changed, conversation added or removed, access ended.
 The live stream shall send everything after a given change number when a viewer returns, or say that they need to load again.
 
 - **Satisfies:** DR-WLIVE-002
-- **Verification:** Test
 - **Acceptance:** After a break with three changes, exactly those three arrive, and after a very long one, the reply says to load again.
 
 ## DR-LIVE-002 End with access
@@ -26,5 +24,4 @@ The live stream shall send everything after a given change number when a viewer 
 The live stream shall close as soon as the viewer's access ends.
 
 - **Satisfies:** DR-SYS-005
-- **Verification:** Test
 - **Acceptance:** Withdrawing access closes an open stream before the next change is sent.

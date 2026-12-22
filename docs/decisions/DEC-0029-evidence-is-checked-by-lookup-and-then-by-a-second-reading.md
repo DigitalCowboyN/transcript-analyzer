@@ -3,7 +3,7 @@
 - **Status:** Proposed
 - **Date:** 2026-12-21
 - **Decided by:** Not yet decided
-- **Applies to:** EL-GROUND, EL-QUOTE, EL-SECOND, EL-PIPE
+- **Applies to:** from EL-GROUND, EL-SECOND follow parts, provides, owns; EL-PIPE
 
 ## Context
 

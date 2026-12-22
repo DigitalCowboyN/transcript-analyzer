@@ -2,7 +2,6 @@
 
 - **Kind:** Call
 - **Provided by:** EL-TEAMS
-- **Used by:** EL-API, EL-PERMS, EL-COMP, EL-LENS, EL-REMOVE
 - **Carries:** DA-SPACE, DA-PROJ
 - **Responsibility:** Say what belongs where and who belongs to it, and change it.
 

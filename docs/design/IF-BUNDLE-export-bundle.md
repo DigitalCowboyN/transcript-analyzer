@@ -2,7 +2,6 @@
 
 - **Kind:** Data
 - **Provided by:** EL-EXPORT
-- **Used by:** EX-RES, EX-STAKE, EX-TOOL
 - **Carries:** DA-EXPDOC
 - **Technology:** Markdown, JSON (DEC-0025, proposed)
 - **Responsibility:** Carry findings, or a whole project, as files.
@@ -22,5 +21,4 @@
 The export bundle shall list everything in an order set by its content, never by when it was stored.
 
 - **Satisfies:** REQ-07.1.3
-- **Verification:** Test
 - **Acceptance:** A project imported from an export gives the same bundle again.

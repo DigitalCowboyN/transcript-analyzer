@@ -2,6 +2,7 @@
 
 - **Level:** Software item
 - **Parent:** EL-SYS
+- **Uses:** IF-OPLOG, IF-RECS, IF-RESULTS, IF-TELL
 - **Technology:** Python (DEC-0018, proposed)
 - **Responsibility:** Do all analysis, apply every rule, and stand between everyone and the data.
 
@@ -26,7 +27,6 @@ The analysis service shall be the only software item that reads or writes the st
 
 - **Satisfies:** DR-SYS-005
 - **Rationale:** A second way in would need its own copy of every permission rule.
-- **Verification:** Inspection
 - **Acceptance:** Only the service's credentials open the store in every environment.
 
 ## DR-SVC-002 Keep requests quick while analysis runs
@@ -34,7 +34,6 @@ The analysis service shall be the only software item that reads or writes the st
 The analysis service shall do analysis in a process apart from the one that answers requests.
 
 - **Satisfies:** DR-SYS-009
-- **Verification:** Test
 - **Acceptance:** With ten analyses running, request times stay within target.
 
 ## DR-SVC-003 Take its surroundings from settings
@@ -42,7 +41,6 @@ The analysis service shall do analysis in a process apart from the one that answ
 The analysis service shall take the outside services it uses, how it reaches them, and its limits from settings alone.
 
 - **Satisfies:** REQ-08.4.2
-- **Verification:** Test
 - **Acceptance:** The same build runs in production and in unattended testing with different settings and no other difference.
 
 ## DR-SVC-004 Find plugins when it starts
@@ -50,7 +48,6 @@ The analysis service shall take the outside services it uses, how it reaches the
 The analysis service shall find the installed language plugins at start and report each one it loads or refuses.
 
 - **Satisfies:** DR-SYS-013
-- **Verification:** Test
 - **Acceptance:** Starting with one valid and one broken plugin loads the first, names the second with the reason, and serves requests.
 
 ## DR-SVC-005 Depend downward only
@@ -58,5 +55,4 @@ The analysis service shall find the installed language plugins at start and repo
 Each component of the analysis service shall use only components in layers below its own.
 
 - **Derived:** Parts that depend on each other in a circle can only be understood, tested, and changed together.
-- **Verification:** Test
 - **Acceptance:** A check of what each part imports, run on every change, finds nothing pointing up.

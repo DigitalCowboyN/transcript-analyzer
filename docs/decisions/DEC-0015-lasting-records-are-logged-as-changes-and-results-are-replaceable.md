@@ -3,7 +3,7 @@
 - **Status:** Proposed
 - **Date:** 2026-12-21
 - **Decided by:** Not yet decided
-- **Applies to:** EL-STORE, EL-LASTING, EL-PRODUCED, EL-CORR, CC-KEEP
+- **Applies to:** from EL-STORE, EL-CORR, CC-KEEP follow parts
 
 ## Context
 

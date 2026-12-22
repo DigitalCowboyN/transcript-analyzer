@@ -2,7 +2,6 @@
 
 - **Kind:** Call
 - **Provided by:** EL-LENS
-- **Used by:** EL-API, EL-EXT, EL-STEPS
 - **Carries:** DA-LENSDEF
 - **Responsibility:** Look up, write, and choose lenses.
 

@@ -17,7 +17,6 @@
 The re-anchorer shall match each correction to the new finding that rests on the same words, whatever method produced it.
 
 - **Satisfies:** REQ-05.3.1
-- **Verification:** Test
 - **Acceptance:** Corrections made on one method's findings all apply to another method's findings that rest on the same reference evidence.
 
 ## DR-ANCHOR-002 Hand over what does not fit
@@ -25,5 +24,4 @@ The re-anchorer shall match each correction to the new finding that rests on the
 The re-anchorer shall return each correction it cannot match, or can match equally to two findings, with the reason.
 
 - **Satisfies:** REQ-05.3.3
-- **Verification:** Test
 - **Acceptance:** With the corrected finding removed from a run's results, its correction comes back unmatched; with two equal candidates, it comes back as unclear.

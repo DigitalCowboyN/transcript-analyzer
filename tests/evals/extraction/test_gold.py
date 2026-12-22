@@ -1,6 +1,8 @@
 """The gold answers are only worth something if they are honest: every quote occurs in its
 transcript, nothing is ambiguous, and the counts agree with data/samples/MANIFEST.md."""
 
+# ce: carries out VER-GCHECK
+
 from pathlib import Path
 
 import pytest

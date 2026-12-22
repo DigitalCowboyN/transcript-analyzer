@@ -8,5 +8,4 @@
 Every part that quotes a conversation shall quote it in the language it was spoken in, whatever the language of the text around the quote.
 
 - **Satisfies:** REQ-01.5.4
-- **Verification:** Test
 - **Acceptance:** With a trial plugin, evidence in findings, answers, themes, and exports is in the conversation's language.

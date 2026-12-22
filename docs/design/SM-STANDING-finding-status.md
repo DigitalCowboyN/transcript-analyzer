@@ -30,5 +30,4 @@ A finding's status shall be worked out from the corrections in force on it, neve
 
 - **Satisfies:** DR-COMP-002
 - **Rationale:** A stored status and the corrections could then disagree.
-- **Verification:** Test
 - **Acceptance:** Undoing the only correction on a finding returns it to produced with nothing else changed.

@@ -10,5 +10,4 @@ The access component shall decide each request from membership, sharing, and per
 
 - **Satisfies:** DR-SYS-005
 - **Rationale:** A remembered answer outlives the permission it came from.
-- **Verification:** Test
 - **Acceptance:** Withdrawing a right during a session refuses that person's very next request.

@@ -2,7 +2,6 @@
 
 - **Kind:** Call
 - **Provided by:** EL-STEPS
-- **Used by:** EL-API, EL-REMOVE
 - **Carries:** DA-RUN
 - **Responsibility:** Start, follow, resume, and stop analysis.
 

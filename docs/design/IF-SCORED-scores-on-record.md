@@ -2,7 +2,6 @@
 
 - **Kind:** Call
 - **Provided by:** EL-METHOD
-- **Used by:** EL-COMPARE
 - **Carries:** DA-CARD
 - **Responsibility:** Put a method version's scorecard on record with the running system.
 

@@ -19,7 +19,6 @@
 The overlap matcher shall credit a prediction only from the overlap of its quotes with the answer's evidence.
 
 - **Satisfies:** REQ-08.1.4
-- **Verification:** Test
 - **Acceptance:** Rewording a finding changes no score; removing its quote loses the credit.
 
 ## DR-OVERLAP-002 Resist gaming
@@ -27,5 +26,4 @@ The overlap matcher shall credit a prediction only from the overlap of its quote
 The overlap matcher shall give no credit to a quote so long that it covers by size alone.
 
 - **Satisfies:** REQ-08.1.4
-- **Verification:** Test
 - **Acceptance:** A prediction that quotes the whole conversation scores nothing.

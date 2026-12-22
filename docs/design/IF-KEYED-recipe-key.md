@@ -2,7 +2,6 @@
 
 - **Kind:** Call
 - **Provided by:** EL-RECIPE
-- **Used by:** EL-STEPS
 - **Responsibility:** Make the key a step's result is stored under.
 
 ## Definition

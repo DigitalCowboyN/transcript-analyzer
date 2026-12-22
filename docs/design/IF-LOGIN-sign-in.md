@@ -2,7 +2,6 @@
 
 - **Kind:** Call
 - **Provided by:** EX-IDP
-- **Used by:** EL-SIGNIN
 - **Technology:** OpenID Connect (DEC-0024, proposed)
 - **Responsibility:** Learn who a person is from the identity provider.
 

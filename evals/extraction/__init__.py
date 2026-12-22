@@ -7,3 +7,5 @@ Items are matched by grounding: a predicted item counts when one of its verbatim
 overlaps the evidence of a gold item. This package has no dependency on any extractor, so it scores
 every system, old or new, the same way.
 """
+
+# ce: implements EL-EVAL

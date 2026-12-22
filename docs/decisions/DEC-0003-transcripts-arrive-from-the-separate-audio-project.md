@@ -3,7 +3,7 @@
 - **Status:** Accepted
 - **Date:** 2026-12-20
 - **Decided by:** Owner (answer to OQ-1)
-- **Applies to:** REQ-01.4.2, REQ-01.4.3, REQ-01.4.4, REQ-01.4.5
+- **Applies to:** from UC-01.4 follow parts, satisfied by
 
 ## Context
 

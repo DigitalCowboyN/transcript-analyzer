@@ -2,7 +2,6 @@
 
 - **Kind:** Message
 - **Provided by:** EL-NOTICE
-- **Used by:** EX-TOOL
 - **Carries:** DA-NEWS
 - **Technology:** HTTP, JSON (DEC-0022, proposed)
 - **Responsibility:** Tell a connected tool that findings changed.
@@ -18,5 +17,4 @@ tell where it came from. Notices can arrive twice or out of order; each carries 
 Each change notice shall carry a signature the receiving tool can check.
 
 - **Derived:** Anyone can send a message to an open address.
-- **Verification:** Test
 - **Acceptance:** The test tool accepts a real notice and rejects an altered one.

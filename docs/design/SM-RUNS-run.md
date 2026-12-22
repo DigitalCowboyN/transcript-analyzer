@@ -24,7 +24,6 @@
 A run shall record each change of state with its time and reason.
 
 - **Satisfies:** DR-STEPS-004
-- **Verification:** Test
 - **Acceptance:** The record of a run that waited, failed, and was resumed lists every state in order.
 
 ## DR-RUNS-002 Not run what is being removed
@@ -32,5 +31,4 @@ A run shall record each change of state with its time and reason.
 A run stopped by a removal shall never be resumed.
 
 - **Satisfies:** DR-SYS-012
-- **Verification:** Test
 - **Acceptance:** Resuming one is refused with that reason.

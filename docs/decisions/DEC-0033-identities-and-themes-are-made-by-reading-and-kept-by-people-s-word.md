@@ -3,7 +3,7 @@
 - **Status:** Proposed
 - **Date:** 2026-12-21
 - **Decided by:** Not yet decided
-- **Applies to:** EL-IDENT, EL-THEME
+- **Applies to:** from EL-IDENT, EL-THEME follow parts, owns
 
 ## Context
 

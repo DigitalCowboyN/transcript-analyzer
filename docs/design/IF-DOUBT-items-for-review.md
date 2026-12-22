@@ -2,7 +2,6 @@
 
 - **Kind:** Call
 - **Provided by:** EL-REVIEW
-- **Used by:** EL-API
 - **Carries:** DA-FINDING, DA-FIX, DA-WHO
 - **Responsibility:** Say what needs a person, and take their answer.
 

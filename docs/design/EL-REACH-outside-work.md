@@ -9,5 +9,4 @@
 Every request to an outside analysis service shall go through this component.
 
 - **Satisfies:** DR-SYS-006
-- **Verification:** Test
 - **Acceptance:** With the component switched off, a network capture of a reference run shows no request to any outside analysis service.

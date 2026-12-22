@@ -2,7 +2,6 @@
 
 - **Kind:** Call
 - **Provided by:** EL-SVC
-- **Used by:** EL-PROMOTE
 - **Carries:** DA-CONV, DA-ORIG, DA-FINDING, DA-PERMIT
 - **Responsibility:** Give a reviewed conversation and its corrected findings for use as a reference answer.
 

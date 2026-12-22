@@ -18,5 +18,4 @@ correction, and so lasting.
 Each stored data item shall belong to exactly one class, and be stored, backed up, and removed as that class is.
 
 - **Satisfies:** DR-SYS-002
-- **Verification:** Inspection
 - **Acceptance:** Every stored data item is in the table, once.

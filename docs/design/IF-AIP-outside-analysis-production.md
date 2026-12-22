@@ -2,7 +2,6 @@
 
 - **Kind:** Call
 - **Provided by:** EX-AI
-- **Used by:** EL-GATE
 - **Technology:** The service's published programming interface (DEC-0021, proposed)
 - **Responsibility:** Have a language model work on conversation content in production.
 
@@ -17,5 +16,4 @@ failures: too many requests, unavailable, refused, cut off, credential not accep
 The production credential shall be readable by the gateway alone.
 
 - **Satisfies:** DR-SYS-006
-- **Verification:** Inspection
 - **Acceptance:** It is in no source file, log, message, or reply, and no other process can read it.

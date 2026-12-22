@@ -9,5 +9,4 @@
 Unattended testing shall hold only conversations written for the reference set.
 
 - **Satisfies:** REQ-09.5.2, REQ-08.4.2
-- **Verification:** Inspection
 - **Acceptance:** Everything loaded there comes from this repository.

@@ -9,5 +9,4 @@
 Operations shall give the owner the state of every run and removal through the published interface.
 
 - **Satisfies:** REQ-10.2.1
-- **Verification:** Test
 - **Acceptance:** Each planted failure in the reference run is explained in the app without opening a log.

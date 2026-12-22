@@ -20,5 +20,4 @@
 A change to the reference set shall leave the method in use where it is, marked as due for scoring, for a set time.
 
 - **Derived:** Stopping all analysis whenever one reference answer is corrected would discourage correcting them.
-- **Verification:** Test
 - **Acceptance:** After an answer changes, analysis goes on, and the owner sees that the method is due for scoring.

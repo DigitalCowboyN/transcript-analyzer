@@ -2,7 +2,6 @@
 
 - **Kind:** Call
 - **Provided by:** EL-COMP
-- **Used by:** EL-API, EL-STEPS, EL-REVIEW, EL-SYN, EL-DELIV
 - **Carries:** DA-CONV, DA-TRN, DA-SPKR, DA-SEG, DA-FINDING, DA-EVID, DA-WHO, DA-THEMES
 - **Responsibility:** Give the analysis as people have corrected it.
 
@@ -18,5 +17,4 @@ One reply of the current analysis shall hold the state at one moment.
 
 - **Satisfies:** DR-CUR-001
 - **Rationale:** A reply half before and half after a correction contradicts itself.
-- **Verification:** Test
 - **Acceptance:** With corrections arriving during a long read, every reply matches a single moment.

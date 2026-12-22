@@ -15,6 +15,8 @@ all of its surface forms in one cluster, plus whether its canonical name is the 
 every file it appears in.
 """
 
+# ce: implements EL-SCORER
+
 from __future__ import annotations
 
 import datetime
@@ -396,6 +398,7 @@ def score_transcript(gold: GoldFile, pred: Optional[Prediction], root: str = "."
     return out
 
 
+# ce: entrance of IF-CARDS
 def score_all(
     gold: List[GoldFile], preds: Dict[str, Optional[Prediction]], root: str = "."
 ) -> Dict:
@@ -463,6 +466,8 @@ def score_all(
 # ---------------------------------------------------------------- gold integrity + oracle
 
 
+# ce: implements EL-GCHECK
+# ce: entrance of IF-SOUND
 def check_gold(gold: List[GoldFile], root: str = ".") -> List[str]:
     """Problems that would make the gold untrustworthy; an empty list means it is sound."""
     problems: List[str] = []

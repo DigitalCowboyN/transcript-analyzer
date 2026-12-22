@@ -11,5 +11,4 @@
 A developer's machine shall run the whole system with recorded replies in place of outside services.
 
 - **Derived:** Most work on the system needs no model, and should cost nothing and send nothing.
-- **Verification:** Test
 - **Acceptance:** With no network, a reference conversation added to a fresh copy shows its recorded findings.

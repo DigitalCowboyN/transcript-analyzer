@@ -21,5 +21,4 @@
 The original shall have one text in which every position in the system is counted, by character from the start.
 
 - **Derived:** Places kept by one part and used by another would not agree if they counted differently.
-- **Verification:** Test
 - **Acceptance:** A place stored by each component that makes one cuts the same words from the text.
