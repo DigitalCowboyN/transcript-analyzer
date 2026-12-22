@@ -317,7 +317,7 @@ their format are in `context-records formats design`.
 
 | Concept | Applies to | Purpose | Requirements |
 | --- | --- | --- | --- |
-| [CC-AIFIRST AI first](CC-AIFIRST-ai-first.md) | trace down from CAP-15; from EL-SVC, EL-STORE follow parts (426) | What serves the model best decides, and everything else is built around it (DEC-0042). | 2 |
+| [CC-AIFIRST AI first](CC-AIFIRST-ai-first.md) | trace down from CAP-15; from EL-SVC, EL-STORE follow parts (427) | What serves the model best decides, and everything else is built around it (DEC-0042). | 2 |
 | [CC-EASY Use by everyone](CC-EASY-use-by-everyone.md) | trace down from EL-WEB (81) | People who use a keyboard, a screen reader, or magnified text can do all that others can. | 2 |
 | [CC-FAILURE Reporting failure](CC-FAILURE-reporting-failure.md) | trace down from EL-SVC; trace down from EL-WEB (626) | A person who meets a failure learns what happened, and what they can do, without asking anyone. | 2 |
 | [CC-KEEP Lasting, produced, and operating data](CC-KEEP-lasting-produced-and-operating-data.md) | trace down from EL-STORE; trace down from EL-SVC (615) | Whether something can be made again decides how it is stored, backed up, and removed. | 1 |
@@ -342,22 +342,22 @@ their format are in `context-records formats design`.
 | [VW-INWEB Inside the web app](VW-INWEB-inside-the-web-app.md) | Structure | trace down from EL-WEB; EL-API, EX-RES, EX-REV, EX-MEMBER, EX-LEAD, EX-OWNER, EX-STAKE (88) | Which part of the app serves whom. |
 | [VW-ITEMS The five software items](VW-ITEMS-the-five-software-items.md) | Structure | from EL-SYS follow parts within 1 keep elements (6) | What is built and released on its own, and how those things depend on one another. |
 | [VW-NODES Where everything runs](VW-NODES-where-everything-runs.md) | Deployment | trace down from ND-PROD; trace down from ND-TESTENV; trace down from ND-DEVENV (24) | Which machines and processes the system needs, in production, testing, and development. |
-| [VW-T01 From intent to design, CAP-01](VW-T01-from-intent-to-design-cap-01.md) | Traceability | trace down from CAP-01 (97) | Which design requirements meet each requirement of "Capture conversations". |
-| [VW-T02 From intent to design, CAP-02](VW-T02-from-intent-to-design-cap-02.md) | Traceability | trace down from CAP-02 (57) | Which design requirements meet each requirement of "Structure conversations". |
-| [VW-T03 From intent to design, CAP-03](VW-T03-from-intent-to-design-cap-03.md) | Traceability | trace down from CAP-03 (88) | Which design requirements meet each requirement of "Extract findings". |
-| [VW-T04 From intent to design, CAP-04](VW-T04-from-intent-to-design-cap-04.md) | Traceability | trace down from CAP-04 (59) | Which design requirements meet each requirement of "Ground and qualify findings". |
-| [VW-T05 From intent to design, CAP-05](VW-T05-from-intent-to-design-cap-05.md) | Traceability | trace down from CAP-05 (107) | Which design requirements meet each requirement of "Correct and curate". |
-| [VW-T06 From intent to design, CAP-06](VW-T06-from-intent-to-design-cap-06.md) | Traceability | trace down from CAP-06 (68) | Which design requirements meet each requirement of "Synthesize across conversations". |
-| [VW-T07 From intent to design, CAP-07](VW-T07-from-intent-to-design-cap-07.md) | Traceability | trace down from CAP-07 (68) | Which design requirements meet each requirement of "Share and hand off findings". |
-| [VW-T08 From intent to design, CAP-08](VW-T08-from-intent-to-design-cap-08.md) | Traceability | trace down from CAP-08 (83) | Which design requirements meet each requirement of "Assure quality". |
-| [VW-T09 From intent to design, CAP-09](VW-T09-from-intent-to-design-cap-09.md) | Traceability | trace down from CAP-09 (118) | Which design requirements meet each requirement of "Protect participants". |
-| [VW-T10 From intent to design, CAP-10](VW-T10-from-intent-to-design-cap-10.md) | Traceability | trace down from CAP-10 (100) | Which design requirements meet each requirement of "Operate dependably". |
-| [VW-T11 From intent to design, CAP-11](VW-T11-from-intent-to-design-cap-11.md) | Traceability | trace down from CAP-11 (57) | Which design requirements meet each requirement of "Work as teams and individuals". |
-| [VW-T12 From intent to design, CAP-12](VW-T12-from-intent-to-design-cap-12.md) | Traceability | trace down from CAP-12 (50) | Which design requirements meet each requirement of "Build lasting artifacts from conversations". |
-| [VW-T13 From intent to design, CAP-13](VW-T13-from-intent-to-design-cap-13.md) | Traceability | trace down from CAP-13 (52) | Which design requirements meet each requirement of "Answer new kinds of questions". |
-| [VW-T14 From intent to design, CAP-14](VW-T14-from-intent-to-design-cap-14.md) | Traceability | trace down from CAP-14 (41) | Which design requirements meet each requirement of "See across the company". |
-| [VW-T15 From intent to design, CAP-15](VW-T15-from-intent-to-design-cap-15.md) | Traceability | trace down from CAP-15 (49) | Which design requirements meet each requirement of "Work with assistants". |
-| [VW-T16 From intent to design, CAP-16](VW-T16-from-intent-to-design-cap-16.md) | Traceability | trace down from CAP-16 (82) | Which design requirements meet each requirement of "Discover what people mean". |
+| [VW-T01 From intent to design, CAP-01](VW-T01-from-intent-to-design-cap-01.md) | Traceability | trace down from CAP-01 (98) | Which design requirements meet each requirement of "Capture conversations". |
+| [VW-T02 From intent to design, CAP-02](VW-T02-from-intent-to-design-cap-02.md) | Traceability | trace down from CAP-02 (58) | Which design requirements meet each requirement of "Structure conversations". |
+| [VW-T03 From intent to design, CAP-03](VW-T03-from-intent-to-design-cap-03.md) | Traceability | trace down from CAP-03 (89) | Which design requirements meet each requirement of "Extract findings". |
+| [VW-T04 From intent to design, CAP-04](VW-T04-from-intent-to-design-cap-04.md) | Traceability | trace down from CAP-04 (60) | Which design requirements meet each requirement of "Ground and qualify findings". |
+| [VW-T05 From intent to design, CAP-05](VW-T05-from-intent-to-design-cap-05.md) | Traceability | trace down from CAP-05 (108) | Which design requirements meet each requirement of "Correct and curate". |
+| [VW-T06 From intent to design, CAP-06](VW-T06-from-intent-to-design-cap-06.md) | Traceability | trace down from CAP-06 (69) | Which design requirements meet each requirement of "Synthesize across conversations". |
+| [VW-T07 From intent to design, CAP-07](VW-T07-from-intent-to-design-cap-07.md) | Traceability | trace down from CAP-07 (69) | Which design requirements meet each requirement of "Share and hand off findings". |
+| [VW-T08 From intent to design, CAP-08](VW-T08-from-intent-to-design-cap-08.md) | Traceability | trace down from CAP-08 (84) | Which design requirements meet each requirement of "Assure quality". |
+| [VW-T09 From intent to design, CAP-09](VW-T09-from-intent-to-design-cap-09.md) | Traceability | trace down from CAP-09 (119) | Which design requirements meet each requirement of "Protect participants". |
+| [VW-T10 From intent to design, CAP-10](VW-T10-from-intent-to-design-cap-10.md) | Traceability | trace down from CAP-10 (101) | Which design requirements meet each requirement of "Operate dependably". |
+| [VW-T11 From intent to design, CAP-11](VW-T11-from-intent-to-design-cap-11.md) | Traceability | trace down from CAP-11 (58) | Which design requirements meet each requirement of "Work as teams and individuals". |
+| [VW-T12 From intent to design, CAP-12](VW-T12-from-intent-to-design-cap-12.md) | Traceability | trace down from CAP-12 (51) | Which design requirements meet each requirement of "Build lasting artifacts from conversations". |
+| [VW-T13 From intent to design, CAP-13](VW-T13-from-intent-to-design-cap-13.md) | Traceability | trace down from CAP-13 (53) | Which design requirements meet each requirement of "Answer new kinds of questions". |
+| [VW-T14 From intent to design, CAP-14](VW-T14-from-intent-to-design-cap-14.md) | Traceability | trace down from CAP-14 (42) | Which design requirements meet each requirement of "See across the company". |
+| [VW-T15 From intent to design, CAP-15](VW-T15-from-intent-to-design-cap-15.md) | Traceability | trace down from CAP-15 (50) | Which design requirements meet each requirement of "Work with assistants". |
+| [VW-T16 From intent to design, CAP-16](VW-T16-from-intent-to-design-cap-16.md) | Traceability | trace down from CAP-16 (83) | Which design requirements meet each requirement of "Discover what people mean". |
 
 ## Design requirements
 

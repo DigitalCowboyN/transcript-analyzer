@@ -43,14 +43,14 @@ scope, run `context-records about ID`.
 
 `trace down from CAP-11; trace down from UC-07.3; REQ-01.2.3; REQ-01.1.5`
 
-- capability: CAP-11
-- use case: UC-07.3, UC-11.1, UC-11.2, UC-11.3, UC-11.4
-- requirement: REQ-01.1.5, REQ-01.2.3, REQ-07.3.1, REQ-07.3.2, REQ-07.3.3, REQ-07.3.4, REQ-11.1.1, REQ-11.1.2, REQ-11.1.3, REQ-11.1.4, REQ-11.2.1, REQ-11.2.2, REQ-11.2.3, REQ-11.3.1, REQ-11.3.2, REQ-11.3.3, REQ-11.3.4, REQ-11.4.1, REQ-11.4.2, REQ-11.4.3
-- scenario: SC-ADDING, SC-CLASH, SC-LEAVING, SC-READING, SC-TEAMUSE
-- design requirement: DR-API-004, DR-APP-003, DR-ARTIF-009, DR-CORR-006, DR-CORR-007, DR-CORR-008, DR-LASTING-005, DR-LENS-007, DR-LENS-008, DR-OPENED-001, DR-PERMS-001, DR-PERMS-002, DR-PERMS-003, DR-PROJ-001, DR-REMOVE-006, DR-REVIEW-003, DR-SYN-001, DR-TALK-001, DR-TEAMS-001, DR-TEAMS-002, DR-TEAMS-004, DR-TEAMS-005, DR-TEAMS-006, DR-TEAMS-007, DR-TEAMS-008, DR-WDESK-003, DR-WFIX-004, DR-WLIVE-001, DR-WTEAM-001, DR-WTEAM-002
-- verification case: VER-ARTIFACT, VER-CORRECT, VER-DESK, VER-EXTRACT, VER-LENSES, VER-OPENED, VER-REMOVAL, VER-REQUESTS, VER-REVIEW, VER-RIGHTS, VER-SEARCH, VER-SHOWN, VER-SPACES, VER-STORE
-- validation case: VAL-ONPAPER, VAL-TEAMWORK
-- result: RES-ONPAPER1, RES-ONPAPER2, RES-ONPAPER3
+- capability: 1
+- use case: 5
+- requirement: 20
+- scenario: 5
+- design requirement: 30
+- verification case: 14
+- validation case: 2
+- result: 4
 
 ## DEC-0014 Five software items make up the system
 
@@ -297,7 +297,7 @@ scope, run `context-records about ID`.
 - design requirement: 326
 - verification case: 4
 - validation case: 2
-- result: 3
+- result: 4
 
 ## DEC-0043 A conversation is an original, an enriched copy, and a history
 
@@ -337,7 +337,7 @@ scope, run `context-records about ID`.
 - design requirement: DR-COUNT-001, DR-COUNT-002, DR-COUNT-003, DR-COUNT-004, DR-GOLD-005, DR-LENS-001, DR-LENS-002, DR-LENS-003, DR-LENS-004, DR-LENS-005, DR-LENS-006, DR-LENS-007, DR-LENS-008, DR-LENS-009, DR-LENS-010, DR-LENS-011, DR-LENS-012, DR-LENS-013, DR-LENS-014, DR-SCORER-004, DR-STEPS-010, DR-STUDY-001, DR-STUDY-002, DR-STUDY-003, DR-STUDY-004, DR-WLENS-003
 - verification case: VER-COUNT, VER-DESCRIBE, VER-FORM, VER-KINDS
 - validation case: VAL-ASKMORE, VAL-ONPAPER
-- result: RES-ONPAPER1, RES-ONPAPER2, RES-ONPAPER3
+- result: RES-ONPAPER1, RES-ONPAPER2, RES-ONPAPER3, RES-ONPAPER4
 
 ## DEC-0047 What can be counted is counted by the program
 
@@ -359,7 +359,7 @@ scope, run `context-records about ID`.
 - design requirement: DR-ARTIF-001, DR-ARTIF-002, DR-ARTIF-003, DR-ARTIF-004, DR-ARTIF-005, DR-ARTIF-006, DR-ARTIF-007, DR-ARTIF-008, DR-ARTIF-009, DR-IMPACT-001, DR-IMPACT-002, DR-IMPACT-004, DR-ISSUE-001, DR-LENS-014, DR-PARTS-001, DR-REMOVE-007, DR-USED-001, DR-WART-001, DR-WART-002, DR-WART-003
 - verification case: VER-ARTIFACT, VER-BOARDS, VER-IMPACT, VER-KINDS
 - validation case: VAL-MANYUSES, VAL-ONPAPER
-- result: RES-ONPAPER1, RES-ONPAPER2, RES-ONPAPER3
+- result: RES-ONPAPER1, RES-ONPAPER2, RES-ONPAPER3, RES-ONPAPER4
 
 ## DEC-0049 The company is seen through overviews
 
@@ -373,7 +373,7 @@ scope, run `context-records about ID`.
 - design requirement: DR-COPIES-001, DR-COPIES-002, DR-COPIES-003, DR-COPIES-004, DR-COPIES-005, DR-COPIES-006, DR-LOOKS-002, DR-PERMS-005, DR-PERMS-006, DR-TEAMS-010, DR-USES-003, DR-WIDE-001, DR-WIDE-002, DR-WIDE-003, DR-WIDE-004, DR-WIDE-005, DR-WIDE-006, DR-WIDE-007, DR-WIDE-008, DR-WWIDE-001, DR-WWIDE-002
 - verification case: VER-BOARDS, VER-COPIES, VER-WIDE
 - validation case: VAL-COMPANY, VAL-ONPAPER
-- result: RES-ONPAPER1, RES-ONPAPER2, RES-ONPAPER3
+- result: RES-ONPAPER1, RES-ONPAPER2, RES-ONPAPER3, RES-ONPAPER4
 
 ## DEC-0050 Assistants come in through the Model Context Protocol
 
