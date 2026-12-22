@@ -59,7 +59,8 @@ A judge that is right less often but knows when it is unsure can be worth more t
 
 There are many, and the open ones of a few gigabytes are [level with Jev](../design/reviews/2026-12-22-which-decision-model.md), which was the first. An open one is tried first: it runs on one's own
 machine, so no word leaves it and no account is needed. Being small and open is no proof that it works, so a model has to pass
-[a check on real meetings that people have marked](../design/reviews/2026-12-22-which-decision-model.md#the-check) before the trial uses it. [Jev](https://spice.ai/learn/typesafe-jev), a service, and
+[a check on real meetings that people have marked](../design/reviews/2026-12-22-which-decision-model.md#the-check) before the trial uses it. The first, decider 4B,
+[passed for one kind of question of three](../design/reviews/2026-12-22-which-decision-model.md#results): what a statement does. Whether an "okay" agrees or only listens it cannot tell, and says so. [Jev](https://spice.ai/learn/typesafe-jev), a service, and
 [Nemotron 3.5 Decision](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16), open but larger, stay in reserve.
 
 ## What will be compared
@@ -72,6 +73,7 @@ machine, so no word leaves it and no account is needed. Being small and open is 
 | D | As C, and where the shares are close, a language model or a person is asked once more | effort goes where the doubt is | more steps |
 | E | People | the measure for all the others | slow |
 | F | A decision model goes first over every statement. What it is sure of stands, and the rest goes to a language model with more of the conversation in view, with or without the shares | the costly judge reads only what needs it, and has one more thing to go by | what it gets wrong while sure is never looked at again |
+| G | A decision model taught beforehand on meetings that people have marked, in the place it has in B, C, or F | what little teaching there was so far [did more than size](../design/reviews/2026-12-22-which-decision-model.md#what-teaching-does) | marked examples of our own kind are needed; may not carry over to other talk |
 
 C is how the owner's own words can be read: "it discovers and validates". That makes it worth trying and settles nothing.
 

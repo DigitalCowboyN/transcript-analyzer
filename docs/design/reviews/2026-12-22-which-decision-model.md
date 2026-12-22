@@ -92,4 +92,51 @@ point to a mistake no better than a coin would, and it is often wrong while sure
 
 ## Results
 
-Not in yet. The models under check are decider 4B, decider 2B, and Gemma 4 12B, so that size can be seen for what it is worth.
+**Decider 4B, 587 questions: it may go first for one kind of question out of three.**
+
+| | What it does | Which it answers | Listening or agreeing |
+| --- | --- | --- | --- |
+| Right in all, once corrected | 138 of 187, 74% | 108 of 200, 54% (as in real life 68%) | 109 of 200, 55% |
+| 1. Better than without looking around | no (80%) | no (68%) | no (50%, within chance) |
+| 2. The surest third against the least sure | yes: 95 to 45% | yes: 68 to 44% | yes, just: 64 to 45% |
+| 3. The same when turned around | yes, 90% | no, 82% | yes, 91% |
+| 4. **It steers**: mistakes left in the surer half | **yes, 18%** | no, 38% | no, 52% |
+| 5. It holds, after correction | yes, off by 6 points | yes, off by 5 | yes, off by 4 |
+| Good for | going first, with shares that may be shown | nothing yet | nothing yet |
+
+What its shares are worth, once corrected on other meetings:
+
+| Let stand from | What it does: stand, of those right | Mistakes passed on | Which it answers: stand, right | Mistakes passed on | Listening or agreeing: stand, right | Mistakes passed on |
+| --- | --- | --- | --- | --- | --- | --- |
+| 60% | 148 of 187, 84% | 26 of 49 | 70 of 200, 65% | 68 of 92 | 72 of 200, 58% | 61 of 91 |
+| 70% | 134, 85% | 30 | 40, 67% | 79 | 11, 72% | 88 |
+| 80% | 103, 89% | 38 | 13, 69% | 88 | none | 91 |
+| 90% | 56, 94% | 46 | 1, 0% | 91 | none | 91 |
+
+1. **For what a statement does, the owner's idea works.** Its shares run from 95% down to 49%, and what proves right runs with them from 95% to 32%. More than half of the statements can stand at nine in ten right, and
+   three quarters of the mistakes are among those passed on. Three of 187 mistakes were made at 90% or more, which nothing would catch.
+2. **For the "okay" it says that it does not know.** Corrected, 19 of 20 of its shares are below 70%. That is honest, and of no help: everything would go to the next judge. On the 50 that a language model read too, no way of dividing the work did better than the
+   language model by itself, with 38.
+3. **For which statement a reply answers, it falls short of two marks, one of them closely.** It also leans to the nearest one.
+4. **Practice had flattered.** On 40 questions, which statement is answered looked like its strength (16 of 17 right above the line). On 200 it is not.
+
+### What teaching does
+
+The counting methods know no language. They were taught on 51 meetings that people had marked, and the 4B on none. Put to marks 4 and 5 as well, which was thought of only after the results were in:
+
+| | What it does | Listening or agreeing |
+| --- | --- | --- |
+| Counting: right in all | 149 of 187, 80% | 141 of 200, 71% |
+| Mistakes left in the surer half | 8% | 39% |
+| Off by | 5 points | 9 points |
+| Decider 4B: right, mistakes left in the surer half | 74%, 18% | 55%, 52% |
+
+Counting words does better than a model of four billion parameters, with better shares. Where the two agree on what a statement does, 120 of 133 are right (90%). So having seen marked examples of this kind of talk counts for more here than size.
+It is a lead and not a verdict: both were tried on meetings of the same few groups the teaching came from.
+
+### What follows
+
+- Decider 4B may take part in the trial for what a statement does, going first (way F of DEC-0051). For the two others it may not.
+- **The next one to check is a decision model taught on marked meetings.** The marks for it are the same five, and the counting methods are what it has to beat.
+- Decider 2B and Gemma 4 12B have not been run. After this, they would show what size is worth, which now matters less.
+- Not shown: how any of this carries over to interviews, to other groups, or to what was meant in full.
