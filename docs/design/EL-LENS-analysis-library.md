@@ -2,7 +2,7 @@
 
 - **Level:** Component
 - **Parent:** EL-PIPE
-- **Uses:** IF-GROUPS
+- **Uses:** IF-GROUPS, IF-OUTSIDE
 - **Responsibility:** Keep the description of every analysis and of every kind of content, in every version, and say which apply by default. One that looks at a single conversation is called a lens.
 
 ## Standard lenses
@@ -146,3 +146,17 @@ The analysis library shall have each analysis name the kinds of content it needs
 
 - **Satisfies:** REQ-17.3.2
 - **Acceptance:** For the map of the reference meeting it gives minutes for decisions and promises, and feedback for experiences and wishes, and not the conduct of an interview.
+
+## DR-LENS-017 Draw up a description from passages
+
+The analysis library shall propose from passages a person marked a description with a type, its definition, its examples, its fields, and a near miss, as a draft that nothing uses until the person keeps it.
+
+- **Satisfies:** REQ-13.4.6
+- **Acceptance:** From three passages about price, the draft is complete by the rules of the library, and its examples are the passages.
+
+## DR-LENS-018 Name what comes close
+
+The analysis library shall name for a draft the types and kinds of content that come closest to it, each with what sets it apart, or say that there are none.
+
+- **Satisfies:** REQ-13.4.7
+- **Acceptance:** A draft for "tasks people took on" is met with the action item of the minutes; one for "talk about price" with nothing.

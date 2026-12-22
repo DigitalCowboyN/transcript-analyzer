@@ -21,7 +21,7 @@ by `context-records index`; do not edit by hand. The format is in
 | [VER-COUNT Numbers are counted](VER-COUNT-numbers-are-counted.md) | Test | Unit test | DR-COUNT-001, DR-COUNT-002, DR-COUNT-003, DR-COUNT-004 | REF-SCALE, REF-SERIES | Not run |
 | [VER-CURRENT One current analysis](VER-CURRENT-one-current-analysis.md) | Test | Component integration test | DR-COMP-001, DR-COMP-002, DR-COMP-003, DR-COMP-004, DR-COMP-005, DR-CURRENT-001, DR-FINDING-001, DR-FINDING-002 | REF-ANSWERS | Not run |
 | [VER-DATE Relative dates](VER-DATE-relative-dates.md) | Test | Unit test | DR-DATE-001, DR-DATE-002 | REF-ANSWERS | Not run |
-| [VER-DESCRIBE Analyses are descriptions](VER-DESCRIBE-analyses-are-descriptions.md) | Test | Component integration test | DR-LENS-009, DR-LENS-010, DR-STUDY-001, DR-STUDY-002, DR-STUDY-003, DR-STUDY-004, DR-STEPS-010, DR-WLENS-003 | REF-SERIES, REF-COMPANY | Not run |
+| [VER-DESCRIBE Analyses are descriptions](VER-DESCRIBE-analyses-are-descriptions.md) | Test | Component integration test | DR-LENS-009, DR-LENS-010, DR-LENS-017, DR-LENS-018, DR-WLENS-004, DR-STUDY-001, DR-STUDY-002, DR-STUDY-003, DR-STUDY-004, DR-STEPS-010 | REF-SERIES, REF-COMPANY | Not run |
 | [VER-DESK Correcting and settling in place](VER-DESK-correcting-and-settling-in-place.md) | Test | Component integration test | DR-WFIX-001, DR-WFIX-002, DR-WFIX-003, DR-WFIX-004, DR-WFIX-006, DR-WFIX-007, DR-WDESK-001, DR-WDESK-002, DR-WDESK-003, DR-WLIVE-001, DR-WLIVE-002 | REF-ANSWERS | Not run |
 | [VER-DOUBT Doubt is measured and shown](VER-DOUBT-doubt-is-measured-and-shown.md) | Test | Component integration test | DR-SECOND-001, DR-SECOND-002, DR-CONF-001, DR-CONF-002, DR-CONF-003 | REF-ANSWERS, REF-FAULTS | Not run |
 | [VER-EASY Use without a mouse, without color, and by ear](VER-EASY-use-without-a-mouse-without-color-and-by-ear.md) | Demonstration | Item test | DR-EASY-001, DR-EASY-002 | REF-ANSWERS | Not run |
@@ -80,6 +80,7 @@ by `context-records index`; do not edit by hand. The format is in
 | [VER-STORE Accepted means kept](VER-STORE-accepted-means-kept.md) | Test | Item test | DR-LASTING-001, DR-LASTING-002, DR-LASTING-003, DR-LASTING-004, DR-LASTING-005, DR-LASTING-006, DR-LASTING-007, DR-RECS-001, DR-STORE-001, DR-STORE-002, DR-STORE-004, DR-RESULTS-001, DR-PRODUCED-001, DR-PRODUCED-002, DR-PRODUCED-003, DR-SYS-001, DR-SYS-002 | REF-ANSWERS, REF-REPLIES | Not run |
 | [VER-STRUCTURE Topics and interruptions](VER-STRUCTURE-topics-and-interruptions.md) | Test | Component integration test | DR-TOPIC-001, DR-TOPIC-002, DR-TOPIC-003, DR-TOPIC-004, DR-STRUCT-001, DR-STRUCT-002 | REF-ANSWERS, REF-LONG | Not run |
 | [VER-SURVEY What a conversation is and holds is found](VER-SURVEY-what-a-conversation-is-and-holds-is-found.md) | Test | Component integration test | DR-SURVEY-001, DR-SURVEY-002, DR-SURVEY-003, DR-SURVEY-004, DR-SURVEY-005, DR-SURVEY-006, DR-SURVEY-007, DR-SURVEY-008, DR-SURVEY-009, DR-SURVEY-010, DR-MAP-001, DR-MAP-002, DR-CONTENT-001, DR-SCORER-007 | REF-MIXED | Not run |
+| [VER-SWEEP The past is looked through once, and only where asked](VER-SWEEP-the-past-is-looked-through-once-and-only-where-asked.md) | Test | Item integration test | DR-SWEEP-001, DR-THROUGH-001, DR-STEPS-015, DR-STEPS-016, DR-STEPS-017, DR-STEPS-018, DR-STEPS-019, DR-QUEUE-003, DR-COST-004, DR-COUNT-006, DR-ARTIF-010, DR-NOTICE-006, DR-CORR-015, DR-WLENS-003, DR-WLENS-005, DR-WLENS-006 | REF-SCALE, REF-SERIES | Not run |
 | [VER-THEMES Themes come from their members](VER-THEMES-themes-come-from-their-members.md) | Test | Component integration test | DR-THEME-001, DR-THEME-002, DR-THEME-003 | REF-ANSWERS | Not run |
 | [VER-TURN Turns cover the text](VER-TURN-turns-cover-the-text.md) | Test | Unit test | DR-TURN-001, DR-TURN-002 | REF-ANSWERS | Not run |
 | [VER-WEBAPP The app says what the service knows](VER-WEBAPP-the-app-says-what-the-service-knows.md) | Test | Item test | DR-WEB-001, DR-WEB-002, DR-WEB-003, DR-WLIB-002, DR-WLIB-003, DR-WLENS-001, DR-WOWN-001, DR-WOWN-002, DR-WOWN-003, DR-WTEAM-003 | REF-ANSWERS | Not run |
@@ -153,13 +154,17 @@ part they belong to. That can be right; each is worth a look.
 - DR-AGENT-007 pairs with Component integration test and is verified at Item test
 - DR-AGENT-008 pairs with Component integration test and is verified at Item test
 - DR-AGENT-009 pairs with Component integration test and is verified at Item test
+- DR-ARTIF-010 pairs with Component integration test and is verified at Item integration test
 - DR-BACKUP-001 pairs with Component integration test and is verified at System test
 - DR-BACKUP-002 pairs with Component integration test and is verified at System test
 - DR-BACKUP-003 pairs with Component integration test and is verified at System test
 - DR-BACKUP-004 pairs with Component integration test and is verified at System test
 - DR-BACKUP-005 pairs with Component integration test and is verified at System test
 - DR-COPIES-004 pairs with Component integration test and is verified at System test
+- DR-CORR-015 pairs with Component integration test and is verified at Item integration test
+- DR-COST-004 pairs with Component integration test and is verified at Item integration test
 - DR-COUNT-005 pairs with Unit test and is verified at Item integration test
+- DR-COUNT-006 pairs with Unit test and is verified at Item integration test
 - DR-EVAL-002 pairs with Item test and is verified at Component integration test
 - DR-GOLD-003 pairs with Component integration test and is verified at Item test
 - DR-GOLD-005 pairs with Component integration test and is verified at Item test
@@ -176,6 +181,7 @@ part they belong to. That can be right; each is worth a look.
 - DR-LENS-015 pairs with Component integration test and is verified at Item integration test
 - DR-LENS-016 pairs with Component integration test and is verified at Item integration test
 - DR-LOOKS-002 pairs with Component integration test and is verified at System test
+- DR-NOTICE-006 pairs with Component integration test and is verified at Item integration test
 - DR-OPENED-001 pairs with Component integration test and is verified at Item test
 - DR-OPENED-002 pairs with Component integration test and is verified at Item test
 - DR-OPENED-003 pairs with Component integration test and is verified at Item test
@@ -188,6 +194,7 @@ part they belong to. That can be right; each is worth a look.
 - DR-PRODUCED-001 pairs with Component integration test and is verified at Item test
 - DR-PRODUCED-002 pairs with Component integration test and is verified at Item test
 - DR-PRODUCED-003 pairs with Component integration test and is verified at Item test
+- DR-QUEUE-003 pairs with Component integration test and is verified at Item integration test
 - DR-REMOVE-001 pairs with Component integration test and is verified at System test
 - DR-REMOVE-002 pairs with Component integration test and is verified at System test
 - DR-REMOVE-003 pairs with Component integration test and is verified at System test
@@ -203,6 +210,11 @@ part they belong to. That can be right; each is worth a look.
 - DR-STEPS-012 pairs with Component integration test and is verified at Item integration test
 - DR-STEPS-013 pairs with Component integration test and is verified at Item integration test
 - DR-STEPS-014 pairs with Component integration test and is verified at Item integration test
+- DR-STEPS-015 pairs with Component integration test and is verified at Item integration test
+- DR-STEPS-016 pairs with Component integration test and is verified at Item integration test
+- DR-STEPS-017 pairs with Component integration test and is verified at Item integration test
+- DR-STEPS-018 pairs with Component integration test and is verified at Item integration test
+- DR-STEPS-019 pairs with Component integration test and is verified at Item integration test
 - DR-SVC-001 pairs with Item test and is verified at Component integration test
 - DR-SVC-002 pairs with Item test and is verified at System test
 - DR-SVC-003 pairs with Item test and is verified at System test
@@ -223,6 +235,9 @@ part they belong to. That can be right; each is worth a look.
 - DR-WIDE-007 pairs with Component integration test and is verified at System test
 - DR-WIDE-008 pairs with Component integration test and is verified at System test
 - DR-WLENS-001 pairs with Component integration test and is verified at Item test
+- DR-WLENS-003 pairs with Component integration test and is verified at Item integration test
+- DR-WLENS-005 pairs with Component integration test and is verified at Item integration test
+- DR-WLENS-006 pairs with Component integration test and is verified at Item integration test
 - DR-WLIB-002 pairs with Component integration test and is verified at Item test
 - DR-WLIB-003 pairs with Component integration test and is verified at Item test
 - DR-WOWN-001 pairs with Component integration test and is verified at Item test
@@ -257,6 +272,8 @@ part they belong to. That can be right; each is worth a look.
 - DR-UI-001 pairs with System test and is verified at Component integration test
 - DR-UI-002 pairs with System test and is verified at Component integration test
 - DR-GONE-001 pairs with Component integration test and is verified at System test
+- DR-SWEEP-001 pairs with Component integration test and is verified at Item integration test
+- DR-THROUGH-001 pairs with Component integration test and is verified at Item integration test
 - DR-EVALRT-001 pairs with System test and is verified at Item test
 - DR-TESTENV-001 pairs with System test and is verified at Item test
 - DR-WORKRT-001 pairs with System test and is verified at Component integration test

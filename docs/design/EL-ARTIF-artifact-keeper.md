@@ -73,3 +73,10 @@ The artifact keeper shall take in a statement of another project only from someo
 
 - **Satisfies:** REQ-11.1.4, REQ-12.4.1
 - **Acceptance:** A reader without a right to the other project sees that one statement more stands behind the part, and neither its words nor its source.
+
+## DR-ARTIF-010 Hold what the past brings
+
+The artifact keeper shall hold everything a look-through would add to a standing artifact as one proposal, which a person takes whole, in part, or not at all.
+
+- **Satisfies:** REQ-13.5.9
+- **Acceptance:** After a look-through of forty conversations the feedback record is unchanged, one proposal waits, and after a yes to half of it exactly that half is in.

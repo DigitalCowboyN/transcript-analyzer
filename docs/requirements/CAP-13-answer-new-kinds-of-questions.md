@@ -2,9 +2,10 @@
 
 **Intent.** Go beyond what one conversation says to how people dealt with one another in it, how
 groups compare, and how things change over time; and let new kinds of analysis be added as the
-need for them appears, each with the same proof, correction, and history as the first.
+need for them appears, each with the same proof, correction, and history as the first, and each
+able to look through past conversations, which are those that were there before it was asked for.
 
-**Sources.** OWNER (2026-12-22, "list them out"); reviews/2026-12-22-kinds-of-analysis.
+**Sources.** OWNER (2026-12-22, "list them out"; "scan all or a subset of past transcripts"); reviews/2026-12-22-kinds-of-analysis.
 
 ## UC-13.1 See how people dealt with one another
 
@@ -209,6 +210,138 @@ people, history, and measured quality.
 The system shall apply a new analysis to conversations that arrived before it existed, saying
 beforehand what that costs.
 
+- **Status:** retired
+- **Rationale:** Replaced by UC-13.5, which says which ones, what is shown first, and what is known afterward.
 - **Acceptance:** An analysis defined today is applied to every conversation of the reference project after its cost was shown.
 - **Priority:** Must
 - **Source:** OWNER (2026-12-22)
+
+### REQ-13.4.6 Begin with an example
+
+The system shall let a person begin a new analysis from passages that show what they are after,
+and propose the rest of its description for them to change.
+
+- **Rationale:** People recognize what they are after sooner than they can define it.
+- **Acceptance:** From three passages about price in the reference interviews, a description is proposed that a person can use after changing no more than a few words.
+- **Priority:** Should
+- **Source:** OWNER (2026-12-22, "I want this to be smooth")
+
+### REQ-13.4.7 Say what already looks for it
+
+The system shall name, while an analysis is being described, those that already look for something
+close to it, and what sets them apart.
+
+- **Rationale:** Two analyses that find nearly the same split what is known, and are paid for twice.
+- **Acceptance:** A draft that looks for "tasks people took on" is met with the action items that minutes already find.
+- **Priority:** Should
+- **Source:** OWNER (2026-12-22, "I want this to be smooth")
+
+## UC-13.5 Look through past conversations
+
+- **Actor:** Researcher
+- **Goal:** Have an analysis look through everything that is already there, or through the part that matters.
+- **Outcome:** What it finds in the chosen conversations stands beside what was known, and of every other one it is known that nobody has looked.
+
+### REQ-13.5.1 Choose which ones
+
+The system shall let a person have an analysis look through all past conversations they may see, or
+a part of them chosen by project, date, kind, participant, likely content, or one by one.
+
+- **Acceptance:** On the reference project, the same analysis is asked for over all, over the interviews only, over those since a date, and over three picked by hand, and each time looks through exactly those.
+- **Priority:** Must
+- **Source:** OWNER (2026-12-22, "scan all or a subset of past transcripts")
+
+### REQ-13.5.2 Show what it takes before it starts
+
+The system shall show, before an analysis starts on past conversations, how many it will look
+through, what that costs and how long it takes, and which are left out and why.
+
+- **Rationale:** Looking through everything is the largest single expense there is.
+- **Acceptance:** For the reference project, all four are shown, a conversation whose participants did not agree to analysis is named as left out, and nothing starts without a yes.
+- **Priority:** Must
+- **Source:** NEW (review of adding an analysis, 2026-12-22)
+
+### REQ-13.5.3 Choose past, coming, or both
+
+The system shall let a person choose for each analysis whether it covers past conversations, those
+still to come, or both.
+
+- **Acceptance:** With both chosen, a conversation that arrives while the past ones are looked through is looked through once; with only past chosen, not at all.
+- **Priority:** Must
+- **Source:** OWNER (2026-12-22, "scan all or a subset of past transcripts")
+
+### REQ-13.5.4 Begin with a few, then widen
+
+The system shall let a person extend an analysis from a few past conversations to more, after showing
+how many of its first results people found right, and repeat none of those already done.
+
+- **Rationale:** A flaw in a description shows in five conversations as well as in five hundred.
+- **Acceptance:** An analysis is run on five conversations, judged, and extended to forty: the share found right is shown first, and the five are neither looked through nor paid for again.
+- **Priority:** Must
+- **Source:** OWNER (2026-12-22, "I want this to be smooth")
+
+### REQ-13.5.5 Show where it has and has not looked
+
+The system shall show for every analysis which conversations it looked through and in which version,
+and which it passed over, left out, failed on, or was never asked to look through.
+
+- **Rationale:** "Nothing found" and "nobody looked" are easily taken for each other.
+- **Acceptance:** After a run over part of the reference project, every conversation of the project stands in exactly one of these groups.
+- **Priority:** Must
+- **Source:** NEW (review of adding an analysis, 2026-12-22)
+
+### REQ-13.5.6 Count only where it has looked
+
+The system shall leave conversations that an analysis has not looked through out of every count,
+comparison, and trend made from its results, and say how many those are.
+
+- **Rationale:** Otherwise a subject seems to appear on the day somebody began to look for it.
+- **Acceptance:** An analysis applied only to the last three of twelve months shows no rise from nothing, and says that nine months were not looked through.
+- **Priority:** Must
+- **Source:** NEW (review of adding an analysis, 2026-12-22)
+
+### REQ-13.5.7 Use it while it is under way
+
+The system shall give the results of each past conversation as soon as it is done, and keep them
+when a person stops the rest.
+
+- **Acceptance:** Stopped after a third of the reference project, the results of that third stand, and the rest are shown as not looked through.
+- **Priority:** Should
+- **Source:** NEW (review of adding an analysis, 2026-12-22)
+
+### REQ-13.5.8 Let the day's work go first
+
+The system shall look through past conversations without delaying the analysis of those that arrive
+in the meantime.
+
+- **Acceptance:** While a thousand past conversations are being looked through, the reference meeting is analyzed in its usual time.
+- **Priority:** Should
+- **Source:** NEW (review of adding an analysis, 2026-12-22)
+
+### REQ-13.5.9 Add to artifacts together
+
+The system shall hold what past conversations bring for standing artifacts as one proposal, until a
+person agrees to all or part of it.
+
+- **Rationale:** A record that people know well should not change in forty places overnight.
+- **Acceptance:** An analysis over forty past conversations leaves the feedback record as it was and offers one proposal with everything it would add.
+- **Priority:** Should
+- **Source:** NEW (review of adding an analysis, 2026-12-22)
+
+### REQ-13.5.10 Bring it up to a new version
+
+The system shall let a person apply a changed analysis again to conversations looked through with an
+earlier version, all or part, and show which results came, went, and changed.
+
+- **Acceptance:** After one definition is changed, ten conversations are brought up to it, the differences are listed, and the others are shown as standing at the earlier version.
+- **Priority:** Should
+- **Source:** NEW (review of adding an analysis, 2026-12-22)
+
+### REQ-13.5.11 Take it back
+
+The system shall let a person take back everything an analysis brought from past conversations in one
+step, and undo that.
+
+- **Acceptance:** A run over forty conversations is taken back: its results are gone from findings, counts, and proposals, what people wrote is still there, and undoing it brings the results back.
+- **Priority:** Should
+- **Source:** NEW (review of adding an analysis, 2026-12-22)

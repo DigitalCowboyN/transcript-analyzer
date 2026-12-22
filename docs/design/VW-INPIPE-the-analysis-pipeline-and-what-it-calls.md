@@ -177,7 +177,7 @@ interfaces:
     title: Outside work
     kind: Call
     provider: EL-GATE
-    users: [EL-EXT, EL-JOIN, EL-JUDGE, EL-MEANING, EL-SECOND, EL-SPEAK, EL-SURVEY, EL-TOPIC]
+    users: [EL-EXT, EL-JOIN, EL-JUDGE, EL-LENS, EL-MEANING, EL-SECOND, EL-SPEAK, EL-SURVEY, EL-TOPIC]
   IF-PLUGIN:
     title: Language pack
     kind: Data

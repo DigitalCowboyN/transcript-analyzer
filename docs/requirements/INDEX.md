@@ -6,7 +6,7 @@ do not edit by hand (`context-records check` reports it when out of date).
 Rationale, acceptance criteria, and sources are in the capability files: follow the links.
 The method, actors, terms, and open questions are in the [README](README.md).
 
-**17 capabilities, 73 use cases, 286 requirements (150 Must, 114 Should, 22 Could); 7 retired; 37 with a TBD.**
+**17 capabilities, 74 use cases, 298 requirements (155 Must, 121 Should, 22 Could); 8 retired; 37 with a TBD.**
 
 | Capability | Use cases | Requirements |
 | --- | --- | --- |
@@ -22,7 +22,7 @@ The method, actors, terms, and open questions are in the [README](README.md).
 | [CAP-10 Operate dependably](#cap-10-operate-dependably) | 5 | 16 |
 | [CAP-11 Work as teams and individuals](#cap-11-work-as-teams-and-individuals) | 4 | 14 |
 | [CAP-12 Build lasting artifacts from conversations](#cap-12-build-lasting-artifacts-from-conversations) | 4 | 14 |
-| [CAP-13 Answer new kinds of questions](#cap-13-answer-new-kinds-of-questions) | 4 | 21 |
+| [CAP-13 Answer new kinds of questions](#cap-13-answer-new-kinds-of-questions) | 5 | 33 |
 | [CAP-14 See across the company](#cap-14-see-across-the-company) | 2 | 12 |
 | [CAP-15 Work with assistants](#cap-15-work-with-assistants) | 3 | 14 |
 | [CAP-16 Discover what people mean](#cap-16-discover-what-people-mean) | 5 | 25 |
@@ -666,7 +666,7 @@ Let one conversation serve several purposes at once. What it holds for a meeting
 
 ## CAP-13 Answer new kinds of questions
 
-Go beyond what one conversation says to how people dealt with one another in it, how groups compare, and how things change over time; and let new kinds of analysis be added as the need for them appears, each with the same proof, correction, and history as the first. [Full text](CAP-13-answer-new-kinds-of-questions.md).
+Go beyond what one conversation says to how people dealt with one another in it, how groups compare, and how things change over time; and let new kinds of analysis be added as the need for them appears, each with the same proof, correction, and history as the first, and each able to look through past conversations, which are those that were there before it was asked for. [Full text](CAP-13-answer-new-kinds-of-questions.md).
 
 ### [UC-13.1 See how people dealt with one another](CAP-13-answer-new-kinds-of-questions.md#uc-131-see-how-people-dealt-with-one-another)
 
@@ -715,7 +715,27 @@ Go beyond what one conversation says to how people dealt with one another in it,
 | [REQ-13.4.2](CAP-13-answer-new-kinds-of-questions.md#req-1342-build-one-analysis-on-another) Build one analysis on another | The system shall let an analysis use the results of others. | Should |
 | [REQ-13.4.3](CAP-13-answer-new-kinds-of-questions.md#req-1343-run-it-when-it-is-wanted) Run it when it is wanted | The system shall run an analysis when asked, whenever something it looks at arrives or changes, or at set times. | Should |
 | [REQ-13.4.4](CAP-13-answer-new-kinds-of-questions.md#req-1344-hold-every-analysis-to-the-same-rules) Hold every analysis to the same rules | The system shall give every analysis, whoever defined it, evidence for each result, correction by people, history, and measured quality. | Must |
-| [REQ-13.4.5](CAP-13-answer-new-kinds-of-questions.md#req-1345-apply-it-to-what-is-already-there) Apply it to what is already there | The system shall apply a new analysis to conversations that arrived before it existed, saying beforehand what that costs. | Must |
+| [REQ-13.4.5](CAP-13-answer-new-kinds-of-questions.md#req-1345-apply-it-to-what-is-already-there) Apply it to what is already there | The system shall apply a new analysis to conversations that arrived before it existed, saying beforehand what that costs. | Retired |
+| [REQ-13.4.6](CAP-13-answer-new-kinds-of-questions.md#req-1346-begin-with-an-example) Begin with an example | The system shall let a person begin a new analysis from passages that show what they are after, and propose the rest of its description for them to change. | Should |
+| [REQ-13.4.7](CAP-13-answer-new-kinds-of-questions.md#req-1347-say-what-already-looks-for-it) Say what already looks for it | The system shall name, while an analysis is being described, those that already look for something close to it, and what sets them apart. | Should |
+
+### [UC-13.5 Look through past conversations](CAP-13-answer-new-kinds-of-questions.md#uc-135-look-through-past-conversations)
+
+**Researcher:** Have an analysis look through everything that is already there, or through the part that matters.
+
+| Requirement | Statement | Priority |
+| --- | --- | --- |
+| [REQ-13.5.1](CAP-13-answer-new-kinds-of-questions.md#req-1351-choose-which-ones) Choose which ones | The system shall let a person have an analysis look through all past conversations they may see, or a part of them chosen by project, date, kind, participant, likely content, or one by one. | Must |
+| [REQ-13.5.2](CAP-13-answer-new-kinds-of-questions.md#req-1352-show-what-it-takes-before-it-starts) Show what it takes before it starts | The system shall show, before an analysis starts on past conversations, how many it will look through, what that costs and how long it takes, and which are left out and why. | Must |
+| [REQ-13.5.3](CAP-13-answer-new-kinds-of-questions.md#req-1353-choose-past-coming-or-both) Choose past, coming, or both | The system shall let a person choose for each analysis whether it covers past conversations, those still to come, or both. | Must |
+| [REQ-13.5.4](CAP-13-answer-new-kinds-of-questions.md#req-1354-begin-with-a-few-then-widen) Begin with a few, then widen | The system shall let a person extend an analysis from a few past conversations to more, after showing how many of its first results people found right, and repeat none of those already done. | Must |
+| [REQ-13.5.5](CAP-13-answer-new-kinds-of-questions.md#req-1355-show-where-it-has-and-has-not-looked) Show where it has and has not looked | The system shall show for every analysis which conversations it looked through and in which version, and which it passed over, left out, failed on, or was never asked to look through. | Must |
+| [REQ-13.5.6](CAP-13-answer-new-kinds-of-questions.md#req-1356-count-only-where-it-has-looked) Count only where it has looked | The system shall leave conversations that an analysis has not looked through out of every count, comparison, and trend made from its results, and say how many those are. | Must |
+| [REQ-13.5.7](CAP-13-answer-new-kinds-of-questions.md#req-1357-use-it-while-it-is-under-way) Use it while it is under way | The system shall give the results of each past conversation as soon as it is done, and keep them when a person stops the rest. | Should |
+| [REQ-13.5.8](CAP-13-answer-new-kinds-of-questions.md#req-1358-let-the-days-work-go-first) Let the day's work go first | The system shall look through past conversations without delaying the analysis of those that arrive in the meantime. | Should |
+| [REQ-13.5.9](CAP-13-answer-new-kinds-of-questions.md#req-1359-add-to-artifacts-together) Add to artifacts together | The system shall hold what past conversations bring for standing artifacts as one proposal, until a person agrees to all or part of it. | Should |
+| [REQ-13.5.10](CAP-13-answer-new-kinds-of-questions.md#req-13510-bring-it-up-to-a-new-version) Bring it up to a new version | The system shall let a person apply a changed analysis again to conversations looked through with an earlier version, all or part, and show which results came, went, and changed. | Should |
+| [REQ-13.5.11](CAP-13-answer-new-kinds-of-questions.md#req-13511-take-it-back) Take it back | The system shall let a person take back everything an analysis brought from past conversations in one step, and undo that. | Should |
 
 
 ## CAP-14 See across the company

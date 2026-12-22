@@ -24,3 +24,10 @@ The cost keeper shall refuse to start new analysis once the owner's spending lim
 
 - **Satisfies:** REQ-10.4.3
 - **Acceptance:** With a limit below the reference set's cost, analysis stops at the limit and says why.
+
+## DR-COST-004 Estimate a look-through
+
+The cost keeper shall estimate the cost and the time of a look-through from what the same analysis took on conversations already done, by length, and before there are any from lengths alone, saying which of the two it is.
+
+- **Satisfies:** REQ-13.5.2
+- **Acceptance:** After five conversations of the reference project, the estimate for the rest is within the target share of what they cost (OQ-4).

@@ -3,7 +3,7 @@
 - **Kind:** User
 - **Provided by:** EL-WEB
 - **Answered by:** EL-WLIB, EL-WREAD, EL-WFIX, EL-WFIND, EL-WDESK, EL-WASK, EL-WLENS, EL-WSHARE, EL-WTEAM, EL-WOWN, EL-WART, EL-WWIDE
-- **Carries:** DA-CONV, DA-FINDING, DA-FIX, DA-LENSDEF, DA-ANSWER, DA-STMT, DA-CTX, DA-ART, DA-MAP
+- **Carries:** DA-CONV, DA-FINDING, DA-FIX, DA-LENSDEF, DA-ANSWER, DA-STMT, DA-CTX, DA-ART, DA-MAP, DA-SWEEP
 - **Responsibility:** Everything a signed-in person does with the system.
 
 ## Definition
@@ -15,7 +15,7 @@
 | Findings | filtering, comparing, themes | EL-WFIND |
 | Review | what is uncertain, conflicting, or no longer fits | EL-WDESK |
 | Ask | questions and word search | EL-WASK |
-| Lenses | writing and trying lenses | EL-WLENS |
+| Lenses | writing and trying lenses, looking through past conversations, and seeing where each has looked | EL-WLENS |
 | Artifacts | minutes, feedback, decisions, promises, and others that last | EL-WART |
 | Company | what all conversations show, for those named | EL-WWIDE |
 | Share | exports, shared readings, stand-ins | EL-WSHARE |

@@ -46,3 +46,10 @@ The notifier shall continue after an interruption from the last thing it told of
 
 - **Satisfies:** REQ-10.1.2, REQ-07.2.3
 - **Acceptance:** Stopping it while ten runs finish, then starting it, tells of all ten once.
+
+## DR-NOTICE-006 Tell of a look-through once
+
+The notifier shall tell the person who started a look-through once when it is done or has stopped, with how many conversations gave results and how many failed, and not for each conversation.
+
+- **Satisfies:** REQ-10.1.2
+- **Acceptance:** A look-through of two hundred conversations sends one message.

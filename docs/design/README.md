@@ -6,7 +6,7 @@ one graph is in `context-records formats links`.
 
 Status: the first full design is written, from the System down to the units that need records. Of all
 of it, only the scorer and the reference checker exist as code, and that code says so with marks. The owner has
-accepted the [decisions](../decisions/INDEX.md) it rests on, except DEC-0053, which is new. Accepted
+accepted the [decisions](../decisions/INDEX.md) it rests on, except DEC-0053 and DEC-0054, which are new. Accepted
 means chosen, and not that it can no longer change: nothing is built on it yet.
 
 **Start here:**
@@ -24,7 +24,8 @@ means chosen, and not that it can no longer change: nothing is built on it yet.
    Who or what does the judging is [open, and the next step](../decisions/DEC-0051-how-meaning-is-judged-is-settled-by-a-trial.md).
 5. The first look: [what a conversation is and holds](EL-SURVEY-surveyor.md), as in [finding out what an unknown one holds](SC-HOLDS-find-out-what-an-unknown-conversation-holds.md)
    and [an analysis that begins with a first pass](SC-FIRST-an-analysis-begins-with-a-first-pass.md). The [review](reviews/2026-12-22-what-a-conversation-is-about.md) has the figures.
-6. Four more for what came with the owner's answers of 2026-12-22:
+6. [Adding an analysis and running it over the past](SC-PAST-look-through-past-conversations.md), with a [chart](reviews/2026-12-22-adding-an-analysis.md#the-chart) of every step.
+7. Four more for what came with the owner's answers of 2026-12-22:
    [changing what a reply was taken for](SC-RETHINK-change-what-a-reply-was-taken-for.md),
    [one meeting that feeds three artifacts](SC-THREE-one-meeting-feeds-minutes-feedback-and-decisions.md),
    [a question to the whole company](SC-COMPANY-ask-what-the-whole-company-has-heard.md), and

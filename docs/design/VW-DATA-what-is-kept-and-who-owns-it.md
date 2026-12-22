@@ -223,7 +223,11 @@ owners:
       DA-RUN:
         title: Run
         kind: Entity
-        relates: [DA-CONV, DA-LENSDEF, DA-METHV]
+        relates: [DA-SWEEP, DA-CONV, DA-LENSDEF, DA-METHV]
+      DA-SWEEP:
+        title: Look-through
+        kind: Entity
+        relates: [DA-LENSDEF, DA-RUN, DA-CONV, DA-PROJ]
   EL-TOPIC:
     title: Topic marker
     data:

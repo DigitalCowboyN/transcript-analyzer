@@ -16,4 +16,4 @@
 9. EL-API → EL-COST: what will the project cost? (IF-BUDGET)
 10. EX-RES → EL-WLENS: goes ahead (IF-UI)
 11. EL-WLENS → EL-API: apply it to every conversation (IF-APP)
-12. EL-API → EL-STEPS: start a run for each (IF-WORK)
+12. EL-API → EL-STEPS: start a look-through of all of them (IF-WORK)

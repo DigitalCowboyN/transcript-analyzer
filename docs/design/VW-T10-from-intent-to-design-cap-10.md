@@ -27,6 +27,9 @@ intent:
       DR-NOTICE-005:
         title: Go on where it stopped
         record: EL-NOTICE
+      DR-NOTICE-006:
+        title: Tell of a look-through once
+        record: EL-NOTICE
   REQ-10.1.3:
     title: Finish in reasonable time
     satisfied_by:

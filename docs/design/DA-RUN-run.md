@@ -2,7 +2,7 @@
 
 - **Kind:** Entity
 - **Owner:** EL-STEPS
-- **Relates to:** DA-CONV, DA-LENSDEF, DA-METHV
+- **Relates to:** DA-SWEEP, DA-CONV, DA-LENSDEF, DA-METHV
 - **Meaning:** One analysis of one conversation, asked for once.
 
 ## Fields
@@ -13,7 +13,8 @@
 | Input | the original's fingerprint and the number of the last change included |
 | Lens, method, and language versions | those used |
 | Settings | those that change results |
-| Passed over | conversations and parts not read closely, each with its share; what the sample showed |
+| Part of | the look-through it belongs to, if any |
+| Passed over | parts not read closely, each with its share; what the sample showed |
 | Steps | each with state, recipe key, tries, start, and end |
 | State | see SM-RUNS |
 | Reason | when it stopped |

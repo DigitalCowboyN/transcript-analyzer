@@ -152,15 +152,120 @@ intent:
       DR-STUDY-003:
         title: Prove like a lens
         record: EL-STUDY
-  REQ-13.4.5:
-    title: Apply it to what is already there
+  REQ-13.4.6:
+    title: Begin with an example
+    satisfied_by:
+      DR-LENS-017:
+        title: Draw up a description from passages
+        record: EL-LENS
+      DR-WLENS-004:
+        title: Begin at a passage
+        record: EL-WLENS
+  REQ-13.4.7:
+    title: Say what already looks for it
+    satisfied_by:
+      DR-LENS-018:
+        title: Name what comes close
+        record: EL-LENS
+      DR-WLENS-004:
+        title: Begin at a passage
+        record: EL-WLENS
+  REQ-13.5.1:
+    title: Choose which ones
+    satisfied_by:
+      DR-STEPS-015:
+        title: Fix the list at the start
+        record: EL-STEPS
+      DR-WLENS-003:
+        title: Choose past conversations
+        record: EL-WLENS
+  REQ-13.5.2:
+    title: Show what it takes before it starts
+    satisfied_by:
+      DR-COST-004:
+        title: Estimate a look-through
+        record: EL-COST
+      DR-WLENS-003:
+        title: Choose past conversations
+        record: EL-WLENS
+  REQ-13.5.3:
+    title: "Choose past, coming, or both"
     satisfied_by:
       DR-STEPS-010:
         title: Run it when it is wanted
         record: EL-STEPS
+      DR-STEPS-015:
+        title: Fix the list at the start
+        record: EL-STEPS
       DR-WLENS-003:
-        title: Apply it to what is there
+        title: Choose past conversations
         record: EL-WLENS
+  REQ-13.5.4:
+    title: "Begin with a few, then widen"
+    satisfied_by:
+      DR-STEPS-016:
+        title: Widen without repeating
+        record: EL-STEPS
+      DR-WLENS-005:
+        title: Have the first results judged
+        record: EL-WLENS
+  REQ-13.5.5:
+    title: Show where it has and has not looked
+    satisfied_by:
+      DR-STEPS-017:
+        title: Know where each analysis has looked
+        record: EL-STEPS
+      DR-WLENS-006:
+        title: Show where it has looked
+        record: EL-WLENS
+      DR-SWEEP-001:
+        title: Name what it came to
+        record: DA-SWEEP
+      DR-THROUGH-001:
+        title: End with an answer for each
+        record: SM-THROUGH
+  REQ-13.5.6:
+    title: Count only where it has looked
+    satisfied_by:
+      DR-COUNT-006:
+        title: Count only where someone has looked
+        record: EL-COUNT
+      DR-STEPS-017:
+        title: Know where each analysis has looked
+        record: EL-STEPS
+  REQ-13.5.7:
+    title: Use it while it is under way
+    satisfied_by:
+      DR-STEPS-018:
+        title: Give each when it is done
+        record: EL-STEPS
+  REQ-13.5.8:
+    title: "Let the day's work go first"
+    satisfied_by:
+      DR-QUEUE-003:
+        title: Put the past behind the present
+        record: EL-QUEUE
+  REQ-13.5.9:
+    title: Add to artifacts together
+    satisfied_by:
+      DR-ARTIF-010:
+        title: Hold what the past brings
+        record: EL-ARTIF
+  REQ-13.5.10:
+    title: Bring it up to a new version
+    satisfied_by:
+      DR-STEPS-019:
+        title: Compare with the version before
+        record: EL-STEPS
+      DR-WLENS-006:
+        title: Show where it has looked
+        record: EL-WLENS
+  REQ-13.5.11:
+    title: Take it back
+    satisfied_by:
+      DR-CORR-015:
+        title: Take back a look-through
+        record: EL-CORR
 standalone: {}
 ```
 <!-- end map -->

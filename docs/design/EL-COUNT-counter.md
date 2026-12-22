@@ -43,3 +43,10 @@ The counter shall give for a project how many conversations hold each kind of co
 
 - **Satisfies:** REQ-17.4.2
 - **Acceptance:** On a generated project in which one kind never occurs and one occurs once, both are named, and every number equals a count by another program.
+
+## DR-COUNT-006 Count only where someone has looked
+
+The counter shall take into a count, comparison, or trend made from an analysis's results only the conversations it looked through, and give the number of the others beside it.
+
+- **Satisfies:** REQ-13.5.6
+- **Acceptance:** On a generated year in which a subject comes up equally often every month and only the last three were looked through, no rise is reported, and nine months are shown as not looked through.

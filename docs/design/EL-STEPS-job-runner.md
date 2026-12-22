@@ -11,6 +11,11 @@ Every analysis begins with the maps of the conversations it looks at (DEC-0053).
 content that no map has yet. A single conversation is then read for whatever was asked. Of many, those likely to hold something are read first, and those that hardly do are passed
 over, if that was measured to lose little.
 
+## How past conversations are looked through
+
+An analysis that is asked to look through past conversations gets a look-through (DA-SWEEP): the list is fixed at the start, and each conversation on it becomes a run of its own (DEC-0054). What was worked out
+about a conversation when it arrived, such as its speakers, what its statements mean, and its map, is used as it stands. Only what the new analysis asks for is new work.
+
 ## DR-STEPS-001 Resume where it stopped
 
 The job runner shall continue an interrupted run from its first unfinished step.
@@ -79,7 +84,7 @@ The job runner shall add an entry to the conversation's log for each statement w
 
 The job runner shall run an analysis when someone asks, when something it looks at arrives or changes, or at set times, as the person who set it up chose.
 
-- **Satisfies:** REQ-13.4.3, REQ-13.4.5
+- **Satisfies:** REQ-13.4.3, REQ-13.5.3
 - **Acceptance:** One analysis is run in each of the three ways, and over every conversation that was there before it.
 
 ## DR-STEPS-011 Begin with a first pass
@@ -91,7 +96,7 @@ The job runner shall have the maps of all conversations an analysis looks at mad
 
 ## DR-STEPS-012 Name what was passed over
 
-The job runner shall record with a run every conversation and part it passed over, with the share it was given, and read any of them when asked.
+The job runner shall record with a run every part, and with a look-through every conversation, that it passed over, with the share it was given, and read any of them when asked.
 
 - **Satisfies:** REQ-17.3.3
 - **Acceptance:** Read and passed over together make up everything the run looked at, and one request has a conversation that was passed over read like the rest.
@@ -111,3 +116,38 @@ The job runner shall pass something over only for kinds of content whose loss to
 - **Satisfies:** REQ-17.3.4
 - **Rationale:** What a lens finds outside the places of the map, in conversations it reads whole, gives this measure without further reading. For that, the lens is not told what the map says.
 - **Acceptance:** For a kind with no measurement, a run passes over nothing and says why.
+
+## DR-STEPS-015 Fix the list at the start
+
+The job runner shall fix the list of a look-through at the project's last entry when it starts, and give conversations accepted after that entry to the same analysis only when it was asked to cover coming ones.
+
+- **Satisfies:** REQ-13.5.1, REQ-13.5.3
+- **Acceptance:** With conversations arriving at every moment of a look-through, each is looked through once when coming ones are covered, and none of them when they are not.
+
+## DR-STEPS-016 Widen without repeating
+
+The job runner shall add to a look-through only conversations that the same version of the analysis has not looked through as they now stand.
+
+- **Satisfies:** REQ-13.5.4
+- **Acceptance:** Widened from five conversations to forty, it makes requests for 35. One of the five that was corrected since is looked through again, and named.
+
+## DR-STEPS-017 Know where each analysis has looked
+
+The job runner shall tell for any analysis, version, and conversation whether it was looked through, passed over, left out, failed, or never asked for, working it out from the logs and the stored results.
+
+- **Satisfies:** REQ-13.5.5, REQ-13.5.6
+- **Acceptance:** On the generated project, the five groups equal those worked out from the logs by another program, and together they make up all of it.
+
+## DR-STEPS-018 Give each when it is done
+
+The job runner shall make the results of each conversation readable once its run is finished, and stop a look-through between two runs when asked.
+
+- **Satisfies:** REQ-13.5.7
+- **Acceptance:** Stopped after a third, that third reads like any other result, and nothing is sent out afterward.
+
+## DR-STEPS-019 Compare with the version before
+
+The job runner shall look again, when asked, through conversations done with an earlier version of an analysis, and give for each which results came, went, and changed.
+
+- **Satisfies:** REQ-13.5.10
+- **Acceptance:** After one definition is changed, the differences for ten conversations equal those a person marked, and corrections made to the earlier results still stand.

@@ -24,3 +24,10 @@ The work queue shall take the entry that accepts a conversation as the request f
 
 - **Satisfies:** DR-SYS-010
 - **Acceptance:** A crash at any point during submission leaves both or neither.
+
+## DR-QUEUE-003 Put the past behind the present
+
+The work queue shall hand out work of a look-through only while no work is waiting for a conversation that has just arrived or that someone has open.
+
+- **Satisfies:** REQ-13.5.8
+- **Acceptance:** With a thousand past conversations in work, a new one is finished in the time it takes without them, give or take one step.

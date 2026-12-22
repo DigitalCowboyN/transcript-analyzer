@@ -116,3 +116,10 @@ The correction keeper shall keep what people say about a conversation's kind, it
 
 - **Satisfies:** REQ-17.5.1, REQ-17.5.3
 - **Acceptance:** A place taken away stays away and one added stays after a new map by another method, and the history shows who said so.
+
+## DR-CORR-015 Take back a look-through
+
+The correction keeper shall take back all results of a look-through with one entry, leave standing what people added, corrected, or wrote about them, and bring the results back when that entry is undone.
+
+- **Satisfies:** REQ-13.5.11
+- **Acceptance:** Forty conversations read as before the look-through but for one finding that a person had confirmed, which stands with their name; after an undo all results are back.
