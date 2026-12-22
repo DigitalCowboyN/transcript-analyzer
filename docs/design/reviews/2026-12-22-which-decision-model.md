@@ -122,7 +122,7 @@ What its shares are worth, once corrected on other meetings:
 
 ### What teaching does
 
-The counting methods know no language. They were taught on 51 meetings that people had marked, and the 4B on none. Put to marks 4 and 5 as well, which was thought of only after the results were in:
+The counting methods know no language. They were taught on 51 meetings that people had marked. The 4B was used as it comes. Put to marks 4 and 5 as well, which was thought of only after the results were in:
 
 | | What it does | Listening or agreeing |
 | --- | --- | --- |
