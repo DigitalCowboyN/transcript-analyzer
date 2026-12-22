@@ -121,7 +121,7 @@ scope, run `context-records about ID`.
 - verification case: 77
 - validation case: 14
 - reference set: 11
-- result: 4
+- result: 5
 - policy: 12
 - code unit: 17
 
@@ -145,7 +145,7 @@ scope, run `context-records about ID`.
 - verification case: 77
 - validation case: 14
 - reference set: 11
-- result: 4
+- result: 5
 - decision: 45
 - policy: 12
 
