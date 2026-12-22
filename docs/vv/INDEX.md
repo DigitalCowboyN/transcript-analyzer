@@ -74,7 +74,7 @@ by `context-records index`; do not edit by hand. The format is in
 | --- | --- | --- | --- | --- |
 | [VAL-FINDOUT Questions across a project](VAL-FINDOUT-questions-across-a-project.md) | CAP-06 | Two researchers with a project of twenty conversations or more | — | Not run |
 | [VAL-HANDON A stakeholder trusts what they were handed](VAL-HANDON-a-stakeholder-trusts-what-they-were-handed.md) | CAP-07 | Two stakeholders who were at none of the interviews | — | Not run |
-| [VAL-ONPAPER The design still answers what was asked](VAL-ONPAPER-the-design-still-answers-what-was-asked.md) | CAP-01, CAP-02, CAP-03, CAP-04, CAP-05, CAP-06, CAP-07, CAP-08, CAP-09, CAP-10, CAP-11 | Someone who knows what the need is, reading. The owner's reading counts most | — | Not run |
+| [VAL-ONPAPER The design still answers what was asked](VAL-ONPAPER-the-design-still-answers-what-was-asked.md) | CAP-01, CAP-02, CAP-03, CAP-04, CAP-05, CAP-06, CAP-07, CAP-08, CAP-09, CAP-10, CAP-11 | Someone who knows what the need is, reading. The owner's reading counts most | — | Passed 2026-12-22 |
 | [VAL-OWNWORK A researcher analyzes their own interviews](VAL-OWNWORK-a-researcher-analyzes-their-own-interviews.md) | CAP-01, CAP-02, CAP-03, CAP-04 | Three researchers, each with three interviews they have already analyzed by hand | — | Not run |
 | [VAL-REPAIR Corrections are worth making](VAL-REPAIR-corrections-are-worth-making.md) | CAP-05 | The same researchers, a month later | — | Not run |
 | [VAL-RUNIT The owner runs it for a month](VAL-RUNIT-the-owner-runs-it-for-a-month.md) | CAP-08, CAP-10 | The owner | — | Not run |
