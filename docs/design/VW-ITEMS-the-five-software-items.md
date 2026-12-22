@@ -70,6 +70,11 @@ interfaces:
     kind: Data
     provider: EL-STORE
     users: [EL-SVC]
+  IF-PAGES:
+    title: Copies to read
+    kind: Data
+    provider: EL-STORE
+    users: [EL-SVC]
   IF-PLUGIN:
     title: Language pack
     kind: Data

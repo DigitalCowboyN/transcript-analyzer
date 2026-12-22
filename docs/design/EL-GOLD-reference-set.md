@@ -40,3 +40,10 @@ The reference set shall hold at least three conversations of two hours to a full
 - **Satisfies:** REQ-08.1.8
 - **Rationale:** The five present ones run from six to twenty minutes of talk, so no length problem could show in them.
 - **Acceptance:** Each long conversation has a decision reversed hours later, an owner named long after the action, a decision said twice in different words, a statement that crosses a likely cut, and a reference back to something said much earlier.
+
+## DR-GOLD-005 Hold answers for the rest
+
+The reference set shall hold marked statements, a series of conversations, artifacts, and questions across teams, with the answers that people gave.
+
+- **Satisfies:** REQ-08.1.1, REQ-13.4.4
+- **Acceptance:** Each standard analysis has at least one conversation or series with answers.

@@ -2,13 +2,13 @@
 
 - **Level:** Component
 - **Parent:** EL-STORE
-- **Responsibility:** Hold what people gave, changed, and asked for, as original texts and logs of entries.
+- **Responsibility:** Hold what people gave, changed, and asked for, and every change to a statement's context, as original texts and logs of entries.
 
 ## How it works
 
 An entry is one line: its number in the log, its number in the project, who, when, what, the version it was made on, and a fingerprint of
-the line. It is accepted once it is on the disk. How things stand is worked out from the entries when a project is opened, and
-stored nowhere.
+the line. It is accepted once it is on the disk. How things stand is worked out from the entries when a project is opened. The
+readable copies show it, and nothing relies on them.
 
 ## DR-LASTING-001 Never lose an accepted record
 

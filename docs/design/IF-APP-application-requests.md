@@ -2,7 +2,7 @@
 
 - **Kind:** Call
 - **Provided by:** EL-API
-- **Carries:** DA-CONV, DA-TRN, DA-SPKR, DA-SEG, DA-FINDING, DA-FIX, DA-LENSDEF, DA-THEMES, DA-ANSWER, DA-REMARK
+- **Carries:** DA-CONV, DA-TRN, DA-SPKR, DA-SEG, DA-FINDING, DA-FIX, DA-LENSDEF, DA-THEMES, DA-ANSWER, DA-REMARK, DA-STMT, DA-CTX, DA-ART
 - **Technology:** HTTP, JSON (DEC-0022, proposed)
 - **Responsibility:** Everything the web app asks of the analysis service.
 
@@ -13,12 +13,15 @@
 | People and places | who am I; spaces, teams, members, rights, projects | EL-ACCESS |
 | Conversations | add, describe, move, include by reference, record permitted uses | EL-INTAKE, EL-ACCESS |
 | Analysis | apply a lens, see progress, resume, stop, estimate cost | EL-STEPS, EL-COST |
-| Reading | conversation, findings, history, state at a time | EL-COMP |
+| Reading | conversation, statements, findings, history, state at a time | EL-COMP |
+| What rests on this | uses, what waits for another look | EL-IMPACT |
 | Correcting | change, reject, accept, add, structure changes, undo, offer to the team | EL-CORR |
 | Review | list, settle | EL-REVIEW |
 | Notes | list, leave, remove | EL-TALK |
 | Across | search, filter, themes, identities, ask | EL-SYN |
-| Lenses | list, write, try, set defaults | EL-LENS |
+| Lenses and analyses | list, write, try, run, set defaults | EL-LENS, EL-STUDY |
+| Artifacts | make, fill, choose, write, approve, give out, compare | EL-ARTIF |
+| Company | ask, themes, what is known, rights to look | EL-WIDE, EL-TEAMS |
 | Out | export, import, share, withdraw, stand-ins | EL-DELIV |
 | Owner | services, limits, methods, retention, removal, access record | EL-REACH, EL-OPS, EL-LOOKS |
 Every refusal carries a kind (not signed in, not allowed, not found, not valid, in conflict, over

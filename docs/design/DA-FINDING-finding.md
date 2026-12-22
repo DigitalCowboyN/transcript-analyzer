@@ -14,6 +14,7 @@
 | Fields | those of its type, such as owner, due date, committed, fact or opinion, name forms |
 | Belongs to | the speaker it is attributed to |
 | Evidence | one or more |
+| Rests on | the statements, each with the history entry it stood at, and results of other analyses |
 | Second reading | supported, partly supported, or not, and what is missing |
 | Confidence | from 0 to 1, and whether it is proven |
 | Made by | run, method version, lens version, time; or the person who added it |

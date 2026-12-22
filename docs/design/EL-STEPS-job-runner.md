@@ -2,8 +2,8 @@
 
 - **Level:** Component
 - **Parent:** EL-OPS
-- **Uses:** IF-BUDGET, IF-CURRENT, IF-FIND, IF-JOBQ, IF-KEYED, IF-LENSES, IF-METHODS, IF-STEP, IF-USECHK
-- **Responsibility:** Carry each analysis through its steps, once each, and say how far it is.
+- **Uses:** IF-ARTS, IF-BUDGET, IF-CURRENT, IF-FIND, IF-JOBQ, IF-KEYED, IF-LENSES, IF-METHODS, IF-STEP, IF-STUDIES, IF-USECHK
+- **Responsibility:** Carry each analysis, whatever it looks at, through its steps, once each, and say how far it is.
 
 ## DR-STEPS-001 Resume where it stopped
 
@@ -61,3 +61,17 @@ The job runner shall apply a lens only where a log holds the request for it, by 
 
 - **Satisfies:** DR-SYS-011
 - **Acceptance:** With no request in any log, a day passes with no call to an outside service.
+
+## DR-STEPS-009 Write down what a method changed
+
+The job runner shall add an entry to the conversation's log for each statement whose context a new reading changed, and none for the others.
+
+- **Satisfies:** REQ-05.5.1
+- **Acceptance:** A second method that reads ten of the reference statements differently leaves ten entries, each with what stood before and the method version.
+
+## DR-STEPS-010 Run it when it is wanted
+
+The job runner shall run an analysis when someone asks, when something it looks at arrives or changes, or at set times, as the person who set it up chose.
+
+- **Satisfies:** REQ-13.4.3, REQ-13.4.5
+- **Acceptance:** One analysis is run in each of the three ways, and over every conversation that was there before it.

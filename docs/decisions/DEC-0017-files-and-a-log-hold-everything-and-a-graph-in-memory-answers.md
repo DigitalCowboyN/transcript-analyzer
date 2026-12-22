@@ -1,8 +1,8 @@
 # DEC-0017 Files and a log hold everything, and a graph in memory answers
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-22
-- **Decided by:** Not yet decided; being talked through with the owner
+- **Decided by:** Owner ("The files log graph approach is good", 2026-12-22)
 - **Applies to:** trace down from EL-STORE
 
 ## Context
@@ -28,9 +28,9 @@ small: a thousand hours of talk are three hundred thousand turns, about 80 MB in
 
 ## Decision
 
-- **Files hold everything.** A conversation is a folder: the original text, a log, and the results made from it,
-  each named by its recipe key (DEC-0031).
-- **The log holds what people did and asked for.** Entries are only added, one line each. A correction is one entry, and
+- **Files hold everything.** A conversation is a folder: the original text, the enriched copy that models and people read (DEC-0043), a log, and the results made from
+  it, each named by its recipe key (DEC-0031). An artifact is a folder of the same kind (DEC-0048).
+- **The log holds what people did and asked for, and what each analysis changed in the context of a statement.** Entries are only added, one line each. A correction is one entry, and
   that entry is the correction, its history, and its news (DEC-0015, DEC-0040). Work to do is
   what the log says was asked for and not finished.
 - **A graph in memory answers.** When a project is opened, its conversations, findings, evidence, people, and
@@ -80,7 +80,7 @@ else follows from it. This decision takes that idea. The product does not fit, f
   old one, and the words stayed on disk until a separate clean-up ran.
 - **Questions.** It answers "what happened to this conversation" and nothing across conversations. A
   second store has to be kept in step. In the previous project about 40% of the code did nothing but move events.
-- **Results are not events.** Nobody needs the history of how a machine arrived at a result it can make again.
+- **Most results are not events.** Nobody needs the history of a result that is simply made again. The context of a statement is the exception, and the log holds it.
 - **It is a server to run**, for a load of a few writes a minute.
 
 ## Which stores are made for AI?
@@ -102,7 +102,7 @@ linked. Any of them would hold the promise that nothing confirmed is lost, and R
 
 | Instead | Where it is better | Why not here | What would change that |
 | --- | --- | --- | --- |
-| PostgreSQL | Any question about anything, by anyone who knows SQL, across all projects at once. Decades of proof | It has to be told to do what the files do by themselves: keep teams apart by a rule on each row, tie history and news to a change by a transaction, and be backed up by a tool of its own. Every text a model reads has to be put together from rows. Its own rule on rows made word search forty times slower until the search was written around it | Questions over thousands of projects at once, such as billing or trends for a whole company |
+| PostgreSQL | Any question about anything, by anyone who knows SQL, across all projects at once. Decades of proof | It has to be told to do what the files do by themselves: keep teams apart by a rule on each row, tie history and news to a change by a transaction, and be backed up by a tool of its own. Every text a model reads has to be put together from rows. Its own rule on rows made word search forty times slower until the search was written around it | Exact questions over every statement of the company at once, which overviews cannot answer |
 | Graph database (Neo4j) | Paths of unknown length, and measures over a whole network | Every link here is known, and a project's graph fits in memory | "How are these two people connected, however far", over more than fits |
 | Database with branches (Dolt) | Trying a change on a copy, and merging it | A folder copies in no time, and results under recipe keys never collide | Several people editing the same texts apart from one another |
 | SQLite, one file for each project | Tables with nothing to run | Text, results, and history would again be rows to take apart and put together | Questions that the graph in memory answers badly |
@@ -116,7 +116,7 @@ linked. Any of them would hold the promise that nothing confirmed is lost, and R
 - **This code is ours to get right.** A database brings years of others' tests. Here a small part, the one that adds an
   entry, carries that weight, so it is kept small, is tested by cutting the power (VER-STORE), and is the first candidate for a proof (DEC-0041).
 - **What it is bad at:** a project that does not fit in memory; many people changing one conversation in the same
-  instant, who wait for one another; and questions over every project, which open every project.
+  instant, who wait for one another; and questions over every project, which is what overviews are for (DEC-0049).
 - **How it grows.** More than one machine needs the files in object storage, where an entry becomes a small file that is accepted
   only if its number is still free. Object stores can now promise that. It was tried on a disk with eight writers: 6,400 of
   6,400 entries were kept, in order, and none was lost when the writers were killed, five times. The first attempt lost one that had been accepted, because a writer
@@ -129,3 +129,4 @@ linked. Any of them would hold the promise that nothing confirmed is lost, and R
 - 2026-12-22: the choice changed, from PostgreSQL to files, a log, and a graph in memory. The owner asked for an event store and
   for stores made for AI to be weighed. Measured on the same project, neither those nor PostgreSQL did anything this work needs
   that files and a log do not, and the files do several things by themselves that the others have to be made to do.
+- 2026-12-22: accepted by the owner, who added the enriched copy, a history for each statement, artifacts that outlive an analysis, and company-wide questions.

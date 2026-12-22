@@ -7,7 +7,7 @@
 
 ## How it works
 
-It sends the conversation's turns, with speakers, and the lens definition to the outside
+It sends the enriched copy of the conversation (DEC-0043), and the lens definition to the outside
 service, and gets back findings in a fixed shape (DEC-0020). For a very long conversation it does so
 once for each part the reading planner prepared (EL-PLAN). What comes back is a candidate until
 the evidence checker has found its quotes.
@@ -91,3 +91,10 @@ The extractor shall not send passages a person excluded, or that were marked unr
 
 - **Satisfies:** REQ-05.2.4, REQ-01.1.6
 - **Acceptance:** The request for a conversation with an excluded passage does not contain its words.
+
+## DR-EXT-012 Rest on statements and what they do
+
+The extractor shall name with each finding the statements it rests on, and take a decision, promise, or agreement as made only where the context of a statement says so.
+
+- **Satisfies:** REQ-03.1.1, REQ-02.4.6, REQ-05.5.3
+- **Acceptance:** On the reference meeting, each decision names the reply that accepted it; with that reply changed to mere listening, the decision comes back as proposed.

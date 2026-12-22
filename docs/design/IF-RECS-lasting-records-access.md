@@ -2,7 +2,7 @@
 
 - **Kind:** Data
 - **Provided by:** EL-LASTING
-- **Carries:** DA-ACCT, DA-SPACE, DA-PROJ, DA-CONV, DA-ORIG, DA-PERMIT, DA-LENSDEF, DA-FIX, DA-CHG, DA-REMARK, DA-SHARED, DA-RUN
+- **Carries:** DA-ACCT, DA-SPACE, DA-PROJ, DA-CONV, DA-ORIG, DA-PERMIT, DA-LENSDEF, DA-FIX, DA-CHG, DA-REMARK, DA-SHARED, DA-RUN, DA-ART, DA-USED, DA-ISSUE, DA-WIDER
 - **Technology:** Local socket, JSON (DEC-0041, proposed)
 - **Responsibility:** Read and write what people gave and changed.
 

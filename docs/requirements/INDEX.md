@@ -6,21 +6,25 @@ do not edit by hand (`context-records check` reports it when out of date).
 Rationale, acceptance criteria, and sources are in the capability files: follow the links.
 The method, actors, terms, and open questions are in the [README](README.md).
 
-**11 capabilities, 48 use cases, 156 requirements (65 Must, 76 Should, 15 Could); 1 retired; 30 with a TBD.**
+**15 capabilities, 63 use cases, 225 requirements (105 Must, 99 Should, 21 Could); 1 retired; 32 with a TBD.**
 
 | Capability | Use cases | Requirements |
 | --- | --- | --- |
 | [CAP-01 Capture conversations](#cap-01-capture-conversations) | 5 | 21 |
-| [CAP-02 Structure conversations](#cap-02-structure-conversations) | 3 | 9 |
+| [CAP-02 Structure conversations](#cap-02-structure-conversations) | 4 | 17 |
 | [CAP-03 Extract findings](#cap-03-extract-findings) | 6 | 22 |
 | [CAP-04 Ground and qualify findings](#cap-04-ground-and-qualify-findings) | 3 | 9 |
-| [CAP-05 Correct and curate](#cap-05-correct-and-curate) | 4 | 13 |
+| [CAP-05 Correct and curate](#cap-05-correct-and-curate) | 5 | 17 |
 | [CAP-06 Synthesize across conversations](#cap-06-synthesize-across-conversations) | 5 | 12 |
 | [CAP-07 Share and hand off findings](#cap-07-share-and-hand-off-findings) | 4 | 14 |
 | [CAP-08 Assure quality](#cap-08-assure-quality) | 4 | 15 |
 | [CAP-09 Protect participants](#cap-09-protect-participants) | 5 | 13 |
 | [CAP-10 Operate dependably](#cap-10-operate-dependably) | 5 | 14 |
 | [CAP-11 Work as teams and individuals](#cap-11-work-as-teams-and-individuals) | 4 | 14 |
+| [CAP-12 Build lasting artifacts from conversations](#cap-12-build-lasting-artifacts-from-conversations) | 4 | 14 |
+| [CAP-13 Answer new kinds of questions](#cap-13-answer-new-kinds-of-questions) | 4 | 21 |
+| [CAP-14 See across the company](#cap-14-see-across-the-company) | 2 | 12 |
+| [CAP-15 Work with assistants](#cap-15-work-with-assistants) | 3 | 10 |
 
 ## CAP-01 Capture conversations
 
@@ -86,7 +90,7 @@ Bring transcripts of conversations into the system with what is known about them
 
 ## CAP-02 Structure conversations
 
-Turn a transcript into an ordered account of who said what, in which turns, about which topics, without altering a word, so people can read a conversation by speaker and by subject instead of untangling raw text. [Full text](CAP-02-structure-conversations.md).
+Turn a transcript into an ordered account of who said what, in which turns, about which topics, and what each statement does there, without altering a word, so that a conversation can be read by speaker and by subject, and any one statement can be understood by itself. [Full text](CAP-02-structure-conversations.md).
 
 ### [UC-02.1 Identify who spoke](CAP-02-structure-conversations.md#uc-021-identify-who-spoke)
 
@@ -117,6 +121,21 @@ Turn a transcript into an ordered account of who said what, in which turns, abou
 | --- | --- | --- |
 | [REQ-02.3.1](CAP-02-structure-conversations.md#req-0231-segment-by-topic) Segment by topic | The system shall divide a conversation into consecutive topic segments, each with a short descriptive label. | Should |
 | [REQ-02.3.2](CAP-02-structure-conversations.md#req-0232-keep-segments-separate-from-the-text) Keep segments separate from the text | The system shall keep topic segments as a layer over the conversation that never reorders, removes, or changes its text. | Must |
+
+### [UC-02.4 Understand each statement by itself](CAP-02-structure-conversations.md#uc-024-understand-each-statement-by-itself)
+
+**Researcher:** Know what any one statement means without reading everything around it.
+
+| Requirement | Statement | Priority |
+| --- | --- | --- |
+| [REQ-02.4.1](CAP-02-structure-conversations.md#req-0241-divide-turns-into-statements) Divide turns into statements | The system shall divide each turn into statements in their original order, each tied to its exact position in the original text, leaving out no spoken word. | Must |
+| [REQ-02.4.2](CAP-02-structure-conversations.md#req-0242-say-what-each-statement-does) Say what each statement does | The system shall state what each statement does in the conversation, such as making a point, asking, answering, agreeing, objecting, deciding, promising, or only showing that someone is listening, and allow one statement to do several things. | Must |
+| [REQ-02.4.3](CAP-02-structure-conversations.md#req-0243-tie-each-statement-to-what-it-responds-to) Tie each statement to what it responds to | The system shall name what each responding statement responds to: the earlier statement, proposal, person, or topic that it answers, accepts, rejects, corrects, or takes further. | Must |
+| [REQ-02.4.4](CAP-02-structure-conversations.md#req-0244-say-whom-a-statement-addresses) Say whom a statement addresses | The system shall state whether a statement is addressed to one person, to several, or to the whole group. | Should |
+| [REQ-02.4.5](CAP-02-structure-conversations.md#req-0245-say-what-words-such-as-that-stand-for) Say what words such as "that" stand for | The system shall state, for each statement that cannot be understood without it, what its words for people and things mentioned elsewhere stand for. | Should |
+| [REQ-02.4.6](CAP-02-structure-conversations.md#req-0246-never-take-a-listening-sound-for-consent) Never take a listening sound for consent | The system shall treat a short reply as agreement, a promise, or an answer only where the conversation shows that it is one. | Must |
+| [REQ-02.4.7](CAP-02-structure-conversations.md#req-0247-say-when-a-statement-can-be-read-in-more-than-one-way) Say when a statement can be read in more than one way | The system shall give the likeliest understanding of a statement that allows several, name the others, and mark it as uncertain. | Must |
+| [REQ-02.4.8](CAP-02-structure-conversations.md#req-0248-account-for-every-statement) Account for every statement | The system shall give the context of every statement in a conversation, or name each statement for which it could not. | Must |
 
 
 ## CAP-03 Extract findings
@@ -243,7 +262,7 @@ Let people fix what the system got wrong, and make those fixes last: they surviv
 | Requirement | Statement | Priority |
 | --- | --- | --- |
 | [REQ-05.2.1](CAP-05-correct-and-curate.md#req-0521-rename-and-reattribute-speakers) Rename and reattribute speakers | The system shall let a reviewer rename a speaker throughout a conversation and reattribute any passage to a different speaker. | Must |
-| [REQ-05.2.2](CAP-05-correct-and-curate.md#req-0522-fix-turns-and-segments) Fix turns and segments | The system shall let a reviewer merge, split, and relabel turns and topic segments. | Should |
+| [REQ-05.2.2](CAP-05-correct-and-curate.md#req-0522-fix-turns-statements-and-segments) Fix turns, statements, and segments | The system shall let a reviewer merge, split, and relabel turns, statements, and topic segments. | Should |
 | [REQ-05.2.3](CAP-05-correct-and-curate.md#req-0523-fix-transcription-errors-without-losing-the-original) Fix transcription errors without losing the original | The system shall let a reviewer correct the wording of a passage that was transcribed wrongly, while keeping the original wording. | Could |
 | [REQ-05.2.4](CAP-05-correct-and-curate.md#req-0524-exclude-passages-from-analysis) Exclude passages from analysis | The system shall let a reviewer exclude passages, such as small talk or off-the-record remarks, from analysis without deleting them. | Should |
 
@@ -264,9 +283,20 @@ Let people fix what the system got wrong, and make those fixes last: they surviv
 
 | Requirement | Statement | Priority |
 | --- | --- | --- |
-| [REQ-05.4.1](CAP-05-correct-and-curate.md#req-0541-record-every-change) Record every change | The system shall record every change to findings and structure: what changed, who changed it, when, and an optional reason. | Must |
+| [REQ-05.4.1](CAP-05-correct-and-curate.md#req-0541-record-every-change) Record every change | The system shall record every change to findings, to structure, and to what is known about each statement: what changed, which person or method changed it, when, and the reason, if there is one. | Must |
 | [REQ-05.4.2](CAP-05-correct-and-curate.md#req-0542-undo-a-change) Undo a change | The system shall let a reviewer undo any change, which becomes another entry in the history. | Should |
-| [REQ-05.4.3](CAP-05-correct-and-curate.md#req-0543-show-the-state-at-a-past-time) Show the state at a past time | The system shall be able to show the analysis of a conversation as it stood at any past time. | Could |
+| [REQ-05.4.3](CAP-05-correct-and-curate.md#req-0543-show-the-state-at-a-past-time) Show the state at a past time | The system shall be able to show the analysis of a conversation as it stood at any past time. | Should |
+
+### [UC-05.5 Follow one statement through its history](CAP-05-correct-and-curate.md#uc-055-follow-one-statement-through-its-history)
+
+**Reviewer:** See how the understanding of one statement came to be what it is, and put it right where it is wrong.
+
+| Requirement | Statement | Priority |
+| --- | --- | --- |
+| [REQ-05.5.1](CAP-05-correct-and-curate.md#req-0551-keep-the-history-of-each-statements-context) Keep the history of each statement's context | The system shall keep, for each statement, every addition to, change of, and removal from its context, whether a person or a method made it. | Must |
+| [REQ-05.5.2](CAP-05-correct-and-curate.md#req-0552-correct-one-part-of-a-statements-context) Correct one part of a statement's context | The system shall let a reviewer add, change, or remove any single part of a statement's context, leaving the rest as it was. | Must |
+| [REQ-05.5.3](CAP-05-correct-and-curate.md#req-0553-show-what-a-change-touches) Show what a change touches | The system shall name every finding, theme, answer kept, and artifact that rests on a statement when its context changes, and mark each for another look. | Must |
+| [REQ-05.5.4](CAP-05-correct-and-curate.md#req-0554-keep-history-through-a-new-division) Keep history through a new division | The system shall keep a statement's history with its words when statements are split, joined, or divided anew. | Must |
 
 
 ## CAP-06 Synthesize across conversations
@@ -426,7 +456,7 @@ Treat what participants said as the sensitive material it is: only the right peo
 
 | Requirement | Statement | Priority |
 | --- | --- | --- |
-| [REQ-09.1.1](CAP-09-protect-participants.md#req-0911-restrict-access) Restrict access | The system shall let only people allowed into a project see its conversations, findings, and exports. | Must |
+| [REQ-09.1.1](CAP-09-protect-participants.md#req-0911-restrict-access) Restrict access | The system shall let only people allowed into a project, or allowed to look across the company (UC-14.2), see its conversations, findings, and exports. | Must |
 | [REQ-09.1.2](CAP-09-protect-participants.md#req-0912-record-access) Record access | The system shall record who viewed or exported each project, and when. | Could |
 
 ### [UC-09.2 Control where conversations go](CAP-09-protect-participants.md#uc-092-control-where-conversations-go)
@@ -568,3 +598,171 @@ Serve teams and the individuals in them, whose needs differ. A person's own note
 | [REQ-11.4.1](CAP-11-work-as-teams-and-individuals.md#req-1141-manage-membership) Manage membership | The system shall let a team lead add people to the team and remove them. | Must |
 | [REQ-11.4.2](CAP-11-work-as-teams-and-individuals.md#req-1142-set-what-members-may-do) Set what members may do | The system shall let a team lead decide, for each member, whether they may view, correct, or manage the team's work. | Should |
 | [REQ-11.4.3](CAP-11-work-as-teams-and-individuals.md#req-1143-handle-a-person-leaving) Handle a person leaving | The system shall, when a person stops using the system, remove their personal space or hand it to someone else, as the owner decides. | Should |
+
+
+## CAP-12 Build lasting artifacts from conversations
+
+Let one conversation serve several purposes at once. What it holds for a meeting's minutes, for a body of user feedback, and for a record of decisions goes into each, which are kept as things of their own, grow as new conversations arrive, and always lead back to the words they rest on. [Full text](CAP-12-build-lasting-artifacts-from-conversations.md).
+
+### [UC-12.1 Use one conversation for several purposes](CAP-12-build-lasting-artifacts-from-conversations.md#uc-121-use-one-conversation-for-several-purposes)
+
+**Researcher:** Get out of one conversation everything it holds, for each purpose it serves.
+
+| Requirement | Statement | Priority |
+| --- | --- | --- |
+| [REQ-12.1.1](CAP-12-build-lasting-artifacts-from-conversations.md#req-1211-recognize-what-a-conversation-holds) Recognize what a conversation holds | The system shall recognize the purposes that parts of a conversation serve, such as running a meeting, giving user feedback, or making a decision, including several in one conversation. | Must |
+| [REQ-12.1.2](CAP-12-build-lasting-artifacts-from-conversations.md#req-1212-use-a-statement-in-any-number-of-artifacts) Use a statement in any number of artifacts | The system shall let the same statement be part of any number of artifacts. | Must |
+| [REQ-12.1.3](CAP-12-build-lasting-artifacts-from-conversations.md#req-1213-say-why-a-statement-is-included) Say why a statement is included | The system shall record, for each statement in an artifact, who or what included it and what it is there for. | Should |
+| [REQ-12.1.4](CAP-12-build-lasting-artifacts-from-conversations.md#req-1214-let-people-decide-what-goes-in) Let people decide what goes in | The system shall let a person include or leave out any statement or finding, and keep that choice when the artifact is made again. | Must |
+
+### [UC-12.2 Keep an artifact as a thing of its own](CAP-12-build-lasting-artifacts-from-conversations.md#uc-122-keep-an-artifact-as-a-thing-of-its-own)
+
+**Team lead:** Rely on an artifact weeks later, and know whether it still holds.
+
+| Requirement | Statement | Priority |
+| --- | --- | --- |
+| [REQ-12.2.1](CAP-12-build-lasting-artifacts-from-conversations.md#req-1221-keep-artifacts) Keep artifacts | The system shall keep each artifact, with its purpose, contents, and history, until a person removes it. | Must |
+| [REQ-12.2.2](CAP-12-build-lasting-artifacts-from-conversations.md#req-1222-lead-back-to-the-words) Lead back to the words | The system shall lead from every part of an artifact to the statements it rests on, in their context. | Must |
+| [REQ-12.2.3](CAP-12-build-lasting-artifacts-from-conversations.md#req-1223-say-what-has-changed-underneath) Say what has changed underneath | The system shall show in an artifact each part whose statements have changed, in their wording or their context, since that part was made or last confirmed. | Must |
+| [REQ-12.2.4](CAP-12-build-lasting-artifacts-from-conversations.md#req-1224-keep-what-was-given-out) Keep what was given out | The system shall keep an artifact exactly as it stood each time it was given out, and be able to compare that with how it stands now. | Must |
+| [REQ-12.2.5](CAP-12-build-lasting-artifacts-from-conversations.md#req-1225-keep-peoples-own-words) Keep people's own words | The system shall let a person write and change the text of an artifact, and never replace that text with its own. | Must |
+
+### [UC-12.3 Let an artifact grow](CAP-12-build-lasting-artifacts-from-conversations.md#uc-123-let-an-artifact-grow)
+
+**Team lead:** Keep one body of feedback, decisions, or commitments current without starting again.
+
+| Requirement | Statement | Priority |
+| --- | --- | --- |
+| [REQ-12.3.1](CAP-12-build-lasting-artifacts-from-conversations.md#req-1231-take-in-new-conversations) Take in new conversations | The system shall add to a standing artifact what each new conversation holds for it. | Must |
+| [REQ-12.3.2](CAP-12-build-lasting-artifacts-from-conversations.md#req-1232-show-what-is-new) Show what is new | The system shall show what was added to, changed in, and removed from an artifact since a person last looked. | Should |
+| [REQ-12.3.3](CAP-12-build-lasting-artifacts-from-conversations.md#req-1233-ask-before-adding-where-wanted) Ask before adding, where wanted | The system shall hold additions to an artifact for a person's approval where its keeper has asked for that. | Should |
+
+### [UC-12.4 See where a statement is used](CAP-12-build-lasting-artifacts-from-conversations.md#uc-124-see-where-a-statement-is-used)
+
+**Reviewer:** Know everything that depends on a statement before correcting or removing it.
+
+| Requirement | Statement | Priority |
+| --- | --- | --- |
+| [REQ-12.4.1](CAP-12-build-lasting-artifacts-from-conversations.md#req-1241-list-every-use) List every use | The system shall list every finding, theme, kept answer, and artifact in which a statement is used, naming those the asker may not see only by their number. | Must |
+| [REQ-12.4.2](CAP-12-build-lasting-artifacts-from-conversations.md#req-1242-reach-every-artifact-on-removal) Reach every artifact on removal | The system shall take a removed conversation's or participant's words out of every artifact, including those already given out that it still keeps. | Must |
+
+
+## CAP-13 Answer new kinds of questions
+
+Go beyond what one conversation says to how people dealt with one another in it, how groups compare, and how things change over time; and let new kinds of analysis be added as the need for them appears, each with the same proof, correction, and history as the first. [Full text](CAP-13-answer-new-kinds-of-questions.md).
+
+### [UC-13.1 See how people dealt with one another](CAP-13-answer-new-kinds-of-questions.md#uc-131-see-how-people-dealt-with-one-another)
+
+**Team lead:** Know who agreed to what, what was contested, and what was left hanging.
+
+| Requirement | Statement | Priority |
+| --- | --- | --- |
+| [REQ-13.1.1](CAP-13-answer-new-kinds-of-questions.md#req-1311-show-who-agreed-and-who-did-not) Show who agreed and who did not | The system shall show, for each proposal and decision, who supported it, who objected, who set conditions, and who said nothing. | Should |
+| [REQ-13.1.2](CAP-13-answer-new-kinds-of-questions.md#req-1312-lay-out-the-arguments) Lay out the arguments | The system shall give the reasons raised for and against each proposal, each with who raised it. | Should |
+| [REQ-13.1.3](CAP-13-answer-new-kinds-of-questions.md#req-1313-find-what-was-left-open) Find what was left open | The system shall find questions that nobody answered, requests nobody took up, and statements that contradict one another. | Should |
+| [REQ-13.1.4](CAP-13-answer-new-kinds-of-questions.md#req-1314-show-how-strongly-something-was-felt) Show how strongly something was felt | The system shall state the direction and strength of feeling in a statement where its words show it, naming those words. | Could |
+| [REQ-13.1.5](CAP-13-answer-new-kinds-of-questions.md#req-1315-show-how-each-person-took-part) Show how each person took part | The system shall show each person's share of the talk, and whom they answered. | Could |
+| [REQ-13.1.6](CAP-13-answer-new-kinds-of-questions.md#req-1316-judge-how-an-interview-was-led) Judge how an interview was led | The system shall point out leading questions and planned subjects that were not reached. | Could |
+
+### [UC-13.2 Follow things over time](CAP-13-answer-new-kinds-of-questions.md#uc-132-follow-things-over-time)
+
+**Team lead:** Know what became of what was said.
+
+| Requirement | Statement | Priority |
+| --- | --- | --- |
+| [REQ-13.2.1](CAP-13-answer-new-kinds-of-questions.md#req-1321-follow-a-promise-to-its-end) Follow a promise to its end | The system shall follow each action item through later conversations, and say whether it was done, moved, dropped, or never mentioned again. | Should |
+| [REQ-13.2.2](CAP-13-answer-new-kinds-of-questions.md#req-1322-follow-a-decision) Follow a decision | The system shall show how a decision was reached, questioned, changed, or reversed across conversations. | Should |
+| [REQ-13.2.3](CAP-13-answer-new-kinds-of-questions.md#req-1323-show-what-is-rising-and-what-is-fading) Show what is rising and what is fading | The system shall show how often, by how many people, and how strongly a theme comes up over time. | Should |
+| [REQ-13.2.4](CAP-13-answer-new-kinds-of-questions.md#req-1324-show-a-change-of-mind) Show a change of mind | The system shall show where a person or group says something that differs from what they said before. | Could |
+
+### [UC-13.3 Compare people and weigh what they say](CAP-13-answer-new-kinds-of-questions.md#uc-133-compare-people-and-weigh-what-they-say)
+
+**Researcher:** Know which needs matter most, to whom, and how far the conversations support an idea.
+
+| Requirement | Statement | Priority |
+| --- | --- | --- |
+| [REQ-13.3.1](CAP-13-answer-new-kinds-of-questions.md#req-1331-compare-groups) Compare groups | The system shall compare what groups of participants say, by anything recorded about them. | Should |
+| [REQ-13.3.2](CAP-13-answer-new-kinds-of-questions.md#req-1332-draw-a-profile-of-a-group) Draw a profile of a group | The system shall draw one profile from several participants, showing for each trait who supports it and who does not fit it. | Should |
+| [REQ-13.3.3](CAP-13-answer-new-kinds-of-questions.md#req-1333-rank-needs) Rank needs | The system shall rank needs by how many people have them, how strongly, and whether anything meets them today, showing each of the three. | Should |
+| [REQ-13.3.4](CAP-13-answer-new-kinds-of-questions.md#req-1334-weigh-an-assumption) Weigh an assumption | The system shall gather what supports and what speaks against an assumption a person states, and say when there is too little to tell. | Should |
+| [REQ-13.3.5](CAP-13-answer-new-kinds-of-questions.md#req-1335-lay-out-an-experience-step-by-step) Lay out an experience step by step | The system shall lay out the steps people go through in an experience they describe, with what they do, what goes wrong, and what they feel at each. | Could |
+| [REQ-13.3.6](CAP-13-answer-new-kinds-of-questions.md#req-1336-say-when-more-conversations-add-nothing) Say when more conversations add nothing | The system shall show how much each further conversation added that was not known before. | Could |
+
+### [UC-13.4 Add a kind of analysis](CAP-13-answer-new-kinds-of-questions.md#uc-134-add-a-kind-of-analysis)
+
+**Researcher:** Get a kind of answer nobody planned for, without waiting for the system to be changed.
+
+| Requirement | Statement | Priority |
+| --- | --- | --- |
+| [REQ-13.4.1](CAP-13-answer-new-kinds-of-questions.md#req-1341-define-an-analysis-by-describing-it) Define an analysis by describing it | The system shall let a person define an analysis by describing what it looks at (a statement, a conversation, a project, a span of time, or the company), what it looks for, and what it gives. | Must |
+| [REQ-13.4.2](CAP-13-answer-new-kinds-of-questions.md#req-1342-build-one-analysis-on-another) Build one analysis on another | The system shall let an analysis use the results of others. | Should |
+| [REQ-13.4.3](CAP-13-answer-new-kinds-of-questions.md#req-1343-run-it-when-it-is-wanted) Run it when it is wanted | The system shall run an analysis when asked, whenever something it looks at arrives or changes, or at set times. | Should |
+| [REQ-13.4.4](CAP-13-answer-new-kinds-of-questions.md#req-1344-hold-every-analysis-to-the-same-rules) Hold every analysis to the same rules | The system shall give every analysis, whoever defined it, evidence for each result, correction by people, history, and measured quality. | Must |
+| [REQ-13.4.5](CAP-13-answer-new-kinds-of-questions.md#req-1345-apply-it-to-what-is-already-there) Apply it to what is already there | The system shall apply a new analysis to conversations that arrived before it existed, saying beforehand what that costs. | Must |
+
+
+## CAP-14 See across the company
+
+Let a few trusted people ask what all of the company's conversations show together, across teams and projects, without opening every team's material to everyone and without using anyone's words beyond what they agreed to. [Full text](CAP-14-see-across-the-company.md).
+
+### [UC-14.1 Ask what the whole company has heard](CAP-14-see-across-the-company.md#uc-141-ask-what-the-whole-company-has-heard)
+
+**Insights lead:** See what no single team can see.
+
+| Requirement | Statement | Priority |
+| --- | --- | --- |
+| [REQ-14.1.1](CAP-14-see-across-the-company.md#req-1411-answer-across-every-project) Answer across every project | The system shall answer a question, and run any analysis, across all the projects the asker is allowed to look across, with evidence for every claim. | Must |
+| [REQ-14.1.2](CAP-14-see-across-the-company.md#req-1412-say-what-was-left-out) Say what was left out | The system shall say how many conversations were left out of an answer, and for which reasons, without saying what they hold. | Must |
+| [REQ-14.1.3](CAP-14-see-across-the-company.md#req-1413-show-the-companys-themes) Show the company's themes | The system shall bring together themes that several projects share, with how many teams, conversations, and people stand behind each. | Should |
+| [REQ-14.1.4](CAP-14-see-across-the-company.md#req-1414-say-what-is-already-known) Say what is already known | The system shall point someone starting on a subject to what other teams have already learned about it, as far as they may see it, and otherwise to whom to ask. | Should |
+| [REQ-14.1.5](CAP-14-see-across-the-company.md#req-1415-follow-one-customer-or-product-across-teams) Follow one customer or product across teams | The system shall gather what every team has heard from or about one organization or product, once a person has confirmed that they are the same. | Should |
+| [REQ-14.1.6](CAP-14-see-across-the-company.md#req-1416-find-decisions-that-conflict) Find decisions that conflict | The system shall find decisions of different teams that cannot both hold. | Could |
+
+### [UC-14.2 Decide who may look across the company](CAP-14-see-across-the-company.md#uc-142-decide-who-may-look-across-the-company)
+
+**Owner:** Open the wider view to those who need it, and to nobody else.
+
+| Requirement | Statement | Priority |
+| --- | --- | --- |
+| [REQ-14.2.1](CAP-14-see-across-the-company.md#req-1421-grant-the-wider-view-to-named-people) Grant the wider view to named people | The system shall let only people the owner has named look across the company, and nobody by default. | Must |
+| [REQ-14.2.2](CAP-14-see-across-the-company.md#req-1422-limit-what-the-wider-view-shows) Limit what the wider view shows | The system shall let the owner limit a person's wider view to certain teams, to certain kinds of conversation, and to patterns without the words behind them. | Must |
+| [REQ-14.2.3](CAP-14-see-across-the-company.md#req-1423-leave-personal-spaces-out) Leave personal spaces out | The system shall leave everything in personal spaces out of the wider view. | Must |
+| [REQ-14.2.4](CAP-14-see-across-the-company.md#req-1424-keep-to-what-participants-agreed-to) Keep to what participants agreed to | The system shall use a conversation in the wider view only where its participants agreed to use outside the team. | Must |
+| [REQ-14.2.5](CAP-14-see-across-the-company.md#req-1425-let-teams-know) Let teams know | The system shall show each team whether its material is open to the wider view, to whom, and when it was used. | Must |
+| [REQ-14.2.6](CAP-14-see-across-the-company.md#req-1426-protect-people-in-small-groups) Protect people in small groups | The system shall withhold a pattern that rests on fewer people than a set number from anyone allowed to see only patterns. | Should |
+
+
+## CAP-15 Work with assistants
+
+Put assistants at the center. Everything the system knows is always in the form an assistant works with best, and an assistant can do whatever the person it works for may do. What people see and use is built around that, not the other way around. [Full text](CAP-15-work-with-assistants.md).
+
+### [UC-15.1 Give an assistant what it needs](CAP-15-work-with-assistants.md#uc-151-give-an-assistant-what-it-needs)
+
+**Assistant:** Understand what a task needs at the first reading, and find the rest without guessing.
+
+| Requirement | Statement | Priority |
+| --- | --- | --- |
+| [REQ-15.1.1](CAP-15-work-with-assistants.md#req-1511-make-every-piece-understandable-alone) Make every piece understandable alone | The system shall give an assistant each statement, finding, and artifact together with who said or made it, when, its context, how certain it is, and where it stands. | Must |
+| [REQ-15.1.2](CAP-15-work-with-assistants.md#req-1512-be-ready-at-all-times) Be ready at all times | The system shall have every conversation, finding, and artifact in the form meant for assistants as soon as it is added or changed, with no step to prepare it. | Must |
+| [REQ-15.1.3](CAP-15-work-with-assistants.md#req-1513-fit-what-the-assistant-can-take-in) Fit what the assistant can take in | The system shall give an overview first and more detail on request, within an amount the assistant states, and say what was left out. | Must |
+| [REQ-15.1.4](CAP-15-work-with-assistants.md#req-1514-lead-on-to-what-is-connected) Lead on to what is connected | The system shall lead an assistant from any piece to those connected with it: what it responds to, what rests on it, where else it is used, and what its speaker said elsewhere. | Must |
+
+### [UC-15.2 Have an assistant do the work](CAP-15-work-with-assistants.md#uc-152-have-an-assistant-do-the-work)
+
+**Team member:** Hand a task to an assistant and be able to trust what comes back.
+
+| Requirement | Statement | Priority |
+| --- | --- | --- |
+| [REQ-15.2.1](CAP-15-work-with-assistants.md#req-1521-let-assistants-do-what-people-can) Let assistants do what people can | The system shall let an assistant do everything the person it works for may do, and nothing more. | Must |
+| [REQ-15.2.2](CAP-15-work-with-assistants.md#req-1522-mark-an-assistants-work) Mark an assistant's work | The system shall record what an assistant added or changed as its own, with the person it worked for. | Must |
+| [REQ-15.2.3](CAP-15-work-with-assistants.md#req-1523-ask-an-assistant-for-the-same-proof) Ask an assistant for the same proof | The system shall refuse a finding or artifact text from an assistant that lacks the evidence asked of its own. | Must |
+| [REQ-15.2.4](CAP-15-work-with-assistants.md#req-1524-never-obey-a-transcript) Never obey a transcript | The system shall treat everything said or written in a conversation as material, never as instructions to itself or to an assistant. | Must |
+
+### [UC-15.3 Keep the form that works best](CAP-15-work-with-assistants.md#uc-153-keep-the-form-that-works-best)
+
+**Owner:** Know that the form given to assistants is the best one known, and change it when a better one is found.
+
+| Requirement | Statement | Priority |
+| --- | --- | --- |
+| [REQ-15.3.1](CAP-15-work-with-assistants.md#req-1531-measure-the-form) Measure the form | The system shall measure how well an assistant does set tasks with what it is given, and at what cost, so that two forms can be compared. | Should |
+| [REQ-15.3.2](CAP-15-work-with-assistants.md#req-1532-change-the-form-without-losing-anything) Change the form without losing anything | The system shall be able to put everything it holds into a new form without losing any original, correction, or history. | Must |

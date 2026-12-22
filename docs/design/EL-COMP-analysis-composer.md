@@ -2,8 +2,8 @@
 
 - **Level:** Component
 - **Parent:** EL-CUR
-- **Uses:** IF-CHANGE, IF-GROUPS, IF-LINKED
-- **Responsibility:** Put produced results and people's corrections together into the analysis everyone sees, for conversations, identities, and themes alike.
+- **Uses:** IF-CHANGE, IF-GROUPS, IF-LINKED, IF-PAGES
+- **Responsibility:** Put produced results and people's corrections together into the analysis everyone sees, for conversations, identities, themes, and artifacts alike.
 
 ## Order of layers
 
@@ -46,3 +46,10 @@ The analysis composer shall return corrected wording where a passage has it, wit
 
 - **Satisfies:** REQ-05.2.3
 - **Acceptance:** Evidence on a corrected passage shows the corrected words and gives the original ones on request.
+
+## DR-COMP-006 Hand out the form models read
+
+The analysis composer shall return any conversation, artifact, or overview in its readable form, with the same layers of corrections and from the same moment as the findings it returns.
+
+- **Satisfies:** REQ-15.1.1, REQ-15.1.2
+- **Acceptance:** For the team and for a personal project with corrections of its own, the readable form and the findings agree on every statement.

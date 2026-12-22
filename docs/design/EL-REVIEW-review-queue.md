@@ -2,14 +2,14 @@
 
 - **Level:** Component
 - **Parent:** EL-CUR
-- **Uses:** IF-CHANGE, IF-CURRENT
+- **Uses:** IF-CHANGE, IF-CURRENT, IF-RESTS
 - **Responsibility:** Gather what a person needs to look at.
 
 ## How it works
 
 Nothing is put into the queue. It is worked out when someone looks: findings held back or below the
 threshold, and proposed identity matches, from the composer; corrections that are in conflict,
-offered, or do not fit, from the correction keeper. Settling an item makes a correction, and with that the
+offered, or do not fit, from the correction keeper; and what waits for another look, from the impact finder. Settling an item makes a correction, and with that the
 item is gone.
 
 ## DR-REVIEW-001 Queue the uncertain
@@ -32,3 +32,10 @@ The review queue shall show conflicting changes, and corrections offered to a te
 
 - **Satisfies:** REQ-07.3.4, REQ-11.3.3
 - **Acceptance:** Both appear for a member who may correct and not for one who may only view.
+
+## DR-REVIEW-004 Queue the doubts that matter
+
+The review queue shall show each doubtful statement that something rests on, and each thing marked for another look, those with the most resting on them first.
+
+- **Satisfies:** REQ-02.4.7, REQ-05.5.3
+- **Acceptance:** A doubtful reply under a decision is in the queue, and one that nothing rests on is not.

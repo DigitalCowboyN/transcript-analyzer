@@ -46,6 +46,11 @@ interfaces:
     kind: Call
     provider: EL-PIPE
     users: [EL-API]
+  IF-ARTS:
+    title: Artifacts
+    kind: Call
+    provider: EL-SYN
+    users: [EL-DELIV, EL-API, EL-OPS]
   IF-ASKER:
     title: Who is asking
     kind: Call
@@ -60,7 +65,7 @@ interfaces:
     title: Corrections
     kind: Call
     provider: EL-CUR
-    users: [EL-API]
+    users: [EL-DELIV, EL-API]
   IF-CURRENT:
     title: Current analysis
     kind: Call
@@ -80,27 +85,27 @@ interfaces:
     title: Across conversations
     kind: Call
     provider: EL-SYN
-    users: [EL-API, EL-OPS]
+    users: [EL-DELIV, EL-API, EL-OPS]
   IF-GROUPS:
     title: Spaces and membership
     kind: Call
     provider: EL-ACCESS
-    users: [EL-API, EL-CUR, EL-PIPE, EL-OPS]
+    users: [EL-API, EL-CUR, EL-PIPE, EL-OPS, EL-SYN]
   IF-LANGS:
     title: Languages at hand
     kind: Call
     provider: EL-PIPE
     users: [EL-SYN]
   IF-LENSES:
-    title: Lens catalog
+    title: Analysis catalog
     kind: Call
     provider: EL-PIPE
-    users: [EL-API, EL-OPS]
+    users: [EL-API, EL-OPS, EL-SYN]
   IF-LOOKED:
     title: Access recording
     kind: Message
     provider: EL-ACCESS
-    users: [EL-API, EL-DELIV]
+    users: [EL-API, EL-DELIV, EL-SYN]
   IF-MAY:
     title: Permission question
     kind: Call
@@ -120,12 +125,22 @@ interfaces:
     title: Evidence check
     kind: Call
     provider: EL-PIPE
-    users: [EL-SYN, EL-CUR]
+    users: [EL-DELIV, EL-SYN, EL-CUR]
+  IF-RESTS:
+    title: What rests on this
+    kind: Call
+    provider: EL-CUR
+    users: [EL-DELIV, EL-API, EL-SYN, EL-OPS]
   IF-STEP:
     title: Pipeline step
     kind: Call
     provider: EL-PIPE
     users: [EL-OPS]
+  IF-STUDIES:
+    title: Analyses across conversations
+    kind: Call
+    provider: EL-SYN
+    users: [EL-DELIV, EL-API, EL-OPS]
   IF-TALKING:
     title: Discussion
     kind: Call
@@ -135,7 +150,12 @@ interfaces:
     title: Permitted-use question
     kind: Call
     provider: EL-ACCESS
-    users: [EL-API, EL-DELIV, EL-REACH, EL-OPS]
+    users: [EL-API, EL-DELIV, EL-REACH, EL-OPS, EL-SYN]
+  IF-WIDEQ:
+    title: Company questions
+    kind: Call
+    provider: EL-SYN
+    users: [EL-DELIV, EL-API]
   IF-WIPE:
     title: Removal
     kind: Call

@@ -32,3 +32,17 @@ The permission check shall refuse any action no rule allows.
 
 - **Satisfies:** REQ-09.1.1
 - **Acceptance:** An action added without a rule is refused to everyone.
+
+## DR-PERMS-005 Know the wider view
+
+The permission check shall let someone look across the company only while the owner has named them, and only at the teams and kinds of conversation named.
+
+- **Satisfies:** REQ-14.2.1, REQ-14.2.2
+- **Acceptance:** A team lead without the right gets answers from their own teams alone, and one with it loses it at the first request after it is withdrawn.
+
+## DR-PERMS-006 Tell patterns from words
+
+The permission check shall refuse words, names, and titles to someone who may see only patterns of a team.
+
+- **Satisfies:** REQ-14.2.2
+- **Acceptance:** Such a person gets a theme with its counts, and is refused each statement behind it.

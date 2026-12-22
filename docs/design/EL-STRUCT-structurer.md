@@ -3,7 +3,7 @@
 - **Level:** Component
 - **Parent:** EL-PIPE
 - **Uses:** IF-CUT, IF-LANGS
-- **Responsibility:** Divide a conversation into ordered turns, as a layer that points into the text.
+- **Responsibility:** Divide a conversation into ordered turns and statements, as a layer that points into the text.
 
 ## DR-STRUCT-001 Never touch the text
 

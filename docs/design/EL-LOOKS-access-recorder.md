@@ -10,3 +10,10 @@ The access recorder shall record each view and export of a project with who, wha
 
 - **Satisfies:** REQ-09.1.2
 - **Acceptance:** After a scripted session, the record lists exactly the views and exports made.
+
+## DR-LOOKS-002 Tell a team it was looked at
+
+The access recorder shall show each team when its material was used in the wider view, and by whom.
+
+- **Satisfies:** REQ-14.2.5
+- **Acceptance:** After a company-wide question, each of the three reference teams sees whether it was used, by whom, and when.

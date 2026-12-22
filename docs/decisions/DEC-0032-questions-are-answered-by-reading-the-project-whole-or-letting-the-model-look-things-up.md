@@ -24,7 +24,8 @@ claims with quotes, which are looked up.
   whatever happened to resemble the question, and cannot notice what it has not been shown.
 - **Search by meaning, over an index of passages**: finds other wordings. But a model that searches
   for itself tries other wordings on its own. The index can be added later as one more means.
-- **Answer from findings alone**: small and quick. But it cannot answer what no lens looked for.
+- **Answer from findings alone**: small and quick. But it cannot answer what no lens looked for. For the whole company it is
+  the first step all the same (DEC-0049).
 
 ## Consequences
 

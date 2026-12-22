@@ -33,6 +33,9 @@ intent:
       DR-IDENT-003:
         title: Stay within the project
         record: EL-IDENT
+      DR-WIDE-005:
+        title: Join names only when confirmed
+        record: EL-WIDE
   REQ-06.1.4:
     title: "Merge, split, and alias identities"
     satisfied_by:

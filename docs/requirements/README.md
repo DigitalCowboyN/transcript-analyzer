@@ -36,6 +36,8 @@ requirement here, while how it cites is design.
 | Stakeholder | Relies on findings someone else produced |
 | Integrator | Connects another tool to the findings |
 | Owner | Runs the system and answers for its quality, cost, and data |
+| Insights lead | Looks for what the whole company's conversations show; trusted by name to look across teams |
+| Assistant | A program that reads, reasons, and acts for a person |
 | Participant | A person whose words are in a conversation; never a user, always affected |
 
 ## Terms
@@ -47,14 +49,19 @@ requirement here, while how it cites is design.
 | Transcript | The text of a conversation, as received |
 | Passage | Any contiguous stretch of a conversation's text |
 | Turn | A passage spoken by one speaker without interruption |
+| Statement | The smallest stretch of a turn that does something in the conversation: makes a point, asks, answers, agrees |
+| Context (of a statement) | What one has to know to understand it alone: who said it, when, to whom, about what, what it does, and what it responds to |
 | Speaker | Whoever said a passage; may be named, generic ("Speaker 1"), or inferred |
 | Finding | One thing extracted from a conversation: a goal, decision, action item, quote, … |
 | Finding type | A kind of finding (goal, pain point, decision, …), with a definition |
 | Lens | A named set of finding types for one purpose: meeting minutes, participant profile, … |
 | Evidence | The passages a finding rests on, quoted exactly |
-| Correction | A person's change to a finding or to a conversation's structure |
+| Correction | A person's change to a finding, to a conversation's structure, or to a statement's context |
+| Analysis | A set way of looking at conversations for something: it looks at a statement, a conversation, a project, a span of time, or the company, and gives findings or an artifact. A lens is an analysis of one conversation |
+| Artifact | A lasting result made for a purpose from one or more conversations: minutes, a body of feedback, a record of decisions, a report |
 | Project | A named group of related conversations |
 | Space | Where projects live: each person has a personal space, and each team a team space |
+| Company | All the teams that one installation serves |
 | Method | Whatever produces findings automatically, with its version |
 | Reference set | Conversations with hand-checked answers, used to measure methods |
 
@@ -105,6 +112,11 @@ requirements here state only the needs that followed, in their own words.
 | [CAP-09](CAP-09-protect-participants.md) | Protect participants |
 | [CAP-10](CAP-10-operate-dependably.md) | Operate dependably |
 | [CAP-11](CAP-11-work-as-teams-and-individuals.md) | Work as teams and individuals |
+| [CAP-12](CAP-12-build-lasting-artifacts-from-conversations.md) | Build lasting artifacts from conversations |
+| [CAP-13](CAP-13-answer-new-kinds-of-questions.md) | Answer new kinds of questions |
+| [CAP-14](CAP-14-see-across-the-company.md) | See across the company |
+| [CAP-15](CAP-15-work-with-assistants.md) | Work with assistants |
 
-[INDEX.md](INDEX.md) lists every use case and requirement; `python -m tools.requirements tree`
-prints the same decomposition as an outline.
+Which kinds of analysis were considered, and what each asks of the system, is in
+[the kinds of analysis](reviews/2026-12-22-kinds-of-analysis.md). [INDEX.md](INDEX.md) lists every use case and
+requirement; `context-records tree` prints the same decomposition as an outline.

@@ -2,7 +2,7 @@
 
 - **Kind:** Call
 - **Provided by:** EL-CORR
-- **Carries:** DA-FIX, DA-CHG
+- **Carries:** DA-FIX, DA-CHG, DA-CTX
 - **Responsibility:** Make, undo, and list people's changes.
 
 ## Definition
@@ -14,6 +14,6 @@
 | Settle | a conflict and the side chosen | the new version |
 | Offer | a personal correction | an offer in the team's review queue |
 | Accept or decline | an offer | the new version, or the declined offer |
-| History | a finding or passage | every entry with who, when, what, and why |
+| History | a finding, statement, or passage | every entry with who, when, what, and why |
 | Corrections for | a conversation, a layer, and a run's findings | which correction applies to which finding, and those that fit none |
 | Open matters | a project | corrections in conflict, offered, or that do not fit |

@@ -1,6 +1,6 @@
 # VER-REVIEW What needs a person reaches one
 
-- **Verifies:** DR-REVIEW-001, DR-REVIEW-002, DR-REVIEW-003, DR-FIXES-001, DR-TALK-001, DR-TALK-002
+- **Verifies:** DR-REVIEW-001, DR-REVIEW-002, DR-REVIEW-003, DR-FIXES-001, DR-TALK-001, DR-TALK-002, DR-REVIEW-004
 - **Method:** Test
 - **Level:** Component integration test
 - **Relies on:** REF-ANSWERS
@@ -8,7 +8,7 @@
 
 ## Procedure
 
-Lower the threshold, leave a correction unmatched, make a conflict and an offer, and analyze ten more times with different methods. Write notes beside findings and passages.
+Lower the threshold, leave a correction unmatched, mark a reply as doubtful under a decision and another under nothing, make a conflict and an offer, and analyze ten more times with different methods. Write notes beside findings and passages.
 
 ## Pass when
 

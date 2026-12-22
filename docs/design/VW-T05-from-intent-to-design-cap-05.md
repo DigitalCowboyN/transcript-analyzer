@@ -37,7 +37,7 @@ intent:
         title: Correct structure in place
         record: EL-WFIX
   REQ-05.2.2:
-    title: Fix turns and segments
+    title: "Fix turns, statements, and segments"
     satisfied_by:
       DR-CORR-003:
         title: Take structure corrections
@@ -81,6 +81,9 @@ intent:
       DR-EXT-010:
         title: Leave out excluded passages
         record: EL-EXT
+      DR-MEANING-010:
+        title: Leave out excluded passages
+        record: EL-MEANING
       DR-WFIX-002:
         title: Correct structure in place
         record: EL-WFIX
@@ -182,6 +185,9 @@ intent:
       DR-CORR-005:
         title: Undo by adding
         record: EL-CORR
+      DR-CORR-012:
+        title: Tell one history of people and methods
+        record: EL-CORR
       DR-WFIX-003:
         title: Show history and undo
         record: EL-WFIX
@@ -200,6 +206,60 @@ intent:
       DR-PRODUCED-003:
         title: Keep results people have seen
         record: EL-PRODUCED
+  REQ-05.5.1:
+    title: "Keep the history of each statement's context"
+    satisfied_by:
+      DR-CORR-012:
+        title: Tell one history of people and methods
+        record: EL-CORR
+      DR-STEPS-009:
+        title: Write down what a method changed
+        record: EL-STEPS
+      DR-WREAD-004:
+        title: Show how each statement is understood
+        record: EL-WREAD
+      DR-CTX-001:
+        title: Change one part at a time
+        record: DA-CTX
+  REQ-05.5.2:
+    title: "Correct one part of a statement's context"
+    satisfied_by:
+      DR-CORR-010:
+        title: Correct one part of a context
+        record: EL-CORR
+      DR-WFIX-005:
+        title: Say what a change will touch
+        record: EL-WFIX
+      DR-CTX-001:
+        title: Change one part at a time
+        record: DA-CTX
+  REQ-05.5.3:
+    title: Show what a change touches
+    satisfied_by:
+      DR-EXT-012:
+        title: Rest on statements and what they do
+        record: EL-EXT
+      DR-IMPACT-001:
+        title: Find everything that rests on it
+        record: EL-IMPACT
+      DR-IMPACT-002:
+        title: Mark for another look
+        record: EL-IMPACT
+      DR-REVIEW-004:
+        title: Queue the doubts that matter
+        record: EL-REVIEW
+      DR-WFIX-005:
+        title: Say what a change will touch
+        record: EL-WFIX
+  REQ-05.5.4:
+    title: Keep history through a new division
+    satisfied_by:
+      DR-CORR-011:
+        title: Carry a past through a new division
+        record: EL-CORR
+      DR-SPLIT-002:
+        title: Keep numbers for good
+        record: EL-SPLIT
 standalone: {}
 ```
 <!-- end map -->

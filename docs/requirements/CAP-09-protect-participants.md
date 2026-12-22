@@ -16,8 +16,8 @@ OQ-6 (retention) is open. Personal-space privacy is in CAP-11.
 
 ### REQ-09.1.1 Restrict access
 
-The system shall let only people allowed into a project see its conversations, findings, and
-exports.
+The system shall let only people allowed into a project, or allowed to look across the company
+(UC-14.2), see its conversations, findings, and exports.
 
 - **Acceptance:** A person not allowed into a project cannot retrieve anything from it.
 - **Priority:** Must

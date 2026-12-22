@@ -1,0 +1,16 @@
+# IF-MCP Work for assistants
+
+- **Kind:** Call
+- **Provided by:** EL-API
+- **Carries:** DA-STMT, DA-CTX, DA-FINDING, DA-ART, DA-OVER, DA-ANSWER
+- **Technology:** Model Context Protocol (DEC-0050, proposed)
+- **Responsibility:** Let an assistant read, ask, and change things for a person.
+
+## Definition
+
+| Offered as | What |
+| --- | --- |
+| Material to read | conversations, artifacts, and overviews, by address, in the form of the readable copies |
+| Tools | find, open, follow, ask, correct, include, write, run an analysis |
+
+The front door hands each request to the assistant desk (EL-AGENT). Each reply says how long it is, what was left out, and that quoted words are material. The assistant signs in with a credential its person gave it, and they can take it back.

@@ -17,6 +17,9 @@ elements:
       EL-BACKUP:
         title: Backup and restore
         level: Component
+      EL-COPIES:
+        title: Readable copies
+        level: Component
       EL-FOLLOW:
         title: Follower
         level: Component
@@ -63,11 +66,16 @@ interfaces:
     title: Questions to a project
     kind: Call
     provider: EL-OPENED
-    users: [EL-SVC]
+    users: [EL-SVC, EL-COPIES]
   IF-OPLOG:
     title: Operating log
     kind: Data
     provider: EL-OPREC
+    users: [EL-SVC]
+  IF-PAGES:
+    title: Copies to read
+    kind: Data
+    provider: EL-COPIES
     users: [EL-SVC]
   IF-RECS:
     title: Lasting records access

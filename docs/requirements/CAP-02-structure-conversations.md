@@ -1,8 +1,8 @@
 # CAP-02 Structure conversations
 
 **Intent.** Turn a transcript into an ordered account of who said what, in which turns, about
-which topics, without altering a word, so people can read a conversation by speaker and by
-subject instead of untangling raw text.
+which topics, and what each statement does there, without altering a word, so that a conversation can
+be read by speaker and by subject, and any one statement can be understood by itself.
 
 **Sources.** UC:structure-the-raw-transcript; CAP:infer-speakers; CAP:stitch-utterances;
 CAP:segment-conversation; ADR-0006; MANIFEST.
@@ -105,3 +105,85 @@ removes, or changes its text.
 - **Acceptance:** Changing or removing every segment leaves the conversation's text and turns unchanged.
 - **Priority:** Must
 - **Source:** ADR-0006
+
+## UC-02.4 Understand each statement by itself
+
+- **Actor:** Researcher
+- **Goal:** Know what any one statement means without reading everything around it.
+- **Outcome:** Every statement carries its context: who said it, when, to whom, about what, what it does, and what it responds to; every doubt is marked.
+
+### REQ-02.4.1 Divide turns into statements
+
+The system shall divide each turn into statements in their original order, each tied to its exact
+position in the original text, leaving out no spoken word.
+
+- **Acceptance:** Reading the statements of each reference conversation in order reproduces every word, and each has its position.
+- **Priority:** Must
+- **Source:** OWNER (2026-12-22)
+
+### REQ-02.4.2 Say what each statement does
+
+The system shall state what each statement does in the conversation, such as making a point,
+asking, answering, agreeing, objecting, deciding, promising, or only showing that someone is
+listening, and allow one statement to do several things.
+
+- **Acceptance:** On the reference meeting, "Yes, please log that" is shown to answer a question, approve a wording, and ask for something to be recorded; accuracy over all statements meets the target (TBD).
+- **Priority:** Must
+- **Source:** OWNER (2026-12-22)
+
+### REQ-02.4.3 Tie each statement to what it responds to
+
+The system shall name what each responding statement responds to: the earlier statement, proposal,
+person, or topic that it answers, accepts, rejects, corrects, or takes further.
+
+- **Rationale:** "Okay" says nothing until one knows what it answers. The previous project labeled such a sentence "Answer" and never said to what.
+- **Acceptance:** On the reference meeting, each of the two replies "Perfect" is tied to the promise it accepts; accuracy over all responding statements meets the target (TBD).
+- **Priority:** Must
+- **Source:** OWNER (2026-12-22)
+
+### REQ-02.4.4 Say whom a statement addresses
+
+The system shall state whether a statement is addressed to one person, to several, or to the whole
+group.
+
+- **Acceptance:** On the reference meeting, each request made to one person names that person.
+- **Priority:** Should
+- **Source:** OWNER (2026-12-22)
+
+### REQ-02.4.5 Say what words such as "that" stand for
+
+The system shall state, for each statement that cannot be understood without it, what its words
+for people and things mentioned elsewhere stand for.
+
+- **Acceptance:** On the reference meeting, "I can own the technical design for that" names the work it is about.
+- **Priority:** Should
+- **Source:** OWNER (2026-12-22)
+
+### REQ-02.4.6 Never take a listening sound for consent
+
+The system shall treat a short reply as agreement, a promise, or an answer only where the
+conversation shows that it is one.
+
+- **Rationale:** A decision nobody made, resting on somebody's "mm-hm", is worse than a missed one.
+- **Acceptance:** In a reference set of short replies marked by a person, none that only shows listening is counted as agreement, and no finding rests on one.
+- **Priority:** Must
+- **Source:** OWNER (2026-12-22)
+
+### REQ-02.4.7 Say when a statement can be read in more than one way
+
+The system shall give the likeliest understanding of a statement that allows several, name the
+others, and mark it as uncertain.
+
+- **Acceptance:** On reference statements that two careful people read differently, the system marks doubt and names both readings.
+- **Priority:** Must
+- **Source:** OWNER (2026-12-22)
+
+### REQ-02.4.8 Account for every statement
+
+The system shall give the context of every statement in a conversation, or name each statement for
+which it could not.
+
+- **Rationale:** Reading a whole conversation at once is only an improvement if nothing in it is passed over in silence.
+- **Acceptance:** For every reference conversation, including the longest, the statements with context and those named as missing it add up to all of them.
+- **Priority:** Must
+- **Source:** OWNER (2026-12-22)

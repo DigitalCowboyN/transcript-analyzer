@@ -12,6 +12,7 @@
 | A finding | change its text or fields, reject it, add one, accept it as it is |
 | Speakers | rename throughout, reattribute a passage |
 | Turns and topics | merge, split, relabel |
+| Statements | split, join; add, change, or remove any single part of their context |
 | Wording | correct a passage that was transcribed wrongly |
 | Analysis | exclude a passage, include it again |
 | Identities and names | link, unlink, merge, split, add an alias |
@@ -33,7 +34,7 @@ The correction keeper shall accept a change to a finding, a rejection, and an ad
 
 ## DR-CORR-003 Take structure corrections
 
-The correction keeper shall accept every correction to speakers, turns, topics, wording, and exclusions, and keep the original text unchanged by all of them.
+The correction keeper shall accept every correction to speakers, turns, topics, statements, wording, and exclusions, and keep the original text unchanged by all of them.
 
 - **Satisfies:** REQ-05.2.1, REQ-05.2.2, REQ-05.2.3, REQ-05.2.4
 - **Acceptance:** Each is made and undone on a reference conversation, and the original's fingerprint never changes.
@@ -79,3 +80,24 @@ The correction keeper shall accept a person's merge, split, link, or alias of id
 
 - **Satisfies:** REQ-06.1.4, REQ-06.1.2
 - **Acceptance:** Each is made and undone on the reference project, and shows in its history.
+
+## DR-CORR-010 Correct one part of a context
+
+The correction keeper shall accept a change to any single part of a statement's context, and leave every other part as it was.
+
+- **Satisfies:** REQ-05.5.2
+- **Acceptance:** After what a statement responds to is changed, everything else about it is as before, and the next analysis can still improve what no person touched.
+
+## DR-CORR-011 Carry a past through a new division
+
+The correction keeper shall keep a statement's history and corrections with its words when statements are split, joined, or divided anew.
+
+- **Satisfies:** REQ-05.5.4
+- **Acceptance:** The history of both halves of a split statement leads back to the whole, and a correction on it applies to the half that holds the words concerned.
+
+## DR-CORR-012 Tell one history of people and methods
+
+The correction keeper shall list the changes of people and of methods to a statement's context in one history, in order, each with what stood before, and undo any of them.
+
+- **Satisfies:** REQ-05.5.1, REQ-05.4.2
+- **Acceptance:** A statement that a method read, a person changed, and another method read again shows all three.

@@ -15,6 +15,9 @@ intent:
       DR-EXT-004:
         title: Find decisions and who made them
         record: EL-EXT
+      DR-EXT-012:
+        title: Rest on statements and what they do
+        record: EL-EXT
       DR-LENS-004:
         title: Provide meeting minutes
         record: EL-LENS
@@ -172,6 +175,9 @@ intent:
       DR-JOIN-004:
         title: Lose nothing in joining
         record: EL-JOIN
+      DR-MEANING-009:
+        title: Read long conversations in parts
+        record: EL-MEANING
       DR-METHOD-005:
         title: Know how far each method reads
         record: EL-METHOD

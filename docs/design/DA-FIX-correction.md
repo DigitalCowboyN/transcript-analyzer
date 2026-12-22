@@ -9,7 +9,7 @@
 
 | Field | Holds |
 | --- | --- |
-| About | finding, speaker, turn, topic, wording, exclusion, or identity |
+| About | finding, speaker, turn, topic, statement, one part of a statement's context, wording, exclusion, or identity |
 | Place | the words it concerns |
 | Finding type | when it is about a finding |
 | Change | what the person set, rejected, or added |

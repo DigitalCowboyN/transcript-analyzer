@@ -1,0 +1,52 @@
+# EL-AGENT Assistant desk
+
+- **Level:** Component
+- **Parent:** EL-DELIV
+- **Uses:** IF-ARTS, IF-CHANGE, IF-FIND, IF-PROOF, IF-RESTS, IF-STUDIES, IF-WIDEQ
+- **Technology:** Model Context Protocol (DEC-0050, proposed)
+- **Responsibility:** Let an assistant work for a person: give it what it asks for in the amount it can take, and take its work.
+
+## What it offers
+
+| Offer | What the assistant gets |
+| --- | --- |
+| Find | overviews, conversations, statements, and artifacts that fit, in lines |
+| Open | any address, whole or within a given length |
+| Follow | what a piece responds to, what rests on it, where it is used, what its speaker said elsewhere |
+| Ask | an answer with its evidence, or an analysis run |
+| Correct, include, write | the same changes a person can make, with the same checks |
+
+## DR-AGENT-001 Do what the person may
+
+The assistant desk shall carry out every request a person can make, with the rights that person has at that moment, and no others.
+
+- **Satisfies:** REQ-15.2.1
+- **Acceptance:** A test that goes through the published requests finds each one either offered to assistants or listed with a reason, and each one refused to the person is refused to the assistant.
+
+## DR-AGENT-002 Keep to the length asked for
+
+The assistant desk shall return no more than the length the assistant states, whole pieces only, and name what it left out with the address of each.
+
+- **Satisfies:** REQ-15.1.3
+- **Acceptance:** Asked for the reference project in a tenth of its length, it returns whole lines within that length, and everything left out can be opened by its address.
+
+## DR-AGENT-003 Lead on from every piece
+
+The assistant desk shall answer, for any address, what it responds to, what responds to it, what rests on it, where it is used, and what its speaker said elsewhere.
+
+- **Satisfies:** REQ-15.1.4
+- **Acceptance:** From one reference statement, each of the five takes one request.
+
+## DR-AGENT-004 Sign its work
+
+The assistant desk shall record each change with the assistant that made it and the person it worked for.
+
+- **Satisfies:** REQ-15.2.2
+- **Acceptance:** The history of a finding changed by a person and by their assistant tells the two apart.
+
+## DR-AGENT-005 Ask for proof
+
+The assistant desk shall pass a finding or artifact text from an assistant through the evidence checker, and refuse it with the reason when its words are not found.
+
+- **Satisfies:** REQ-15.2.3
+- **Acceptance:** A finding resting on invented words is refused, naming them.

@@ -30,6 +30,9 @@ intent:
   REQ-11.1.4:
     title: Belong to several teams
     satisfied_by:
+      DR-ARTIF-009:
+        title: Reach other projects only by right
+        record: EL-ARTIF
       DR-SYN-001:
         title: Stay inside what the asker may see
         record: EL-SYN

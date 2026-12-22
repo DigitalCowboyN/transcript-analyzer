@@ -7,7 +7,8 @@ A fresh start on the transcript side of `interview_analyzer_chaining`: turn inte
 transcripts into research data (goals, pain points, decisions, action items, quotes, speakers,
 entities) where every item points back to the exact words in the transcript and a human can
 correct anything. Input is transcripts; audio is a separate project. Users are teams and the
-individuals in them. Early stage: the repo holds the sample corpus, the extraction-quality eval,
+individuals in them, and their assistants: what is kept is in the form AI works with best, and the rest is built around it
+(DEC-0042). Every statement carries its context, with a history (DEC-0043). Early stage: the repo holds the sample corpus, the extraction-quality eval,
 the solution-agnostic requirements, the decisions, a first full design, and the cases that will verify
 it. Of the design only part of the evaluation tool is built, and most of its decisions are Proposed: check a decision's status
 before building on it. Where to begin reading: `docs/design/README.md`. How the design came
@@ -28,6 +29,7 @@ about, and where to begin building: `docs/design/reviews/`.
 
 ## Layout
 `data/samples/` — sample transcripts and `MANIFEST.md` (what each one is designed to test).
+`data/examples/` — what the design's files look like, made by hand; nothing reads them.
 `evals/extraction/` — gold answers (`gold/*.yaml`) and the scorer; its README documents the
 prediction format. Knowledge is kept in five domains, each a folder of records with its own README and
 generated `INDEX.md`; `context-records formats` lists how each kind is written (read `links` first): `docs/requirements/` (intent: capabilities → use cases →

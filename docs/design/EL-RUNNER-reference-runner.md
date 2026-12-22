@@ -50,3 +50,10 @@ The reference runner shall run each long reference conversation both whole and i
 - **Satisfies:** REQ-08.1.8
 - **Rationale:** It shows what dividing costs, and it is the test the joiner has to pass before parts are used at all.
 - **Acceptance:** With a joiner made to drop reversals, the report lists each one.
+
+## DR-RUNNER-006 Compare two forms
+
+The reference runner shall have the same tasks done with two forms of the readable copies, everything else being equal, and report the results and the cost of each.
+
+- **Satisfies:** REQ-15.3.1
+- **Acceptance:** The present form and JSON are compared on finding, answering, and preparing a meeting, by one method.

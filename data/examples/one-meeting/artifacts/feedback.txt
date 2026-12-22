@@ -1,0 +1,13 @@
+artifact: What users say about Ledgerline
+draws on: 2 conversations so far; grows with each new one
+
+1. Categorization does not remember corrections
+   from the user himself: ledgerline-research/user-interview, Jordan Alvarez
+   told by Maya Chen: ledgerline-team/2026-03-18-weekly-planning s11, s12, s19
+   counted as: one person, since Maya Chen confirmed that he is the user she tells about
+2. A budget as a range, for bills that vary
+   from the user himself: ledgerline-research/user-interview, Jordan Alvarez
+   told by Maya Chen: ledgerline-team/2026-03-18-weekly-planning s30
+3. A list of transactions he can sort and filter
+   from the user himself: ledgerline-research/user-interview, Jordan Alvarez
+   told by Maya Chen: ledgerline-team/2026-03-18-weekly-planning s43, s44

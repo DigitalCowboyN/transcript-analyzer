@@ -20,7 +20,7 @@ The correction editor shall offer every structure correction on the passage it c
 
 ## DR-WFIX-003 Show history and undo
 
-The correction editor shall show the history of a finding or passage, and undo any entry.
+The correction editor shall show the history of a finding, statement, or passage, and undo any entry.
 
 - **Satisfies:** REQ-05.4.1, REQ-05.4.2
 - **Acceptance:** After three changes, all three are listed, and undoing the second leaves the other two.
@@ -31,3 +31,10 @@ The correction editor shall send with each change the version it was made on.
 
 - **Satisfies:** REQ-07.3.4
 - **Acceptance:** Two changes made at once from one version reach the service as a conflict.
+
+## DR-WFIX-005 Say what a change will touch
+
+The correction editor shall let a person change any part of a statement's context in place, and name what rests on it before the change is made.
+
+- **Satisfies:** REQ-05.5.2, REQ-05.5.3
+- **Acceptance:** Changing the reply under a reference decision first names the decision and the minutes.

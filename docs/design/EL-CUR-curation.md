@@ -3,7 +3,7 @@
 - **Level:** Component
 - **Parent:** EL-SVC
 - **Uses:** IF-MAY
-- **Responsibility:** Keep what people change, apply it to what the system produced, and gather what needs a person's eye.
+- **Responsibility:** Keep what people change, apply it to what the system produced, say what rests on what, and gather what needs a person's eye.
 
 ## DR-CUR-001 Keep one path to the current analysis
 

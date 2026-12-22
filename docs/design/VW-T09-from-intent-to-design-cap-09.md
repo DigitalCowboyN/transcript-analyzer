@@ -70,6 +70,10 @@ intent:
           DR-WEB-001:
             title: Decide nothing about access
             record: EL-WEB
+            satisfied_by:
+              DR-WART-001:
+                title: Open the words from every line
+                record: EL-WART
           DR-WEB-002:
             title: Keep no conversation content on the device
             record: EL-WEB

@@ -9,13 +9,16 @@
 
 Only what people supply cannot be made again: originals, context, lens definitions, and
 corrections (REQ-10.5.1). Every change to findings and structure has to be on record and
-reversible (REQ-05.4.1, REQ-05.4.2). Results change whenever a method improves, and nobody
-needs the history of how a machine arrived at them.
+reversible (REQ-05.4.1, REQ-05.4.2). Results change whenever a method improves. For most
+of them nobody needs the history. For the context of a statement the owner does: how it was added to, changed, and removed
+(REQ-05.5.1).
 
 ## Decision
 
-What people give, change, and ask for is kept as the original text and a log of entries. The log is the
-record. How things stand now is worked out from it when a project is opened, and is not stored a second time. The log is
+What people give, change, and ask for is kept as the original text and a log of entries. So is every change an
+analysis makes to the context of a statement, with the method that made it. The log is the
+record. How things stand now is worked out from it when a project is opened. The enriched copy shows it to whoever reads the files, and is
+written anew rather than kept in step (DEC-0043). The log is
 only ever added to, except when a removal erases content (REQ-09.3.1). Produced results are kept
 apart, each under a key made from everything that went into it. They can be thrown away and
 made again.
@@ -42,3 +45,4 @@ made again.
 ## Revisions
 
 - 2026-12-22: the current state is no longer stored beside the log (DEC-0017).
+- 2026-12-22: changes a method makes to the context of a statement are now in the log, at the owner's request. It said that nobody needs them.

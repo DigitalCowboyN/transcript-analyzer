@@ -2,7 +2,7 @@
 
 - **Level:** Component
 - **Parent:** EL-SVC
-- **Responsibility:** Turn a transcript into turns, speakers, topics, and grounded findings, one step at a time.
+- **Responsibility:** Turn a transcript into turns, speakers, topics, statements that can be understood alone, and grounded findings, one step at a time.
 
 ## Steps
 
@@ -10,18 +10,19 @@
 | --- | --- | --- |
 | 1 | Accept the transcript and read what came with it | EL-INTAKE |
 | 2 | Identify the language of each passage and choose its support | EL-ROUTE |
-| 3 | Divide into turns | EL-STRUCT, EL-TURN |
+| 3 | Divide into turns, and those into statements | EL-STRUCT, EL-TURN, EL-SPLIT |
 | 4 | Work out who spoke | EL-SPEAK |
 | 5 | Mark topics | EL-TOPIC |
 | 6 | Decide whether to read it whole or in parts | EL-PLAN |
-| 7 | Apply each lens asked for, lenses and parts side by side, and group the forms of each name | EL-EXT, EL-NAMES |
-| 8 | Look up every quote and drop what has none | EL-GROUND |
-| 9 | Where there were parts, join what they gave | EL-JOIN |
-| 10 | Judge whether the quotes support what is left | EL-SECOND |
-| 11 | Give each result a confidence | EL-CONF |
+| 7 | Give every statement its context | EL-MEANING |
+| 8 | Apply each lens asked for, lenses and parts side by side, and group the forms of each name | EL-EXT, EL-NAMES |
+| 9 | Look up every quote and drop what has none | EL-GROUND |
+| 10 | Where there were parts, join what they gave | EL-JOIN |
+| 11 | Judge whether the quotes support what is left | EL-SECOND |
+| 12 | Give each result a confidence | EL-CONF |
 
-Steps 2 to 5 run once for each conversation. Steps 6 to 11 run for each lens. Most conversations are
-read whole, and for them steps 6 and 9 change nothing.
+Steps 2 to 7 run once for each conversation, and steps 8 to 12 for each lens. Step 6 is taken again for a lens
+whose method reads less far. Most conversations are read whole, and for them steps 6 and 10 change nothing.
 
 ## DR-PIPE-001 Keep steps separate
 
@@ -34,7 +35,7 @@ Each pipeline step shall take only recorded inputs and return its result to the 
 
 ## DR-PIPE-002 Work on the corrected conversation
 
-The pipeline shall take turns, speakers, wording, and exclusions as people have corrected them.
+The pipeline shall take turns, speakers, statements and their context, wording, and exclusions as people have corrected them.
 
 - **Satisfies:** REQ-05.2.1, REQ-05.2.3
 - **Met by:** the whole: the job runner hands each step the conversation as corrected (IF-STEP), and no step reads it from anywhere else

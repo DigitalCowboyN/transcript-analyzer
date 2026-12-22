@@ -2,7 +2,7 @@
 
 - **Kind:** Data
 - **Provided by:** EL-PRODUCED
-- **Carries:** DA-TRN, DA-SPKR, DA-SEG, DA-FINDING, DA-EVID, DA-WHO, DA-THEMES
+- **Carries:** DA-TRN, DA-SPKR, DA-SEG, DA-FINDING, DA-EVID, DA-WHO, DA-THEMES, DA-STMT, DA-CTX
 - **Technology:** Local socket, JSON (DEC-0041, proposed)
 - **Responsibility:** Store and look up results by recipe key.
 

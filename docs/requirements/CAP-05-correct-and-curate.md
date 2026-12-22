@@ -47,9 +47,9 @@ passage to a different speaker.
 - **Priority:** Must
 - **Source:** CAP:rename-reattribute-speakers
 
-### REQ-05.2.2 Fix turns and segments
+### REQ-05.2.2 Fix turns, statements, and segments
 
-The system shall let a reviewer merge, split, and relabel turns and topic segments.
+The system shall let a reviewer merge, split, and relabel turns, statements, and topic segments.
 
 - **Acceptance:** Each operation can be done and undone on a reference conversation.
 - **Priority:** Should
@@ -123,10 +123,10 @@ The system shall never overwrite a correction a person made with output it produ
 
 ### REQ-05.4.1 Record every change
 
-The system shall record every change to findings and structure: what changed, who changed it,
-when, and an optional reason.
+The system shall record every change to findings, to structure, and to what is known about each
+statement: what changed, which person or method changed it, when, and the reason, if there is one.
 
-- **Acceptance:** For any finding or turn, its full change history can be listed.
+- **Acceptance:** For any finding, turn, or statement, its full change history can be listed.
 - **Priority:** Must
 - **Source:** UC:correct-what-the-system-got-wrong; UC:trust-the-event-record
 
@@ -143,5 +143,48 @@ The system shall let a reviewer undo any change, which becomes another entry in 
 The system shall be able to show the analysis of a conversation as it stood at any past time.
 
 - **Acceptance:** The analysis can be shown as it was before a given correction.
-- **Priority:** Could
+- **Priority:** Should
 - **Source:** UC:trust-the-event-record; UC:revisit-a-past-extraction
+
+## UC-05.5 Follow one statement through its history
+
+- **Actor:** Reviewer
+- **Goal:** See how the understanding of one statement came to be what it is, and put it right where it is wrong.
+- **Outcome:** The statement's context as it stands, everything that was added, changed, or removed on the way, and what rests on it.
+
+### REQ-05.5.1 Keep the history of each statement's context
+
+The system shall keep, for each statement, every addition to, change of, and removal from its
+context, whether a person or a method made it.
+
+- **Acceptance:** After a statement is analyzed, corrected, and analyzed again by another method, its history lists all three with who or what made each and what stood before.
+- **Priority:** Must
+- **Source:** OWNER (2026-12-22)
+
+### REQ-05.5.2 Correct one part of a statement's context
+
+The system shall let a reviewer add, change, or remove any single part of a statement's context,
+leaving the rest as it was.
+
+- **Acceptance:** On a reference statement, changing only what it responds to leaves its speaker, topic, and everything else as they were, and survives re-analysis.
+- **Priority:** Must
+- **Source:** OWNER (2026-12-22)
+
+### REQ-05.5.3 Show what a change touches
+
+The system shall name every finding, theme, answer kept, and artifact that rests on a statement
+when its context changes, and mark each for another look.
+
+- **Rationale:** If the okay was not a yes, the decision built on it has to be looked at again.
+- **Acceptance:** Changing "accepts" to "only listening" on the reply under a reference decision marks the decision and the minutes that hold it.
+- **Priority:** Must
+- **Source:** OWNER (2026-12-22)
+
+### REQ-05.5.4 Keep history through a new division
+
+The system shall keep a statement's history with its words when statements are split, joined, or
+divided anew.
+
+- **Acceptance:** After a corrected statement is split in two, the history of both leads back to it.
+- **Priority:** Must
+- **Source:** NEW (design review, 2026-12-22)

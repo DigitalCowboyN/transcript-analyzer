@@ -37,12 +37,18 @@ outside:
   EX-IDP:
     title: Identity provider
     kind: System
+  EX-ASSIST:
+    title: Assistant
+    kind: System
   EX-MAIL:
     title: Mail service
     kind: System
   EX-CODE:
     title: Code host
     kind: System
+  EX-INSIGHT:
+    title: Insights lead
+    kind: Person
   EX-LEAD:
     title: Team lead
     kind: Person
@@ -98,6 +104,11 @@ crossings:
     kind: Call
     provider: EX-IDP
     users: [EL-SYS]
+  IF-MCP:
+    title: Work for assistants
+    kind: Call
+    provider: EL-SYS
+    users: [EX-ASSIST]
   IF-READ:
     title: Shared reading page
     kind: User
@@ -122,6 +133,6 @@ crossings:
     title: Web app
     kind: User
     provider: EL-SYS
-    users: [EX-LEAD, EX-MEMBER, EX-OWNER, EX-RES, EX-REV]
+    users: [EX-INSIGHT, EX-LEAD, EX-MEMBER, EX-OWNER, EX-RES, EX-REV]
 ```
 <!-- end map -->

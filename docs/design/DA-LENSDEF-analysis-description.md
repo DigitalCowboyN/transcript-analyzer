@@ -1,9 +1,9 @@
-# DA-LENSDEF Lens
+# DA-LENSDEF Analysis description
 
 - **Kind:** Entity
 - **Owner:** EL-LENS
 - **Relates to:** DA-SPACE
-- **Meaning:** What to look for in a conversation, in one version.
+- **Meaning:** What to look for, and where, in one version. One that looks at a single conversation is a lens.
 
 ## Fields
 
@@ -12,6 +12,10 @@
 | Name, purpose | as written |
 | Version | a number; earlier versions stay |
 | Belongs to | everyone (standard), a team, a person, or one project |
+| Looks at | a statement, a conversation, a project, a span of time, or the company |
+| Builds on | the results of other analyses, by name |
+| Counts | what the program works out from the results |
+| Runs | when asked, when something it looks at arrives or changes, or at set times |
 | Finding types | each with a name, a one-line definition, examples, and fields |
 | Fields of a type | name, what it holds, and whether it is a person, a date, a choice, or text |
 

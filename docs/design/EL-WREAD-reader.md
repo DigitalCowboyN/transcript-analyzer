@@ -25,3 +25,10 @@ The reader shall show the original wording of any corrected passage on request.
 
 - **Satisfies:** REQ-05.2.3
 - **Acceptance:** One action on a corrected passage shows its original words.
+
+## DR-WREAD-004 Show how each statement is understood
+
+The reader shall show, for any statement, what it does, whom it addresses, what it responds to, any doubt, and how that came to be, each leading to the statement meant.
+
+- **Satisfies:** REQ-02.4.7, REQ-05.5.1
+- **Acceptance:** From "Yes, please log that", one step leads to the question it answers, and one to its history.

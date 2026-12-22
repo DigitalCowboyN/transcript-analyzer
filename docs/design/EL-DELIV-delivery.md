@@ -3,7 +3,7 @@
 - **Level:** Component
 - **Parent:** EL-SVC
 - **Uses:** IF-CURRENT, IF-LOOKED, IF-MAY
-- **Responsibility:** Get findings out of the system, to files, readers, tools, and mailboxes, within what is allowed.
+- **Responsibility:** Get findings out of the system, to files, readers, tools, assistants, and mailboxes, within what is allowed.
 
 ## DR-DELIV-001 Check permitted uses on the way out
 

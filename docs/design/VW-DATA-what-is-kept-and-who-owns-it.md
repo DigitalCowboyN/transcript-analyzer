@@ -30,6 +30,21 @@ owners:
         title: Answer
         kind: Message
         relates: [DA-EVID]
+  EL-ARTIF:
+    title: Artifact keeper
+    data:
+      DA-ART:
+        title: Artifact
+        kind: Entity
+        relates: [DA-PROJ, DA-USED, DA-LENSDEF]
+      DA-ISSUE:
+        title: Copy given out
+        kind: Entity
+        relates: [DA-ART]
+      DA-USED:
+        title: Inclusion
+        kind: Entity
+        relates: [DA-ART, DA-STMT]
   EL-SCORER:
     title: Scorer
     data:
@@ -63,6 +78,13 @@ owners:
         title: Original
         kind: Entity
         relates: [DA-CONV]
+  EL-MEANING:
+    title: Context reader
+    data:
+      DA-CTX:
+        title: Statement context
+        kind: Entity
+        relates: [DA-STMT, DA-SPKR, DA-SEG]
   EL-GROUND:
     title: Evidence checker
     data:
@@ -103,10 +125,10 @@ owners:
         kind: Entity
         relates: [DA-ANSREF]
   EL-LENS:
-    title: Lens library
+    title: Analysis library
     data:
       DA-LENSDEF:
-        title: Lens
+        title: Analysis description
         kind: Entity
         relates: [DA-SPACE]
   EL-LOOKS:
@@ -130,6 +152,13 @@ owners:
         title: Notice
         kind: Message
         relates: [DA-RUN, DA-FIX]
+  EL-COPIES:
+    title: Readable copies
+    data:
+      DA-OVER:
+        title: Overview
+        kind: Entity
+        relates: [DA-CONV, DA-PROJ, DA-THEMES, DA-ART]
   EL-USES:
     title: Permitted-use guard
     data:
@@ -155,6 +184,10 @@ owners:
         title: Space
         kind: Entity
         relates: [DA-ACCT, DA-PROJ, DA-LENSDEF]
+      DA-WIDER:
+        title: Wider view
+        kind: Entity
+        relates: [DA-ACCT, DA-SPACE]
   EL-TALK:
     title: Discussion notes
     data:
@@ -204,6 +237,13 @@ owners:
         title: Speaker
         kind: Entity
         relates: [DA-CONV]
+  EL-SPLIT:
+    title: Statement splitter
+    data:
+      DA-STMT:
+        title: Statement
+        kind: Entity
+        relates: [DA-TRN, DA-PLACE]
   EL-THEME:
     title: Theme builder
     data:

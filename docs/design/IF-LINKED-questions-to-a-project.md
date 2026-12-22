@@ -2,7 +2,7 @@
 
 - **Kind:** Call
 - **Provided by:** EL-OPENED
-- **Carries:** DA-CONV, DA-TRN, DA-SPKR, DA-SEG, DA-FINDING, DA-EVID, DA-FIX, DA-WHO, DA-THEMES
+- **Carries:** DA-CONV, DA-TRN, DA-SPKR, DA-SEG, DA-FINDING, DA-EVID, DA-FIX, DA-WHO, DA-THEMES, DA-STMT, DA-CTX, DA-ART, DA-USED
 - **Technology:** Local socket, JSON (DEC-0041, proposed)
 - **Responsibility:** Answer about one project from its graph, with the layers of changes asked for.
 
@@ -13,9 +13,10 @@ and a time if not now.
 
 | Question | Returns |
 | --- | --- |
-| A conversation | its turns, speakers, topics, findings with evidence, and the changes on each |
+| A conversation | its turns, speakers, topics, statements with their context, findings with evidence, and the changes on each |
+| An artifact | its parts, what stands in each, and the changes on each |
 | Findings that match | type, speaker, conversation, date, theme, and standing, in any mix; in pages |
-| What is linked to this | findings on a passage, a person's or theme's findings, who shares a theme; up to a number of links away |
+| What is linked to this | what a statement responds to and what responds to it, everything that rests on it, findings on a passage, a person's or theme's findings, who shares a theme; up to a number of links away |
 
 ## DR-LINKED-001 Answer from one moment
 

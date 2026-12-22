@@ -66,3 +66,10 @@ The spaces and teams component shall mark trial projects, and leave them out of 
 
 - **Satisfies:** REQ-01.3.2
 - **Acceptance:** No search, theme, answer, cost total, or correction rate for real projects includes a trial conversation.
+
+## DR-TEAMS-010 Keep who may look across
+
+The spaces and teams component shall keep each right to the wider view that the owner grants, with its limits, and show each team the rights that reach it.
+
+- **Satisfies:** REQ-14.2.1, REQ-14.2.5
+- **Acceptance:** A granted right is listed for the teams it reaches and no others, and disappears when withdrawn.

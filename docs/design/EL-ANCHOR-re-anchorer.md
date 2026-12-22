@@ -9,6 +9,7 @@
 - A correction matches a new finding of the same type whose evidence overlaps the correction's
   place by at least half, counting from either one.
 - Of several such findings, the one with the greatest overlap is taken, and a tie matches none.
+- Corrections to a statement's context follow its number, and after a new division the statement that holds most of its words.
 - Corrections to structure apply by position alone, since positions in the original never move.
 - A rejection matches the same way, so a rejected finding stays rejected.
 

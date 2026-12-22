@@ -1,0 +1,20 @@
+artifact: Minutes, Ledgerline Weekly Planning Sync, 2026-03-18
+draws on: ledgerline-team/2026-03-18-weekly-planning at entry 82
+given out: not yet
+
+Decisions
+1. Remembering categorization goes into the Q2 sprint, before the next sync work. Priya Nandan decided, Maya Chen welcomed it, Ravi Okafor offered to design it. Sam Lindqvist only asked how to record it.
+   rests on: s17 (decides), s18 (welcomes), s22 (approves the wording), s23 (offers)
+2. A list of transactions per category, to sort and filter, goes into the Q2 sprint. Priya Nandan decided, after Ravi Okafor called it easy.
+   rests on: s46 (decides), s45 (supports), s48 (approves)
+
+Actions
+1. Ravi Okafor: design document for remembering categorization, by 2026-03-27.
+   rests on: s24 (promises), s26 (accepts)
+2. Sam Lindqvist: rough sizing of the range-budget screen, by 2026-04-03.
+   rests on: s41 (promises), s42 (accepts)
+3. Ravi Okafor: present the Q2 priorities on the Acme leadership call, on 2026-03-19.
+   rests on: s62 (promises), s63 (accepts, gives the day)
+   look again: s58 says the call is next week, s63 says Thursday
+4. Sam Lindqvist: link the interview notes into the Q2 planning document, by 2026-03-19.
+   rests on: s67 (promises), s68 (accepts)

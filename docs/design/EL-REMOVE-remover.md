@@ -2,7 +2,7 @@
 
 - **Level:** Component
 - **Parent:** EL-OPS
-- **Uses:** IF-GROUPS, IF-WORK
+- **Uses:** IF-ARTS, IF-GROUPS, IF-RESTS, IF-WORK
 - **Responsibility:** Take a conversation, participant, project, or person's space out of everything, close accounts, and say what went.
 
 ## Order of work
@@ -12,8 +12,9 @@
 3. Remove corrections, notes, and log content about it, leaving in the log only that something was
    removed, by whom, and when.
 4. Remove the original, or a participant's passages within it.
-5. Build again what rested on it in part, such as themes.
-6. Confirm, listing what was removed and what had already left the system.
+5. Take the words out of artifacts and of the copies given out that are still kept.
+6. Build again what rested on it in part, such as themes, and write the readable copies anew.
+7. Confirm, listing what was removed and what had already left the system.
 
 ## DR-REMOVE-001 Remove a conversation with everything from it
 
@@ -58,3 +59,10 @@ The remover shall remove a personal space when the owner chooses that for a pers
 
 - **Satisfies:** REQ-11.4.3
 - **Acceptance:** After removal, none of its projects is found.
+
+## DR-REMOVE-007 Reach the artifacts
+
+The remover shall take removed words out of every artifact, every copy given out that is still kept, and every readable copy, and mark the places.
+
+- **Satisfies:** REQ-12.4.2
+- **Acceptance:** After a participant is removed, their words are in none of these, and each place where they stood says that something was removed.

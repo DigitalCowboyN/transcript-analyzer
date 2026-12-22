@@ -18,6 +18,9 @@ intent:
       DR-GOLD-001:
         title: Cover every state and type
         record: EL-GOLD
+      DR-GOLD-005:
+        title: Hold answers for the rest
+        record: EL-GOLD
   REQ-08.1.2:
     title: Check the reference answers
     satisfied_by:
@@ -32,6 +35,9 @@ intent:
     satisfied_by:
       DR-SCORER-001:
         title: Score what matters
+        record: EL-SCORER
+      DR-SCORER-004:
+        title: Score statements and analyses
         record: EL-SCORER
   REQ-08.1.4:
     title: Score fairly

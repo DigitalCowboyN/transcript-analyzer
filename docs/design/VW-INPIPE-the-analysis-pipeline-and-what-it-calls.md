@@ -51,7 +51,10 @@ elements:
         title: Joiner
         level: Component
       EL-LENS:
-        title: Lens library
+        title: Analysis library
+        level: Component
+      EL-MEANING:
+        title: Context reader
         level: Component
       EL-NAMES:
         title: Name grouper
@@ -75,6 +78,9 @@ elements:
         title: Structurer
         level: Component
         parts:
+          EL-SPLIT:
+            title: Statement splitter
+            level: Unit
           EL-TURN:
             title: Turn splitter
             level: Unit
@@ -145,9 +151,9 @@ interfaces:
     title: Languages at hand
     kind: Call
     provider: EL-PACKS
-    users: [EL-EXT, EL-GROUND, EL-ROUTE, EL-SPEAK, EL-STRUCT]
+    users: [EL-EXT, EL-GROUND, EL-MEANING, EL-ROUTE, EL-SPEAK, EL-STRUCT]
   IF-LENSES:
-    title: Lens catalog
+    title: Analysis catalog
     kind: Call
     provider: EL-LENS
     users: [EL-EXT, EL-STEPS]
@@ -155,12 +161,12 @@ interfaces:
     title: Method questions
     kind: Call
     provider: EL-METHOD
-    users: [EL-CONF, EL-GATE, EL-PLAN, EL-SPEAK, EL-STEPS, EL-TOPIC]
+    users: [EL-CONF, EL-GATE, EL-MEANING, EL-PLAN, EL-SPEAK, EL-STEPS, EL-TOPIC]
   IF-OUTSIDE:
     title: Outside work
     kind: Call
     provider: EL-GATE
-    users: [EL-EXT, EL-JOIN, EL-SECOND, EL-SPEAK, EL-TOPIC]
+    users: [EL-EXT, EL-JOIN, EL-MEANING, EL-SECOND, EL-SPEAK, EL-TOPIC]
   IF-PLUGIN:
     title: Language pack
     kind: Data

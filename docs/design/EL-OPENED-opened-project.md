@@ -7,7 +7,8 @@
 
 ## What is linked
 
-A project to its conversations; a conversation to its turns, topics, and runs; a turn to who spoke; a finding to its evidence, its lens, and
+A project to its conversations and artifacts; a conversation to its turns, topics, and runs; a turn to who spoke and to its statements; a statement to those it responds to, whom it
+addresses, and the findings and artifact parts that rest on it; a finding to its evidence, its lens, and
 the changes on it; evidence to the turn it stands in; an identity to its appearances; a theme to its findings. Every link is
 kept from both ends. The words are held as the text itself, beside any corrected wording. A conversation
 included from a team's project is read from its home there, if the request names that project too.

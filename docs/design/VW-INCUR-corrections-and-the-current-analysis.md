@@ -27,6 +27,9 @@ elements:
           EL-ANCHOR:
             title: Re-anchorer
             level: Unit
+      EL-IMPACT:
+        title: Impact finder
+        level: Component
       EL-REVIEW:
         title: Review queue
         level: Component
@@ -43,6 +46,9 @@ elements:
     title: Synthesis
     level: Component
     parts:
+      EL-ARTIF:
+        title: Artifact keeper
+        level: Component
       EL-ASK:
         title: Question answerer
         level: Component
@@ -52,11 +58,26 @@ elements:
       EL-SEARCH:
         title: Search
         level: Component
+      EL-STUDY:
+        title: Analysis runner
+        level: Component
+        parts:
+          EL-COUNT:
+            title: Counter
+            level: Unit
       EL-THEME:
         title: Theme builder
         level: Component
+      EL-WIDE:
+        title: Company view
+        level: Component
 externals: {}
 interfaces:
+  IF-ARTS:
+    title: Artifacts
+    kind: Call
+    provider: EL-ARTIF
+    users: [EL-API]
   IF-CHANGE:
     title: Corrections
     kind: Call
@@ -77,10 +98,25 @@ interfaces:
     kind: Call
     provider: EL-SYN
     users: [EL-API]
+  IF-RESTS:
+    title: What rests on this
+    kind: Call
+    provider: EL-IMPACT
+    users: [EL-API, EL-ARTIF, EL-REVIEW]
+  IF-STUDIES:
+    title: Analyses across conversations
+    kind: Call
+    provider: EL-STUDY
+    users: [EL-API, EL-ARTIF]
   IF-TALKING:
     title: Discussion
     kind: Call
     provider: EL-TALK
+    users: [EL-API]
+  IF-WIDEQ:
+    title: Company questions
+    kind: Call
+    provider: EL-WIDE
     users: [EL-API]
 ```
 <!-- end map -->

@@ -26,3 +26,10 @@ The scorer shall report coverage and accuracy by length of conversation, and by 
 
 - **Satisfies:** REQ-08.1.8
 - **Acceptance:** A made-up prediction that misses everything in the seventh tenth of long conversations shows exactly that.
+
+## DR-SCORER-004 Score statements and analyses
+
+The scorer shall report how often what a statement does, whom it addresses, and what it responds to agrees with people's marks, short replies apart, and the same figures for every analysis as for a lens.
+
+- **Satisfies:** REQ-08.1.3, REQ-13.4.4
+- **Acceptance:** A prediction file with twenty planted errors in statements gets exactly the score worked out by hand.

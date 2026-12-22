@@ -18,6 +18,9 @@ elements:
     level: Software item
     technology: "TypeScript, React (DEC-0019, proposed)"
     parts:
+      EL-WART:
+        title: Artifact desk
+        level: Component
       EL-WASK:
         title: Ask and search
         level: Component
@@ -50,6 +53,9 @@ elements:
         level: Component
       EL-WTEAM:
         title: Team console
+        level: Component
+      EL-WWIDE:
+        title: Company board
         level: Component
 externals:
   EX-LEAD:

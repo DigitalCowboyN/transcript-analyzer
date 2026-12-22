@@ -2,8 +2,8 @@
 
 - **Kind:** User
 - **Provided by:** EL-WEB
-- **Answered by:** EL-WLIB, EL-WREAD, EL-WFIX, EL-WFIND, EL-WDESK, EL-WASK, EL-WLENS, EL-WSHARE, EL-WTEAM, EL-WOWN
-- **Carries:** DA-CONV, DA-FINDING, DA-FIX, DA-LENSDEF, DA-ANSWER
+- **Answered by:** EL-WLIB, EL-WREAD, EL-WFIX, EL-WFIND, EL-WDESK, EL-WASK, EL-WLENS, EL-WSHARE, EL-WTEAM, EL-WOWN, EL-WART, EL-WWIDE
+- **Carries:** DA-CONV, DA-FINDING, DA-FIX, DA-LENSDEF, DA-ANSWER, DA-STMT, DA-CTX, DA-ART
 - **Responsibility:** Everything a signed-in person does with the system.
 
 ## Definition
@@ -16,6 +16,8 @@
 | Review | what is uncertain, conflicting, or no longer fits | EL-WDESK |
 | Ask | questions and word search | EL-WASK |
 | Lenses | writing and trying lenses | EL-WLENS |
+| Artifacts | minutes, feedback, decisions, promises, and others that last | EL-WART |
+| Company | what all conversations show, for those named | EL-WWIDE |
 | Share | exports, shared readings, stand-ins | EL-WSHARE |
 | Team | members, rights, defaults, permitted uses | EL-WTEAM |
 | Owner | services, cost, methods, retention, removal | EL-WOWN |

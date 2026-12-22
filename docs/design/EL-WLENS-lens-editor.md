@@ -2,7 +2,7 @@
 
 - **Level:** Component
 - **Parent:** EL-WEB
-- **Responsibility:** Let a researcher write a lens, try it, and apply it.
+- **Responsibility:** Let a researcher write a lens or another analysis, try it, and apply it.
 
 ## DR-WLENS-001 Write a lens without code
 
@@ -17,3 +17,10 @@ The lens editor shall apply an unsaved lens to one conversation and show its fin
 
 - **Derived:** A lens is only as good as its definitions, and one trial shows that sooner than a project does.
 - **Acceptance:** A draft lens gives findings on one reference conversation and leaves nothing in the project.
+
+## DR-WLENS-003 Apply it to what is there
+
+The lens editor shall offer to run a new analysis on everything already there that it looks at, showing what that costs first.
+
+- **Satisfies:** REQ-13.4.5
+- **Acceptance:** For an analysis written today, the cost over the reference project is shown, and after a yes it runs on every conversation of it.

@@ -2,7 +2,7 @@
 
 - **Level:** Software item
 - **Parent:** EL-SYS
-- **Uses:** IF-OPLOG, IF-RECS, IF-RESULTS
+- **Uses:** IF-OPLOG, IF-PAGES, IF-RECS, IF-RESULTS
 - **Technology:** Rattle, Rust (DEC-0018)
 - **Responsibility:** Do all analysis, apply every rule, and stand between everyone and the data.
 
@@ -12,12 +12,12 @@ One program that runs as two processes: one answers requests, the other does ana
 components, in layers, divide the work. Each uses only those below it (DEC-0039).
 | Layer | Component | Does |
 | --- | --- | --- |
-| 8 | EL-API Front door | Takes every request and pushes changes out |
+| 8 | EL-API Front door | Takes every request, from people, programs, and assistants, and pushes changes out |
 | 7 | EL-OPS Operations | Carries runs and removals through from start to end |
 | 6 | EL-DELIV Delivery | Exports, shares, and tells |
-| 5 | EL-SYN Synthesis | Works across conversations: people, names, themes, search, answers |
-| 4 | EL-CUR Curation | Keeps corrections and puts together what people see |
-| 3 | EL-PIPE Analysis pipeline | Turns a transcript into turns, speakers, topics, and findings |
+| 5 | EL-SYN Synthesis | Works across conversations: people, names, themes, search, answers, analyses, artifacts, the company |
+| 4 | EL-CUR Curation | Keeps corrections, puts together what people see, and knows what rests on what |
+| 3 | EL-PIPE Analysis pipeline | Turns a transcript into turns, speakers, topics, statements with their context, and findings |
 | 2 | EL-REACH Outside work | Reaches outside analysis services, and knows methods and costs |
 | 1 | EL-ACCESS Access | Knows who is asking, where they belong, and what is allowed |
 
