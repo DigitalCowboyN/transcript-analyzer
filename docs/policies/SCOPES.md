@@ -123,7 +123,7 @@ scope, run `context-records about ID`.
 - reference set: 10
 - result: 3
 - policy: 12
-- code unit: 16
+- code unit: 10
 
 ## context-records:POL-0011 Everything is complete for its kind
 
@@ -153,4 +153,4 @@ scope, run `context-records about ID`.
 
 `domain Code`
 
-- code unit: evals/extraction/__init__.py, evals/extraction/__main__.py#main, evals/extraction/model.py#GoldFile, evals/extraction/model.py#Prediction, evals/extraction/model.py#load_gold, evals/extraction/model.py#load_predictions, evals/extraction/model.py#read_transcript, evals/extraction/report.py, evals/extraction/score.py, evals/extraction/score.py#check_gold, evals/extraction/score.py#score_all, evals/extraction/text.py, evals/extraction/text.py#hits, tests/evals/extraction/test_gold.py, tests/evals/extraction/test_score.py, tests/evals/extraction/test_text.py
+- code unit: evals/extraction/src/main.rs, evals/extraction/src/read.rs, evals/extraction/src/report.rs, evals/extraction/src/score.rs, evals/extraction/src/sound.rs, evals/extraction/src/tests/overlap.rs, evals/extraction/src/tests/reading.rs, evals/extraction/src/tests/scoring.rs, evals/extraction/src/tests/sound.rs, evals/extraction/src/text.rs

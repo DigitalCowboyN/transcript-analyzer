@@ -42,9 +42,12 @@ The web app is not part of this: it runs in the browser (DEC-0019).
   build and run on.
 - It is a research preview that nobody promises to keep up. Its version is pinned.
 - A panic in Rattle ends the whole program, so analysis runs in a process apart from the one that answers people (DR-SVC-002).
-- The reference check and the scorer exist in Python, about 1,100 lines. They are written again in Rattle against the same tests, and
-  the Python is then deleted. No new Python is written.
+- Rattle's compiler has to be built from its source, which takes many hours, and not every machine can run it. So what exists is written in
+  the part of Rust that Rattle reads as it is: the standard library alone and nothing unsafe. Rust compiles that anywhere today,
+  and Rattle later without a change. What is to be proved gets its contracts when Rattle compiles it.
+- Until then nothing is proved, and the four promises rest on tests.
 
 ## Revisions
 
 - 2026-12-22: was Python for the service and the evaluation tool, which had no reason but that some of it existed. The owner chose Rattle, then Rust.
+- 2026-12-22: the reference check and the scorer were Python, and are written again; the Python is gone.

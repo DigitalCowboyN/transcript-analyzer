@@ -1,19 +1,13 @@
-# Python
-__pycache__/
-*.py[cod]
-*.egg-info/
-build/
-dist/
+# What the compilers make
+target/
 
-# Environments and secrets
+# Python, until the records tool in vendor/ is replaced
+__pycache__/
 .venv/
 venv/
-.env
 
-# Test and coverage output
-.pytest_cache/
-.coverage
-htmlcov/
+# Secrets
+.env
 
 # Eval output (predictions and reports you generate locally)
 predictions/

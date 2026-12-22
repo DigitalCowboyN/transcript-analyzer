@@ -8,7 +8,7 @@
 
 ## Overview
 
-Its reference check and scorer exist in Python, in `evals/extraction/`, until they are written again in Rattle. The runner, the comparison, and
+Its reference check and scorer exist, in `evals/extraction/`, written in what Rust and Rattle have in common. The runner, the comparison, and
 promotion do not yet.
 
 ## DR-EVAL-001 Know nothing of the methods it scores

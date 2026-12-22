@@ -1,0 +1,3 @@
+# `cargo extraction check` instead of `cargo run --quiet --release -p extraction -- check`.
+[alias]
+extraction = "run --quiet --release -p extraction --"

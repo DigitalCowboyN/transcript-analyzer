@@ -8,10 +8,10 @@ It has no dependency on any extractor. Any system (the old `interview_analyzer_c
 pipeline, an extractor in this repo, a one-off prompt) can be scored, as long as it writes the prediction format below.
 
 ```bash
-python -m evals.extraction check                    # gold quotes really occur in the transcripts
-python -m evals.extraction oracle /tmp/oracle       # a perfect prediction set: a format example
-python -m evals.extraction score /tmp/oracle        # scorecard (100% everywhere for the oracle)
-python -m evals.extraction score PRED_DIR -v        # plus every miss and bad prediction
+cargo extraction check                # gold quotes really occur in the transcripts
+cargo extraction oracle /tmp/oracle   # a perfect prediction set: a format example
+cargo extraction score /tmp/oracle    # scorecard (100% everywhere for the oracle)
+cargo extraction score PRED_DIR -v    # plus every miss and bad prediction
 ```
 
 ## What is scored
@@ -23,7 +23,7 @@ python -m evals.extraction score PRED_DIR -v        # plus every miss and bad pr
 | Speaker attribution, including splitting one "Room Mic" label into three people | `focus_group_mixed` | 82 lines, 34 of them shared-mic |
 | Entities: found, all surface forms in one cluster, same name across files | all five | Acme Corp (incl. "acme corp", bare "Acme"), Ledgerline |
 
-Gold lives in `gold/<transcript-stem>.yaml`. Every item carries `evidence`: verbatim quotes
+Gold lives in `gold/<transcript-stem>.json`. Every item carries `evidence`: verbatim quotes
 from the transcript. Items marked `required: false` are legitimate answers that are credited
 if reported but not needed for full recall (an emerging objective, a stretch wish).
 
@@ -80,13 +80,13 @@ attempt; it is reported as "not attempted" and scored as empty. Extra keys are i
 ```
 
 `speakers` keys are 1-based line numbers in the transcript file, counting front matter (the
-numbers `cat -n` shows). `python -m evals.extraction oracle DIR` writes a complete example
+numbers `cat -n` shows). `cargo extraction oracle DIR` writes a complete example
 for every transcript.
 
 ## Adding or changing gold
 
-Edit `gold/*.yaml`, then run `python -m evals.extraction check` and
-`pytest tests/evals/extraction`. The check fails if an evidence quote is not in the
+Edit `gold/*.json`, then run `cargo extraction check` and `cargo test`. Say why in `notes` or in the commit,
+with the words of the transcript that show it. An unknown name in a gold file is an error. The check fails if an evidence quote is not in the
 transcript, if two items in one category share evidence (ambiguous matching), if a labeled
 line has no gold speaker, or if an entity's surface form does not occur (case-sensitive).
 A new sample transcript needs a gold file; a test enforces that.

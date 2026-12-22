@@ -28,20 +28,24 @@ hand-checked answers come first, so anything built here is measured from day one
 ## Quick start
 
 ```bash
-pip install -e ".[dev]" vendor/context_records-*.whl
-python -m evals.extraction check                     # gold answers match their transcripts
-python -m evals.extraction oracle predictions/oracle  # write perfect predictions (format example)
-python -m evals.extraction score predictions/oracle   # scorecard
+cargo extraction check                                # gold answers match their transcripts
+cargo extraction oracle predictions/oracle            # write perfect predictions (format example)
+cargo extraction score predictions/oracle             # scorecard
+cargo test
+
+pip install vendor/context_records-*.whl
 context-records tree                                 # capabilities → use cases → requirements
 context-records about EL-SCORER                      # what a part is linked to, and what governs it
 context-records code                                 # how the code's parts interact, beside the design
 context-records index                                # regenerate the indexes
-pytest
 ```
+
+The eval needs [Rust](https://rustup.rs) 1.88 or later and nothing else. It is written in what Rust and
+[Rattle](https://github.com/anthropics/rattle) have in common, so either can compile it.
 
 To score a system, write one JSON file per transcript in the format described in
 [`evals/extraction/README.md`](evals/extraction/README.md), then run
-`python -m evals.extraction score <dir> -v`.
+`cargo extraction score <dir> -v`.
 
 ## What's next
 

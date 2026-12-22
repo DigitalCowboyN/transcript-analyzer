@@ -12,15 +12,17 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install
+      - name: Install the records tool
         run: |
           (cd vendor && sha256sum -c SHA256SUMS)
-          pip install -e ".[dev]" vendor/context_records-*.whl
+          pip install vendor/context_records-*.whl
       - name: Gold answers match their transcripts
-        run: python -m evals.extraction check
+        run: cargo extraction check
       - name: Records and marks in code are well formed
         run: context-records check
       - name: Tests
-        run: pytest -q
-      - name: Formatting
-        run: black --check .
+        run: cargo test
+      - name: Formatting and lint
+        run: |
+          cargo fmt --check
+          cargo clippy --all-targets -- -D warnings

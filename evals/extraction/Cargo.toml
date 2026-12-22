@@ -1,0 +1,7 @@
+# Written in what Rattle and Rust share, with nothing but the standard library (DEC-0018).
+[package]
+name = "extraction"
+version = "0.1.0"
+edition = "2024"
+publish = false
+rust-version = "1.88"
