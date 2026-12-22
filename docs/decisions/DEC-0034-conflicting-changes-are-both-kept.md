@@ -11,8 +11,9 @@ When two people change the same thing at once, neither change may be lost (REQ-0
 
 ## Decision
 
-Each change names the version it was made on. A second change made on an old version is stored beside
-the first and marked as a conflict. The first stays in force until a person chooses.
+Each change names the version it was made on, which is the number of the last entry about that thing. The store accepts an entry only if
+that still is the last. If not, it returns what came between, and the change is entered beside the first and marked as a
+conflict. The first stays in force until a person chooses.
 
 ## Alternatives considered
 

@@ -1,6 +1,6 @@
 # VER-STRUCTURE Topics and interruptions
 
-- **Verifies:** DR-TOPIC-001, DR-TOPIC-002, DR-TOPIC-003, DR-STRUCT-001, DR-STRUCT-002
+- **Verifies:** DR-TOPIC-001, DR-TOPIC-002, DR-TOPIC-003, DR-TOPIC-004, DR-STRUCT-001, DR-STRUCT-002
 - **Method:** Test
 - **Level:** Component integration test
 - **Relies on:** REF-ANSWERS, REF-LONG

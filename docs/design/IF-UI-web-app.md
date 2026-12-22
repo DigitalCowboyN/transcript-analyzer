@@ -2,6 +2,7 @@
 
 - **Kind:** User
 - **Provided by:** EL-WEB
+- **Answered by:** EL-WLIB, EL-WREAD, EL-WFIX, EL-WFIND, EL-WDESK, EL-WASK, EL-WLENS, EL-WSHARE, EL-WTEAM, EL-WOWN
 - **Carries:** DA-CONV, DA-FINDING, DA-FIX, DA-LENSDEF, DA-ANSWER
 - **Responsibility:** Everything a signed-in person does with the system.
 

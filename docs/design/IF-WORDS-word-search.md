@@ -1,8 +1,8 @@
 # IF-WORDS Word search
 
 - **Kind:** Call
-- **Provided by:** EL-INDEX
-- **Technology:** SQL (DEC-0017, proposed)
+- **Provided by:** EL-OPENED
+- **Technology:** Local socket, JSON (DEC-0041, proposed)
 - **Responsibility:** Find the passages that contain given words.
 
 ## Definition

@@ -17,6 +17,7 @@ The web app shall show and allow only what the analysis service returns as allow
 
 - **Satisfies:** DR-SYS-005
 - **Rationale:** A rule enforced only in a browser is not enforced.
+- **Met by:** every part
 - **Acceptance:** Requests forged past the interface are refused by the service, and the app holds no list of rights of its own.
 
 ## DR-WEB-002 Keep no conversation content on the device
@@ -24,6 +25,7 @@ The web app shall show and allow only what the analysis service returns as allow
 The web app shall leave no conversation content on a person's device after they sign out.
 
 - **Satisfies:** DR-SYS-005
+- **Met by:** every part
 - **Acceptance:** After sign-out, browser storage and cache hold no text from any reference conversation.
 
 ## DR-WEB-003 Say what went wrong

@@ -25,7 +25,7 @@ The answers changed the draft in several places, listed below.
 | Checking | a finding carried the passage that was read, or none when it came from a whole document; nothing checked that the passage bore it out | every quote looked up by the service, then a second reading judges whether it supports the finding | a real quote can stand under a wrong conclusion | DEC-0029 |
 | Confidence | a number the model gave with its answer | how often findings like it proved right | only that means anything | DEC-0030 |
 | Languages | English only, loaded by the code | a folder of data that a speaker of the language can write | the model already knows the language; what is missing is guidance and proof | DEC-0028 |
-| Storage | an event store, a graph database, a cache, and a task queue | one database | a change, its history, and its news are stored together or not at all | DEC-0015, DEC-0017, DEC-0040 |
+| Storage | an event store, a graph database, a cache, and a task queue | files and a log, with a graph in memory | a change, its history, and its news are one entry | DEC-0015, DEC-0017, DEC-0040, DEC-0041 |
 | Corrections | tied to an item's number in the output, which pointed at something else when a run returned items in another order | tied to the words themselves | the words are all that stays put | DEC-0016 |
 | Running again | skipped what was already analyzed, unless told to redo it | only what a change affects | each result is stored under a key made from its inputs | DEC-0031 |
 | Questions | one search for the closest passages, then one answer from the few it found | read the whole project, or let the model search it step by step | an answer that says what it read | DEC-0032 |
@@ -44,12 +44,12 @@ overwritten, and lenses defined as data.
 - **Six of the draft service's seven parts depended on one another in a circle.** The service is now
   eight layers that depend downward only, so each can be tested and replaced alone (DEC-0039).
   Outside work became a layer of its own, the review queue is worked out when someone looks at it,
-  and news is read from a record rather than passed by calls.
+  and news is read from the log rather than passed by calls.
 - **Quotes in corrected wording would not have been found**, since they were looked up only in the original.
   They are now matched to the passage they stand for (DR-QUOTE-003).
 - **A restore could have brought back removed content.** Removal records now go to backup storage at once
   (DR-BACKUP-004).
-- **The analysis as people saw it would have been lost with the database**, because results count as
+- **The analysis as people saw it would have been lost with the store**, because results count as
   replaceable, and a model does not answer the same way twice. Results people have seen are now
   backed up (DR-BACKUP-005).
 
@@ -90,9 +90,20 @@ place, since nothing is built on it yet.
   conversation is about twenty minutes of talk, could not have shown it. Now the length each method reads
   well is measured, longer conversations are read in overlapping parts, and what the readers return is joined
   and checked (EL-PLAN, EL-JOIN, SC-ALLDAY). Intent gained UC-03.6 and REQ-08.1.8.
-- **Why one relational database** (DEC-0017). The choice stands. It is now argued from the work, with measurements at
-  ten times the expected size against a graph database, and says for each alternative what would change it. The
-  measurements also found a trap in word search (DR-INDEX-002).
+- **Why one relational database** (DEC-0017). It was first argued again and kept, then asked about once more, with an event store
+  and stores made for AI in mind. The choice is now files and a log, with a graph in memory, and no database product. A
+  correction, its history, and its news became one entry in place of three rows in a transaction. The search index, its upkeep, the
+  record of news, and a second host are gone from the design (DEC-0015, DEC-0027, DEC-0040, DEC-0041).
+
+## What a check for completeness found
+
+On 2026-12-22 every item was followed up to a reason and down to what completes it. Fifty-one things were missing, and are filled in:
+
+- **Requirements no part had taken on**: 27. Most were met without saying so. Two were not: nothing asked for permission again when a
+  shared reading is opened, and nothing kept analysis from starting unasked (DR-SHARE-004, DR-STEPS-008).
+- **Interfaces with nobody named to answer them**: 11, and nine parts that nothing could reach for the same reason.
+- **Parts divided into one**: the extractor and the structurer. The name grouper and the topic marker now stand beside them.
+- **One outside party joined to nothing**: the participant, who never touches the system. The requirements speak for them.
 
 ## Considered and left out
 

@@ -10,8 +10,8 @@
 3. EL-API → EL-SIGNIN: who is asking? (IF-ASKER)
 4. EL-API → EL-PERMS: may they add to this project? (IF-MAY)
 5. EL-API → EL-INTAKE: accept this text (IF-ADD)
-6. EL-INTAKE → EL-LASTING: store the original and its context (IF-RECS)
-7. EL-INTAKE → EL-QUEUE: store the first piece of work with it, analysis with the default lenses for its kind (IF-JOBQ)
+6. EL-INTAKE → EL-LASTING: keep the original, then add one entry that accepts it with its context and asks for its default lenses (IF-RECS)
+7. EL-LASTING → EL-QUEUE: there is something to do (IF-RECS)
 8. EL-API → EL-WEB: here is the conversation, and its analysis has begun (IF-APP)
 9. EL-STEPS → EL-QUEUE: takes the work (IF-JOBQ)
 10. EL-STEPS → EL-PIPE: find languages, turns, speakers, and topics (IF-STEP)
@@ -22,11 +22,11 @@
 15. EL-EXT → EL-GATE: find this lens's findings, with quotes (IF-OUTSIDE)
 16. EL-GATE → EX-AI: the same, as the service wants it asked (IF-AIP)
 17. EL-GROUND → EL-GROUND: looks up every quote and drops what has none
-18. EL-STEPS → EL-PRODUCED: store the findings with their confidence (IF-RESULTS)
-19. EL-STEPS → EL-OUTBOX: this analysis has finished (IF-TELL)
-20. EL-OUTBOX → EL-API: for whoever has the project open (IF-FEED)
+18. EL-STEPS → EL-PRODUCED: store the findings with their confidence, then finish the piece of work (IF-RESULTS)
+19. EL-LASTING → EL-FOLLOW: the entry that says this run has finished (IF-RECS)
+20. EL-FOLLOW → EL-API: for whoever has the project open (IF-FEED)
 21. EL-API → EL-WLIVE: findings are there (IF-LIVE)
-22. EL-OUTBOX → EL-NOTICE: for whoever has not (IF-FEED)
+22. EL-FOLLOW → EL-NOTICE: for whoever has not (IF-FEED)
 23. EL-NOTICE → EX-MAIL: tell the researcher, who has left (IF-SEND)
 
 ## When it goes otherwise

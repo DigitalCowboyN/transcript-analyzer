@@ -2,32 +2,52 @@
 
 - **Level:** Software item
 - **Parent:** EL-SYS
-- **Technology:** PostgreSQL (DEC-0017, proposed)
-- **Responsibility:** Hold everything the system knows, durably, and keep projects apart.
+- **Technology:** Rust, files (DEC-0017, DEC-0041, proposed)
+- **Responsibility:** Hold everything the system knows, durably, keep projects apart, and answer questions about each.
 
 ## Overview
 
-One database in six parts. What people gave is kept with its history. What the system produced
-is kept apart and can be discarded.
+One small program. Files hold everything, and the store alone opens them. When a project is asked about, the store reads its files and
+links what they hold in memory. What people did is a log that is only added to. What the system produced is
+kept beside it and can be discarded.
 
-## DR-STORE-001 Mark every row with its project
+## Where things are
 
-The store shall record on every row of conversation content the project it belongs to, and return rows only for projects named in the request.
+| Folder | Holds |
+| --- | --- |
+| the installation | accounts, outside services, methods and their scores, in a log |
+| a space | its members, defaults, and lenses, in a log |
+| a project | the space it belongs to, its lenses, notes, and decisions on people and themes, in a log; identities and themes, as results |
+| a conversation, inside its project | the original; a log of its context, corrections, notes, and runs; its results, each named by its recipe key |
+| operating, inside each space | who looked at what, what went out, and what it cost, in a log without content |
+
+## DR-STORE-001 Keep each project in a folder of its own
+
+The store shall keep everything about a project in that project's folder, and open only the projects named in the request.
 
 - **Satisfies:** DR-SYS-005
-- **Rationale:** A second barrier: a mistake in the service then exposes nothing.
-- **Acceptance:** A query issued without naming a project returns no content from any table.
+- **Rationale:** What is never mixed cannot be mixed up. A mistake in the service then exposes one project at most.
+- **Acceptance:** A request that names no project returns no content, and no file in a project's folder holds anything of another.
 
-## DR-STORE-002 Make a change and its record together
+## DR-STORE-002 Make a change by one entry
 
-The store shall commit a change and its log entry together or not at all.
+The store shall make every change by adding one entry to one log, so that the change, its history, and its news are the same thing.
 
 - **Satisfies:** REQ-05.4.1
-- **Acceptance:** Stopping the store at every point of a write leaves both or neither.
+- **Acceptance:** Stopping the store at every point of a write leaves the whole entry or none of it.
 
 ## DR-STORE-003 Encrypt what it holds
 
-The store shall keep its data and backups encrypted where they rest.
+The store shall keep its files and their copies encrypted where they rest.
 
 - **Satisfies:** DR-SYS-005
+- **Met by:** the whole: the disk under the files is encrypted, and so is each copy before it leaves (DR-COPY-001)
 - **Acceptance:** Disk and backup files are unreadable without the key.
+
+## DR-STORE-004 Stay readable without this program
+
+The store shall keep originals as text, and logs and results as JSON in a published shape.
+
+- **Derived:** What people gave has to outlive the system. A model can also read the files as they are.
+- **Met by:** every part
+- **Acceptance:** Someone with a text editor and the published shapes finds a given correction and what it replaced.

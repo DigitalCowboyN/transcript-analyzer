@@ -2,9 +2,9 @@
 
 - **Kind:** Data
 - **Provided by:** EL-OPREC
-- **Carries:** DA-RUN, DA-LOOK, DA-SPEND, DA-SERVICE, DA-METHV, DA-CARD, DA-GONE
-- **Technology:** SQL (DEC-0017, proposed)
-- **Responsibility:** Record and read runs, access, spending, services, methods, and scores.
+- **Carries:** DA-LOOK, DA-SPEND, DA-SERVICE, DA-METHV, DA-CARD, DA-GONE
+- **Technology:** Local socket, JSON (DEC-0041, proposed)
+- **Responsibility:** Record and read access, spending, services, methods, and scores.
 
 ## Definition
 

@@ -40,3 +40,10 @@ The exporter shall write a full export of originals, context, own lenses, and co
 
 - **Satisfies:** REQ-07.1.5
 - **Acceptance:** A reference project exported in full and imported into an empty space has equal lasting records.
+
+## DR-EXPORT-006 Ask before writing
+
+The exporter shall ask for the permitted uses of every conversation in an export before it writes any of it.
+
+- **Satisfies:** DR-DELIV-001
+- **Acceptance:** An export that includes a conversation not cleared for use outside the team writes no file and names the conversation.

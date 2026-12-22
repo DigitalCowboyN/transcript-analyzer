@@ -1,4 +1,4 @@
-# DEC-0015 Lasting records are logged as changes and results are replaceable
+# DEC-0015 The log of changes is the record, and results are replaceable
 
 - **Status:** Proposed
 - **Date:** 2026-12-21
@@ -14,19 +14,22 @@ needs the history of how a machine arrived at them.
 
 ## Decision
 
-Lasting records are kept as current state plus a log of changes, written together. The log is
+What people give, change, and ask for is kept as the original text and a log of entries. The log is the
+record. How things stand now is worked out from it when a project is opened, and is not stored a second time. The log is
 only ever added to, except when a removal erases content (REQ-09.3.1). Produced results are kept
 apart, each under a key made from everything that went into it. They can be thrown away and
 made again.
 
 ## Alternatives considered
 
-- **Everything as events, with views built from them**: one uniform history. But produced
+- **Everything as events, results included**: one uniform history. But produced
   results need no history of their own, and in the previous project about 40% of the code did
   nothing but move events.
+- **Current state plus a log, written together**: what this decision said at first. Reading needs no working out. But the two can disagree, and
+  keeping them from it is what a transaction is for. Working out a conversation takes a fraction of a millisecond.
 - **Current state only**: the simplest. But it cannot show who changed what, or undo.
-- **Files under version control**: history for free. But it has no permissions per project, and
-  removing content from its history is hard.
+- **Files under version control**: history for free. But removing content from its history is hard, and it records
+  that a file changed, not that a person rejected a finding and why.
 
 ## Consequences
 
@@ -34,3 +37,8 @@ made again.
 - Showing an analysis as it stood at a past time (REQ-05.4.3) needs the results shown then, since
   a language model does not give the same answer twice. Results that people have seen are kept
   until the owner discards them.
+- No change to how something stands can be made without leaving its entry, since there is no other way to make one.
+
+## Revisions
+
+- 2026-12-22: the current state is no longer stored beside the log (DEC-0017).

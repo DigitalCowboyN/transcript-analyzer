@@ -26,77 +26,129 @@ scope, run `context-records about ID`.
 `domain Decisions; domain Design`
 
 - element: 84
-- external: 14
-- interface: 66
+- external: 13
+- interface: 65
 - data item: 33
 - scenario: 22
 - state machine: 5
 - deployment node: 11
 - crosscutting concept: 8
 - view: 21
-- design requirement: 367
-- decision: 32
+- design requirement: 382
+- decision: 33
 
 ## context-records:POL-0004 Decisions hold no implementation
 
 `domain Decisions`
 
-- decision: DEC-0001, DEC-0002, DEC-0003, DEC-0004, DEC-0005, DEC-0014, DEC-0015, DEC-0016, DEC-0017, DEC-0018, DEC-0019, DEC-0020, DEC-0021, DEC-0022, DEC-0023, DEC-0024, DEC-0025, DEC-0026, DEC-0027, DEC-0028, DEC-0029, DEC-0030, DEC-0031, DEC-0032, DEC-0033, DEC-0034, DEC-0035, DEC-0036, DEC-0037, DEC-0038, DEC-0039, DEC-0040
+- decision: DEC-0001, DEC-0002, DEC-0003, DEC-0004, DEC-0005, DEC-0014, DEC-0015, DEC-0016, DEC-0017, DEC-0018, DEC-0019, DEC-0020, DEC-0021, DEC-0022, DEC-0023, DEC-0024, DEC-0025, DEC-0026, DEC-0027, DEC-0028, DEC-0029, DEC-0030, DEC-0031, DEC-0032, DEC-0033, DEC-0034, DEC-0035, DEC-0036, DEC-0037, DEC-0038, DEC-0039, DEC-0040, DEC-0041
 
 ## context-records:POL-0005 Design requirements trace up
 
 `domain Design`
 
 - element: 84
-- external: 14
-- interface: 66
+- external: 13
+- interface: 65
 - data item: 33
 - scenario: 22
 - state machine: 5
 - deployment node: 11
 - crosscutting concept: 8
 - view: 21
-- design requirement: 367
+- design requirement: 382
 
 ## context-records:POL-0006 Policies rest on decisions
 
 `domain Policies`
 
-- policy: context-records:POL-0001, context-records:POL-0002, context-records:POL-0003, context-records:POL-0004, context-records:POL-0005, context-records:POL-0006, context-records:POL-0007, context-records:POL-0008, context-records:POL-0009
+- policy: context-records:POL-0001, context-records:POL-0002, context-records:POL-0003, context-records:POL-0004, context-records:POL-0005, context-records:POL-0006, context-records:POL-0007, context-records:POL-0008, context-records:POL-0009, context-records:POL-0010, context-records:POL-0011, context-records:POL-0012
 
 ## context-records:POL-0007 Views are produced from the records
 
 `domain Design`
 
 - element: 84
-- external: 14
-- interface: 66
+- external: 13
+- interface: 65
 - data item: 33
 - scenario: 22
 - state machine: 5
 - deployment node: 11
 - crosscutting concept: 8
 - view: 21
-- design requirement: 367
+- design requirement: 382
 
 ## context-records:POL-0008 Scopes grow with the project
 
 `domain Decisions; domain Policies`
 
-- decision: DEC-0001, DEC-0002, DEC-0003, DEC-0004, DEC-0005, DEC-0014, DEC-0015, DEC-0016, DEC-0017, DEC-0018, DEC-0019, DEC-0020, DEC-0021, DEC-0022, DEC-0023, DEC-0024, DEC-0025, DEC-0026, DEC-0027, DEC-0028, DEC-0029, DEC-0030, DEC-0031, DEC-0032, DEC-0033, DEC-0034, DEC-0035, DEC-0036, DEC-0037, DEC-0038, DEC-0039, DEC-0040
-- policy: context-records:POL-0001, context-records:POL-0002, context-records:POL-0003, context-records:POL-0004, context-records:POL-0005, context-records:POL-0006, context-records:POL-0007, context-records:POL-0008, context-records:POL-0009
+- decision: DEC-0001, DEC-0002, DEC-0003, DEC-0004, DEC-0005, DEC-0014, DEC-0015, DEC-0016, DEC-0017, DEC-0018, DEC-0019, DEC-0020, DEC-0021, DEC-0022, DEC-0023, DEC-0024, DEC-0025, DEC-0026, DEC-0027, DEC-0028, DEC-0029, DEC-0030, DEC-0031, DEC-0032, DEC-0033, DEC-0034, DEC-0035, DEC-0036, DEC-0037, DEC-0038, DEC-0039, DEC-0040, DEC-0041
+- policy: context-records:POL-0001, context-records:POL-0002, context-records:POL-0003, context-records:POL-0004, context-records:POL-0005, context-records:POL-0006, context-records:POL-0007, context-records:POL-0008, context-records:POL-0009, context-records:POL-0010, context-records:POL-0011, context-records:POL-0012
 
 ## context-records:POL-0009 Every design requirement has a case
 
 `domain Design`
 
 - element: 84
-- external: 14
-- interface: 66
+- external: 13
+- interface: 65
 - data item: 33
 - scenario: 22
 - state machine: 5
 - deployment node: 11
 - crosscutting concept: 8
 - view: 21
-- design requirement: 367
+- design requirement: 382
+
+## context-records:POL-0010 Everything leads to an origin
+
+`domain Intent; domain Design; domain Policies; domain V&V; domain Code`
+
+- capability: 11
+- use case: 48
+- requirement: 157
+- element: 84
+- external: 13
+- interface: 65
+- data item: 33
+- scenario: 22
+- state machine: 5
+- deployment node: 11
+- crosscutting concept: 8
+- view: 21
+- design requirement: 382
+- verification case: 59
+- validation case: 8
+- reference set: 7
+- policy: 12
+- code unit: 16
+
+## context-records:POL-0011 Everything is complete for its kind
+
+`domain Intent; domain Design; domain Decisions; domain Policies; domain V&V`
+
+- capability: 11
+- use case: 48
+- requirement: 157
+- element: 84
+- external: 13
+- interface: 65
+- data item: 33
+- scenario: 22
+- state machine: 5
+- deployment node: 11
+- crosscutting concept: 8
+- view: 21
+- design requirement: 382
+- verification case: 59
+- validation case: 8
+- reference set: 7
+- decision: 33
+- policy: 12
+
+## context-records:POL-0012 Functions are finished
+
+`domain Code`
+
+- code unit: evals/extraction/__init__.py, evals/extraction/__main__.py#main, evals/extraction/model.py#GoldFile, evals/extraction/model.py#Prediction, evals/extraction/model.py#load_gold, evals/extraction/model.py#load_predictions, evals/extraction/model.py#read_transcript, evals/extraction/report.py, evals/extraction/score.py, evals/extraction/score.py#check_gold, evals/extraction/score.py#score_all, evals/extraction/text.py, evals/extraction/text.py#hits, tests/evals/extraction/test_gold.py, tests/evals/extraction/test_score.py, tests/evals/extraction/test_text.py

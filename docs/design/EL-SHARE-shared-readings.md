@@ -25,3 +25,11 @@ Shared readings shall stop working when the researcher withdraws them, or on the
 
 - **Derived:** A link that never ends goes on giving access after everyone has forgotten it.
 - **Acceptance:** The first request after either is refused.
+
+## DR-SHARE-004 Ask before opening
+
+Shared readings shall ask for the permitted uses of every conversation involved when a reading is made, and again each time it is opened.
+
+- **Satisfies:** DR-DELIV-001
+- **Rationale:** Someone may take back their agreement after a reading was shared.
+- **Acceptance:** A reading stops opening once one of its conversations is no longer cleared, and says so to the researcher.

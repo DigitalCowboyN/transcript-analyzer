@@ -2,15 +2,20 @@
 
 - **Kind:** Data
 - **Provided by:** EL-LASTING
-- **Carries:** DA-ACCT, DA-SPACE, DA-PROJ, DA-CONV, DA-ORIG, DA-PERMIT, DA-LENSDEF, DA-FIX, DA-CHG, DA-REMARK, DA-SHARED
-- **Technology:** SQL (DEC-0017, proposed)
+- **Carries:** DA-ACCT, DA-SPACE, DA-PROJ, DA-CONV, DA-ORIG, DA-PERMIT, DA-LENSDEF, DA-FIX, DA-CHG, DA-REMARK, DA-SHARED, DA-RUN
+- **Technology:** Local socket, JSON (DEC-0041, proposed)
 - **Responsibility:** Read and write what people gave and changed.
 
 ## Definition
 
-Reads name the projects they are for. A write carries the change, who made it, and the version
-it was made on; the record and its log entry are stored together. Removal uses a credential of
-its own.
+| Operation | Gives | Returns |
+| --- | --- | --- |
+| Keep an original | a text, and the conversation it is for | its fingerprint |
+| Add an entry | the log, who, what, and the version it was made on | its numbers, or the entries that came first |
+| Read | a log, and from which number | its entries, in order |
+| Remove | what to take out, with the remover's credential | what was taken out |
+
+An original counts only once an entry names it.
 
 ## DR-RECS-001 Name the project
 
@@ -23,5 +28,5 @@ Every read and write of lasting records shall name the projects it is for.
 
 Removal from lasting records shall need a credential that only the remover holds.
 
-- **Satisfies:** DR-STORE-001, DR-SYS-012
+- **Satisfies:** DR-LASTING-002, DR-SYS-012
 - **Acceptance:** The service's everyday credential cannot delete an original or a log entry.

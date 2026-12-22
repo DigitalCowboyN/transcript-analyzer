@@ -16,7 +16,7 @@ The intake shall accept a transcript whose speakers are named, generic, inconsis
 
 The intake shall store the received text, unaltered, before any other step reads it.
 
-- **Satisfies:** REQ-01.1.2
+- **Satisfies:** REQ-01.1.2, DR-SYS-001
 - **Acceptance:** A failure injected right after storing leaves the exact original and nothing else.
 
 ## DR-INTAKE-003 Recognize a repeat

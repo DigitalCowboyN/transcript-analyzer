@@ -1,7 +1,7 @@
 # EL-NAMES Name grouper
 
 - **Level:** Component
-- **Parent:** EL-EXT
+- **Parent:** EL-PIPE
 - **Responsibility:** Collect the organizations, products, and people mentioned, with every form of each name.
 
 ## DR-NAMES-001 List what is mentioned

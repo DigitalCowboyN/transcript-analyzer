@@ -13,7 +13,7 @@ and which steps are used, such as the second reading. A change to any of them is
 
 The method register shall refuse to put a method version into use without a score on the current reference set.
 
-- **Satisfies:** REQ-08.2.2
+- **Satisfies:** REQ-08.2.2, DR-SYS-007
 - **Acceptance:** Selecting an unscored version for a real project is refused with that reason.
 
 ## DR-METHOD-002 Refuse a regression

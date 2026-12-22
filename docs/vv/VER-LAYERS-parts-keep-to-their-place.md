@@ -7,8 +7,8 @@
 
 ## Procedure
 
-On every change, read from the code what each part imports, which part writes each table and message, and where a language is named, beside the marks that say which part each file is.
+On every change, read from the code what each part imports, which part writes each kind of entry, result, and message, and where a language is named, beside the marks that say which part each file is.
 
 ## Pass when
 
-Nothing points upward, each table and message has one writer and one class, only curation reads produced findings, only the service opens the store, no operating field can hold conversation text, and no part knows one language from another.
+Nothing points upward, each kind of entry, result, and message has one writer and one class, only curation reads produced findings, only the service opens the store, no operating field can hold conversation text, and no part knows one language from another.

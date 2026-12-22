@@ -2,6 +2,7 @@
 
 - **Kind:** Call
 - **Provided by:** EL-PIPE
+- **Answered by:** EL-ROUTE, EL-STRUCT, EL-SPEAK, EL-TOPIC, EL-PLAN, EL-EXT, EL-GROUND, EL-JOIN, EL-SECOND, EL-CONF
 - **Carries:** DA-TRN, DA-SPKR, DA-SEG, DA-FINDING
 - **Responsibility:** Do one step of analysis on recorded inputs.
 

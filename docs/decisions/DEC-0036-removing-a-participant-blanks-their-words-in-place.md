@@ -13,7 +13,8 @@ by position.
 
 ## Decision
 
-The participant's words are overwritten with blanks of the same length. Every other position still holds. Their
+The participant's words are overwritten with blanks of the same length, in the original and in every log entry that
+quotes them. Every other position still holds, and every entry keeps its number. Their
 names and handles become "removed participant".
 
 ## Alternatives considered
@@ -22,7 +23,7 @@ names and handles become "removed participant".
   evidence with it.
 - **Hide them and keep the original**: REQ-01.1.2 stays whole. But the words are then not removed.
 - **Encrypt each speaker's words with their own key, and destroy the key**: reaches backups at once. But
-  the same words sit in findings, the word index, and other people's quotes, which a key does not
+  the same words sit in findings, corrections, and other people's quotes, which a key does not
   reach.
 
 ## Consequences

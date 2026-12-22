@@ -1,7 +1,7 @@
 # EL-TOPIC Topic marker
 
 - **Level:** Component
-- **Parent:** EL-STRUCT
+- **Parent:** EL-PIPE
 - **Uses:** IF-METHODS, IF-OUTSIDE
 - **Responsibility:** Divide the turns into consecutive topics, each with a short label.
 
@@ -26,3 +26,10 @@ The topic marker shall read a conversation longer than its reading length in str
 - **Satisfies:** REQ-03.6.1
 - **Rationale:** Parts are cut at topics, so topics have to be found before there are parts. Where a subject changes can be told from the talk around it.
 - **Acceptance:** On the long reference conversations, boundaries are as close to a person's as on the short ones, within the tolerance.
+
+## DR-TOPIC-004 Point into the turns
+
+The topic marker shall express a topic as its first and last turn, and never as a copy of their words.
+
+- **Satisfies:** REQ-02.3.2
+- **Acceptance:** Removing every topic leaves the original and the turns unchanged.

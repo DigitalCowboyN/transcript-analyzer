@@ -12,8 +12,8 @@ run again from its record (REQ-10.5.2), and requests to the outside service cost
 
 ## Decision
 
-Each step's result is stored under a key made from everything that decided it. Before a step runs, its
-key is looked up. If a result is there, it is used.
+Each step's result is a file named by a key made from everything that decided it. Before a step runs, its
+key is looked up. If a result is there, it is used. A file is never written twice.
 
 ## Alternatives considered
 

@@ -20,22 +20,23 @@ by `context-records index`; do not edit by hand. The format is in
 | [VER-DOUBT Doubt is measured and shown](VER-DOUBT-doubt-is-measured-and-shown.md) | Test | Component integration test | DR-SECOND-001, DR-SECOND-002, DR-CONF-001, DR-CONF-002, DR-CONF-003 | REF-ANSWERS, REF-FAULTS | Not run |
 | [VER-EASY Use without a mouse, without color, and by ear](VER-EASY-use-without-a-mouse-without-color-and-by-ear.md) | Demonstration | Item test | DR-EASY-001, DR-EASY-002 | REF-ANSWERS | Not run |
 | [VER-EVIDENCE Nothing is shown without its words](VER-EVIDENCE-nothing-is-shown-without-its-words.md) | Test | Component integration test | DR-GROUND-001, DR-GROUND-002, DR-GROUND-003, DR-GROUND-004, DR-PLACE-001, DR-EVID-001, DR-SYS-003 | REF-ANSWERS, REF-REPLIES, REF-FAULTS | Not run |
-| [VER-EXPORT Exports are complete and repeatable](VER-EXPORT-exports-are-complete-and-repeatable.md) | Test | Component integration test | DR-EXPORT-001, DR-EXPORT-002, DR-EXPORT-003, DR-EXPORT-004, DR-EXPORT-005, DR-BUNDLE-001, DR-PROV-001, DR-DELIV-001 | REF-ANSWERS | Not run |
+| [VER-EXPORT Exports are complete and repeatable](VER-EXPORT-exports-are-complete-and-repeatable.md) | Test | Component integration test | DR-EXPORT-001, DR-EXPORT-002, DR-EXPORT-003, DR-EXPORT-004, DR-EXPORT-005, DR-EXPORT-006, DR-BUNDLE-001, DR-PROV-001, DR-DELIV-001 | REF-ANSWERS | Not run |
 | [VER-EXTRACT Findings of each type](VER-EXTRACT-findings-of-each-type.md) | Test | Component integration test | DR-EXT-001, DR-EXT-003, DR-EXT-004, DR-EXT-005, DR-EXT-006, DR-EXT-007, DR-EXT-008, DR-EXT-009, DR-EXT-010, DR-EXT-011, DR-NAMES-001, DR-NAMES-002, DR-LENS-004, DR-LENS-005, DR-LENS-006, DR-LENS-007 | REF-ANSWERS, REF-LONG | Not run |
 | [VER-GATEWAY Content goes out only as agreed](VER-GATEWAY-content-goes-out-only-as-agreed.md) | Test | Component integration test | DR-GATE-001, DR-GATE-002, DR-GATE-003, DR-GATE-004, DR-GATE-005, DR-GATE-006, DR-GATE-007, DR-GATE-008, DR-GATE-009, DR-OUTSIDE-001, DR-REACH-001, DR-SYS-006 | REF-ANSWERS, REF-REPLIES, REF-FAULTS | Not run |
 | [VER-GCHECK The reference checker finds what does not fit](VER-GCHECK-the-reference-checker-finds-what-does-not-fit.md) | Test | Component integration test | DR-GCHECK-001, DR-GCHECK-002, DR-GOLD-001, DR-PROMOTE-001, DR-PROMOTE-002 | REF-ANSWERS, REF-FAULTS | Not run |
 | [VER-GOLD The reference set is looked after](VER-GOLD-the-reference-set-is-looked-after.md) | Inspection | Component integration test | DR-GOLD-002, DR-GOLD-004 | REF-ANSWERS, REF-LONG | Not run |
 | [VER-HANDOFF The audio project's hand-off](VER-HANDOFF-the-audio-project-s-hand-off.md) | Test | Component integration test | DR-INTAKE-009, DR-INTAKE-010, DR-INTAKE-011, DR-HAND-001, DR-HAND-002, DR-HAND-003, DR-HANDDOC-001, DR-SPEAK-006 | REF-FAULTS | Not run |
 | [VER-IDENTITY People and names across conversations](VER-IDENTITY-people-and-names-across-conversations.md) | Test | Component integration test | DR-IDENT-001, DR-IDENT-002, DR-IDENT-003, DR-IDENT-004, DR-IDENT-005, DR-MATCHES-001 | REF-ANSWERS | Not run |
-| [VER-INSTALL One build, run anywhere](VER-INSTALL-one-build-run-anywhere.md) | Test | System test | DR-PROD-001, DR-DBHOST-001, DR-INSTALL-001, DR-SVC-003, DR-DEVNODE-001 | REF-ANSWERS, REF-REPLIES, ND-PROD, ND-TESTENV, ND-DEVNODE | Not run |
+| [VER-INSTALL One build, run anywhere](VER-INSTALL-one-build-run-anywhere.md) | Test | System test | DR-PROD-001, DR-STORERT-001, DR-STORERT-002, DR-STORERT-003, DR-INSTALL-001, DR-SVC-003, DR-DEVNODE-001 | REF-ANSWERS, REF-REPLIES, ND-PROD, ND-TESTENV, ND-DEVNODE | Not run |
 | [VER-INTAKE Conversations are taken in whole](VER-INTAKE-conversations-are-taken-in-whole.md) | Test | Component integration test | DR-INTAKE-001, DR-INTAKE-002, DR-INTAKE-003, DR-INTAKE-004, DR-INTAKE-005, DR-INTAKE-006, DR-INTAKE-007, DR-INTAKE-008, DR-INTAKE-012, DR-INTAKE-013, DR-CONV-001, DR-ORIG-001 | REF-ANSWERS, REF-FAULTS | Not run |
 | [VER-JOIN Divided readings come back as one](VER-JOIN-divided-readings-come-back-as-one.md) | Test | Component integration test | DR-JOIN-001, DR-JOIN-002, DR-JOIN-003, DR-JOIN-004, DR-JOIN-005 | REF-LONG, REF-REPLIES, REF-FAULTS | Not run |
 | [VER-LANGUAGE A language is added and taken away](VER-LANGUAGE-a-language-is-added-and-taken-away.md) | Test | Component integration test | DR-ROUTE-001, DR-ROUTE-002, DR-ROUTE-003, DR-PACKS-001, DR-PLUGIN-002, DR-PLUGIN-003, DR-LANG-001, DR-LANG-002, DR-LANG-003, DR-LCONV-001, DR-LGUIDE-001, DR-LREF-001, DR-EN-001, DR-EN-002, DR-LANGQ-001, DR-SVC-004, DR-SYS-013 | REF-ANSWERS, REF-PACK | Not run |
 | [VER-LAYERS Parts keep to their place](VER-LAYERS-parts-keep-to-their-place.md) | Inspection | Component integration test | DR-SVC-001, DR-SVC-005, DR-CUR-001, DR-WRITER-001, DR-KEEP-001, DR-OPREC-001, DR-PACKS-002, DR-PLUGIN-001 | — | Not run |
 | [VER-LENSES Lenses are data](VER-LENSES-lenses-are-data.md) | Test | Component integration test | DR-LENS-001, DR-LENS-002, DR-LENS-003, DR-LENS-008, DR-LENSDEF-001 | REF-ANSWERS | Not run |
 | [VER-METHODS A method earns its place](VER-METHODS-a-method-earns-its-place.md) | Test | Component integration test | DR-COMPARE-001, DR-COMPARE-002, DR-COMPARE-003, DR-METHOD-001, DR-METHOD-002, DR-METHOD-003, DR-METHOD-004, DR-METHOD-005, DR-MLIFE-001, DR-SYS-007 | REF-ANSWERS, REF-FAULTS | Not run |
-| [VER-NEWS News arrives once and says little](VER-NEWS-news-arrives-once-and-says-little.md) | Test | Component integration test | DR-NOTICE-001, DR-NOTICE-002, DR-NOTICE-003, DR-NOTICE-004, DR-NOTICE-005, DR-OUTBOX-001, DR-OUTBOX-002, DR-HOOK-001 | REF-ANSWERS | Not run |
+| [VER-NEWS News arrives once and says little](VER-NEWS-news-arrives-once-and-says-little.md) | Test | Component integration test | DR-NOTICE-001, DR-NOTICE-002, DR-NOTICE-003, DR-NOTICE-004, DR-NOTICE-005, DR-FOLLOW-001, DR-FOLLOW-002, DR-HOOK-001 | REF-ANSWERS | Not run |
 | [VER-ONDEMAND Analysis waits to be asked for](VER-ONDEMAND-analysis-waits-to-be-asked-for.md) | Test | System test | DR-SYS-011 | REF-ANSWERS | Not run |
+| [VER-OPENED An opened project says what its files say](VER-OPENED-an-opened-project-says-what-its-files-say.md) | Test | Item test | DR-OPENED-001, DR-OPENED-002, DR-OPENED-003, DR-OPENED-004, DR-OPENED-005, DR-LINKED-001 | REF-ANSWERS, REF-SCALE | Not run |
 | [VER-OUTAGE Failures are survived and explained](VER-OUTAGE-failures-are-survived-and-explained.md) | Test | System test | DR-SYS-010, DR-PROD-002, DR-OPS-001, DR-FAILURE-001 | REF-ANSWERS, REF-REPLIES, ND-PROD | Not run |
 | [VER-OVERLAP Credit follows the words](VER-OVERLAP-credit-follows-the-words.md) | Test | Unit test | DR-OVERLAP-001, DR-OVERLAP-002 | REF-ANSWERS | Not run |
 | [VER-PLAN Long conversations are divided safely](VER-PLAN-long-conversations-are-divided-safely.md) | Test | Component integration test | DR-PLAN-001, DR-PLAN-002, DR-PLAN-003, DR-PLAN-004 | REF-LONG | Not run |
@@ -49,19 +50,19 @@ by `context-records index`; do not edit by hand. The format is in
 | [VER-REVIEW What needs a person reaches one](VER-REVIEW-what-needs-a-person-reaches-one.md) | Test | Component integration test | DR-REVIEW-001, DR-REVIEW-002, DR-REVIEW-003, DR-FIXES-001, DR-TALK-001, DR-TALK-002 | REF-ANSWERS | Not run |
 | [VER-RIGHTS Only allowed people, on every request](VER-RIGHTS-only-allowed-people-on-every-request.md) | Test | Component integration test | DR-ACCESS-001, DR-PERMS-001, DR-PERMS-002, DR-PERMS-003, DR-PERMS-004, DR-MAY-001, DR-SIGNIN-002, DR-SIGNIN-003, DR-LOOKS-001, DR-SYS-005 | REF-ANSWERS | Not run |
 | [VER-RUNNER The reference set runs by itself](VER-RUNNER-the-reference-set-runs-by-itself.md) | Test | Component integration test | DR-RUNNER-001, DR-RUNNER-002, DR-RUNNER-003, DR-RUNNER-004, DR-RUNNER-005, DR-EVAL-002, DR-REFRUN-001, DR-AIT-001 | REF-ANSWERS, REF-LONG, REF-FAULTS, ND-EVALRT | Not run |
-| [VER-RUNS Work goes on where it stopped](VER-RUNS-work-goes-on-where-it-stopped.md) | Test | Component integration test | DR-STEPS-001, DR-STEPS-002, DR-STEPS-003, DR-STEPS-004, DR-STEPS-005, DR-STEPS-006, DR-STEPS-007, DR-RUNS-001, DR-RUNS-002, DR-QUEUE-001, DR-QUEUE-002, DR-WORKRT-001, DR-FAILURE-002 | REF-ANSWERS, REF-REPLIES | Not run |
+| [VER-RUNS Work goes on where it stopped](VER-RUNS-work-goes-on-where-it-stopped.md) | Test | Component integration test | DR-STEPS-001, DR-STEPS-002, DR-STEPS-003, DR-STEPS-004, DR-STEPS-005, DR-STEPS-006, DR-STEPS-007, DR-STEPS-008, DR-RUNS-001, DR-RUNS-002, DR-QUEUE-001, DR-QUEUE-002, DR-WORKRT-001, DR-FAILURE-002 | REF-ANSWERS, REF-REPLIES | Not run |
 | [VER-SCORER Scores come out as worked out by hand](VER-SCORER-scores-come-out-as-worked-out-by-hand.md) | Test | Component integration test | DR-SCORER-001, DR-SCORER-002, DR-SCORER-003, DR-CARDS-001, DR-PREDS-001 | REF-ANSWERS, REF-LONG, REF-FAULTS | Not run |
-| [VER-SEARCH Search finds every passage, fast, and no one else's](VER-SEARCH-search-finds-every-passage-fast-and-no-one-else-s.md) | Test | Component integration test | DR-SEARCH-001, DR-SEARCH-002, DR-SEARCH-003, DR-INDEX-001, DR-INDEX-002, DR-SYN-001 | REF-ANSWERS, REF-SCALE | Not run |
+| [VER-SEARCH Search finds every passage, fast, and no one else's](VER-SEARCH-search-finds-every-passage-fast-and-no-one-else-s.md) | Test | Component integration test | DR-SEARCH-001, DR-SEARCH-002, DR-SEARCH-003, DR-SYN-001 | REF-ANSWERS, REF-SCALE | Not run |
 | [VER-SECRETS Secrets and keys are where they should be](VER-SECRETS-secrets-and-keys-are-where-they-should-be.md) | Inspection | Item test | DR-SIGNIN-001, DR-RECS-002, DR-AIP-001, DR-STORE-003 | — | Not run |
-| [VER-SHARED A shared reading shows that and no more](VER-SHARED-a-shared-reading-shows-that-and-no-more.md) | Test | Component integration test | DR-SHARE-001, DR-SHARE-002, DR-SHARE-003, DR-READ-001, DR-WSHARE-002 | REF-ANSWERS | Not run |
+| [VER-SHARED A shared reading shows that and no more](VER-SHARED-a-shared-reading-shows-that-and-no-more.md) | Test | Component integration test | DR-SHARE-001, DR-SHARE-002, DR-SHARE-003, DR-SHARE-004, DR-READ-001, DR-WSHARE-002 | REF-ANSWERS | Not run |
 | [VER-SHOWN People can do these alone](VER-SHOWN-people-can-do-these-alone.md) | Demonstration | Component integration test | DR-WASK-002, DR-WFIND-002, DR-WLENS-002, DR-WLIB-001, DR-WOWN-004, DR-WSHARE-001, DR-WTEAM-001, DR-WTEAM-002, DR-UI-002 | REF-ANSWERS | Not run |
 | [VER-SPACES Every project has one home](VER-SPACES-every-project-has-one-home.md) | Test | Component integration test | DR-TEAMS-001, DR-TEAMS-002, DR-TEAMS-003, DR-TEAMS-004, DR-TEAMS-005, DR-TEAMS-006, DR-TEAMS-007, DR-TEAMS-008, DR-TEAMS-009, DR-PROJ-001 | REF-ANSWERS | Not run |
 | [VER-SPEAKERS Speakers are told apart](VER-SPEAKERS-speakers-are-told-apart.md) | Test | Component integration test | DR-SPEAK-001, DR-SPEAK-002, DR-SPEAK-003, DR-SPEAK-004, DR-SPEAK-005, DR-SPEAK-007 | REF-ANSWERS, REF-LONG | Not run |
 | [VER-SPEED Quick enough to work with](VER-SPEED-quick-enough-to-work-with.md) | Test | System test | DR-SYS-008, DR-SYS-009, DR-SVC-002 | REF-ANSWERS, REF-SCALE | Not run |
 | [VER-STANDIN Names stay in](VER-STANDIN-names-stay-in.md) | Test | Component integration test | DR-MASK-001, DR-MASK-002, DR-MASK-003 | REF-ANSWERS | Not run |
 | [VER-STEPS Steps stand on their own](VER-STEPS-steps-stand-on-their-own.md) | Test | Component integration test | DR-PIPE-001, DR-PIPE-002, DR-STEP-001, DR-REPEAT-001 | REF-ANSWERS, REF-REPLIES | Not run |
-| [VER-STORE Accepted means kept](VER-STORE-accepted-means-kept.md) | Test | Item test | DR-LASTING-001, DR-LASTING-002, DR-LASTING-003, DR-RECS-001, DR-STORE-001, DR-STORE-002, DR-RESULTS-001, DR-PRODUCED-001, DR-PRODUCED-002, DR-PRODUCED-003, DR-SYS-001, DR-SYS-002 | REF-ANSWERS, REF-REPLIES | Not run |
-| [VER-STRUCTURE Topics and interruptions](VER-STRUCTURE-topics-and-interruptions.md) | Test | Component integration test | DR-TOPIC-001, DR-TOPIC-002, DR-TOPIC-003, DR-STRUCT-001, DR-STRUCT-002 | REF-ANSWERS, REF-LONG | Not run |
+| [VER-STORE Accepted means kept](VER-STORE-accepted-means-kept.md) | Test | Item test | DR-LASTING-001, DR-LASTING-002, DR-LASTING-003, DR-LASTING-004, DR-LASTING-005, DR-LASTING-006, DR-LASTING-007, DR-RECS-001, DR-STORE-001, DR-STORE-002, DR-STORE-004, DR-RESULTS-001, DR-PRODUCED-001, DR-PRODUCED-002, DR-PRODUCED-003, DR-SYS-001, DR-SYS-002 | REF-ANSWERS, REF-REPLIES | Not run |
+| [VER-STRUCTURE Topics and interruptions](VER-STRUCTURE-topics-and-interruptions.md) | Test | Component integration test | DR-TOPIC-001, DR-TOPIC-002, DR-TOPIC-003, DR-TOPIC-004, DR-STRUCT-001, DR-STRUCT-002 | REF-ANSWERS, REF-LONG | Not run |
 | [VER-THEMES Themes come from their members](VER-THEMES-themes-come-from-their-members.md) | Test | Component integration test | DR-THEME-001, DR-THEME-002, DR-THEME-003 | REF-ANSWERS | Not run |
 | [VER-TURN Turns cover the text](VER-TURN-turns-cover-the-text.md) | Test | Unit test | DR-TURN-001, DR-TURN-002 | REF-ANSWERS | Not run |
 | [VER-WEBAPP The app says what the service knows](VER-WEBAPP-the-app-says-what-the-service-knows.md) | Test | Item test | DR-WEB-001, DR-WEB-002, DR-WEB-003, DR-WLIB-002, DR-WLIB-003, DR-WLENS-001, DR-WOWN-001, DR-WOWN-002, DR-WOWN-003, DR-WTEAM-003 | REF-ANSWERS | Not run |
@@ -73,6 +74,7 @@ by `context-records index`; do not edit by hand. The format is in
 | --- | --- | --- | --- | --- |
 | [VAL-FINDOUT Questions across a project](VAL-FINDOUT-questions-across-a-project.md) | CAP-06 | Two researchers with a project of twenty conversations or more | — | Not run |
 | [VAL-HANDON A stakeholder trusts what they were handed](VAL-HANDON-a-stakeholder-trusts-what-they-were-handed.md) | CAP-07 | Two stakeholders who were at none of the interviews | — | Not run |
+| [VAL-ONPAPER The design still answers what was asked](VAL-ONPAPER-the-design-still-answers-what-was-asked.md) | CAP-01, CAP-02, CAP-03, CAP-04, CAP-05, CAP-06, CAP-07, CAP-08, CAP-09, CAP-10, CAP-11 | Someone who knows what the need is, reading. The owner's reading counts most | — | Not run |
 | [VAL-OWNWORK A researcher analyzes their own interviews](VAL-OWNWORK-a-researcher-analyzes-their-own-interviews.md) | CAP-01, CAP-02, CAP-03, CAP-04 | Three researchers, each with three interviews they have already analyzed by hand | — | Not run |
 | [VAL-REPAIR Corrections are worth making](VAL-REPAIR-corrections-are-worth-making.md) | CAP-05 | The same researchers, a month later | — | Not run |
 | [VAL-RUNIT The owner runs it for a month](VAL-RUNIT-the-owner-runs-it-for-a-month.md) | CAP-08, CAP-10 | The owner | — | Not run |
@@ -89,7 +91,7 @@ by `context-records index`; do not edit by hand. The format is in
 | [REF-PACK Trial language pack](REF-PACK-trial-language-pack.md) | A small language pack for a language that does not write words apart, with two conversations and their answers, and copies of it each missing one part. | The shape of a language pack changes. |
 | [REF-PRIVATE Real conversations with reviewed answers](REF-PRIVATE-real-conversations-with-reviewed-answers.md) | Conversations whose participants agreed to this use, with answers a reviewer settled. | A conversation is promoted or withdrawn, or its answers are found wrong. |
 | [REF-REPLIES Recorded replies of the outside service](REF-REPLIES-recorded-replies-of-the-outside-service.md) | For each reference conversation and standard lens, the requests a run makes and one real reply to each, so that everything around the model can be tested without it. | The requests a run makes change, or the method that made them is replaced. |
-| [REF-SCALE Generated large project](REF-SCALE-generated-large-project.md) | A project of the target size (OQ-4) and a store of three million turns, generated from a fixed seed, with fifty phrases whose places are known. | The target size changes. |
+| [REF-SCALE Generated large project](REF-SCALE-generated-large-project.md) | A project of the target size (OQ-4) and ninety-nine smaller ones, generated from a fixed seed, with fifty phrases whose places are known. | The target size changes. |
 
 ## Design requirements no case verifies
 
@@ -127,6 +129,15 @@ part they belong to. That can be right; each is worth a look.
 - DR-LASTING-001 pairs with Component integration test and is verified at Item test
 - DR-LASTING-002 pairs with Component integration test and is verified at Item test
 - DR-LASTING-003 pairs with Component integration test and is verified at Item test
+- DR-LASTING-004 pairs with Component integration test and is verified at Item test
+- DR-LASTING-005 pairs with Component integration test and is verified at Item test
+- DR-LASTING-006 pairs with Component integration test and is verified at Item test
+- DR-LASTING-007 pairs with Component integration test and is verified at Item test
+- DR-OPENED-001 pairs with Component integration test and is verified at Item test
+- DR-OPENED-002 pairs with Component integration test and is verified at Item test
+- DR-OPENED-003 pairs with Component integration test and is verified at Item test
+- DR-OPENED-004 pairs with Component integration test and is verified at Item test
+- DR-OPENED-005 pairs with Component integration test and is verified at Item test
 - DR-OPS-001 pairs with Component integration test and is verified at System test
 - DR-PRODUCED-001 pairs with Component integration test and is verified at Item test
 - DR-PRODUCED-002 pairs with Component integration test and is verified at Item test
@@ -161,15 +172,15 @@ part they belong to. That can be right; each is worth a look.
 - DR-HAND-002 pairs with System test and is verified at Component integration test
 - DR-HAND-003 pairs with System test and is verified at Component integration test
 - DR-HOOK-001 pairs with System test and is verified at Component integration test
+- DR-LINKED-001 pairs with Component integration test and is verified at Item test
 - DR-PLUGIN-001 pairs with Item integration test and is verified at Component integration test
 - DR-PLUGIN-002 pairs with Item integration test and is verified at Component integration test
 - DR-PLUGIN-003 pairs with Item integration test and is verified at Component integration test
 - DR-READ-001 pairs with System test and is verified at Component integration test
 - DR-RECS-001 pairs with Item integration test and is verified at Item test
 - DR-RECS-002 pairs with Item integration test and is verified at Item test
-- DR-REFRUN-001 pairs with Item integration test and is verified at Component integration test
 - DR-RESULTS-001 pairs with Item integration test and is verified at Item test
-- DR-SNAP-001 pairs with Item integration test and is verified at System test
+- DR-SNAP-001 pairs with Component integration test and is verified at System test
 - DR-TOOLS-001 pairs with System test and is verified at Component integration test
 - DR-TOOLS-002 pairs with System test and is verified at Component integration test
 - DR-UI-001 pairs with System test and is verified at Component integration test

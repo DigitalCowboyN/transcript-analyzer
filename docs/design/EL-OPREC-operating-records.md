@@ -2,7 +2,7 @@
 
 - **Level:** Component
 - **Parent:** EL-STORE
-- **Responsibility:** Hold access records, use of outside services, cost, runs, and scores.
+- **Responsibility:** Hold access records, use of outside services, cost, methods, and scores.
 
 ## DR-OPREC-001 Keep operating facts apart from content
 

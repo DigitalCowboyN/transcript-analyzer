@@ -7,9 +7,10 @@
 
 | Class | Data items | Backed up | When a method improves |
 | --- | --- | --- | --- |
-| Lasting | DA-ACCT, DA-SPACE, DA-PROJ, DA-CONV, DA-ORIG, DA-PERMIT, DA-LENSDEF, DA-FIX, DA-CHG, DA-REMARK, DA-SHARED | yes | untouched |
+| Lasting | DA-ACCT, DA-SPACE, DA-PROJ, DA-CONV, DA-ORIG, DA-PERMIT, DA-LENSDEF, DA-FIX, DA-CHG, DA-REMARK, DA-SHARED, DA-RUN | yes | untouched |
 | Produced | DA-TRN, DA-SPKR, DA-SEG, DA-FINDING, DA-EVID, DA-WHO, DA-THEMES | the sets people have seen | made again; seen sets are kept |
-| Operating | DA-RUN, DA-LOOK, DA-SPEND, DA-SERVICE, DA-METHV, DA-CARD, DA-GONE, DA-NEWS | yes | added to |
+| Operating | DA-LOOK, DA-SPEND, DA-SERVICE, DA-METHV, DA-CARD, DA-GONE | yes | added to |
+
 A person's part in produced data, such as a confirmed identity or a theme's name, is a
 correction, and so lasting.
 
@@ -18,4 +19,4 @@ correction, and so lasting.
 Each stored data item shall belong to exactly one class, and be stored, backed up, and removed as that class is.
 
 - **Satisfies:** DR-SYS-002
-- **Acceptance:** Every stored data item is in the table, once.
+- **Acceptance:** Every stored data item is in the table, once, and its files are where the table says.

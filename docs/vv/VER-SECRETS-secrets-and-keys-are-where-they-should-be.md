@@ -7,7 +7,7 @@
 
 ## Procedure
 
-List every credential with what holds it and what it allows. Read a disk and a backup file without the key. Look for a password field in every request and table.
+List every credential with what holds it and what it allows. Read a disk and a backup file without the key. Look for a password field in every request and file.
 
 ## Pass when
 

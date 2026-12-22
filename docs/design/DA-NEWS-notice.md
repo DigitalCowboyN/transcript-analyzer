@@ -1,9 +1,9 @@
 # DA-NEWS Notice
 
 - **Kind:** Message
-- **Owner:** EL-OUTBOX
+- **Owner:** EL-FOLLOW
 - **Relates to:** DA-RUN, DA-FIX
-- **Meaning:** That something happened, and where to look.
+- **Meaning:** That something happened, and where to look. Read out from a log entry, and stored nowhere.
 
 ## Fields
 

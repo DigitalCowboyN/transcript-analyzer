@@ -23,14 +23,14 @@ The job runner shall use an existing result in place of running a step whose rec
 
 The job runner shall report each run's stage and share of steps done as they change.
 
-- **Satisfies:** REQ-10.1.1
+- **Satisfies:** REQ-10.1.1, DR-OPS-001
 - **Acceptance:** During a reference run, progress is seen to advance until it completes.
 
 ## DR-STEPS-004 Say why it stopped
 
 The job runner shall record, for each run that stops, the step and a reason a person can act on.
 
-- **Satisfies:** REQ-10.2.1
+- **Satisfies:** REQ-10.2.1, DR-OPS-001
 - **Acceptance:** For each failure planted in a reference run, step and reason show in the app.
 
 ## DR-STEPS-005 Record what went in
@@ -54,3 +54,10 @@ The job runner shall repeat a step after a short failure, waiting longer each ti
 - **Satisfies:** REQ-10.3.1
 - **Rationale:** Repeating a request that can never succeed costs money and hides the cause.
 - **Acceptance:** A short outage passes unseen by the researcher; a refused credential stops the run at its first occurrence.
+
+## DR-STEPS-008 Run what was asked for
+
+The job runner shall apply a lens only where a log holds the request for it, by a person, a program, or the defaults of a conversation's kind.
+
+- **Satisfies:** DR-SYS-011
+- **Acceptance:** With no request in any log, a day passes with no call to an outside service.

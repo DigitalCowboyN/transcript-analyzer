@@ -14,7 +14,7 @@
 | 4 | Work out who spoke | EL-SPEAK |
 | 5 | Mark topics | EL-TOPIC |
 | 6 | Decide whether to read it whole or in parts | EL-PLAN |
-| 7 | Apply each lens asked for, lenses and parts side by side | EL-EXT |
+| 7 | Apply each lens asked for, lenses and parts side by side, and group the forms of each name | EL-EXT, EL-NAMES |
 | 8 | Look up every quote and drop what has none | EL-GROUND |
 | 9 | Where there were parts, join what they gave | EL-JOIN |
 | 10 | Judge whether the quotes support what is left | EL-SECOND |
@@ -29,6 +29,7 @@ Each pipeline step shall take only recorded inputs and return its result to the 
 
 - **Satisfies:** REQ-10.5.2, REQ-10.2.2
 - **Rationale:** A step that depends on nothing hidden can be run again, or skipped when its inputs have not changed.
+- **Met by:** every part
 - **Acceptance:** Running any step twice on the same recorded inputs with a scripted outside service gives the same result.
 
 ## DR-PIPE-002 Work on the corrected conversation
@@ -36,4 +37,5 @@ Each pipeline step shall take only recorded inputs and return its result to the 
 The pipeline shall take turns, speakers, wording, and exclusions as people have corrected them.
 
 - **Satisfies:** REQ-05.2.1, REQ-05.2.3
+- **Met by:** the whole: the job runner hands each step the conversation as corrected (IF-STEP), and no step reads it from anywhere else
 - **Acceptance:** After a passage is reattributed and the lens run again, its findings carry the new speaker.

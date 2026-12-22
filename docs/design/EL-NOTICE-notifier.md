@@ -7,9 +7,9 @@
 
 ## How it works
 
-No part calls the notifier. It follows the store's record of what happened (IF-FEED), decides who is to
+No part calls the notifier. It follows the store's log (IF-FEED), decides who is to
 hear of each thing and how, and remembers how far it has come. The front door follows the same
-record for those who are watching.
+log for those who are watching.
 
 ## DR-NOTICE-001 Tell whoever started it
 

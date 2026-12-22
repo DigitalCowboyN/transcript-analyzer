@@ -9,7 +9,7 @@
 
 The backup part shall copy lasting and operating records to backup storage often enough to lose no more than the target.
 
-- **Satisfies:** REQ-10.5.3
+- **Satisfies:** REQ-10.5.3, DR-SYS-014
 - **Acceptance:** After a simulated loss, the restored project is complete up to the target point (OQ-4).
 
 ## DR-BACKUP-002 Prove that restoring works

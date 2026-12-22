@@ -1,0 +1,25 @@
+# IF-LINKED Questions to a project
+
+- **Kind:** Call
+- **Provided by:** EL-OPENED
+- **Carries:** DA-CONV, DA-TRN, DA-SPKR, DA-SEG, DA-FINDING, DA-EVID, DA-FIX, DA-WHO, DA-THEMES
+- **Technology:** Local socket, JSON (DEC-0041, proposed)
+- **Responsibility:** Answer about one project from its graph, with the layers of changes asked for.
+
+## Definition
+
+Every question names a project, any other projects it includes conversations from, the layers of changes that count and their order,
+and a time if not now.
+
+| Question | Returns |
+| --- | --- |
+| A conversation | its turns, speakers, topics, findings with evidence, and the changes on each |
+| Findings that match | type, speaker, conversation, date, theme, and standing, in any mix; in pages |
+| What is linked to this | findings on a passage, a person's or theme's findings, who shares a theme; up to a number of links away |
+
+## DR-LINKED-001 Answer from one moment
+
+One answer shall hold the project as it stood after one entry, and name that entry's number.
+
+- **Satisfies:** DR-CURRENT-001
+- **Acceptance:** With corrections arriving during a long answer, every answer matches the project after the entry it names.

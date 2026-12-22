@@ -9,7 +9,7 @@
 
 The gateway shall send a request only to a service on the owner's approved list, and refuse any other with the reason.
 
-- **Satisfies:** REQ-09.2.1
+- **Satisfies:** REQ-09.2.1, DR-REACH-001
 - **Acceptance:** With the service off the list, no request leaves and the run stops with that reason.
 
 ## DR-GATE-002 Check permitted uses before sending

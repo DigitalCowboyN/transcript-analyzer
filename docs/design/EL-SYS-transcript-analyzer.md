@@ -16,7 +16,7 @@ corrections outlast any re-analysis. Five software items make it up (DEC-0014).
 | --- | --- |
 | EL-SVC Analysis service | All the work, and the only way to the data |
 | EL-WEB Web app | Where people read, correct, ask, and share |
-| EL-STORE Store | Holds lasting records, produced results, and the work queue |
+| EL-STORE Store | Holds lasting records and produced results, and answers from them |
 | EL-LANG Language plugin | Adds one language |
 | EL-EVAL Evaluation tool | Scores methods against the reference set |
 

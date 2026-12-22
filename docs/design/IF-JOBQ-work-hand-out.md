@@ -3,7 +3,7 @@
 - **Kind:** Call
 - **Provided by:** EL-QUEUE
 - **Carries:** DA-RUN
-- **Technology:** SQL (DEC-0017, proposed)
+- **Technology:** Local socket, JSON (DEC-0041, proposed)
 - **Responsibility:** Hand out analysis work, one piece to one worker.
 
 ## Definition

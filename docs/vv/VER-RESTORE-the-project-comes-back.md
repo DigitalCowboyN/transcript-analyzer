@@ -12,4 +12,4 @@ Take copies during heavy writing, damage one, remove a conversation after anothe
 
 ## Pass when
 
-Every lasting record is back up to the target point (OQ-4), the damaged copy was reported, what was removed stays removed, a past analysis can still be shown, and the copy itself cannot be read without its key.
+Every lasting record is back up to the target point (OQ-4), every file that an entry names is there, the damaged copy was reported, what was removed stays removed, a past analysis can still be shown, and the copy itself cannot be read without its key.

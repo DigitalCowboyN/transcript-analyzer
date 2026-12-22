@@ -10,10 +10,13 @@ hand. The items themselves are in [SCOPES.md](SCOPES.md), and the format is in
 | --- | --- | --- | --- | --- | --- |
 | context-records:POL-0001 Intent names no solution | Active | Warn | domain Intent (216) | solution-terms | Standard |
 | context-records:POL-0002 Intent stands on its own | Active | Warn | domain Intent (216) | refers-only-to-intent | Standard |
-| context-records:POL-0003 Needs are stated as requirements | Active | Warn | domain Decisions; domain Design (663) | needs-cite-requirements | Standard |
-| context-records:POL-0004 Decisions hold no implementation | Active | Warn | domain Decisions (32) | no-code-blocks | Standard |
-| context-records:POL-0005 Design requirements trace up | Active | Warn | domain Design (631) | design-traces-up | Standard |
-| context-records:POL-0006 Policies rest on decisions | Active | Warn | domain Policies (9) | rests-on-decision | Standard |
-| context-records:POL-0007 Views are produced from the records | Active | Warn | domain Design (631) | views-from-records | Standard |
-| context-records:POL-0008 Scopes grow with the project | Active | Warn | domain Decisions; domain Policies (41) | scopes-grow | Standard |
-| context-records:POL-0009 Every design requirement has a case | Active | Warn | domain Design (631) | has-a-case | Standard |
+| context-records:POL-0003 Needs are stated as requirements | Active | Warn | domain Decisions; domain Design (677) | needs-cite-requirements | Standard |
+| context-records:POL-0004 Decisions hold no implementation | Active | Warn | domain Decisions (33) | no-code-blocks | Standard |
+| context-records:POL-0005 Design requirements trace up | Active | Warn | domain Design (644) | design-traces-up | Standard |
+| context-records:POL-0006 Policies rest on decisions | Active | Warn | domain Policies (12) | rests-on-decision | Standard |
+| context-records:POL-0007 Views are produced from the records | Active | Warn | domain Design (644) | views-from-records | Standard |
+| context-records:POL-0008 Scopes grow with the project | Active | Warn | domain Decisions; domain Policies (45) | scopes-grow | Standard |
+| context-records:POL-0009 Every design requirement has a case | Active | Warn | domain Design (644) | has-a-case | Standard |
+| context-records:POL-0010 Everything leads to an origin | Active | Warn | domain Intent; domain Design; domain Policies; domain V&V; domain Code (962) | traces-to-origin | Standard |
+| context-records:POL-0011 Everything is complete for its kind | Active | Warn | domain Intent; domain Design; domain Decisions; domain Policies; domain V&V (979) | complete-for-its-kind | Standard |
+| context-records:POL-0012 Functions are finished | Active | Warn | domain Code (16) | functions-finished | Standard |

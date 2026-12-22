@@ -1,6 +1,6 @@
 # VER-SEARCH Search finds every passage, fast, and no one else's
 
-- **Verifies:** DR-SEARCH-001, DR-SEARCH-002, DR-SEARCH-003, DR-INDEX-001, DR-INDEX-002, DR-SYN-001
+- **Verifies:** DR-SEARCH-001, DR-SEARCH-002, DR-SEARCH-003, DR-SYN-001
 - **Method:** Test
 - **Level:** Component integration test
 - **Relies on:** REF-ANSWERS, REF-SCALE
@@ -12,4 +12,4 @@ Search for known phrases in the reference project and the large one, before and 
 
 ## Pass when
 
-Exactly the passages and findings that match come back, in the words as said and as corrected, 95 of 100 within a tenth of a second at three million turns, and nothing from a project the person may not read.
+Exactly the passages and findings that match come back, in the words as said and as corrected, 95 of 100 within a tenth of a second at the target size, and nothing from a project the person may not read.

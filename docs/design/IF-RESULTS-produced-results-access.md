@@ -3,13 +3,13 @@
 - **Kind:** Data
 - **Provided by:** EL-PRODUCED
 - **Carries:** DA-TRN, DA-SPKR, DA-SEG, DA-FINDING, DA-EVID, DA-WHO, DA-THEMES
-- **Technology:** SQL (DEC-0017, proposed)
+- **Technology:** Local socket, JSON (DEC-0041, proposed)
 - **Responsibility:** Store and look up results by recipe key.
 
 ## Definition
 
-Look up a key; store a step's results under a key; mark a result set as the one in use; read the
-set in use at a time; discard a set.
+Look up a key; store a step's results under a key; read a set; discard a set. Which set is in use, and since when, is an entry in the
+conversation's log.
 
 ## DR-RESULTS-001 Never overwrite a result
 

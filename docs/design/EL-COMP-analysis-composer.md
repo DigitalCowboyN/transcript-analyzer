@@ -2,7 +2,7 @@
 
 - **Level:** Component
 - **Parent:** EL-CUR
-- **Uses:** IF-CHANGE, IF-GROUPS
+- **Uses:** IF-CHANGE, IF-GROUPS, IF-LINKED
 - **Responsibility:** Put produced results and people's corrections together into the analysis everyone sees, for conversations, identities, and themes alike.
 
 ## Order of layers

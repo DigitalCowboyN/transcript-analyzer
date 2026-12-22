@@ -2,7 +2,7 @@
 
 - **Level:** Software item
 - **Parent:** EL-SYS
-- **Uses:** IF-OPLOG, IF-RECS, IF-RESULTS, IF-TELL
+- **Uses:** IF-OPLOG, IF-RECS, IF-RESULTS
 - **Technology:** Python (DEC-0018, proposed)
 - **Responsibility:** Do all analysis, apply every rule, and stand between everyone and the data.
 
@@ -27,6 +27,7 @@ The analysis service shall be the only software item that reads or writes the st
 
 - **Satisfies:** DR-SYS-005
 - **Rationale:** A second way in would need its own copy of every permission rule.
+- **Met by:** the whole: only the service holds the credential the store asks for (DR-STORERT-002)
 - **Acceptance:** Only the service's credentials open the store in every environment.
 
 ## DR-SVC-002 Keep requests quick while analysis runs
@@ -55,4 +56,5 @@ The analysis service shall find the installed language plugins at start and repo
 Each component of the analysis service shall use only components in layers below its own.
 
 - **Derived:** Parts that depend on each other in a circle can only be understood, tested, and changed together.
+- **Met by:** every part
 - **Acceptance:** A check of what each part imports, run on every change, finds nothing pointing up.

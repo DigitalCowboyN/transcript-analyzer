@@ -7,7 +7,7 @@
 
 1. EX-CODE → EL-RUNNER: starts a run, because the guidance changed (IF-TRIG)
 2. EL-RUNNER → EL-GCHECK: are the reference answers sound? (IF-SOUND)
-3. EL-RUNNER → EL-SVC: analyze each reference conversation with this version (IF-REFRUN)
+3. EL-RUNNER → EL-API: analyze each reference conversation with this version (IF-REFRUN)
 4. EL-GATE → EX-AI: asks under testing access (IF-AIT)
 5. EL-RUNNER → EL-SCORER: hands over the predictions (IF-PREDS)
 6. EL-SCORER → EL-OVERLAP: which predictions rest on the same words as an answer? (IF-HITS)
@@ -18,6 +18,6 @@
 11. EL-WOWN → EL-API: the same (IF-APP)
 12. EL-API → EL-METHOD: put it into use (IF-METHODS)
 13. EX-OWNER → EL-EVAL: promotes a conversation people have since reviewed (IF-EVALCMD)
-14. EL-PROMOTE → EL-SVC: fetches it with its corrected findings (IF-OFFER)
+14. EL-PROMOTE → EL-API: fetches it with its corrected findings (IF-OFFER)
 15. EL-PROMOTE → EL-GCHECK: do its answers agree with it? (IF-SOUND)
 16. EL-PROMOTE → EL-GOLD: adds it to the private part (IF-ANSWERS)

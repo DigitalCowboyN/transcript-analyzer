@@ -11,7 +11,7 @@
 The sign-in keeper shall accept people only through the identity provider and store no password.
 
 - **Satisfies:** DR-ACCESS-001
-- **Acceptance:** No password field exists in any request or table.
+- **Acceptance:** No password field exists in any request or file.
 
 ## DR-SIGNIN-002 Give each program its own credential
 

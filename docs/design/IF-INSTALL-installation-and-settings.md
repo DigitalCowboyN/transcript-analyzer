@@ -1,7 +1,7 @@
 # IF-INSTALL Installation and settings
 
 - **Kind:** User
-- **Provided by:** EL-SYS
+- **Provided by:** EL-SYS (every part)
 - **Technology:** Settings files, command line
 - **Responsibility:** Let the owner install, configure, upgrade, and start the system and its language plugins.
 

@@ -1,3 +1,7 @@
 # What this project is called. The standard policies of context-records apply as they come; its
 # records and formats are described by `context-records formats`.
 name = "transcript-analyzer"
+
+[complete]
+# How far this project is meant to be complete: stated, designed, built, or proven.
+to = "designed"

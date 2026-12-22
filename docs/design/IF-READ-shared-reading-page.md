@@ -1,7 +1,7 @@
 # IF-READ Shared reading page
 
 - **Kind:** User
-- **Provided by:** EL-WEB
+- **Provided by:** EL-WSHARE
 - **Carries:** DA-SHARED, DA-FINDING
 - **Responsibility:** Let someone outside a project read what was shared with them.
 

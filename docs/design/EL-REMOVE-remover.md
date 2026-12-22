@@ -8,7 +8,7 @@
 ## Order of work
 
 1. Stop runs that use the content and block new use of it.
-2. Remove everything produced from it, and the search entries.
+2. Remove everything produced from it.
 3. Remove corrections, notes, and log content about it, leaving in the log only that something was
    removed, by whom, and when.
 4. Remove the original, or a participant's passages within it.
@@ -41,7 +41,7 @@ The remover shall remove a project with its conversations, own lenses, themes, a
 
 The remover shall confirm each removal when it is complete, listing the conversations and findings removed, and any exports or shares that had already left.
 
-- **Satisfies:** REQ-09.3.3
+- **Satisfies:** REQ-09.3.3, DR-OPS-001
 - **Rationale:** What a person has already downloaded cannot be recalled. The owner needs to know that it exists.
 - **Acceptance:** The confirmation of a reference removal lists each, and contains no removed text.
 

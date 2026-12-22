@@ -3,13 +3,13 @@
 - **Level:** Component
 - **Parent:** EL-PIPE
 - **Uses:** IF-CUT, IF-LANGS
-- **Responsibility:** Divide a conversation into ordered turns and topics, as layers that point into the text.
+- **Responsibility:** Divide a conversation into ordered turns, as a layer that points into the text.
 
 ## DR-STRUCT-001 Never touch the text
 
-The structurer shall express turns, joined statements, and topics as positions in the original, and never as changed copies of it.
+The structurer shall express turns and joined statements as positions in the original, and never as changed copies of it.
 
-- **Satisfies:** REQ-02.3.2, REQ-02.2.1
+- **Satisfies:** REQ-02.2.1
 - **Acceptance:** Removing every layer leaves the original and its fingerprint unchanged.
 
 ## DR-STRUCT-002 Rejoin interrupted statements

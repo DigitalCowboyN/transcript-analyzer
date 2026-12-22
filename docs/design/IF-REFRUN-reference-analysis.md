@@ -1,7 +1,7 @@
 # IF-REFRUN Reference analysis
 
 - **Kind:** Call
-- **Provided by:** EL-SVC
+- **Provided by:** EL-API
 - **Carries:** DA-CONV, DA-FINDING
 - **Responsibility:** Analyze one reference conversation with one method version, reusing nothing.
 
