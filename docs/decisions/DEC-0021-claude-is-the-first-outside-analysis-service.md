@@ -1,8 +1,8 @@
 # DEC-0021 Claude is the first outside analysis service
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-21
-- **Decided by:** Not yet decided
+- **Decided by:** Owner ("The rest of the decision look good", 2026-12-22)
 - **Applies to:** from EX-AI follow provides, used by
 
 ## Context
@@ -32,7 +32,7 @@ the reference set, not by name. A second service is added only with a score of i
 - How long content is kept depends on the model. According to the provider's documentation of December
   2026, its newest models need it to keep content for 30 days, while some earlier ones can run
   with nothing kept. OQ-6 therefore decides which models can be used at all.
-- Still to confirm before accepting: that the testing licence allows unattended runs.
+- Accepted with one thing still to confirm: that the testing licence allows unattended runs.
 - Requests that nobody is waiting for, such as a new lens applied to a whole project, can go by the
   provider's slower route at half the price.
 - Everything specific to the service stays inside the gateway, so replacing it touches one

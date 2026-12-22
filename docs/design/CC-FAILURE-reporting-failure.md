@@ -19,5 +19,5 @@ Every failure that reaches a person or program shall say what failed, why, and w
 
 A part that can do only some of what was asked shall say what it left out.
 
-- **Derived:** Missing findings look the same as nothing to find.
+- **Satisfies:** REQ-10.3.3
 - **Acceptance:** With one lens of three failing, the conversation says which findings are missing.

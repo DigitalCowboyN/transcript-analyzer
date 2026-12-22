@@ -1,8 +1,8 @@
 # DEC-0038 Real conversations are measured in a private part of the reference set
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-21
-- **Decided by:** Not yet decided
+- **Decided by:** Owner ("The rest of the decision look good", 2026-12-22)
 - **Applies to:** from EL-GOLD, EL-PROMOTE, EL-RUNNER, ND-EVALRT, ND-TESTENV follow parts; IF-AIT
 
 ## Context

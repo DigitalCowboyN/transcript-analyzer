@@ -134,6 +134,25 @@ same time, for a person to choose between.
 - **Priority:** Should
 - **Source:** OWNER (OQ-2)
 
+### REQ-07.3.5 Keep notes when the analysis is redone
+
+The system shall keep each note that people left on a finding or passage when the conversation is analyzed
+again.
+
+- **Rationale:** Notes are people's work, as corrections are (REQ-05.3.1).
+- **Acceptance:** After a new analysis of a reference conversation, every note still stands at the words it was about, also where the finding is gone.
+- **Priority:** Must
+- **Source:** NEW (moved from design, 2026-12-22)
+
+### REQ-07.3.6 Point a colleague to a place
+
+The system shall let a person hand a colleague a reference to any conversation, passage, or finding that leads
+there for as long as it exists.
+
+- **Acceptance:** A reference to a passage, handed on before a new analysis, leads to the same passage after it, for whoever may see it and for nobody else.
+- **Priority:** Should
+- **Source:** NEW (moved from design, 2026-12-22)
+
 ## UC-07.4 Read findings shared with me
 
 - **Actor:** Stakeholder
@@ -157,3 +176,13 @@ person reviewed, and whether they have changed since they were shared.
 - **Acceptance:** After a shared finding is corrected, the stakeholder sees that it changed and when.
 - **Priority:** Should
 - **Source:** NEW (intent review, 2026-12-20)
+
+### REQ-07.4.3 End what is shared
+
+The system shall end the reading of shared findings when the researcher says so, or on a date set when they
+were shared.
+
+- **Rationale:** What is shared without an end goes on being open after everyone has forgotten it.
+- **Acceptance:** After either, the next attempt to read is refused.
+- **Priority:** Must
+- **Source:** NEW (moved from design, 2026-12-22)

@@ -3,7 +3,7 @@
 - **Kind:** Call
 - **Provided by:** EL-API
 - **Carries:** DA-CONV, DA-FINDING, DA-EVID
-- **Technology:** HTTP, JSON (DEC-0022, proposed)
+- **Technology:** HTTP, JSON (DEC-0022)
 - **Responsibility:** Let another program read conversations and findings.
 
 ## Definition

@@ -1,8 +1,8 @@
 # DEC-0049 The company is seen through overviews
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-22
-- **Decided by:** Not yet decided. The owner wants company-wide questions, for certain people only
+- **Decided by:** Owner ("The rest of the decision look good", 2026-12-22), who wants company-wide questions, for certain people only
 - **Applies to:** trace down from CAP-14; from EL-WIDE, EL-COPIES follow parts
 
 ## Context

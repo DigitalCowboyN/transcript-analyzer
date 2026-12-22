@@ -12,12 +12,12 @@
 | Question | as asked |
 | Claims | each a sentence with its evidence |
 | Answered | yes, partly, or not in these conversations |
-| Drawn from | how many conversations were read, and whether all |
+| Drawn from | how many conversations were read, whether all, and which not |
 | Made by | method version and time |
 
 ## DR-ANSWER-001 Say what was read
 
-An answer shall say whether it drew on every conversation asked about or on a selection.
+An answer shall say whether it drew on every conversation asked about or on a selection, and which were left out and why.
 
-- **Derived:** A reader otherwise takes silence for absence.
-- **Acceptance:** On a project too large for one request, the answer says how many conversations it drew on.
+- **Satisfies:** REQ-06.4.4
+- **Acceptance:** On a project too large for one request, the answer says how many conversations it drew on, and names the others.

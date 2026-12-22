@@ -1,8 +1,8 @@
 # DEC-0020 A lens reads a conversation whole up to a measured length
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-22
-- **Decided by:** Not yet decided
+- **Decided by:** Owner ("The rest of the decision look good", 2026-12-22)
 - **Applies to:** trace down from EL-PIPE; EL-GATE, EL-METHOD, EL-RUNNER, EL-GOLD, EL-ASK
 
 ## Context

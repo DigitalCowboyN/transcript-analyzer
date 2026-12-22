@@ -3,7 +3,7 @@
 - **Kind:** Message
 - **Provided by:** EX-MAIL
 - **Carries:** DA-NEWS
-- **Technology:** Email (DEC-0026, proposed)
+- **Technology:** Email (DEC-0026)
 - **Responsibility:** Reach a person who is not in the app.
 
 ## Definition

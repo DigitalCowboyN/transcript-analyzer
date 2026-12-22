@@ -10,7 +10,7 @@
 | Field | Holds |
 | --- | --- |
 | Title, date | read from the heading, handed over, or entered; which of these is recorded |
-| Kind | personal note, meeting, interview, or focus group |
+| Kind | personal note, meeting, interview, focus group, or another that was described; as a person stated it. Until then, what the map says counts (DA-MAP) |
 | Participants | names and roles, as known |
 | Recording | a reference to the source, if there is one |
 | Languages | found for the whole |

@@ -127,3 +127,11 @@ The meaning reader shall judge a statement again when a later statement, convers
 
 - **Satisfies:** REQ-16.4.1, REQ-16.3.2
 - **Acceptance:** A later meeting in which Ravi denies having agreed to the date has s24 and s26 judged again, and nothing else.
+
+## DR-MEANING-015 Know what kind of talk it is
+
+The meaning reader shall have in view, when it reads any part of a conversation, what kind of conversation it is and what it is about.
+
+- **Satisfies:** REQ-16.1.1, REQ-16.1.6
+- **Rationale:** An interviewer's "right" mostly keeps the other talking. The same word from a manager in a meeting can settle something.
+- **Acceptance:** Every request about a part of a reference conversation holds both, as the map or a person gives them.

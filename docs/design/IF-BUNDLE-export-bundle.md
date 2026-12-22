@@ -3,7 +3,7 @@
 - **Kind:** Data
 - **Provided by:** EL-EXPORT
 - **Carries:** DA-EXPDOC
-- **Technology:** Markdown, JSON (DEC-0025, proposed)
+- **Technology:** Markdown, JSON (DEC-0025)
 - **Responsibility:** Carry findings, or a whole project, as files.
 
 ## Definition

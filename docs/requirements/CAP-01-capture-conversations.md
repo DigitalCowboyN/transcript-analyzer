@@ -27,10 +27,10 @@ labeled with generic tags, labeled inconsistently, or not labeled at all.
 ### REQ-01.1.2 Preserve the original verbatim
 
 The system shall keep the original text of every accepted conversation unchanged for as long
-as the conversation is kept.
+as the conversation is kept, except for the words of a participant who is removed (REQ-09.3.2).
 
 - **Rationale:** Evidence and corrections only mean something against an original that never changes.
-- **Acceptance:** After any number of analyses and corrections, the original retrieved is identical, character for character, to what was submitted.
+- **Acceptance:** After any number of analyses and corrections, the original retrieved is identical, character for character, to what was submitted; after a participant is removed, all of it but that participant's words is.
 - **Priority:** Must
 - **Source:** ADR-0006 (preserve, never rewrite)
 
@@ -95,8 +95,9 @@ The system shall use a conversation's known participants when identifying its sp
 
 ### REQ-01.2.3 Record the conversation's kind
 
-The system shall record each conversation's kind, from a set that includes personal note,
-meeting, interview, and focus group.
+The system shall record each conversation's kind, as a person states it or, until someone does, as
+it was found to be (UC-17.1), from a set that includes personal note, meeting, interview, and focus
+group.
 
 - **Rationale:** Kinds differ in who should see them and what should be drawn from them (UC-11.2).
 - **Acceptance:** Each reference conversation is recorded with its kind: the user and persona interviews as interviews, the team meeting and stakeholder review as meetings, the focus group as a focus group.

@@ -177,11 +177,11 @@ without changing the system.
 
 ### REQ-03.5.2 Define every finding type
 
-The system shall require each finding type in a lens to have a one-line definition and at least
-one example.
+The system shall require each finding type in a lens to have a one-line definition, at least
+one example, and, where another type is easily taken for it, what tells the two apart.
 
 - **Rationale:** Vague categories hurt extraction and checking alike; goal, pain point, and request were the hardest to tell apart when writing the reference answers.
-- **Acceptance:** A lens with a finding type that lacks a definition or an example is refused, with the reason.
+- **Acceptance:** A lens with a finding type that lacks a definition or an example is refused, with the reason; for goal, pain point, and request, each says what tells it from the other two.
 - **Priority:** Should
 - **Source:** NOTES; EVAL
 
@@ -203,6 +203,16 @@ each finding.
 - **Acceptance:** After a lens is changed, findings produced before and after name different versions, and both versions can be read.
 - **Priority:** Should
 - **Source:** NEW (intent review, 2026-12-20)
+
+### REQ-03.5.5 Try a lens before keeping it
+
+The system shall let a person apply a lens that is not kept yet to one conversation, and see its
+findings and their cost.
+
+- **Rationale:** A lens is only as good as its definitions, and one trial shows that sooner than a whole project does.
+- **Acceptance:** A lens is tried on a reference conversation, changed, and tried again, and nothing of either trial stays in the project.
+- **Priority:** Should
+- **Source:** NEW (moved from design, 2026-12-22)
 
 ## UC-03.6 Read a very long conversation
 

@@ -42,10 +42,10 @@ The intake shall take title, date, and participants from the head of a transcrip
 
 ## DR-INTAKE-006 Record the kind
 
-The intake shall record each conversation as a personal note, meeting, interview, or focus group, suggesting one when none is given.
+The intake shall record the kind a person gives a conversation, and leave it open when none is given, for the map to fill (DR-SURVEY-001).
 
 - **Satisfies:** REQ-01.2.3
-- **Acceptance:** Each reference conversation is recorded with its known kind once the suggestion is confirmed.
+- **Acceptance:** Each reference conversation is recorded with its kind when it is given, and shows the one found, marked as found, when it is not.
 
 ## DR-INTAKE-007 Take one person's notes
 

@@ -75,6 +75,12 @@ intent:
       DR-WFIND-002:
         title: Filter and compare
         record: EL-WFIND
+  REQ-06.3.4:
+    title: "Count people, not repetitions"
+    satisfied_by:
+      DR-COUNT-004:
+        title: Count a person once
+        record: EL-COUNT
   REQ-06.4.1:
     title: Answer in plain language
     satisfied_by:
@@ -119,6 +125,12 @@ intent:
       DR-ASK-003:
         title: Admit when there is no answer
         record: EL-ASK
+  REQ-06.4.4:
+    title: Say what an answer drew on
+    satisfied_by:
+      DR-ANSWER-001:
+        title: Say what was read
+        record: DA-ANSWER
   REQ-06.5.1:
     title: Search what was said
     satisfied_by:
@@ -131,6 +143,12 @@ intent:
       DR-WASK-002:
         title: Search in the same place
         record: EL-WASK
+  REQ-06.5.2:
+    title: Find it by either wording
+    satisfied_by:
+      DR-SEARCH-003:
+        title: Search corrected and original words
+        record: EL-SEARCH
 standalone: {}
 ```
 <!-- end map -->

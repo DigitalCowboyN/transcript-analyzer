@@ -1,8 +1,8 @@
 # DEC-0019 The web app is TypeScript and React, delivered as plain files
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-21
-- **Decided by:** Not yet decided
+- **Decided by:** Owner ("The rest of the decision look good", 2026-12-22)
 - **Applies to:** trace down from EL-WEB
 
 ## Context

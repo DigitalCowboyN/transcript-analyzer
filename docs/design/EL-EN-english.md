@@ -2,7 +2,7 @@
 
 - **Level:** Component
 - **Parent:** EL-PIPE
-- **Technology:** A folder of text and JSON files (DEC-0028, proposed)
+- **Technology:** A folder of text and JSON files (DEC-0028)
 - **Responsibility:** Be for English what a plugin is for any other language.
 
 ## DR-EN-001 Come with the service

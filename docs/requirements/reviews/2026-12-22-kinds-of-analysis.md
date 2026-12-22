@@ -26,7 +26,7 @@ a good spread (2026-12-22).
 | 14 | How strongly something was felt | one statement | | REQ-13.1.4, new |
 | 15 | How each person took part | the whole | who, to whom | REQ-13.1.5, new |
 | 16 | How the interview was led | the interviewer's statements, and the plan | asks | REQ-13.1.6, new |
-| 17 | Which purposes a conversation serves | the whole | relays, decides | REQ-12.1.1, new |
+| 17 | What a conversation is and holds, and where | the whole, then each stretch | relays, decides | CAP-17, new. First written as one requirement, REQ-12.1.1 |
 
 ## Across a project
 
@@ -74,7 +74,8 @@ a good spread (2026-12-22).
 4. **Two kinds of work are in them.** What a statement means has to be read. How many, how often, and in which order has to be counted.
 5. **Time matters in at least six** (26 to 30, and 36). What was said when, and what was known when, both have to be kept.
 6. **Results last.** Whatever follows something over time or gathers it from many places is worth little if it is made once. It has to be kept, and to grow (CAP-12).
-7. **The company is another size**, not a bigger project. It needs something between a project and all projects to look at first (CAP-14).
+7. **Every one of them can begin with number 17.** It says which conversations and places are worth a closer look, and which of the others would find something (UC-17.3).
+8. **The company is another size**, not a bigger project. It needs something between a project and all projects to look at first (CAP-14).
 
 ## Left out
 

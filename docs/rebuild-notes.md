@@ -57,9 +57,9 @@ and what they changed.
 ## Next steps
 
 0. Done (first drafts): the solution-agnostic requirements in `docs/requirements/` and the
-   design in `docs/design/`. Settle the Proposed decisions, the targets (OQ-4), and retention
+   design in `docs/design/`. Settle how meaning is judged (OQ-9), the targets (OQ-4), and retention
    (OQ-6).
-1. Build the first slice named in the design review: a whole-transcript extractor whose quotes
+1. Run the trial of DEC-0051. Then build the first slice named in the design review: a whole-transcript extractor whose quotes
    are checked, writing the eval's prediction format. Score it.
 2. Add real transcripts and their gold answers, in a private part of the reference set
    (DEC-0038). None go in this public repository.
@@ -67,6 +67,6 @@ and what they changed.
 
 ## Eval gaps to close
 
-Topic segments, cross-file person linking (Maya Chen, Jordan Alvarez, and Priya Nandan each
+These are now requirements (REQ-08.1.9, REQ-08.1.10) with a place in the design (DR-SCORER-008 to DR-SCORER-010): topic segments, cross-file person linking (Maya Chen, Jordan Alvarez, and Priya Nandan each
 appear in two files; Priya Nair is a different person), speaker attribution on unlabelled text,
 and a judge for item wording (today only grounding is scored).

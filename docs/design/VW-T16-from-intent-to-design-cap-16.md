@@ -15,6 +15,9 @@ intent:
       DR-MEANING-011:
         title: Say in full what was meant
         record: EL-MEANING
+      DR-MEANING-015:
+        title: Know what kind of talk it is
+        record: EL-MEANING
   REQ-16.1.2:
     title: Say what each statement does
     satisfied_by:
@@ -47,6 +50,9 @@ intent:
         record: EL-EXT
       DR-MEANING-005:
         title: Presume listening
+        record: EL-MEANING
+      DR-MEANING-015:
+        title: Know what kind of talk it is
         record: EL-MEANING
       DR-COURSE-001:
         title: Settle nothing by silence

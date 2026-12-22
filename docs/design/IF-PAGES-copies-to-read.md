@@ -3,7 +3,7 @@
 - **Kind:** Data
 - **Provided by:** EL-COPIES
 - **Carries:** DA-STMT, DA-CTX, DA-POINT, DA-ART, DA-OVER
-- **Technology:** Local socket, JSON or lines of text (DEC-0041, DEC-0044, proposed)
+- **Technology:** Local socket, JSON or lines of text (DEC-0041, DEC-0044)
 - **Responsibility:** Give any piece of a conversation, artifact, or overview, as records or written out.
 
 ## Definition

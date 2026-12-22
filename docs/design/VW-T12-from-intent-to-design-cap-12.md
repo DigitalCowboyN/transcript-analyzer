@@ -12,7 +12,7 @@
 ```yaml
 intent:
   REQ-12.1.1:
-    title: Recognize what a conversation holds
+    title: Offer every artifact it has something for
     satisfied_by:
       DR-ARTIF-004:
         title: Offer what a conversation holds

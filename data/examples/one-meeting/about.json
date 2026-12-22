@@ -1,0 +1,31 @@
+{
+  "conversation": "ledgerline-team/2026-03-18-weekly-planning",
+  "about": "The Ledgerline team plans its next quarter, starting from what a user said in an interview. It decides to make the app remember corrected categories and to add a list of transactions that can be sorted, and leaves budgets as a range for later. Four tasks are handed out.",
+  "is": [
+    {"kind": "meeting", "share": 0.99},
+    {"kind": "interview", "share": 0.03},
+    {"kind": "focus group", "share": 0.01},
+    {"kind": "personal note", "share": 0.01}
+  ],
+  "holds": [
+    {"kind": "decision", "share": 1.0, "takes_up": 0.1, "known_by": "rule", "places": [{"s": [17, 19]}, {"s": [36, 36]}, {"s": [46, 46]}, {"s": [54, 54]}, {"s": [72, 72]}, {"s": [78, 78]}], "shown_by": [17, 46, 54]},
+    {"kind": "promise", "share": 1.0, "takes_up": 0.25, "known_by": "rule", "places": [{"s": [23, 26]}, {"s": [39, 42]}, {"s": [62, 68]}, {"s": [74, 78]}], "shown_by": [24, 41, 67]},
+    {"kind": "aim", "share": 1.0, "takes_up": 0.02, "known_by": "rule", "places": [{"s": [50, 51]}], "shown_by": [50, 51]},
+    {"kind": "problem", "share": 1.0, "takes_up": 0.09, "known_by": "rule", "places": [{"s": [8, 13]}, {"s": [19, 19]}], "shown_by": [12, 13]},
+    {"kind": "experience", "share": 0.94, "takes_up": 0.09, "known_by": "first look", "places": [{"s": [8, 8], "retold_by": "Maya Chen", "whose": "a user"}, {"s": [11, 12], "retold_by": "Maya Chen", "whose": "the user of s8"}, {"s": [19, 19], "retold_by": "Maya Chen", "whose": "the user of s8"}, {"s": [30, 30], "retold_by": "Maya Chen", "whose": "the user of s8"}, {"s": [43, 44], "retold_by": "Maya Chen", "whose": "the user of s8"}], "shown_by": [11, 12, 44]},
+    {"kind": "wish", "share": 0.92, "takes_up": 0.02, "known_by": "first look", "places": [{"s": [30, 30], "retold_by": "Maya Chen", "whose": "the user of s8"}, {"s": [43, 43], "retold_by": "Maya Chen", "whose": "the user of s8"}], "shown_by": [30, 43]},
+    {"kind": "running the talk", "share": 1.0, "takes_up": 0.12, "known_by": "rule", "places": [{"s": [1, 1]}, {"s": [4, 5]}, {"s": [27, 27]}, {"s": [38, 38]}, {"s": [49, 49]}, {"s": [69, 69]}, {"s": [79, 81]}], "shown_by": [5]},
+    {"kind": "open question", "share": 0.0, "known_by": "rule"},
+    {"kind": "argument", "share": 0.0, "known_by": "rule"},
+    {"kind": "strong feeling", "share": 0.06, "known_by": "first look"},
+    {"kind": "background", "share": 0.04, "known_by": "first look"},
+    {"kind": "personal talk", "share": 0.03, "known_by": "first look"}
+  ],
+  "not_looked_for": ["claim", "explanation", "progress", "idea"],
+  "would_find_something": [
+    {"analysis": "meeting minutes", "because": ["decision", "promise", "aim"]},
+    {"analysis": "feedback on the product", "because": ["experience", "problem", "wish"]}
+  ],
+  "stands_at": 82,
+  "made_by": "by hand"
+}

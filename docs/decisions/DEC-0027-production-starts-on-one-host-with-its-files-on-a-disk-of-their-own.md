@@ -1,8 +1,8 @@
 # DEC-0027 Production starts on one host with its files on a disk of their own
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-22
-- **Decided by:** Not yet decided
+- **Decided by:** Owner ("The rest of the decision look good", 2026-12-22)
 - **Applies to:** trace down from ND-PROD
 
 ## Context

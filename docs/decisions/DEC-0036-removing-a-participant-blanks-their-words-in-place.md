@@ -1,8 +1,8 @@
 # DEC-0036 Removing a participant blanks their words in place
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-21
-- **Decided by:** Not yet decided
+- **Decided by:** Owner ("The rest of the decision look good", 2026-12-22)
 - **Applies to:** from EL-REMOVE, EL-LASTING follow parts, provides, owns; from DA-ORIG follow parts
 
 ## Context
@@ -28,6 +28,5 @@ names and handles become "removed participant".
 
 ## Consequences
 
-- This changes an original, which REQ-01.1.2 does not allow. The owner has to settle which gives way
-  before this is accepted (OQ-7).
+- This changes an original. REQ-01.1.2 now allows that for a removal and nothing else, which answers OQ-7.
 - How long the participant spoke can still be seen.

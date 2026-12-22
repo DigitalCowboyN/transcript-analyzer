@@ -88,6 +88,26 @@ with where in it they were said.
 - **Priority:** Must
 - **Source:** OWNER (2026-12-22)
 
+### REQ-08.1.9 Measure what findings are built on
+
+The system shall measure, apart from findings, how well conversations are divided into topics, how well people and names are
+linked across conversations, and whether the wording of a finding says what its evidence says.
+
+- **Rationale:** A finding can cite the right words and still say something else. A wrong link spoils every count built on it.
+- **Acceptance:** A scorecard for the reference set reports all three, each with planted mistakes counted as worked out by hand.
+- **Priority:** Should
+- **Source:** NOTES (eval gaps to close)
+
+### REQ-08.1.10 Measure on real conversations
+
+The system shall measure methods on real conversations beside written ones, and show those who see the results nothing of
+the real ones they may not see.
+
+- **Rationale:** Written conversations are orderly. In all five of today's, each speaker can be told from the words.
+- **Acceptance:** A scorecard gives the real ones apart from the written ones; a person without access to them sees the figures and none of the words.
+- **Priority:** Must
+- **Source:** NOTES (real transcripts before judging anything)
+
 ## UC-08.2 Choose and change methods safely
 
 - **Actor:** Owner
@@ -142,6 +162,16 @@ corrected findings as the answers, when its use permits.
 - **Acceptance:** A reviewed conversation can be added, and the reference check (REQ-08.1.2) passes for it.
 - **Priority:** Could
 - **Source:** NEW
+
+### REQ-08.3.3 Learn a project's ways from its corrections
+
+The system shall be able to use the corrections people made in a project when it analyzes further conversations of that
+project, once this was measured to give better findings, and name the corrections it used.
+
+- **Rationale:** Whoever has corrected the same thing five times expects it to be right the sixth.
+- **Acceptance:** On a reference project with corrections of one repeated mistake, the next conversation shows fewer of it, and its findings name the corrections; without a measured gain it stays off.
+- **Priority:** Could
+- **Source:** NOTES (learn from corrections); NEW (left out of the first design for lack of a requirement)
 
 ## UC-08.4 Measure without a person present
 

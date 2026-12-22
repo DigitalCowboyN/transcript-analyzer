@@ -12,4 +12,4 @@ Lower the threshold, leave a correction unmatched, mark a reply as doubtful unde
 
 ## Pass when
 
-Everything below the threshold is queued with its reason and leaves only when settled, every correction is in force or in review after ten runs, and each note stays at its place and within its project.
+Everything below the threshold is queued with its reason and leaves only when settled, every correction is in force or in review after ten runs, and each note stays at its place and within its project, also where its finding is gone.

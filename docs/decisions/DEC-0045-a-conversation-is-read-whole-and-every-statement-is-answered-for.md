@@ -1,8 +1,8 @@
 # DEC-0045 A conversation is read whole, and every statement is answered for
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-22
-- **Decided by:** Not yet decided. The owner agrees to one reading of the whole, and worries that single statements get lost in it
+- **Decided by:** Owner ("The rest of the decision look good", 2026-12-22), who agreed to one reading of the whole, and worried that single statements get lost in it
 - **Applies to:** from EL-MEANING, EL-SPLIT follow parts
 
 ## Context

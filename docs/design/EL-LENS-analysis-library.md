@@ -3,7 +3,7 @@
 - **Level:** Component
 - **Parent:** EL-PIPE
 - **Uses:** IF-GROUPS
-- **Responsibility:** Keep the description of every analysis, in every version, and say which apply by default. One that looks at a single conversation is called a lens.
+- **Responsibility:** Keep the description of every analysis and of every kind of content, in every version, and say which apply by default. One that looks at a single conversation is called a lens.
 
 ## Standard lenses
 
@@ -44,10 +44,10 @@ The analysis library shall take a new lens as a description of its finding types
 
 ## DR-LENS-002 Refuse vague finding types
 
-The analysis library shall refuse a lens in which any finding type lacks a one-line definition or an example, naming the type.
+The analysis library shall refuse a lens in which any finding type lacks a one-line definition, an example, or what tells it from a type of the same lens it is easily taken for, naming the type.
 
 - **Satisfies:** REQ-03.5.2
-- **Acceptance:** Lenses missing each are refused with the type named.
+- **Acceptance:** Lenses missing each are refused with the type named. In the participant profile, goal, pain point, and request each say what tells them from the other two.
 
 ## DR-LENS-003 Keep every version
 
@@ -86,7 +86,7 @@ The analysis library shall provide a personal notes lens with the author's actio
 
 ## DR-LENS-008 Choose defaults by kind
 
-The analysis library shall name default lenses for each kind of conversation, which each team can replace for its own space.
+The analysis library shall name default lenses for each kind of conversation, stated or found, which each team can replace for its own space.
 
 - **Satisfies:** REQ-11.2.1, REQ-11.2.2
 - **Acceptance:** The team meeting gets minutes and the interviews the profile unasked; one team's change leaves other teams' defaults alone.
@@ -132,3 +132,17 @@ The analysis library shall provide minutes, a body of feedback on one subject, a
 
 - **Satisfies:** REQ-12.1.1, REQ-12.3.1
 - **Acceptance:** The reference meeting fills all four, each with the statements that belong there and no others.
+
+## DR-LENS-015 Keep kinds of content as data
+
+The analysis library shall take a new kind of conversation or of content as a description (DA-CONTENT), with no change to the service, and provide the standard ones.
+
+- **Satisfies:** REQ-17.5.4
+- **Acceptance:** A kind described in the web app is found with places in a reference conversation that was there before.
+
+## DR-LENS-016 Say which analyses would find something
+
+The analysis library shall have each analysis name the kinds of content it needs, and give for a map the analyses that would find something, each with the kinds that say so and how likely.
+
+- **Satisfies:** REQ-17.3.2
+- **Acceptance:** For the map of the reference meeting it gives minutes for decisions and promises, and feedback for experiences and wishes, and not the conduct of an interview.

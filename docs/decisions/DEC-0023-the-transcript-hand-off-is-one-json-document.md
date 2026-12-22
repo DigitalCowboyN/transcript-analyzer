@@ -1,8 +1,8 @@
 # DEC-0023 The transcript hand-off is one JSON document
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-21
-- **Decided by:** Not yet decided
+- **Decided by:** Owner ("The rest of the decision look good", 2026-12-22)
 - **Applies to:** from IF-HAND follow parts, carries, used by
 
 ## Context

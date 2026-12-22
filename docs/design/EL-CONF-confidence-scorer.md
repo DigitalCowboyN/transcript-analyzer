@@ -30,5 +30,5 @@ The confidence scorer shall set confidences from how often results like it prove
 
 The confidence scorer shall mark a confidence as unproven where fewer results like it than a set number have been checked.
 
-- **Derived:** A number with nothing behind it looks the same as one that is earned.
+- **Satisfies:** REQ-04.2.4
 - **Acceptance:** For a new finding type, every confidence is marked as unproven.

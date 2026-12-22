@@ -3,7 +3,7 @@
 - **Level:** Component
 - **Parent:** EL-PIPE
 - **Uses:** IF-METHODS
-- **Responsibility:** Decide whether a conversation is read whole or in parts, and prepare the parts.
+- **Responsibility:** Decide whether a conversation is read whole or in parts, and which parts, and prepare them.
 
 ## How it works
 
@@ -16,7 +16,7 @@ things:
 
 | Given | What it is | What the reader does with it |
 | --- | --- | --- |
-| Frame | who takes part, the date and kind, the topics of the whole conversation in order, and the names and terms used | understands who and what is meant |
+| Frame | who takes part, the date, what kind of conversation it is and what it is about (DA-MAP), the topics of the whole conversation in order, and the names and terms used | understands who and what is meant |
 | Its own part | consecutive whole topics | finds everything the lens asks for |
 | Margins | the turns just before and just after | finds things there too, so what crosses a cut is seen whole at least once, and two readers can be compared |
 
@@ -53,3 +53,11 @@ The reading planner shall give each part the same frame, made from the results o
 - **Satisfies:** REQ-03.6.1
 - **Rationale:** A reader who joins in the fifth hour needs to know who is talking and what about.
 - **Acceptance:** The frame is the same in every part of a conversation, and names every participant and topic.
+
+## DR-PLAN-005 Pass over parts only in what is too long
+
+The reading planner shall leave out a part of a conversation beyond the reading length when its map gives no kind of content the lens needs a share above the threshold there, and never a part of a shorter one.
+
+- **Satisfies:** REQ-17.3.1, REQ-17.3.4
+- **Rationale:** In the reference conversations, three quarters of all stretches hold something. Leaving parts out of those saves little and can lose a lot.
+- **Acceptance:** On a long reference conversation, a lens for promises gets the parts with places and their margins, and the others are named as passed over; on a short one, one part holds everything.

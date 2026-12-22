@@ -12,7 +12,7 @@ elements:
   EL-STORE:
     title: Store
     level: Software item
-    technology: "Rattle (DEC-0018), files (DEC-0017, proposed)"
+    technology: "Rattle (DEC-0018), files (DEC-0017)"
     parts:
       EL-BACKUP:
         title: Backup and restore

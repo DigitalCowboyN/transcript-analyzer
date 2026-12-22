@@ -12,11 +12,11 @@ elements:
   EL-API:
     title: Front door
     level: Component
-    technology: "HTTP, JSON (DEC-0022, proposed)"
+    technology: "HTTP, JSON (DEC-0022)"
   EL-WEB:
     title: Web app
     level: Software item
-    technology: "TypeScript, React (DEC-0019, proposed)"
+    technology: "TypeScript, React (DEC-0019)"
     parts:
       EL-WART:
         title: Artifact desk

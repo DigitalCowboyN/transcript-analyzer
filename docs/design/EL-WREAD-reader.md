@@ -39,3 +39,10 @@ The reader shall show the points of a conversation with how each went and stands
 
 - **Satisfies:** REQ-16.2.3
 - **Acceptance:** From the promise to write the design, each of its six steps is one action away, and at s30 the points that came later are not shown.
+
+## DR-WREAD-006 Show where things are
+
+The reader shall show beside a conversation the places of each kind of content, how likely each is, and whether it is somebody's own or retold, each leading to its words.
+
+- **Satisfies:** REQ-17.2.2, REQ-17.2.4
+- **Acceptance:** From the map of the reference meeting, each of the five places with the user's experience is one action away, and can be told apart without color.

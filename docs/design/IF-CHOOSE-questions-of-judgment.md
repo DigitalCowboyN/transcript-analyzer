@@ -2,8 +2,8 @@
 
 - **Kind:** Call
 - **Provided by:** EL-JUDGE
-- **Carries:** DA-JUDG, DA-STMT, DA-POINT
-- **Responsibility:** Choose between readings of a statement, whoever does the choosing.
+- **Carries:** DA-JUDG, DA-STMT, DA-POINT, DA-CONTENT
+- **Responsibility:** Choose between readings of a statement, a stretch, or a conversation, whoever does the choosing.
 
 ## Definition
 
@@ -20,5 +20,14 @@ Takes a kind of question, what it is about, the answers allowed, and the materia
 | What does "that" stand for? | the things mentioned before | |
 | Do the words say what was meant? | as they are, less, more, something else | less |
 | Do these words support this finding? | yes, partly, no | |
+
+For the map of a conversation (EL-SURVEY), one question for each kind:
+
+| Kind of question | Answers allowed | On the reference meeting |
+| --- | --- | --- |
+| Is this conversation a meeting? | yes, no | yes |
+| Does this stretch hold a decision? | yes, no | s11 to s20: yes |
+| Is it somebody's own, or retold? | own, retold | the user's experience: retold |
+| Given these places, does the conversation hold a decision at all? | yes, no | yes |
 
 Each of them also allows "cannot tell". The list belongs to the method version.

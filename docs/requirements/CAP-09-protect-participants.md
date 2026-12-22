@@ -69,7 +69,6 @@ for its space.
 - **Actor:** Owner
 - **Goal:** Remove a conversation, or everything about one participant, when asked or required.
 - **Outcome:** The content and everything derived from it are gone, and the removal is confirmed.
-- **Scope:** Open (OQ-7)
 
 ### REQ-09.3.1 Remove a conversation completely
 
@@ -128,6 +127,16 @@ The system shall use the same stand-in for the same participant throughout a sha
 - **Acceptance:** Each participant has exactly one stand-in in a shared export, and findings from different participants never share one.
 - **Priority:** Should
 - **Source:** NEW
+
+### REQ-09.4.3 See what will be replaced
+
+The system shall show the person who shares every stand-in and what it stands for, and share only after that person has confirmed
+them.
+
+- **Rationale:** No way of finding identifying details finds all of them. Whoever knows the participants looks last.
+- **Acceptance:** Before a reference conversation is shared, all replacements are listed, one that was missed can be added, and nothing goes out without a yes.
+- **Priority:** Must
+- **Source:** NEW (moved from design, 2026-12-22)
 
 ## UC-09.5 Respect what participants agreed to
 

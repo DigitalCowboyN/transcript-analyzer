@@ -2,7 +2,7 @@
 
 - **Kind:** Call
 - **Provided by:** EL-OPENED
-- **Technology:** Local socket, JSON (DEC-0041, proposed)
+- **Technology:** Local socket, JSON (DEC-0041)
 - **Responsibility:** Find the passages that contain given words.
 
 ## Definition

@@ -28,7 +28,7 @@ The remover shall remove a conversation with its findings, corrections, notes, t
 The remover shall blank everything a participant said in every conversation of a project, keep the positions of the rest, and remove the findings that rest on it.
 
 - **Satisfies:** REQ-09.3.2
-- **Rationale:** Keeping positions lets every other finding and correction stand. This changes an original, which REQ-01.1.2 forbids; the conflict is open as OQ-7.
+- **Rationale:** Keeping positions lets every other finding and correction stand. This is the one change an original can see (REQ-01.1.2).
 - **Acceptance:** After removal, the participant's words and names are gone, and every other finding still points at its own evidence.
 
 ## DR-REMOVE-003 Remove a project

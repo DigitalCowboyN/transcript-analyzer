@@ -45,3 +45,10 @@ The correction editor shall show with a doubtful statement its readings, how sur
 
 - **Satisfies:** REQ-16.3.5
 - **Acceptance:** From the queue and from the conversation, one action settles s26, and the decision or promise that rests on it shows its new standing.
+
+## DR-WFIX-007 Settle what a conversation is and holds
+
+The correction editor shall let a person confirm, change, add, or take away a kind of conversation, a kind of content, or a place, where it is shown.
+
+- **Satisfies:** REQ-17.5.1
+- **Acceptance:** Each is done in one step from the library or the reader.

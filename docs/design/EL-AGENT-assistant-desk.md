@@ -3,13 +3,14 @@
 - **Level:** Component
 - **Parent:** EL-DELIV
 - **Uses:** IF-ARTS, IF-CHANGE, IF-FIND, IF-PROOF, IF-RESTS, IF-STUDIES, IF-WIDEQ
-- **Technology:** Model Context Protocol (DEC-0050, proposed)
+- **Technology:** Model Context Protocol (DEC-0050)
 - **Responsibility:** Let an assistant work for a person: give it what it asks for in the amount it can take, and take its work.
 
 ## What it offers
 
 | Offer | What the assistant gets |
 | --- | --- |
+| Know before opening | what a conversation is, what it was about, which kinds of content it holds, how likely, and where; and which conversations of a project hold a given kind |
 | Find | overviews, conversations, statements, and artifacts that fit, in lines |
 | Open | any address, whole or within a given length |
 | Ask by meaning | statements, points, and findings that fit: "what did Sam take on?", "what was settled and not read back?" |
@@ -72,3 +73,11 @@ The assistant desk shall take from an assistant another reading of a statement, 
 
 - **Satisfies:** REQ-15.1.8
 - **Acceptance:** The reading stands beside the present one under the assistant's name, the point stands as before, and a reviewer finds it in the queue.
+
+## DR-AGENT-009 Say what a conversation holds before it is opened
+
+The assistant desk shall answer what a conversation is, or which conversations hold something, from their maps, without giving the conversations themselves.
+
+- **Satisfies:** REQ-15.1.3, REQ-17.2.1, REQ-17.4.1
+- **Rationale:** An assistant that has to read to learn whether something is worth reading has already paid for it.
+- **Acceptance:** For the reference meeting the reply takes less than a fifth of its length, and each place in it opens by its address.

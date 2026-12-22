@@ -1,8 +1,8 @@
 # DEC-0033 Identities and themes are made by reading, and kept by people's word
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-21
-- **Decided by:** Not yet decided
+- **Decided by:** Owner ("The rest of the decision look good", 2026-12-22)
 - **Applies to:** from EL-IDENT, EL-THEME follow parts, owns
 
 ## Context
@@ -24,4 +24,5 @@ decision on any of them is a correction, and is never revisited.
 
 ## Consequences
 
+- Accepted is that reading proposes and people settle. Who or what weighs a match waits for the trial (DEC-0051).
 - Groups can shift a little when a conversation is added. Those a person has touched do not.

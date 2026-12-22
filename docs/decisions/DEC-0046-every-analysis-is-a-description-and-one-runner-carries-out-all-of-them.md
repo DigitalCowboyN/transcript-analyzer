@@ -1,8 +1,8 @@
 # DEC-0046 Every analysis is a description, and one runner carries out all of them
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-22
-- **Decided by:** Not yet decided. The owner expects the demand for new analyses to grow
+- **Decided by:** Owner ("The rest of the decision look good", 2026-12-22), who expects the demand for new analyses to grow
 - **Applies to:** trace down from CAP-13; from EL-STUDY, EL-LENS follow parts
 
 ## Context

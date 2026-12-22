@@ -29,7 +29,7 @@ The reference set shall keep with each changed answer the reason, stated against
 
 The reference set shall hold real conversations only in its private part.
 
-- **Satisfies:** REQ-09.1.1, REQ-09.5.2
+- **Satisfies:** REQ-09.1.1, REQ-09.5.2, REQ-08.1.10
 - **Rationale:** The repository is public, and what is published cannot be taken back.
 - **Acceptance:** Every conversation in the public part is listed in the manifest as written for it.
 
@@ -43,7 +43,7 @@ The reference set shall hold at least three conversations of two hours to a full
 
 ## DR-GOLD-005 Hold answers for the rest
 
-The reference set shall hold marked statements, a series of conversations, artifacts, and questions across teams, with the answers that people gave.
+The reference set shall hold marked statements, marked maps, topics, links between conversations, wordings, a series of conversations, artifacts, and questions across teams, with the answers that people gave.
 
-- **Satisfies:** REQ-08.1.1, REQ-13.4.4
+- **Satisfies:** REQ-08.1.1, REQ-08.1.9, REQ-13.4.4, REQ-17.5.5
 - **Acceptance:** Each standard analysis has at least one conversation or series with answers.

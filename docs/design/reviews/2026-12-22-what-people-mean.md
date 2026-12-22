@@ -46,6 +46,8 @@ The next step. It settles DEC-0051, and nothing is built on an answer before tha
 **The material.** The five sample conversations, which are made up, so they may go to any service. They hold about 600 sentences, of which about 170 have six words or fewer. Statements
 whose words say something else than what was meant are too few in them, and have to be written or found.
 
+It holds the questions of the [map of a conversation](2026-12-22-what-a-conversation-is-about.md) too: they are closed questions about the same words, and marking them costs little once a conversation has been read closely.
+
 **The measure.** Two people mark the same statements apart from each other, without seeing what any model said: what it does, to which point, whether it is more than listening, whether the
 words say what was meant, and how sure they are. "Cannot tell" is an answer. The hand-made records of the reference meeting are not used, since a model wrote them. A model cannot be the measure of models.
 

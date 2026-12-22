@@ -117,6 +117,18 @@ intent:
       DR-APP-003:
         title: Carry the version a change was made on
         record: IF-APP
+  REQ-07.3.5:
+    title: Keep notes when the analysis is redone
+    satisfied_by:
+      DR-TALK-002:
+        title: Keep notes through re-analysis
+        record: EL-TALK
+  REQ-07.3.6:
+    title: Point a colleague to a place
+    satisfied_by:
+      DR-UI-001:
+        title: Address everything
+        record: IF-UI
   REQ-07.4.1:
     title: Share chosen findings for reading
     satisfied_by:
@@ -138,6 +150,12 @@ intent:
       DR-WSHARE-002:
         title: Show a shared reading
         record: EL-WSHARE
+  REQ-07.4.3:
+    title: End what is shared
+    satisfied_by:
+      DR-SHARE-003:
+        title: End when told or on a date
+        record: EL-SHARE
 standalone: {}
 ```
 <!-- end map -->

@@ -98,6 +98,16 @@ date, theme, and status, and compare groups of them.
 - **Priority:** Could
 - **Source:** UC:navigate-the-transcript-by-meaning
 
+### REQ-06.3.4 Count people, not repetitions
+
+The system shall count a person once in every number of people it gives, however often that person, or
+others, repeat what was said.
+
+- **Rationale:** Something one user said, and a colleague then told a meeting, is still one user.
+- **Acceptance:** In the reference project, what Jordan Alvarez said in an interview and Maya Chen told the meeting counts as one person.
+- **Priority:** Must
+- **Source:** NEW (moved from design, 2026-12-22)
+
 ## UC-06.4 Ask a question of the project
 
 - **Actor:** Researcher
@@ -131,6 +141,16 @@ answering from elsewhere.
 - **Priority:** Must
 - **Source:** NEW
 
+### REQ-06.4.4 Say what an answer drew on
+
+The system shall say with each answer whether it drew on every conversation asked about, and otherwise
+which it left out and why.
+
+- **Rationale:** A reader otherwise takes silence for absence.
+- **Acceptance:** An answer from a selection of the reference project names the selection; one that drew on all says so.
+- **Priority:** Must
+- **Source:** NEW (moved from design, 2026-12-22)
+
 ## UC-06.5 Find what was said
 
 - **Actor:** Researcher
@@ -145,3 +165,12 @@ conversation kind, and date.
 - **Acceptance:** In the reference project, searching for a phrase returns every passage containing it, and narrowing by speaker or date returns only matching ones.
 - **Priority:** Must
 - **Source:** NEW (intent review, 2026-12-20)
+
+### REQ-06.5.2 Find it by either wording
+
+The system shall find a passage whose wording was corrected by its corrected and by its original words.
+
+- **Rationale:** People remember one or the other.
+- **Acceptance:** After a wording correction on a reference conversation, both wordings find the passage.
+- **Priority:** Should
+- **Source:** NEW (moved from design, 2026-12-22)

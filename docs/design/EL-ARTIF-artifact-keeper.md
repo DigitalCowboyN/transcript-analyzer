@@ -2,7 +2,7 @@
 
 - **Level:** Component
 - **Parent:** EL-SYN
-- **Uses:** IF-RESTS, IF-PROOF, IF-STUDIES
+- **Uses:** IF-RESTS, IF-PROOF, IF-STUDIES, IF-CURRENT
 - **Responsibility:** Keep each artifact: what goes into it and why, what people wrote in it, and what was given out.
 
 ## How it works
@@ -34,7 +34,7 @@ The artifact keeper shall keep a person's choice to include or leave out a state
 
 ## DR-ARTIF-004 Offer what a conversation holds
 
-The artifact keeper shall offer, for each new conversation, the artifacts that the context of its statements says it holds something for, with the statements concerned.
+The artifact keeper shall offer, for each new conversation, the artifacts whose kinds of content its map holds, with the statements in those places.
 
 - **Satisfies:** REQ-12.1.1
 - **Acceptance:** For the reference meeting, minutes, the feedback on the product, and the record of decisions are offered, each with its statements.

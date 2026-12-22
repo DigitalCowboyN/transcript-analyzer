@@ -2,7 +2,7 @@
 
 - **Kind:** Call
 - **Provided by:** EX-IDP
-- **Technology:** OpenID Connect (DEC-0024, proposed)
+- **Technology:** OpenID Connect (DEC-0024)
 - **Responsibility:** Learn who a person is from the identity provider.
 
 ## Definition

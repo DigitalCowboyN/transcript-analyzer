@@ -25,3 +25,17 @@ The library shall show for each conversation its stage, its progress, and, if it
 
 - **Satisfies:** REQ-10.1.1, REQ-10.2.1
 - **Acceptance:** A run stopped on purpose shows step and reason beside its conversation.
+
+## DR-WLIB-004 Show what each conversation is and holds
+
+The library shall show for each conversation what it was about, what kind it is and whether that was stated or found, the kinds of content it is likely to hold, and the analyses that would find something in it.
+
+- **Satisfies:** REQ-17.1.1, REQ-17.1.2, REQ-17.3.2
+- **Acceptance:** For the five reference conversations added without a kind, all four show, and one action starts an analysis that is offered.
+
+## DR-WLIB-005 Point out what does not fit
+
+The library shall point out a conversation whose stated kind differs from the one found, with the reason, and change nothing.
+
+- **Satisfies:** REQ-17.5.2
+- **Acceptance:** A reference interview recorded as a meeting carries the hint until a person confirms or changes its kind.

@@ -3,7 +3,7 @@
 - **Kind:** Node
 - **Parent:** ND-DEVENV
 - **Hosts:** EL-SVC, EL-LANG, EL-STORE, EL-EVAL, EL-WEB
-- **Technology:** Containers (DEC-0027, proposed)
+- **Technology:** Containers (DEC-0027)
 - **Responsibility:** Run everything on one machine with the reference conversations.
 
 ## DR-DEVNODE-001 Work without outside services

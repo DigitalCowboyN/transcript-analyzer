@@ -3,7 +3,7 @@
 - **Level:** Component
 - **Parent:** EL-DELIV
 - **Uses:** IF-NAMEOFF, IF-USECHK
-- **Technology:** Markdown, JSON (DEC-0025, proposed)
+- **Technology:** Markdown, JSON (DEC-0025)
 - **Responsibility:** Write a conversation or a project out as files, and read a full export back in.
 
 ## DR-EXPORT-001 Export with evidence and origin

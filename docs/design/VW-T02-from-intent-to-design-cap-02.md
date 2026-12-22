@@ -82,6 +82,9 @@ intent:
       DR-TOPIC-004:
         title: Point into the turns
         record: EL-TOPIC
+      DR-MAP-002:
+        title: "Point, and do not copy"
+        record: DA-MAP
   REQ-02.4.1:
     title: Divide turns into statements
     satisfied_by:

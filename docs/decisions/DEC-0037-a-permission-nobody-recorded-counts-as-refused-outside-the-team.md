@@ -1,8 +1,8 @@
 # DEC-0037 A permission nobody recorded counts as refused outside the team
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-21
-- **Decided by:** Not yet decided
+- **Decided by:** Owner ("The rest of the decision look good", 2026-12-22)
 - **Applies to:** from EL-USES follow parts, provides, owns; from EL-DELIV, EL-GATE follow parts
 
 ## Context

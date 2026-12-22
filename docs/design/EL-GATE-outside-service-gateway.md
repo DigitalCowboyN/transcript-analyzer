@@ -51,7 +51,8 @@ The gateway shall check each reply against the shape asked for, and treat one th
 
 The gateway shall keep conversation text apart from instructions in every request, marked as material to be analyzed.
 
-- **Derived:** Someone in a conversation may say, or a transcript may be made to contain, words that read as instructions to a model.
+- **Satisfies:** REQ-15.2.4
+- **Rationale:** Someone in a conversation may say, or a transcript may be made to contain, words that read as instructions to a model.
 - **Acceptance:** A conversation with planted instructions gives the findings it gives without them.
 
 ## DR-GATE-008 Put first what repeats

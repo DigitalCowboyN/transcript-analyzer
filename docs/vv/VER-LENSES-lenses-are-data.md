@@ -8,7 +8,7 @@
 
 ## Procedure
 
-Write a lens through the web app, use it, change it twice, and read all three versions. Submit lenses each missing one thing. Change one team's defaults.
+Write a lens through the web app, use it, change it twice, and read all three versions. Submit lenses each missing one thing, one of them what tells a wish from a problem. Change one team's defaults.
 
 ## Pass when
 

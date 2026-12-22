@@ -8,7 +8,7 @@
 
 ## Procedure
 
-Fill minutes, a feedback record, and a decision record from the series, conversation by conversation. Rewrite, include, leave out, approve, give out, correct what lies beneath, and remove a participant.
+Take what is offered for each conversation. Fill minutes, a feedback record, and a decision record from the series, conversation by conversation. Rewrite, include, leave out, approve, give out, correct what lies beneath, and remove a participant.
 
 ## Pass when
 

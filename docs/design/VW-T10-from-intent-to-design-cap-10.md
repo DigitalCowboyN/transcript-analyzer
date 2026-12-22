@@ -175,6 +175,12 @@ intent:
       DR-GATE-005:
         title: Fall back only to measured methods
         record: EL-GATE
+  REQ-10.3.3:
+    title: Say what is missing
+    satisfied_by:
+      DR-FAILURE-002:
+        title: Never return less in silence
+        record: CC-FAILURE
   REQ-10.4.1:
     title: Report cost
     satisfied_by:
@@ -249,6 +255,12 @@ intent:
           DR-BACKUP-001:
             title: Copy lasting records away
             record: EL-BACKUP
+  REQ-10.5.4:
+    title: Keep it readable without the system
+    satisfied_by:
+      DR-STORE-004:
+        title: Stay readable without this program
+        record: EL-STORE
 standalone: {}
 ```
 <!-- end map -->

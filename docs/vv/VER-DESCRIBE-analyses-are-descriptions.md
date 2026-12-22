@@ -12,4 +12,4 @@ Write a description for each level that was not thought of when the runner was b
 
 ## Pass when
 
-All five give proven results in all three ways, each says what it cost beforehand and what it rests on, and a correction leads to exactly the results that used it.
+All five give proven results in all three ways, each says beforehand what it costs, where it is likely to find something, and what it would pass over, and afterward what it rests on, and a correction leads to exactly the results that used it.

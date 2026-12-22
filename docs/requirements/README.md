@@ -5,7 +5,8 @@ be true of it, and commits to nothing about how. Design comes later and traces b
 
 Status: **first draft** (December 2026), extracted from the `interview_analyzer_chaining`
 project and a review of it, then revised with the owner's answers to the first open questions
-(see [answered questions](#answered-questions)). Everything here is proposed until reviewed.
+(see [answered questions](#answered-questions)). Everything here can still change.
+On 2026-12-22 all earlier analyses were read again, and [what had not landed](reviews/2026-12-22-earlier-analyses.md) was added.
 
 **Every use case and requirement is listed in [INDEX.md](INDEX.md)**, with each requirement's
 statement and priority; reviews of the whole set are in [`reviews/`](reviews/). The capability
@@ -45,7 +46,10 @@ requirement here, while how it cites is design.
 | Term | Meaning |
 | --- | --- |
 | Conversation | One recorded exchange between people, or one person's recorded notes |
-| Conversation kind | What a conversation is: personal note, meeting, interview (user or customer), focus group |
+| Conversation kind | What a conversation is as a whole: personal note, meeting, interview (user or customer), focus group. It can be more than one |
+| Kind of content | Something a part of a conversation can hold: decisions, promises, someone's experience, a problem, an argument, personal talk. One part can hold several, and one conversation usually does |
+| Place | A run of consecutive statements that is likely to hold a kind of content |
+| First pass | The look that finds which conversations and places are likely to hold what an analysis looks for, before it looks closely |
 | Transcript | The text of a conversation, as received |
 | Passage | Any contiguous stretch of a conversation's text |
 | Turn | A passage spoken by one speaker without interruption |
@@ -86,13 +90,13 @@ no source in the old project.
 | --- | --- | --- |
 | OQ-4 | Targets: accuracy per finding type, speaker attribution, time, cost, project size. The owner confirmed these are the targets to set (2026-12-20); the numbers are not set yet. Proposal: set each from the first measured baseline. | every TBD |
 | OQ-6 | How long may outside services keep conversation content, and how long does the system keep it? | UC-09.2 |
-| OQ-7 | When a participant's words are removed (REQ-09.3.2), may the original of a conversation change, which REQ-01.1.2 forbids while the conversation is kept? Proposal: yes, for a removal and nothing else, and REQ-01.1.2 says so. | UC-09.3, REQ-01.1.2 |
-| OQ-9 | How is meaning judged? What is asked about each statement, who or what answers, what it sees when it does, when it should say that it cannot tell, and what counts as right where careful people differ. The owner wants this left open as the very next step, and tested (2026-12-22). | UC-16.1, UC-16.3, UC-16.5 |
+| OQ-9 | How is meaning judged? What is asked about each statement, who or what answers, what it sees when it does, when it should say that it cannot tell, and what counts as right where careful people differ. The owner wants this left open as the very next step, and tested (2026-12-22). | UC-16.1, UC-16.3, UC-16.5, UC-17.1, UC-17.2 |
 | OQ-8 | When someone loses access to team material, what happens to the notes, findings, and corrections they added to it for themselves (REQ-11.3.2, REQ-11.3.4)? Proposal: they go with the material, since they quote it, after the person is offered them without the quotes. | UC-11.3 |
+| OQ-10 | Which accessibility standard does the app have to meet? One that public bodies commonly ask for is WCAG 2.2 at level AA. | REQ-02.2.3 |
 
 ## Answered questions
 
-The owner answered the first open questions on 2026-12-20. Each answer is a decision, kept as a
+The owner answered the first open questions on 2026-12-20, and OQ-7 on 2026-12-22. Each answer is a decision, kept as a
 record in the [decisions domain](../decisions/INDEX.md) with what it applies to; the
 requirements here state only the needs that followed, in their own words.
 
@@ -102,6 +106,7 @@ requirements here state only the needs that followed, in their own words.
 | OQ-2 | One researcher, or teams sharing projects? | [DEC-0005](../decisions/DEC-0005-serve-teams-and-the-individuals-in-them.md) |
 | OQ-3 | Which languages must be supported? | [DEC-0001](../decisions/DEC-0001-language-support-as-plugins-with-english-built-in.md) |
 | OQ-5 | Which outside services may process conversation content? | [DEC-0002](../decisions/DEC-0002-separate-access-to-outside-services-for-testing.md) |
+| OQ-7 | May an original change when a participant's words are removed? | [DEC-0036](../decisions/DEC-0036-removing-a-participant-blanks-their-words-in-place.md): yes, for a removal and nothing else. Read from the owner's acceptance of that decision (2026-12-22) |
 
 ## Capabilities
 
@@ -123,8 +128,10 @@ requirements here state only the needs that followed, in their own words.
 | [CAP-14](CAP-14-see-across-the-company.md) | See across the company |
 | [CAP-15](CAP-15-work-with-assistants.md) | Work with assistants |
 | [CAP-16](CAP-16-discover-what-people-mean.md) | Discover what people mean |
+| [CAP-17](CAP-17-discover-what-a-conversation-is-about.md) | Discover what a conversation is about |
 
-CAP-16 is the heart of the system: every other capability rests on what it finds out.
+CAP-16 is the heart of the system: every other capability rests on what it finds out. CAP-17 comes before
+it in time: it says what a conversation is and where to look.
 
 Which kinds of analysis were considered, and what each asks of the system, is in
 [the kinds of analysis](reviews/2026-12-22-kinds-of-analysis.md). [INDEX.md](INDEX.md) lists every use case and

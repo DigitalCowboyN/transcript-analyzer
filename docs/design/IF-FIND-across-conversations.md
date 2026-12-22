@@ -11,6 +11,7 @@
 | Operation | Done by |
 | --- | --- |
 | Search words | EL-SEARCH |
+| Find conversations by what they hold | EL-SEARCH |
 | Filter and compare findings | EL-SEARCH |
 | Bring identities up to date | EL-IDENT |
 | Bring themes up to date | EL-THEME |

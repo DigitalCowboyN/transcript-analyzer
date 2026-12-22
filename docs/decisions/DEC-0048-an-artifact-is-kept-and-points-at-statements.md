@@ -1,8 +1,8 @@
 # DEC-0048 An artifact is kept, and points at statements
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-22
-- **Decided by:** Not yet decided. The owner sees that more has to be kept than the interviews, and that it grows
+- **Decided by:** Owner ("The rest of the decision look good", 2026-12-22), who sees that more has to be kept than the interviews, and that it grows
 - **Applies to:** trace down from CAP-12; from EL-ARTIF follow parts, owns
 
 ## Context

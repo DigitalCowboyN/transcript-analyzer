@@ -6,26 +6,27 @@ do not edit by hand (`context-records check` reports it when out of date).
 Rationale, acceptance criteria, and sources are in the capability files: follow the links.
 The method, actors, terms, and open questions are in the [README](README.md).
 
-**16 capabilities, 68 use cases, 249 requirements (125 Must, 103 Should, 21 Could); 7 retired; 35 with a TBD.**
+**17 capabilities, 73 use cases, 286 requirements (150 Must, 114 Should, 22 Could); 7 retired; 37 with a TBD.**
 
 | Capability | Use cases | Requirements |
 | --- | --- | --- |
 | [CAP-01 Capture conversations](#cap-01-capture-conversations) | 5 | 21 |
 | [CAP-02 Structure conversations](#cap-02-structure-conversations) | 4 | 12 |
-| [CAP-03 Extract findings](#cap-03-extract-findings) | 6 | 22 |
-| [CAP-04 Ground and qualify findings](#cap-04-ground-and-qualify-findings) | 3 | 9 |
+| [CAP-03 Extract findings](#cap-03-extract-findings) | 6 | 23 |
+| [CAP-04 Ground and qualify findings](#cap-04-ground-and-qualify-findings) | 3 | 10 |
 | [CAP-05 Correct and curate](#cap-05-correct-and-curate) | 5 | 17 |
-| [CAP-06 Synthesize across conversations](#cap-06-synthesize-across-conversations) | 5 | 12 |
-| [CAP-07 Share and hand off findings](#cap-07-share-and-hand-off-findings) | 4 | 14 |
-| [CAP-08 Assure quality](#cap-08-assure-quality) | 4 | 15 |
-| [CAP-09 Protect participants](#cap-09-protect-participants) | 5 | 13 |
-| [CAP-10 Operate dependably](#cap-10-operate-dependably) | 5 | 14 |
+| [CAP-06 Synthesize across conversations](#cap-06-synthesize-across-conversations) | 5 | 15 |
+| [CAP-07 Share and hand off findings](#cap-07-share-and-hand-off-findings) | 4 | 17 |
+| [CAP-08 Assure quality](#cap-08-assure-quality) | 4 | 18 |
+| [CAP-09 Protect participants](#cap-09-protect-participants) | 5 | 14 |
+| [CAP-10 Operate dependably](#cap-10-operate-dependably) | 5 | 16 |
 | [CAP-11 Work as teams and individuals](#cap-11-work-as-teams-and-individuals) | 4 | 14 |
 | [CAP-12 Build lasting artifacts from conversations](#cap-12-build-lasting-artifacts-from-conversations) | 4 | 14 |
 | [CAP-13 Answer new kinds of questions](#cap-13-answer-new-kinds-of-questions) | 4 | 21 |
 | [CAP-14 See across the company](#cap-14-see-across-the-company) | 2 | 12 |
 | [CAP-15 Work with assistants](#cap-15-work-with-assistants) | 3 | 14 |
 | [CAP-16 Discover what people mean](#cap-16-discover-what-people-mean) | 5 | 25 |
+| [CAP-17 Discover what a conversation is about](#cap-17-discover-what-a-conversation-is-about) | 5 | 23 |
 
 ## CAP-01 Capture conversations
 
@@ -38,7 +39,7 @@ Bring transcripts of conversations into the system with what is known about them
 | Requirement | Statement | Priority |
 | --- | --- | --- |
 | [REQ-01.1.1](CAP-01-capture-conversations.md#req-0111-accept-transcripts-in-any-labeling-state) Accept transcripts in any labeling state | The system shall accept a conversation transcript whether its speakers are labeled by name, labeled with generic tags, labeled inconsistently, or not labeled at all. | Must |
-| [REQ-01.1.2](CAP-01-capture-conversations.md#req-0112-preserve-the-original-verbatim) Preserve the original verbatim | The system shall keep the original text of every accepted conversation unchanged for as long as the conversation is kept. | Must |
+| [REQ-01.1.2](CAP-01-capture-conversations.md#req-0112-preserve-the-original-verbatim) Preserve the original verbatim | The system shall keep the original text of every accepted conversation unchanged for as long as the conversation is kept, except for the words of a participant who is removed (REQ-09.3.2). | Must |
 | [REQ-01.1.3](CAP-01-capture-conversations.md#req-0113-recognize-a-repeat-submission) Recognize a repeat submission | The system shall keep only one copy of a conversation submitted again unchanged to the same project. | Should |
 | [REQ-01.1.4](CAP-01-capture-conversations.md#req-0114-explain-a-refusal) Explain a refusal | The system shall tell the researcher why a conversation could not be accepted. | Should |
 | [REQ-01.1.5](CAP-01-capture-conversations.md#req-0115-accept-personal-notes) Accept personal notes | The system shall accept one person's recorded notes, with a single speaker, as a conversation. | Must |
@@ -52,7 +53,7 @@ Bring transcripts of conversations into the system with what is known about them
 | --- | --- | --- |
 | [REQ-01.2.1](CAP-01-capture-conversations.md#req-0121-capture-conversation-context) Capture conversation context | The system shall record a conversation's title, date, and known participants, whether they arrive with the transcript or are entered separately. | Must |
 | [REQ-01.2.2](CAP-01-capture-conversations.md#req-0122-use-known-participants) Use known participants | The system shall use a conversation's known participants when identifying its speakers. | Should |
-| [REQ-01.2.3](CAP-01-capture-conversations.md#req-0123-record-the-conversations-kind) Record the conversation's kind | The system shall record each conversation's kind, from a set that includes personal note, meeting, interview, and focus group. | Must |
+| [REQ-01.2.3](CAP-01-capture-conversations.md#req-0123-record-the-conversations-kind) Record the conversation's kind | The system shall record each conversation's kind, as a person states it or, until someone does, as it was found to be (UC-17.1), from a set that includes personal note, meeting, interview, and focus group. | Must |
 
 ### [UC-01.3 Organize conversations into projects](CAP-01-capture-conversations.md#uc-013-organize-conversations-into-projects)
 
@@ -194,9 +195,10 @@ Pull out what people need from a conversation (decisions, action items, goals, p
 | Requirement | Statement | Priority |
 | --- | --- | --- |
 | [REQ-03.5.1](CAP-03-extract-findings.md#req-0351-define-lenses-by-description) Define lenses by description | The system shall let a user define a new lens (its finding types and what each one means) without changing the system. | Must |
-| [REQ-03.5.2](CAP-03-extract-findings.md#req-0352-define-every-finding-type) Define every finding type | The system shall require each finding type in a lens to have a one-line definition and at least one example. | Should |
+| [REQ-03.5.2](CAP-03-extract-findings.md#req-0352-define-every-finding-type) Define every finding type | The system shall require each finding type in a lens to have a one-line definition, at least one example, and, where another type is easily taken for it, what tells the two apart. | Should |
 | [REQ-03.5.3](CAP-03-extract-findings.md#req-0353-apply-any-lens-on-demand) Apply any lens on demand | The system shall apply any defined lens to any conversation when asked, including conversations added before the lens existed. | Must |
 | [REQ-03.5.4](CAP-03-extract-findings.md#req-0354-keep-every-version-of-a-lens) Keep every version of a lens | The system shall keep every version of a lens's definition and record which version produced each finding. | Should |
+| [REQ-03.5.5](CAP-03-extract-findings.md#req-0355-try-a-lens-before-keeping-it) Try a lens before keeping it | The system shall let a person apply a lens that is not kept yet to one conversation, and see its findings and their cost. | Should |
 
 ### [UC-03.6 Read a very long conversation](CAP-03-extract-findings.md#uc-036-read-a-very-long-conversation)
 
@@ -233,6 +235,7 @@ Make every finding checkable: show exactly what was said that supports it, how s
 | [REQ-04.2.1](CAP-04-ground-and-qualify-findings.md#req-0421-state-a-confidence) State a confidence | The system shall give every finding and every inferred attribution a confidence. | Must |
 | [REQ-04.2.2](CAP-04-ground-and-qualify-findings.md#req-0422-confidence-means-something) Confidence means something | The system shall give confidences that track how often findings are actually right. | Should |
 | [REQ-04.2.3](CAP-04-ground-and-qualify-findings.md#req-0423-queue-uncertain-items-for-review) Queue uncertain items for review | The system shall gather the findings, attributions, and identity matches it is least sure of into a queue for people to review, below a threshold the owner can set. | Should |
+| [REQ-04.2.4](CAP-04-ground-and-qualify-findings.md#req-0424-say-when-a-confidence-is-unproven) Say when a confidence is unproven | The system shall mark a confidence that rests on too few checked results of the same sort. | Should |
 
 ### [UC-04.3 Know how a finding was produced](CAP-04-ground-and-qualify-findings.md#uc-043-know-how-a-finding-was-produced)
 
@@ -333,6 +336,7 @@ Turn many conversations into one body of knowledge: the same person and the same
 | [REQ-06.3.1](CAP-06-synthesize-across-conversations.md#req-0631-group-similar-findings-into-themes) Group similar findings into themes | The system shall group findings of the same type that express the same idea across a project's conversations into themes, each naming its member findings. | Should |
 | [REQ-06.3.2](CAP-06-synthesize-across-conversations.md#req-0632-show-how-widespread-a-theme-is) Show how widespread a theme is | The system shall report for each theme how many conversations and participants it appears in. | Should |
 | [REQ-06.3.3](CAP-06-synthesize-across-conversations.md#req-0633-filter-and-compare-findings) Filter and compare findings | The system shall let a researcher filter a project's findings by type, speaker, conversation, date, theme, and status, and compare groups of them. | Could |
+| [REQ-06.3.4](CAP-06-synthesize-across-conversations.md#req-0634-count-people-not-repetitions) Count people, not repetitions | The system shall count a person once in every number of people it gives, however often that person, or others, repeat what was said. | Must |
 
 ### [UC-06.4 Ask a question of the project](CAP-06-synthesize-across-conversations.md#uc-064-ask-a-question-of-the-project)
 
@@ -343,6 +347,7 @@ Turn many conversations into one body of knowledge: the same person and the same
 | [REQ-06.4.1](CAP-06-synthesize-across-conversations.md#req-0641-answer-in-plain-language) Answer in plain language | The system shall answer a plain-language question about a project's conversations with one synthesized answer. | Could |
 | [REQ-06.4.2](CAP-06-synthesize-across-conversations.md#req-0642-cite-every-claim) Cite every claim | The system shall support every claim in an answer with evidence quoted exactly from named conversations. | Must |
 | [REQ-06.4.3](CAP-06-synthesize-across-conversations.md#req-0643-say-when-the-conversations-do-not-answer) Say when the conversations do not answer | The system shall say when a project's conversations do not answer a question, rather than answering from elsewhere. | Must |
+| [REQ-06.4.4](CAP-06-synthesize-across-conversations.md#req-0644-say-what-an-answer-drew-on) Say what an answer drew on | The system shall say with each answer whether it drew on every conversation asked about, and otherwise which it left out and why. | Must |
 
 ### [UC-06.5 Find what was said](CAP-06-synthesize-across-conversations.md#uc-065-find-what-was-said)
 
@@ -351,6 +356,7 @@ Turn many conversations into one body of knowledge: the same person and the same
 | Requirement | Statement | Priority |
 | --- | --- | --- |
 | [REQ-06.5.1](CAP-06-synthesize-across-conversations.md#req-0651-search-what-was-said) Search what was said | The system shall find passages in a project's conversations by their words, speaker, conversation kind, and date. | Must |
+| [REQ-06.5.2](CAP-06-synthesize-across-conversations.md#req-0652-find-it-by-either-wording) Find it by either wording | The system shall find a passage whose wording was corrected by its corrected and by its original words. | Should |
 
 
 ## CAP-07 Share and hand off findings
@@ -389,6 +395,8 @@ Let findings leave the system in forms people and other tools can use, without t
 | [REQ-07.3.2](CAP-07-share-and-hand-off-findings.md#req-0732-show-colleagues-changes-promptly) Show colleagues' changes promptly | The system shall show a change one person makes to everyone viewing the same project within TBD seconds, without them asking. | Should |
 | [REQ-07.3.3](CAP-07-share-and-hand-off-findings.md#req-0733-discuss-in-place) Discuss in place | The system shall let people leave notes on a finding or a passage, visible to everyone with access to the project. | Should |
 | [REQ-07.3.4](CAP-07-share-and-hand-off-findings.md#req-0734-lose-no-ones-correction) Lose no one's correction | The system shall keep both of two conflicting changes that people make to the same thing at the same time, for a person to choose between. | Should |
+| [REQ-07.3.5](CAP-07-share-and-hand-off-findings.md#req-0735-keep-notes-when-the-analysis-is-redone) Keep notes when the analysis is redone | The system shall keep each note that people left on a finding or passage when the conversation is analyzed again. | Must |
+| [REQ-07.3.6](CAP-07-share-and-hand-off-findings.md#req-0736-point-a-colleague-to-a-place) Point a colleague to a place | The system shall let a person hand a colleague a reference to any conversation, passage, or finding that leads there for as long as it exists. | Should |
 
 ### [UC-07.4 Read findings shared with me](CAP-07-share-and-hand-off-findings.md#uc-074-read-findings-shared-with-me)
 
@@ -398,6 +406,7 @@ Let findings leave the system in forms people and other tools can use, without t
 | --- | --- | --- |
 | [REQ-07.4.1](CAP-07-share-and-hand-off-findings.md#req-0741-share-chosen-findings-for-reading) Share chosen findings for reading | The system shall let a researcher share chosen findings with a person outside the project, who can then read those findings and their evidence and nothing else of it. | Should |
 | [REQ-07.4.2](CAP-07-share-and-hand-off-findings.md#req-0742-date-what-is-shared) Date what is shared | The system shall show, with shared findings, when the analysis was done, which findings a person reviewed, and whether they have changed since they were shared. | Should |
+| [REQ-07.4.3](CAP-07-share-and-hand-off-findings.md#req-0743-end-what-is-shared) End what is shared | The system shall end the reading of shared findings when the researcher says so, or on a date set when they were shared. | Must |
 
 
 ## CAP-08 Assure quality
@@ -418,6 +427,8 @@ Know how good the findings are, in numbers, before trusting them or changing how
 | [REQ-08.1.6](CAP-08-assure-quality.md#req-0816-measure-every-supported-language) Measure every supported language | The system shall offer analysis in a language only once the reference set has conversations in that language with hand-checked answers. | Should |
 | [REQ-08.1.7](CAP-08-assure-quality.md#req-0817-measure-consistency-between-runs) Measure consistency between runs | The system shall measure how much the findings differ between repeated runs of the same method on the same conversation. | Should |
 | [REQ-08.1.8](CAP-08-assure-quality.md#req-0818-measure-by-length) Measure by length | The system shall measure how the quality of findings changes with the length of a conversation and with where in it they were said. | Must |
+| [REQ-08.1.9](CAP-08-assure-quality.md#req-0819-measure-what-findings-are-built-on) Measure what findings are built on | The system shall measure, apart from findings, how well conversations are divided into topics, how well people and names are linked across conversations, and whether the wording of a finding says what its evidence says. | Should |
+| [REQ-08.1.10](CAP-08-assure-quality.md#req-08110-measure-on-real-conversations) Measure on real conversations | The system shall measure methods on real conversations beside written ones, and show those who see the results nothing of the real ones they may not see. | Must |
 
 ### [UC-08.2 Choose and change methods safely](CAP-08-assure-quality.md#uc-082-choose-and-change-methods-safely)
 
@@ -437,6 +448,7 @@ Know how good the findings are, in numbers, before trusting them or changing how
 | --- | --- | --- |
 | [REQ-08.3.1](CAP-08-assure-quality.md#req-0831-report-correction-rates) Report correction rates | The system shall report how often reviewers change, reject, or add findings, by finding type and method. | Should |
 | [REQ-08.3.2](CAP-08-assure-quality.md#req-0832-promote-corrected-conversations) Promote corrected conversations | The system shall let the owner add a reviewed conversation to the reference set, with its corrected findings as the answers, when its use permits. | Could |
+| [REQ-08.3.3](CAP-08-assure-quality.md#req-0833-learn-a-projects-ways-from-its-corrections) Learn a project's ways from its corrections | The system shall be able to use the corrections people made in a project when it analyzes further conversations of that project, once this was measured to give better findings, and name the corrections it used. | Could |
 
 ### [UC-08.4 Measure without a person present](CAP-08-assure-quality.md#uc-084-measure-without-a-person-present)
 
@@ -473,7 +485,7 @@ Treat what participants said as the sensitive material it is: only the right peo
 
 ### [UC-09.3 Remove a conversation or a participant](CAP-09-protect-participants.md#uc-093-remove-a-conversation-or-a-participant)
 
-**Owner:** Remove a conversation, or everything about one participant, when asked or required. *(Scope: Open (OQ-7))*
+**Owner:** Remove a conversation, or everything about one participant, when asked or required.
 
 | Requirement | Statement | Priority |
 | --- | --- | --- |
@@ -490,6 +502,7 @@ Treat what participants said as the sensitive material it is: only the right peo
 | --- | --- | --- |
 | [REQ-09.4.1](CAP-09-protect-participants.md#req-0941-replace-identifying-details) Replace identifying details | The system shall be able to replace participants' names and identifying details in shared findings and evidence with neutral stand-ins. | Should |
 | [REQ-09.4.2](CAP-09-protect-participants.md#req-0942-keep-stand-ins-consistent) Keep stand-ins consistent | The system shall use the same stand-in for the same participant throughout a shared export. | Should |
+| [REQ-09.4.3](CAP-09-protect-participants.md#req-0943-see-what-will-be-replaced) See what will be replaced | The system shall show the person who shares every stand-in and what it stands for, and share only after that person has confirmed them. | Must |
 
 ### [UC-09.5 Respect what participants agreed to](CAP-09-protect-participants.md#uc-095-respect-what-participants-agreed-to)
 
@@ -533,6 +546,7 @@ Keep analysis timely, affordable, recoverable, and reproducible, and make its st
 | --- | --- | --- |
 | [REQ-10.3.1](CAP-10-operate-dependably.md#req-1031-lose-nothing-in-an-outage) Lose nothing in an outage | The system shall keep all accepted conversations and corrections, and all completed analysis, when an outside service it depends on fails. | Must |
 | [REQ-10.3.2](CAP-10-operate-dependably.md#req-1032-fall-back-only-to-measured-methods) Fall back only to measured methods | When the method in use is unavailable, the system shall continue only with an alternative method that has been scored on the reference set, recording the substitution in each finding's provenance. | Should |
+| [REQ-10.3.3](CAP-10-operate-dependably.md#req-1033-say-what-is-missing) Say what is missing | The system shall say, with each result it could produce only in part, which part is missing and why. | Must |
 
 ### [UC-10.4 Know and control cost](CAP-10-operate-dependably.md#uc-104-know-and-control-cost)
 
@@ -553,6 +567,7 @@ Keep analysis timely, affordable, recoverable, and reproducible, and make its st
 | [REQ-10.5.1](CAP-10-operate-dependably.md#req-1051-separate-what-is-kept-from-what-is-produced) Separate what is kept from what is produced | The system shall keep originals, conversation context, lens definitions, and corrections as lasting records, and treat everything it produces from them as replaceable. | Must |
 | [REQ-10.5.2](CAP-10-operate-dependably.md#req-1052-record-enough-to-re-run) Record enough to re-run | The system shall record, for every analysis, the inputs, lens definition, and method version used, so the same analysis can be run again. | Should |
 | [REQ-10.5.3](CAP-10-operate-dependably.md#req-1053-recover-the-lasting-records) Recover the lasting records | The system shall be able to restore originals, conversation context, lens definitions, and corrections after a failure, losing no more than the last TBD of work. | Should |
+| [REQ-10.5.4](CAP-10-operate-dependably.md#req-1054-keep-it-readable-without-the-system) Keep it readable without the system | The system shall keep originals, corrections, histories, and results in a form that people and other programs can read without it. | Must |
 
 
 ## CAP-11 Work as teams and individuals
@@ -612,7 +627,7 @@ Let one conversation serve several purposes at once. What it holds for a meeting
 
 | Requirement | Statement | Priority |
 | --- | --- | --- |
-| [REQ-12.1.1](CAP-12-build-lasting-artifacts-from-conversations.md#req-1211-recognize-what-a-conversation-holds) Recognize what a conversation holds | The system shall recognize the purposes that parts of a conversation serve, such as running a meeting, giving user feedback, or making a decision, including several in one conversation. | Must |
+| [REQ-12.1.1](CAP-12-build-lasting-artifacts-from-conversations.md#req-1211-offer-every-artifact-it-has-something-for) Offer every artifact it has something for | The system shall offer each conversation to every artifact for which it holds content (UC-17.2), with the statements that belong there. | Must |
 | [REQ-12.1.2](CAP-12-build-lasting-artifacts-from-conversations.md#req-1212-use-a-statement-in-any-number-of-artifacts) Use a statement in any number of artifacts | The system shall let the same statement be part of any number of artifacts. | Must |
 | [REQ-12.1.3](CAP-12-build-lasting-artifacts-from-conversations.md#req-1213-say-why-a-statement-is-included) Say why a statement is included | The system shall record, for each statement in an artifact, who or what included it and what it is there for. | Should |
 | [REQ-12.1.4](CAP-12-build-lasting-artifacts-from-conversations.md#req-1214-let-people-decide-what-goes-in) Let people decide what goes in | The system shall let a person include or leave out any statement or finding, and keep that choice when the artifact is made again. | Must |
@@ -837,3 +852,66 @@ Find out what people are actually saying, which is often not what their words sa
 | [REQ-16.5.2](CAP-16-discover-what-people-mean.md#req-1652-know-how-far-people-agree) Know how far people agree | The system shall report, beside each result, how often two careful people agree on the same questions. | Must |
 | [REQ-16.5.3](CAP-16-discover-what-people-mean.md#req-1653-weigh-mistakes-by-what-they-do) Weigh mistakes by what they do | The system shall count a consent that nobody gave, and an objection that was missed, as worse than a doubt too many. | Must |
 | [REQ-16.5.4](CAP-16-discover-what-people-mean.md#req-1654-have-one-judgment-checked-by-another) Have one judgment checked by another | The system shall be able to have a judgment made in one way checked in another that does not know the first, and mark the statement as uncertain where they differ. | Should |
+
+
+## CAP-17 Discover what a conversation is about
+
+Find out what a conversation is, what it is about, which kinds of content it holds, how likely each is, and where. A conversation is seldom one thing: a meeting retells an interview, settles a plan, and drifts to lunch. Knowing this comes before any closer look, so that an analysis begins where there is something to find, and nobody has to know beforehand what a conversation holds. [Full text](CAP-17-discover-what-a-conversation-is-about.md).
+
+### [UC-17.1 Know at a glance what a conversation is](CAP-17-discover-what-a-conversation-is-about.md#uc-171-know-at-a-glance-what-a-conversation-is)
+
+**Researcher:** See what a conversation is and what it is about without reading it. *(Scope: Open (OQ-9))*
+
+| Requirement | Statement | Priority |
+| --- | --- | --- |
+| [REQ-17.1.1](CAP-17-discover-what-a-conversation-is-about.md#req-1711-say-what-kind-of-conversation-it-is) Say what kind of conversation it is | The system shall state for each conversation as a whole how likely it is to be of each conversation kind it knows. | Must |
+| [REQ-17.1.2](CAP-17-discover-what-a-conversation-is-about.md#req-1712-say-what-it-is-about) Say what it is about | The system shall state in at most three sentences what each conversation was about, what it was for, and what came of it. | Must |
+| [REQ-17.1.3](CAP-17-discover-what-a-conversation-is-about.md#req-1713-say-when-it-is-more-than-one-kind) Say when it is more than one kind | The system shall name each conversation kind to which a considerable part of a conversation belongs, with that part. | Must |
+| [REQ-17.1.4](CAP-17-discover-what-a-conversation-is-about.md#req-1714-say-when-it-is-none-of-them) Say when it is none of them | The system shall say that a conversation fits none of the kinds it knows, and describe it in words of its own, instead of naming the nearest. | Should |
+
+### [UC-17.2 Know what a conversation holds, and where](CAP-17-discover-what-a-conversation-is-about.md#uc-172-know-what-a-conversation-holds-and-where)
+
+**Researcher:** Know which kinds of content are in a conversation, and go straight to them. *(Scope: Open (OQ-9))*
+
+| Requirement | Statement | Priority |
+| --- | --- | --- |
+| [REQ-17.2.1](CAP-17-discover-what-a-conversation-is-about.md#req-1721-say-how-likely-each-kind-of-content-is) Say how likely each kind of content is | The system shall state for each kind of content, such as decisions, promises, experiences with a product, problems, arguments, or personal talk, how likely a conversation is to hold it, each apart from the others. | Must |
+| [REQ-17.2.2](CAP-17-discover-what-a-conversation-is-about.md#req-1722-say-where) Say where | The system shall name the places in a conversation where each kind of content is likely to be, and allow one place to hold several kinds. | Must |
+| [REQ-17.2.3](CAP-17-discover-what-a-conversation-is-about.md#req-1723-say-how-much-of-it-there-is) Say how much of it there is | The system shall state what share of a conversation each kind of content takes up, apart from how likely it is to be there. | Should |
+| [REQ-17.2.4](CAP-17-discover-what-a-conversation-is-about.md#req-1724-tell-ones-own-from-what-is-retold) Tell one's own from what is retold | The system shall tell what people in a conversation say of themselves from what they pass on from someone who is not there. | Must |
+| [REQ-17.2.5](CAP-17-discover-what-a-conversation-is-about.md#req-1725-mean-the-likelihoods) Mean the likelihoods | The system shall give likelihoods of kinds and of places such that of those given the same likelihood that share proves right. | Must |
+| [REQ-17.2.6](CAP-17-discover-what-a-conversation-is-about.md#req-1726-show-what-it-was-told-by) Show what it was told by | The system shall name for each kind of content given as likely the statements that show it best. | Should |
+| [REQ-17.2.7](CAP-17-discover-what-a-conversation-is-about.md#req-1727-tell-not-there-from-not-looked-for) Tell "not there" from "not looked for" | The system shall tell a kind of content that it looked for and did not find from one that it never looked for. | Must |
+
+### [UC-17.3 Begin an analysis with a first pass](CAP-17-discover-what-a-conversation-is-about.md#uc-173-begin-an-analysis-with-a-first-pass)
+
+**Researcher:** Have an analysis look closely where there is something to find, and not pay for the rest.
+
+| Requirement | Statement | Priority |
+| --- | --- | --- |
+| [REQ-17.3.1](CAP-17-discover-what-a-conversation-is-about.md#req-1731-find-where-to-look-before-looking-closely) Find where to look before looking closely | The system shall establish which conversations, and which places in them, are likely to hold what an analysis looks for, before that analysis looks closely at any. | Must |
+| [REQ-17.3.2](CAP-17-discover-what-a-conversation-is-about.md#req-1732-offer-the-analyses-that-would-find-something) Offer the analyses that would find something | The system shall offer for each conversation the analyses that are likely to find something in it, each with how likely and why. | Must |
+| [REQ-17.3.3](CAP-17-discover-what-a-conversation-is-about.md#req-1733-pass-nothing-over-in-silence) Pass nothing over in silence | The system shall name what an analysis passed over because the first pass gave it little chance, with that chance, and look at it closely when a person asks. | Must |
+| [REQ-17.3.4](CAP-17-discover-what-a-conversation-is-about.md#req-1734-miss-next-to-nothing-by-it) Miss next to nothing by it | The system shall pass something over only where analyses that begin with a first pass were measured to miss no more than a set share of what a close look at everything finds. | Must |
+| [REQ-17.3.5](CAP-17-discover-what-a-conversation-is-about.md#req-1735-check-what-was-passed-over) Check what was passed over | The system shall look closely at a share of what was passed over, and report what it found there. | Should |
+
+### [UC-17.4 Find the conversations that hold something](CAP-17-discover-what-a-conversation-is-about.md#uc-174-find-the-conversations-that-hold-something)
+
+**Researcher:** Find, among hundreds of conversations, those worth opening for a question.
+
+| Requirement | Statement | Priority |
+| --- | --- | --- |
+| [REQ-17.4.1](CAP-17-discover-what-a-conversation-is-about.md#req-1741-list-conversations-by-what-they-hold) List conversations by what they hold | The system shall list the conversations of a project that are likely to hold a given kind of content, likeliest first, with the places. | Must |
+| [REQ-17.4.2](CAP-17-discover-what-a-conversation-is-about.md#req-1742-show-what-a-project-holds-and-lacks) Show what a project holds and lacks | The system shall show for a project how many conversations hold each kind of content and which kinds hardly occur. | Should |
+
+### [UC-17.5 Keep the picture right](CAP-17-discover-what-a-conversation-is-about.md#uc-175-keep-the-picture-right)
+
+**Reviewer:** Rely on what a conversation is said to hold, and put it right where it is wrong.
+
+| Requirement | Statement | Priority |
+| --- | --- | --- |
+| [REQ-17.5.1](CAP-17-discover-what-a-conversation-is-about.md#req-1751-let-people-settle-it) Let people settle it | The system shall let a person confirm, change, add, or take away a conversation's kind, a kind of content, or a place, and keep that person's word over its own. | Must |
+| [REQ-17.5.2](CAP-17-discover-what-a-conversation-is-about.md#req-1752-say-when-it-does-not-fit-what-was-stated) Say when it does not fit what was stated | The system shall say when what a conversation turns out to be differs from the kind a person recorded for it, and leave the recorded kind as it is. | Should |
+| [REQ-17.5.3](CAP-17-discover-what-a-conversation-is-about.md#req-1753-look-again-when-more-is-known) Look again when more is known | The system shall bring what a conversation is said to hold up to date when its statements are understood, or corrected, in a way that bears on it, and keep what was said before in its history. | Must |
+| [REQ-17.5.4](CAP-17-discover-what-a-conversation-is-about.md#req-1754-add-a-kind-by-describing-it) Add a kind by describing it | The system shall let a person add a conversation kind or a kind of content by describing it with examples, and look for it in conversations that are already there. | Must |
+| [REQ-17.5.5](CAP-17-discover-what-a-conversation-is-about.md#req-1755-measure-it) Measure it | The system shall report for each kind of content how often it was missed, how often it was named where there was none, and how far its places were off, on conversations marked by people. | Must |

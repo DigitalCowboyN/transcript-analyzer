@@ -1,8 +1,8 @@
 # DEC-0032 Questions are answered by reading the project whole or letting the model look things up
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-21
-- **Decided by:** Not yet decided
+- **Decided by:** Owner ("The rest of the decision look good", 2026-12-22)
 - **Applies to:** from EL-ASK, EL-SEARCH follow parts, owns; IF-OUTSIDE
 
 ## Context

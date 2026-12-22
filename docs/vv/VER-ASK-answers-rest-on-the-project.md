@@ -12,4 +12,4 @@ Ask twenty questions with known answers, ten of which nothing kept can answer, a
 
 ## Pass when
 
-Every claim cites words that are there, the same conversations are cited both ways, the unanswerable question gets that reply, the ten are answered from the words and say so, and each answer says how much it read and begins within target (OQ-4).
+Every claim cites words that are there, the same conversations are cited both ways, the unanswerable question gets that reply, the ten are answered from the words and say so, and each answer says how much it read, names what it left out, and begins within target (OQ-4).

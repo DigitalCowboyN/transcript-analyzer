@@ -103,6 +103,12 @@ intent:
       DR-WDESK-001:
         title: Settle an item with its words in view
         record: EL-WDESK
+  REQ-04.2.4:
+    title: Say when a confidence is unproven
+    satisfied_by:
+      DR-CONF-003:
+        title: Say when there is no record
+        record: EL-CONF
   REQ-04.3.1:
     title: Record provenance
     satisfied_by:

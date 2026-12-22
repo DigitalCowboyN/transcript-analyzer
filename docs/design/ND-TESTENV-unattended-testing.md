@@ -1,7 +1,7 @@
 # ND-TESTENV Unattended testing
 
 - **Kind:** Environment
-- **Technology:** Containers (DEC-0027, proposed)
+- **Technology:** Containers (DEC-0027)
 - **Responsibility:** Test every change and score methods on the public part, with no person present.
 
 ## DR-TESTENV-001 Hold no real conversation

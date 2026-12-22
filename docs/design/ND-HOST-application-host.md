@@ -2,5 +2,5 @@
 
 - **Kind:** Node
 - **Parent:** ND-PROD
-- **Technology:** Linux, containers (DEC-0027, proposed)
+- **Technology:** Linux, containers (DEC-0027)
 - **Responsibility:** Run the analysis service and, when asked, the evaluation tool.

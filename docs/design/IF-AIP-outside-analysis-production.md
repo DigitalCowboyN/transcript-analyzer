@@ -2,7 +2,7 @@
 
 - **Kind:** Call
 - **Provided by:** EX-AI
-- **Technology:** The service's published programming interface (DEC-0021, proposed)
+- **Technology:** The service's published programming interface (DEC-0021)
 - **Responsibility:** Have a language model work on conversation content in production.
 
 ## Definition

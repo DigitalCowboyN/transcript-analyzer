@@ -11,7 +11,7 @@
 | --- | --- | --- |
 | Enriched copy | a conversation | a record for each statement with its words, meaning, and context, and one for each point (DEC-0044) |
 | Enriched artifact | an artifact | its parts, each with the statements it rests on and their words |
-| Overview | a conversation, project, or team | what it holds, in lines that lead to it: themes with counts by month, decisions, names, artifacts |
+| Overview | a conversation, project, or team | what it holds, in lines that lead to it. For a conversation: its map (DA-MAP). Above that: kinds of content, themes with counts by month, decisions, names, artifacts |
 
 It listens to the opened project. After each change it writes the copies that the change touches, whole, beside the old ones, and then puts them in their place.
 

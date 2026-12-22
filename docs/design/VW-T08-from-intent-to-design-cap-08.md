@@ -97,6 +97,27 @@ intent:
       DR-SCORER-003:
         title: Score by length and place
         record: EL-SCORER
+  REQ-08.1.9:
+    title: Measure what findings are built on
+    satisfied_by:
+      DR-GOLD-005:
+        title: Hold answers for the rest
+        record: EL-GOLD
+      DR-SCORER-008:
+        title: Score what findings are built on
+        record: EL-SCORER
+      DR-SCORER-009:
+        title: Score what a finding says
+        record: EL-SCORER
+  REQ-08.1.10:
+    title: Measure on real conversations
+    satisfied_by:
+      DR-GOLD-003:
+        title: Keep real conversations out of the public part
+        record: EL-GOLD
+      DR-SCORER-010:
+        title: Keep real and written apart
+        record: EL-SCORER
   REQ-08.2.1:
     title: Compare methods side by side
     satisfied_by:
@@ -159,6 +180,12 @@ intent:
       DR-PROMOTE-002:
         title: Check before adding
         record: EL-PROMOTE
+  REQ-08.3.3:
+    title: "Learn a project's ways from its corrections"
+    satisfied_by:
+      DR-EXT-013:
+        title: Use corrections as examples
+        record: EL-EXT
   REQ-08.4.1:
     title: Run unattended
     satisfied_by:

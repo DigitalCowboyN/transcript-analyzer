@@ -1,8 +1,8 @@
 # DEC-0039 The analysis service is built in layers that depend downward only
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-21
-- **Decided by:** Not yet decided
+- **Decided by:** Owner ("The rest of the decision look good", 2026-12-22)
 - **Applies to:** from EL-SVC follow parts within 1 keep elements
 
 ## Context

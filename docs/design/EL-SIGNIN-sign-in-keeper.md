@@ -3,7 +3,7 @@
 - **Level:** Component
 - **Parent:** EL-ACCESS
 - **Uses:** IF-LOGIN
-- **Technology:** OpenID Connect (DEC-0024, proposed)
+- **Technology:** OpenID Connect (DEC-0024)
 - **Responsibility:** Turn a sign-in or a program's credential into a known person or program.
 
 ## DR-SIGNIN-001 Leave passwords to the identity provider

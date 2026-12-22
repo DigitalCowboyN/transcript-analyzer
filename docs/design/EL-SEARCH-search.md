@@ -3,7 +3,7 @@
 - **Level:** Component
 - **Parent:** EL-SYN
 - **Uses:** IF-LANGS, IF-WORDS
-- **Responsibility:** Find passages and filter findings across a project.
+- **Responsibility:** Find passages, and conversations by what they hold, and filter findings across a project.
 
 ## DR-SEARCH-001 Find every passage
 
@@ -23,5 +23,12 @@ Search shall filter a project's findings by type, speaker, conversation, date, t
 
 Search shall find a passage by its corrected wording and by its original wording.
 
-- **Derived:** A person may remember either.
+- **Satisfies:** REQ-06.5.2
 - **Acceptance:** After a wording correction, both forms find the passage.
+
+## DR-SEARCH-004 Find conversations by what they hold
+
+Search shall list the conversations of a project likely to hold the kinds of content asked for, likeliest first, with places, and name apart those nobody has looked at for that kind.
+
+- **Satisfies:** REQ-17.4.1, REQ-17.2.7
+- **Acceptance:** Asked for users' experiences, the reference project gives the user interview first and the team meeting after it with its five places.

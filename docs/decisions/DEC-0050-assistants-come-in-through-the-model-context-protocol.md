@@ -1,8 +1,8 @@
 # DEC-0050 Assistants come in through the Model Context Protocol
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-22
-- **Decided by:** Not yet decided
+- **Decided by:** Owner ("The rest of the decision look good", 2026-12-22)
 - **Applies to:** IF-MCP; from EL-AGENT follow parts
 
 ## Context

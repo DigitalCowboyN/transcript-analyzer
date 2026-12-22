@@ -8,7 +8,7 @@
 ## How it works
 
 It sends the statements with their meaning and words, the points with how each stands (DEC-0044), and the lens definition to the outside
-service, and gets back findings in a fixed shape (DEC-0020). For a very long conversation it does so
+service, and gets back findings in a fixed shape (DEC-0020). It is not told what the map of the conversation says, so that what it finds elsewhere shows what the map missed (DEC-0053). For a very long conversation it does so
 once for each part the reading planner prepared (EL-PLAN). What comes back is a candidate until
 the evidence checker has found its quotes.
 
@@ -98,3 +98,11 @@ The extractor shall name with each finding the statements it rests on, and take 
 
 - **Satisfies:** REQ-03.1.1, REQ-16.1.6, REQ-05.5.3
 - **Acceptance:** On the reference meeting, each decision and action item names its point; with every reply that accepted it changed to mere listening, it comes back as not accepted.
+
+## DR-EXT-013 Use corrections as examples
+
+The extractor shall, where the method version says so, send with a conversation examples made from corrections of the same project and lens, and name in each finding the corrections it was shown.
+
+- **Satisfies:** REQ-08.3.3
+- **Rationale:** Every correction is an example of what this project wants, written by someone who knows.
+- **Acceptance:** After five corrections that turn wishes into problems, the next reference conversation of the project shows fewer of that mistake, and its findings name the five. For a method version without a measured gain, none is sent.

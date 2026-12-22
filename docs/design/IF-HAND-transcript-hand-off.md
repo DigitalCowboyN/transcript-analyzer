@@ -3,7 +3,7 @@
 - **Kind:** Call
 - **Provided by:** EL-API
 - **Carries:** DA-HANDDOC
-- **Technology:** HTTP, JSON (DEC-0022 and DEC-0023, proposed)
+- **Technology:** HTTP, JSON (DEC-0022 and DEC-0023)
 - **Responsibility:** Take a transcript with all its source knows about it.
 
 ## Definition

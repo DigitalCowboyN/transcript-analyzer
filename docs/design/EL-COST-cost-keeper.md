@@ -13,7 +13,7 @@ The cost keeper shall report the cost of analysis by conversation, lens, and pro
 
 ## DR-COST-002 Estimate first
 
-The cost keeper shall estimate a run's cost from the conversation's length, the lenses, and past runs, before it starts.
+The cost keeper shall estimate a run's cost before it starts, from the length of what the first pass leaves to be read, the lenses, and past runs, with the first pass itself.
 
 - **Satisfies:** REQ-10.4.2
 - **Acceptance:** On the reference set, estimates are within the target share of actual cost (OQ-4).

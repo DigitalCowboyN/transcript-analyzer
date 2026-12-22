@@ -3,7 +3,7 @@
 - **Kind:** Stream
 - **Provided by:** EL-API
 - **Carries:** DA-NEWS
-- **Technology:** Server-sent events (DEC-0022, proposed)
+- **Technology:** Server-sent events (DEC-0022)
 - **Responsibility:** Push changes in a project to those viewing it.
 
 ## Definition

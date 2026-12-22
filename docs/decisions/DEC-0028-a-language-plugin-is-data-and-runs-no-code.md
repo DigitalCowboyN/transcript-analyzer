@@ -1,8 +1,8 @@
 # DEC-0028 A language plugin is data and runs no code
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-21
-- **Decided by:** Not yet decided
+- **Decided by:** Owner ("The rest of the decision look good", 2026-12-22)
 - **Applies to:** from EL-LANG follow parts, provides, owns; from EL-EN, EL-PACKS, EL-DATE, EL-TURN follow parts
 
 ## Context

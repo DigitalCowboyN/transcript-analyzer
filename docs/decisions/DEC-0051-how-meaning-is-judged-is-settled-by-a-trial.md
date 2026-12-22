@@ -1,9 +1,9 @@
 # DEC-0051 How meaning is judged is settled by a trial
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-22
-- **Decided by:** Not yet decided. The owner: "Leave whatever touches judgment open as the very next step to figure out. I want to test this yes, and I want to try using a decision model as part of that test. This is perhaps the most important step"
-- **Applies to:** from EL-MEANING, EL-JUDGE follow parts, provides; trace down from UC-16.1; trace down from UC-16.3
+- **Decided by:** Owner ("The rest of the decision look good", 2026-12-22), who had said: "Leave whatever touches judgment open as the very next step to figure out. I want to test this yes, and I want to try using a decision model as part of that test. This is perhaps the most important step"
+- **Applies to:** from EL-MEANING, EL-JUDGE follow parts, provides; trace down from UC-16.1; trace down from UC-16.3; trace down from UC-17.2
 
 ## Context
 
@@ -35,6 +35,7 @@ Wherever the design judges meaning, it waits for this:
 | Whether quoted words support a finding | EL-SECOND (DEC-0029) |
 | How sure any of it is | EL-JUDGE, EL-CONF (DEC-0030) |
 | Whether two names are one person, or two findings one theme | EL-IDENT, EL-THEME (DEC-0033) |
+| What a conversation is, which kinds of content it holds, and where | EL-SURVEY (DEC-0053) |
 
 Where a point stands, what was left out of a read-back, and what rests on what are not on the list. They follow by rule.
 

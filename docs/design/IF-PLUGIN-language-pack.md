@@ -3,7 +3,7 @@
 - **Kind:** Data
 - **Provided by:** EL-LANG (every part)
 - **Carries:** DA-LANGPK
-- **Technology:** Text and JSON files (DEC-0028, proposed)
+- **Technology:** Text and JSON files (DEC-0028)
 - **Responsibility:** Hold all the pipeline needs to analyze one language, in a published shape.
 
 ## Definition

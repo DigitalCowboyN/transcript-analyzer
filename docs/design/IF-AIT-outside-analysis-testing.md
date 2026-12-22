@@ -2,7 +2,7 @@
 
 - **Kind:** Call
 - **Provided by:** EX-AI
-- **Technology:** The service's own tool run headless under a licence (DEC-0021, proposed)
+- **Technology:** The service's own tool run headless under a licence (DEC-0021)
 - **Responsibility:** Have the same service work on test content under separate access.
 
 ## Definition

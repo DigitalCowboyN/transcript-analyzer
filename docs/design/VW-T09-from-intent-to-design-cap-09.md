@@ -275,6 +275,12 @@ intent:
       DR-MASK-002:
         title: Use one stand-in for each person
         record: EL-MASK
+  REQ-09.4.3:
+    title: See what will be replaced
+    satisfied_by:
+      DR-MASK-003:
+        title: Show replacements before sharing
+        record: EL-MASK
   REQ-09.5.1:
     title: Record permitted uses
     satisfied_by:

@@ -83,6 +83,15 @@ into a queue for people to review, below a threshold the owner can set.
 - **Priority:** Should
 - **Source:** ADR-0011 (deterministic-plus-review)
 
+### REQ-04.2.4 Say when a confidence is unproven
+
+The system shall mark a confidence that rests on too few checked results of the same sort.
+
+- **Rationale:** A number with nothing behind it looks the same as one that was earned.
+- **Acceptance:** Findings of a type that nobody has checked yet carry the mark, and lose it once enough of them have been checked.
+- **Priority:** Should
+- **Source:** NEW (moved from design, 2026-12-22)
+
 ## UC-04.3 Know how a finding was produced
 
 - **Actor:** Stakeholder

@@ -1,8 +1,8 @@
 # DEC-0034 Conflicting changes are both kept
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-21
-- **Decided by:** Not yet decided
+- **Decided by:** Owner ("The rest of the decision look good", 2026-12-22)
 - **Applies to:** from EL-CORR, EL-WFIX follow parts, provides; IF-APP
 
 ## Context

@@ -3,7 +3,13 @@
 - **Level:** Component
 - **Parent:** EL-OPS
 - **Uses:** IF-ARTS, IF-BUDGET, IF-CURRENT, IF-FIND, IF-JOBQ, IF-KEYED, IF-LENSES, IF-METHODS, IF-STEP, IF-STUDIES, IF-USECHK
-- **Responsibility:** Carry each analysis, whatever it looks at, through its steps, once each, and say how far it is.
+- **Responsibility:** Carry each analysis, whatever it looks at, from a first pass through its steps, once each, and say how far it is.
+
+## How an analysis begins
+
+Every analysis begins with the maps of the conversations it looks at (DEC-0053). A map is made once, by the first analysis or when someone asks for it, and later analyses only add questions about kinds of
+content that no map has yet. A single conversation is then read for whatever was asked. Of many, those likely to hold something are read first, and those that hardly do are passed
+over, if that was measured to lose little.
 
 ## DR-STEPS-001 Resume where it stopped
 
@@ -75,3 +81,33 @@ The job runner shall run an analysis when someone asks, when something it looks 
 
 - **Satisfies:** REQ-13.4.3, REQ-13.4.5
 - **Acceptance:** One analysis is run in each of the three ways, and over every conversation that was there before it.
+
+## DR-STEPS-011 Begin with a first pass
+
+The job runner shall have the maps of all conversations an analysis looks at made or completed for the kinds of content it needs, before any of them is read for it, and then go through them from the likeliest down.
+
+- **Satisfies:** REQ-17.3.1
+- **Acceptance:** An analysis of promises over the reference project reads the team meeting first; stopped halfway, what it has not reached is what was least likely.
+
+## DR-STEPS-012 Name what was passed over
+
+The job runner shall record with a run every conversation and part it passed over, with the share it was given, and read any of them when asked.
+
+- **Satisfies:** REQ-17.3.3
+- **Acceptance:** Read and passed over together make up everything the run looked at, and one request has a conversation that was passed over read like the rest.
+
+## DR-STEPS-013 Read a sample of the rest
+
+The job runner shall have a share of what was passed over read closely, chosen by chance, and report from it how much was probably missed, by kind of content and method version, over all runs so far.
+
+- **Satisfies:** REQ-17.3.5
+- **Rationale:** A single run passes over too little to tell. It takes 59 readings that find nothing to say with 95 percent certainty that fewer than one in twenty hold something.
+- **Acceptance:** With ten findings planted where the maps give little chance, the range reported includes ten.
+
+## DR-STEPS-014 Pass over only what was measured
+
+The job runner shall pass something over only for kinds of content whose loss to the first pass was measured to stay below the target, and otherwise read everything, in the order of the maps.
+
+- **Satisfies:** REQ-17.3.4
+- **Rationale:** What a lens finds outside the places of the map, in conversations it reads whole, gives this measure without further reading. For that, the lens is not told what the map says.
+- **Acceptance:** For a kind with no measurement, a run passes over nothing and says why.

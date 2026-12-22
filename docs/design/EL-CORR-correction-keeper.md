@@ -13,6 +13,7 @@
 | Speakers | rename throughout, reattribute a passage |
 | Turns and topics | merge, split, relabel |
 | Statements | split, join; add, change, or remove any single part of their context |
+| What a conversation is and holds | confirm, change, add, or take away a kind, or a place |
 | Wording | correct a passage that was transcribed wrongly |
 | Analysis | exclude a passage, include it again |
 | Identities and names | link, unlink, merge, split, add an alias |
@@ -108,3 +109,10 @@ The correction keeper shall keep each person's and each assistant's reading of a
 
 - **Satisfies:** REQ-16.3.6, REQ-16.3.7
 - **Acceptance:** A reviewer, a participant, and two methods read one statement differently: the participant's stands, all four are listed, and with it undone the reviewer's stands.
+
+## DR-CORR-014 Keep people's word on what a conversation holds
+
+The correction keeper shall keep what people say about a conversation's kind, its kinds of content, and their places, tied to the words, and have it stand over any map made before or after.
+
+- **Satisfies:** REQ-17.5.1, REQ-17.5.3
+- **Acceptance:** A place taken away stays away and one added stays after a new map by another method, and the history shows who said so.

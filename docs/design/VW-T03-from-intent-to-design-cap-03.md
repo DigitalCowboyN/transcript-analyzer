@@ -166,6 +166,12 @@ intent:
       DR-LENSDEF-001:
         title: Fix a version once used
         record: DA-LENSDEF
+  REQ-03.5.5:
+    title: Try a lens before keeping it
+    satisfied_by:
+      DR-WLENS-002:
+        title: Try before keeping
+        record: EL-WLENS
   REQ-03.6.1:
     title: Miss no more in a long conversation
     satisfied_by:

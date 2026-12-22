@@ -97,6 +97,15 @@ provenance.
 - **Priority:** Should
 - **Source:** ADR-0010; NOTES
 
+### REQ-10.3.3 Say what is missing
+
+The system shall say, with each result it could produce only in part, which part is missing and why.
+
+- **Rationale:** Findings that are missing look the same as nothing to find.
+- **Acceptance:** With an outside service failing for part of a reference conversation, the result names that part.
+- **Priority:** Must
+- **Source:** NEW (moved from design, 2026-12-22)
+
 ## UC-10.4 Know and control cost
 
 - **Actor:** Owner
@@ -161,3 +170,13 @@ corrections after a failure, losing no more than the last TBD of work.
 - **Acceptance:** After a simulated loss, a reference project is restored with every lasting record up to the target point.
 - **Priority:** Should
 - **Source:** NEW (intent review, 2026-12-20)
+
+### REQ-10.5.4 Keep it readable without the system
+
+The system shall keep originals, corrections, histories, and results in a form that people and other programs can read
+without it.
+
+- **Rationale:** What people gave has to outlive the system.
+- **Acceptance:** With the system taken away, a person finds a reference original, a correction to it, and its reason with common tools.
+- **Priority:** Must
+- **Source:** NEW (moved from design, 2026-12-22)

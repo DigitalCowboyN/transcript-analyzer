@@ -29,5 +29,5 @@ The stand-in replacer shall use the same stand-in for a participant throughout o
 
 The stand-in replacer shall show the person sharing every replacement, and wait for their confirmation.
 
-- **Derived:** No method finds every identifying detail, so the person who knows the participants looks last.
+- **Satisfies:** REQ-09.4.3
 - **Acceptance:** Nothing is shared until the list is confirmed, and a detail added to the list is replaced everywhere.

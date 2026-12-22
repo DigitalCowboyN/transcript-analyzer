@@ -34,5 +34,12 @@ The counter shall give, for conversations in order of arrival, how many themes e
 
 The counter shall count a person once, however often they or others repeat what they said.
 
-- **Derived:** Something one user said, and a colleague then told a meeting, is still one user.
+- **Satisfies:** REQ-06.3.4
 - **Acceptance:** In the reference project, what Jordan Alvarez said in his interview and Maya Chen told the meeting counts as one person, once a person has confirmed that they are the same.
+
+## DR-COUNT-005 Count what a project holds and lacks
+
+The counter shall give for a project how many conversations hold each kind of content, how much of the talk each takes up, and which kinds occur in none or next to none.
+
+- **Satisfies:** REQ-17.4.2
+- **Acceptance:** On a generated project in which one kind never occurs and one occurs once, both are named, and every number equals a count by another program.

@@ -2,7 +2,7 @@
 
 - **Level:** Software item
 - **Parent:** EL-SYS
-- **Technology:** Rattle (DEC-0018), files (DEC-0017, proposed)
+- **Technology:** Rattle (DEC-0018), files (DEC-0017)
 - **Responsibility:** Hold everything the system knows, durably, keep projects apart, and answer questions about each.
 
 ## Overview
@@ -49,6 +49,7 @@ The store shall keep its files and their copies encrypted where they rest.
 
 The store shall keep originals as text, and enriched copies, logs, and results as JSON in a published shape, one record on a line.
 
-- **Derived:** What people gave has to outlive the system. A model can also read the files as they are.
+- **Satisfies:** REQ-10.5.4
+- **Rationale:** A model can also read the files as they are.
 - **Met by:** every part
 - **Acceptance:** Someone with a text editor and the published shapes finds a given correction and what it replaced.

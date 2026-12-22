@@ -3,7 +3,7 @@
 - **Kind:** Data
 - **Provided by:** EL-OPREC
 - **Carries:** DA-LOOK, DA-SPEND, DA-SERVICE, DA-METHV, DA-CARD, DA-GONE
-- **Technology:** Local socket, JSON (DEC-0041, proposed)
+- **Technology:** Local socket, JSON (DEC-0041)
 - **Responsibility:** Record and read access, spending, services, methods, and scores.
 
 ## Definition

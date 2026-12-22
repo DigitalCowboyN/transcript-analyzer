@@ -1,8 +1,8 @@
 # DEC-0029 Evidence is checked by lookup and then by a second reading
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-21
-- **Decided by:** Not yet decided
+- **Decided by:** Owner ("The rest of the decision look good", 2026-12-22)
 - **Applies to:** from EL-GROUND, EL-SECOND follow parts, provides, owns; EL-PIPE
 
 ## Context
@@ -30,6 +30,7 @@ Who gives the second answer is one of the questions in DEC-0051: "do these words
 
 ## Consequences
 
+- Accepted is that findings get a second look. Who or what gives it waits for the trial (DEC-0051).
 - One more request for each lens, much smaller than the first.
 - The second reading is part of the method, so its worth shows in the scores. A method without it
   can be compared, and used if it does as well.

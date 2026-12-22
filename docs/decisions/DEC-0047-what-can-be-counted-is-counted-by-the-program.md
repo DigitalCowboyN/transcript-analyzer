@@ -1,8 +1,8 @@
 # DEC-0047 What can be counted is counted by the program
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-22
-- **Decided by:** Not yet decided
+- **Decided by:** Owner ("The rest of the decision look good", 2026-12-22)
 - **Applies to:** from EL-STUDY, EL-WIDE, EL-COUNT, EL-THEME follow parts
 
 ## Context

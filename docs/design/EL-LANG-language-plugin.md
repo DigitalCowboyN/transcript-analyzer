@@ -2,7 +2,7 @@
 
 - **Level:** Software item
 - **Parent:** EL-SYS
-- **Technology:** A folder of text and JSON files (DEC-0028, proposed)
+- **Technology:** A folder of text and JSON files (DEC-0028)
 - **Responsibility:** Give the pipeline what it needs to analyze one language.
 
 ## Overview

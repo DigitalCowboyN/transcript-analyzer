@@ -20,7 +20,7 @@ elements:
       EL-API:
         title: Front door
         level: Component
-        technology: "HTTP, JSON (DEC-0022, proposed)"
+        technology: "HTTP, JSON (DEC-0022)"
       EL-CUR:
         title: Curation
         level: Component
@@ -70,7 +70,7 @@ interfaces:
     title: Current analysis
     kind: Call
     provider: EL-CUR
-    users: [EL-API, EL-DELIV, EL-OPS, EL-SYN]
+    users: [EL-API, EL-SYN, EL-DELIV, EL-OPS]
   IF-DELIVER:
     title: Out of the system
     kind: Call

@@ -3,7 +3,7 @@
 - **Kind:** Data
 - **Provided by:** EL-LASTING
 - **Carries:** DA-GONE, DA-CHG, DA-ORIG
-- **Technology:** Files (DEC-0017, proposed)
+- **Technology:** Files (DEC-0017)
 - **Responsibility:** Give the backup part everything to be kept as it stood at one moment, and take it back.
 
 ## Definition

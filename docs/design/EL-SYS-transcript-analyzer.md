@@ -22,7 +22,7 @@ corrections outlast any re-analysis. Five software items make it up (DEC-0014).
 
 ## DR-SYS-001 Keep every original unchanged
 
-The system shall keep the text of each accepted conversation exactly as it was received.
+The system shall keep the text of each accepted conversation exactly as it was received, except for the words of a participant who is removed.
 
 - **Satisfies:** REQ-01.1.2
 - **Acceptance:** After analysis, correction, and re-analysis of every reference conversation, each stored original equals the submitted file byte for byte.

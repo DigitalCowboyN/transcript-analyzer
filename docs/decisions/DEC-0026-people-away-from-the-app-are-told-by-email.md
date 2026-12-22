@@ -1,8 +1,8 @@
 # DEC-0026 People away from the app are told by email
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-21
-- **Decided by:** Not yet decided
+- **Decided by:** Owner ("The rest of the decision look good", 2026-12-22)
 - **Applies to:** from EX-MAIL follow provides, used by
 
 ## Context

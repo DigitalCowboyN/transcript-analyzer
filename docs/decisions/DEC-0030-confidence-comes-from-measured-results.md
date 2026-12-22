@@ -1,8 +1,8 @@
 # DEC-0030 Confidence comes from measured results
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-21
-- **Decided by:** Not yet decided
+- **Decided by:** Owner ("The rest of the decision look good", 2026-12-22)
 - **Applies to:** from EL-CONF, EL-METHOD, EL-REVIEW follow parts
 
 ## Context
@@ -27,5 +27,6 @@ The same holds for judgments of what was meant (DR-JUDGE-001). A model's own sha
 
 ## Consequences
 
+- Accepted is that confidence is earned by results. Where the shares come from waits for the trial (DEC-0051).
 - Until the reference set has enough answers of a type, confidence for it is coarse: a few bands,
   not fine numbers.

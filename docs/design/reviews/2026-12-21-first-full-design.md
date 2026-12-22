@@ -55,10 +55,10 @@ overwritten, and lenses defined as data.
 
 ## What it says about intent
 
-Two pairs of requirements pull against each other. Both are open questions in the
+Two pairs of requirements pulled against each other. The second is still an open question in the
 [requirements](../../requirements/README.md#open-questions):
 
-- **OQ-7**: an original never changes, and a participant's words can be removed. DEC-0036 depends on it.
+- **OQ-7**, answered on 2026-12-22 with DEC-0036: an original never changes, except when a participant's words are removed.
 - **OQ-8**: what a person adds to team material is theirs, and leaving a team removes its material.
 
 Two older open questions now hold up more than they did:
@@ -68,17 +68,22 @@ Two older open questions now hold up more than they did:
 - **OQ-6**: how long outside services may keep content. The answer decides which models can be used
   (DEC-0021).
 
-These design requirements are marked as derived, and look like needs people have, whatever the solution. If the owner
-agrees, they belong in intent:
+These design requirements were marked as derived, and looked like needs people have, whatever the solution. On 2026-12-22 they
+became requirements of intent, with six more like them:
 
-| Design requirement | The need behind it |
-| --- | --- |
-| DR-SHARE-003 | Sharing ends, by choice or on a date |
-| DR-MASK-003 | A person sees what will be replaced before findings are shared without names |
-| DR-FAILURE-002, DR-ANSWER-001 | A result that is incomplete says so |
-| DR-TALK-002 | Notes survive re-analysis, as corrections do |
-| DR-GATE-007 | Words in a conversation cannot steer its analysis |
-| DR-WLENS-002 | A lens can be tried before it is kept |
+| Design requirement | The need behind it | Now |
+| --- | --- | --- |
+| DR-SHARE-003 | Sharing ends, by choice or on a date | REQ-07.4.3 |
+| DR-MASK-003 | A person sees what will be replaced before findings are shared without names | REQ-09.4.3 |
+| DR-FAILURE-002, DR-ANSWER-001 | A result that is incomplete says so | REQ-10.3.3, REQ-06.4.4 |
+| DR-TALK-002 | Notes survive re-analysis, as corrections do | REQ-07.3.5 |
+| DR-GATE-007 | Words in a conversation cannot steer its analysis | REQ-15.2.4 |
+| DR-WLENS-002 | A lens can be tried before it is kept | REQ-03.5.5 |
+| DR-CONF-003 | A confidence that nothing backs says so | REQ-04.2.4 |
+| DR-COUNT-004 | People are counted, not mentions | REQ-06.3.4 |
+| DR-SEARCH-003 | A search finds the wording as it was and as corrected | REQ-06.5.2 |
+| DR-UI-001 | A colleague can be pointed to a place | REQ-07.3.6 |
+| DR-STORE-004 | What people gave can be read without the system | REQ-10.5.4 |
 
 ## Added on 2026-12-22
 
@@ -107,14 +112,17 @@ On 2026-12-22 every item was followed up to a reason and down to what completes 
 
 ## Considered and left out
 
-- **An interface made for AI assistants.** A person's own assistant could then read findings. It can be laid over
-  the same requests (DEC-0022) later. No requirement asks for it yet.
-- **Lenses that improve themselves from corrections.** Promising, since every correction is an example. It needs a
-  requirement first, and enough corrections to learn from.
+- **An interface made for AI assistants.** Left out at first, since no requirement asked for it. The owner did on 2026-12-22, and
+  it now comes first (CAP-15, DEC-0043, DEC-0050).
+- **Lenses that learn from corrections.** Promising, since every correction is an example. It now has a requirement (REQ-08.3.3) and
+  a place (DR-EXT-013), and is used only once it is shown to help, which takes enough corrections to learn from.
 - **Search by meaning over an index.** See DEC-0032.
 
 ## Where to begin building
 
-The smallest slice that can be scored is the pipeline from intake to second reader, run by the evaluation
-tool: EL-INTAKE, EL-TURN, EL-LENS, EL-EXT, EL-QUOTE, EL-SECOND, and EL-GATE. It needs neither the web app
-nor the store, and it settles the riskiest question first: how good the findings are.
+The judging of meaning comes first, since everything else rests on it: the trial of DEC-0051, then EL-JUDGE, EL-MEANING, and EL-POINTS with the questions
+that won. They need only a transcript with turns (EL-TURN), the gateway (EL-GATE), and marked statements (REF-SHORT).
+
+After that, the smallest slice that gives findings is the pipeline from intake to second reader, run by the evaluation
+tool: EL-INTAKE, EL-TURN, EL-MEANING, EL-LENS, EL-EXT, EL-QUOTE, EL-SECOND, and EL-GATE. It needs neither the web app
+nor the store. The surveyor (EL-SURVEY) joins once there is more than one conversation to choose from.

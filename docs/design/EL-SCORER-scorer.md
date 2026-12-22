@@ -47,3 +47,32 @@ The scorer shall count consent that nobody gave and an objection that was missed
 
 - **Satisfies:** REQ-16.5.3
 - **Acceptance:** Of two sets with ten mistakes each, the one with three false consents scores lower, and the three are listed.
+
+## DR-SCORER-007 Score maps
+
+The scorer shall report for each kind of content how often it was missed, how often it was named where there was none, how far its places lie from those people marked, and how well its shares hold.
+
+- **Satisfies:** REQ-17.5.5
+- **Acceptance:** A made-up map with planted mistakes of each sort gets exactly the figures worked out by hand.
+
+## DR-SCORER-008 Score what findings are built on
+
+The scorer shall report how far topic boundaries lie from those people marked, and wrong links and missed links of people and names across conversations.
+
+- **Satisfies:** REQ-08.1.9
+- **Acceptance:** With Priya Nair linked to Priya Nandan, and Maya Chen left apart in two conversations, it reports one wrong link and one missed.
+
+## DR-SCORER-009 Score what a finding says
+
+The scorer shall report for findings that match a reference answer how often their wording says the same, as judged by whoever judges best on wordings that people marked.
+
+- **Satisfies:** REQ-08.1.9
+- **Rationale:** Today only the place of the evidence is scored. A finding that cites the right words and turns them around scores full marks.
+- **Acceptance:** Of findings with planted reversals, such as "wants" for "does not want", the share reported as wrong is within the target (OQ-4) of the true one.
+
+## DR-SCORER-010 Keep real and written apart
+
+The scorer shall report real and written conversations in separate columns, and for the real ones figures only.
+
+- **Satisfies:** REQ-08.1.10
+- **Acceptance:** A scorecard of both parts shows two columns, and holds no word of a conversation from the private part.

@@ -1,5 +1,14 @@
-Requests about one meeting, and the replies. Each reply is written by a rule from the records in enriched.jsonl. No model is asked.
+Requests about one meeting, and the replies. Each reply is written by a rule from the records in enriched.jsonl, and the
+first from about.json. No model is asked.
 What a point's standing says is worked out from what the statements did to it, and is stored nowhere.
+
+> What is this, and is there anything in it from a user?
+
+meeting (0.99). The Ledgerline team plans its next quarter, starting from what a user said in an interview. It decides to make the app remember corrected categories
+and to add a list of transactions that can be sorted, and leaves budgets as a range for later. Four tasks are handed out.
+  holds: decisions, promises, aims, a problem (by rule); a user's experience (0.94), a user's wishes (0.92)
+  a user's experience: s8, s11-s12, s19, s30, s43-s44; all retold by Maya, none first hand
+  not looked for: claims, explanations, progress, ideas
 
 > Where do budgets as a range stand?
 

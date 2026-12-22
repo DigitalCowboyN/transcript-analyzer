@@ -23,7 +23,7 @@ Shared readings shall show when the analysis was done, which findings a person r
 
 Shared readings shall stop working when the researcher withdraws them, or on the end date each one carries.
 
-- **Derived:** A link that never ends goes on giving access after everyone has forgotten it.
+- **Satisfies:** REQ-07.4.3
 - **Acceptance:** The first request after either is refused.
 
 ## DR-SHARE-004 Ask before opening

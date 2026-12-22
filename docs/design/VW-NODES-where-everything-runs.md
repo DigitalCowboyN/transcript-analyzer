@@ -12,12 +12,12 @@ nodes:
   ND-DEVENV:
     title: Development
     kind: Environment
-    technology: "Containers (DEC-0027, proposed)"
+    technology: Containers (DEC-0027)
     nodes:
       ND-DEVNODE:
         title: "Developer's machine"
         kind: Node
-        technology: "Containers (DEC-0027, proposed)"
+        technology: Containers (DEC-0027)
         hosts:
           EL-SVC: Analysis service
           EL-LANG: Language plugin
@@ -27,7 +27,7 @@ nodes:
   ND-PROD:
     title: Production
     kind: Environment
-    technology: "Containers (DEC-0027, proposed)"
+    technology: Containers (DEC-0027)
     nodes:
       ND-BROWSER:
         title: "Person's browser"
@@ -38,7 +38,7 @@ nodes:
       ND-HOST:
         title: Application host
         kind: Node
-        technology: "Linux, containers (DEC-0027, proposed)"
+        technology: "Linux, containers (DEC-0027)"
         nodes:
           ND-EVALRT:
             title: Evaluation run
@@ -69,12 +69,12 @@ nodes:
   ND-TESTENV:
     title: Unattended testing
     kind: Environment
-    technology: "Containers (DEC-0027, proposed)"
+    technology: Containers (DEC-0027)
     nodes:
       ND-TESTNODE:
         title: Test runner
         kind: Node
-        technology: "Linux, containers (DEC-0027, proposed)"
+        technology: "Linux, containers (DEC-0027)"
         hosts:
           EL-SVC: Analysis service
           EL-LANG: Language plugin

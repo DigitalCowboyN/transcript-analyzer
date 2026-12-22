@@ -1,6 +1,6 @@
 # VER-DESK Correcting and settling in place
 
-- **Verifies:** DR-WFIX-001, DR-WFIX-002, DR-WFIX-003, DR-WFIX-004, DR-WFIX-006, DR-WDESK-001, DR-WDESK-002, DR-WDESK-003, DR-WLIVE-001, DR-WLIVE-002
+- **Verifies:** DR-WFIX-001, DR-WFIX-002, DR-WFIX-003, DR-WFIX-004, DR-WFIX-006, DR-WFIX-007, DR-WDESK-001, DR-WDESK-002, DR-WDESK-003, DR-WLIVE-001, DR-WLIVE-002
 - **Method:** Test
 - **Level:** Component integration test
 - **Relies on:** REF-ANSWERS
@@ -8,7 +8,7 @@
 
 ## Procedure
 
-In two browsers at once, make each kind of correction from the passage, settle each kind of queued item and a doubtful statement, make a conflict, undo the second of three changes, and take one browser offline for a minute.
+In two browsers at once, make each kind of correction from the passage, change what a conversation is, take away one place and add another, settle each kind of queued item and a doubtful statement, make a conflict, undo the second of three changes, and take one browser offline for a minute.
 
 ## Pass when
 

@@ -38,6 +38,9 @@ intent:
       DR-AGENT-002:
         title: Keep to the length asked for
         record: EL-AGENT
+      DR-AGENT-009:
+        title: Say what a conversation holds before it is opened
+        record: EL-AGENT
       DR-COPIES-003:
         title: Keep an overview of every level
         record: EL-COPIES
@@ -95,6 +98,9 @@ intent:
   REQ-15.2.4:
     title: Never obey a transcript
     satisfied_by:
+      DR-GATE-007:
+        title: Treat conversation text as material
+        record: EL-GATE
       DR-MATERIAL-001:
         title: Mark quoted words
         record: CC-MATERIAL

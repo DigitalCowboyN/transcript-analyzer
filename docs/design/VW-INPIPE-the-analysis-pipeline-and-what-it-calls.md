@@ -18,7 +18,7 @@ elements:
   EL-LANG:
     title: Language plugin
     level: Software item
-    technology: "A folder of text and JSON files (DEC-0028, proposed)"
+    technology: A folder of text and JSON files (DEC-0028)
   EL-PIPE:
     title: Analysis pipeline
     level: Component
@@ -29,7 +29,7 @@ elements:
       EL-EN:
         title: English
         level: Component
-        technology: "A folder of text and JSON files (DEC-0028, proposed)"
+        technology: A folder of text and JSON files (DEC-0028)
       EL-EXT:
         title: Extractor
         level: Component
@@ -87,6 +87,9 @@ elements:
           EL-TURN:
             title: Turn splitter
             level: Unit
+      EL-SURVEY:
+        title: Surveyor
+        level: Component
       EL-TOPIC:
         title: Topic marker
         level: Component
@@ -109,7 +112,7 @@ elements:
   EL-STORE:
     title: Store
     level: Software item
-    technology: "Rattle (DEC-0018), files (DEC-0017, proposed)"
+    technology: "Rattle (DEC-0018), files (DEC-0017)"
 externals:
   EX-AI:
     title: Outside analysis service
@@ -139,7 +142,7 @@ interfaces:
     title: Questions of judgment
     kind: Call
     provider: EL-JUDGE
-    users: [EL-MEANING]
+    users: [EL-MEANING, EL-SURVEY]
   IF-CUT:
     title: Turn splitting
     kind: Call
@@ -164,17 +167,17 @@ interfaces:
     title: Analysis catalog
     kind: Call
     provider: EL-LENS
-    users: [EL-EXT, EL-STEPS]
+    users: [EL-EXT, EL-STEPS, EL-SURVEY]
   IF-METHODS:
     title: Method questions
     kind: Call
     provider: EL-METHOD
-    users: [EL-CONF, EL-GATE, EL-JUDGE, EL-MEANING, EL-PLAN, EL-SPEAK, EL-STEPS, EL-TOPIC]
+    users: [EL-CONF, EL-GATE, EL-JUDGE, EL-MEANING, EL-PLAN, EL-SPEAK, EL-STEPS, EL-SURVEY, EL-TOPIC]
   IF-OUTSIDE:
     title: Outside work
     kind: Call
     provider: EL-GATE
-    users: [EL-EXT, EL-JOIN, EL-JUDGE, EL-MEANING, EL-SECOND, EL-SPEAK, EL-TOPIC]
+    users: [EL-EXT, EL-JOIN, EL-JUDGE, EL-MEANING, EL-SECOND, EL-SPEAK, EL-SURVEY, EL-TOPIC]
   IF-PLUGIN:
     title: Language pack
     kind: Data

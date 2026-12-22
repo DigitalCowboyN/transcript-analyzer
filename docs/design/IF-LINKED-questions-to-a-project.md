@@ -2,8 +2,8 @@
 
 - **Kind:** Call
 - **Provided by:** EL-OPENED
-- **Carries:** DA-CONV, DA-TRN, DA-SPKR, DA-SEG, DA-FINDING, DA-EVID, DA-FIX, DA-WHO, DA-THEMES, DA-STMT, DA-CTX, DA-POINT, DA-ART, DA-USED
-- **Technology:** Local socket, JSON (DEC-0041, proposed)
+- **Carries:** DA-CONV, DA-TRN, DA-SPKR, DA-SEG, DA-FINDING, DA-EVID, DA-FIX, DA-WHO, DA-THEMES, DA-STMT, DA-CTX, DA-POINT, DA-ART, DA-USED, DA-MAP
+- **Technology:** Local socket, JSON (DEC-0041)
 - **Responsibility:** Answer about one project from its graph, with the layers of changes asked for.
 
 ## Definition
@@ -14,6 +14,7 @@ and a time if not now.
 | Question | Returns |
 | --- | --- |
 | A conversation | its turns, speakers, topics, statements with their context, findings with evidence, and the changes on each |
+| Conversations that hold something | those likely to hold the kinds asked for, likeliest first, with places; how many hold each kind, and which nobody looked for |
 | An artifact | its parts, what stands in each, and the changes on each |
 | A point | how it went, where it stands now or after a given statement, on what terms, and who said nothing |
 | Statements or points that match | what was done, by whom, to whom, to which kind of point, how it stands, date, and words of the meaning, in any mix; in pages |

@@ -1,7 +1,7 @@
 # ND-PROD Production
 
 - **Kind:** Environment
-- **Technology:** Containers (DEC-0027, proposed)
+- **Technology:** Containers (DEC-0027)
 - **Responsibility:** Serve the teams that use the system.
 
 ## DR-PROD-001 One door

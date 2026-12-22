@@ -15,5 +15,6 @@ The discussion notes component shall keep each note on its finding or passage an
 
 The discussion notes component shall tie a note on a finding to the words the finding rests on.
 
-- **Derived:** Notes would be lost at each new run if they were tied to a produced finding.
-- **Acceptance:** After a new run, a note still shows at its passage.
+- **Satisfies:** REQ-07.3.5
+- **Rationale:** Notes would be lost at each new run if they were tied to a produced finding.
+- **Acceptance:** After a new run, a note still shows at its passage, also where the new run gives no finding there.

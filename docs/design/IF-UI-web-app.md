@@ -3,14 +3,14 @@
 - **Kind:** User
 - **Provided by:** EL-WEB
 - **Answered by:** EL-WLIB, EL-WREAD, EL-WFIX, EL-WFIND, EL-WDESK, EL-WASK, EL-WLENS, EL-WSHARE, EL-WTEAM, EL-WOWN, EL-WART, EL-WWIDE
-- **Carries:** DA-CONV, DA-FINDING, DA-FIX, DA-LENSDEF, DA-ANSWER, DA-STMT, DA-CTX, DA-ART
+- **Carries:** DA-CONV, DA-FINDING, DA-FIX, DA-LENSDEF, DA-ANSWER, DA-STMT, DA-CTX, DA-ART, DA-MAP
 - **Responsibility:** Everything a signed-in person does with the system.
 
 ## Definition
 
 | Place | For | Shown by |
 | --- | --- | --- |
-| Library | spaces, projects, conversations, adding, progress | EL-WLIB |
+| Library | spaces, projects, conversations, what each holds, adding, progress | EL-WLIB |
 | Conversation | reading, evidence in place, correcting, notes | EL-WREAD, EL-WFIX |
 | Findings | filtering, comparing, themes | EL-WFIND |
 | Review | what is uncertain, conflicting, or no longer fits | EL-WDESK |
@@ -28,7 +28,8 @@ colleague and opens only for those allowed.
 
 The web app interface shall give each conversation, turn, and finding a lasting address.
 
-- **Derived:** Colleagues point one another to things, and email notices link to them.
+- **Satisfies:** REQ-07.3.6
+- **Rationale:** Email notices link to them as well.
 - **Acceptance:** An address copied before a new analysis opens the same passage after it.
 
 ## DR-UI-002 Never act on content unasked

@@ -12,4 +12,4 @@ Prepare a shared export of the reference project, read the list of replacements,
 
 ## Pass when
 
-Nothing is shared before the list is confirmed, no name is found, and participants and stand-ins pair one to one.
+Nothing is shared before the list is confirmed, neither a name nor the added detail is found, and participants and stand-ins pair one to one.

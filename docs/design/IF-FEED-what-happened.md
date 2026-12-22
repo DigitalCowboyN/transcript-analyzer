@@ -3,7 +3,7 @@
 - **Kind:** Stream
 - **Provided by:** EL-FOLLOW
 - **Carries:** DA-NEWS
-- **Technology:** Local socket, JSON (DEC-0041, proposed)
+- **Technology:** Local socket, JSON (DEC-0041)
 - **Responsibility:** Give everything that happened, in order, to those who pass it on.
 
 ## Definition

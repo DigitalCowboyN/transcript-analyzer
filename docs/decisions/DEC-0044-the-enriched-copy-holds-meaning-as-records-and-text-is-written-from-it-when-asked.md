@@ -1,8 +1,8 @@
 # DEC-0044 The enriched copy holds meaning as records, and text is written from it when asked
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-22
-- **Decided by:** Not yet decided. The owner turned down the first proposal, text alone, and agrees with the approach "if we use more than just plain text, or modify the idea a bit"
+- **Decided by:** Owner ("The rest of the decision look good", 2026-12-22), who had turned down the first proposal, text alone, and agreed with the approach "if we use more than just plain text, or modify the idea a bit"
 - **Applies to:** from EL-COPIES follow parts, provides
 
 ## Context

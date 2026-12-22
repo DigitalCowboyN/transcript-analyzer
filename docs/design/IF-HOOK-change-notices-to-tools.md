@@ -3,7 +3,7 @@
 - **Kind:** Message
 - **Provided by:** EL-NOTICE
 - **Carries:** DA-NEWS
-- **Technology:** HTTP, JSON (DEC-0022, proposed)
+- **Technology:** HTTP, JSON (DEC-0022)
 - **Responsibility:** Tell a connected tool that findings changed.
 
 ## Definition

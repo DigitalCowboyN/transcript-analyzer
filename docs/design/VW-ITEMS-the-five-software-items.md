@@ -20,11 +20,11 @@ elements:
       EL-LANG:
         title: Language plugin
         level: Software item
-        technology: "A folder of text and JSON files (DEC-0028, proposed)"
+        technology: A folder of text and JSON files (DEC-0028)
       EL-STORE:
         title: Store
         level: Software item
-        technology: "Rattle (DEC-0018), files (DEC-0017, proposed)"
+        technology: "Rattle (DEC-0018), files (DEC-0017)"
       EL-SVC:
         title: Analysis service
         level: Software item
@@ -32,7 +32,7 @@ elements:
       EL-WEB:
         title: Web app
         level: Software item
-        technology: "TypeScript, React (DEC-0019, proposed)"
+        technology: "TypeScript, React (DEC-0019)"
 externals: {}
 interfaces:
   IF-APP:

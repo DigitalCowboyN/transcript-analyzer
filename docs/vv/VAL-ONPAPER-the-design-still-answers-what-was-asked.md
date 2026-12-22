@@ -1,6 +1,6 @@
 # VAL-ONPAPER The design still answers what was asked
 
-- **Validates:** CAP-01, CAP-02, CAP-03, CAP-04, CAP-05, CAP-06, CAP-07, CAP-08, CAP-09, CAP-10, CAP-11, CAP-12, CAP-13, CAP-14, CAP-15, CAP-16
+- **Validates:** CAP-01, CAP-02, CAP-03, CAP-04, CAP-05, CAP-06, CAP-07, CAP-08, CAP-09, CAP-10, CAP-11, CAP-12, CAP-13, CAP-14, CAP-15, CAP-16, CAP-17
 - **With:** Someone who knows what the need is, reading. The owner's reading counts most
 - **Purpose:** Catch a design that has drifted from the need before anything is built on it. The other cases of this kind need a working system.
 

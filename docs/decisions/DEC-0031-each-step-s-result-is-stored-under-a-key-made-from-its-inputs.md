@@ -1,8 +1,8 @@
 # DEC-0031 Each step's result is stored under a key made from its inputs
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-21
-- **Decided by:** Not yet decided
+- **Decided by:** Owner ("The rest of the decision look good", 2026-12-22)
 - **Applies to:** from EL-STEPS, EL-PRODUCED follow parts, provides
 
 ## Context

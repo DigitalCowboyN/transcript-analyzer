@@ -1,8 +1,8 @@
 # DEC-0052 What is on the table is followed point by point
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-22
-- **Decided by:** Not yet decided
+- **Decided by:** Owner ("The rest of the decision look good", 2026-12-22)
 - **Applies to:** from EL-POINTS follow parts, provides, owns; DA-POINT; trace down from UC-16.2
 
 ## Context

@@ -3,7 +3,7 @@
 - **Level:** Software item
 - **Parent:** EL-SYS
 - **Uses:** IF-APP
-- **Technology:** TypeScript, React (DEC-0019, proposed)
+- **Technology:** TypeScript, React (DEC-0019)
 - **Responsibility:** Let people add, read, correct, ask about, and share conversations and findings.
 
 ## Overview

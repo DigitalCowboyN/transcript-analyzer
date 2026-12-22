@@ -13,10 +13,10 @@ rest on.
 - **Goal:** Get out of one conversation everything it holds, for each purpose it serves.
 - **Outcome:** Each purpose has its own artifact, holding what belongs to it, with nothing copied by hand.
 
-### REQ-12.1.1 Recognize what a conversation holds
+### REQ-12.1.1 Offer every artifact it has something for
 
-The system shall recognize the purposes that parts of a conversation serve, such as running a
-meeting, giving user feedback, or making a decision, including several in one conversation.
+The system shall offer each conversation to every artifact for which it holds content (UC-17.2), with
+the statements that belong there.
 
 - **Acceptance:** On the reference meeting, what is told from a user's interview is offered as user feedback, beside the meeting's own decisions and actions.
 - **Priority:** Must

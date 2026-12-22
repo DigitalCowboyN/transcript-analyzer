@@ -1,8 +1,8 @@
 # DEC-0040 The log is also the news
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-22
-- **Decided by:** Not yet decided
+- **Decided by:** Owner ("The rest of the decision look good", 2026-12-22)
 - **Applies to:** from EL-FOLLOW follow parts, provides, owns; from EL-NOTICE, EL-API follow parts
 
 ## Context

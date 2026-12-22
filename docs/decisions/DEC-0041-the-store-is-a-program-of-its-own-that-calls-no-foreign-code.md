@@ -1,8 +1,8 @@
 # DEC-0041 The store is a program of its own that calls no foreign code
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-22
-- **Decided by:** Not yet decided
+- **Decided by:** Owner ("The rest of the decision look good", 2026-12-22)
 - **Applies to:** from EL-STORE follow hosted by
 
 ## Context

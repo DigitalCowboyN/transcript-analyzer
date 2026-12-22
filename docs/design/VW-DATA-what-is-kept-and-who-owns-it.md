@@ -63,6 +63,17 @@ owners:
         title: Correction
         kind: Entity
         relates: [DA-PLACE, DA-CHG, DA-FINDING]
+  EL-LENS:
+    title: Analysis library
+    data:
+      DA-CONTENT:
+        title: Kind of content
+        kind: Entity
+        relates: [DA-LENSDEF, DA-POINT, DA-CTX]
+      DA-LENSDEF:
+        title: Analysis description
+        kind: Entity
+        relates: [DA-SPACE, DA-CONTENT]
   EL-INTAKE:
     title: Intake
     data:
@@ -135,13 +146,6 @@ owners:
         title: Language pack
         kind: Entity
         relates: [DA-ANSREF]
-  EL-LENS:
-    title: Analysis library
-    data:
-      DA-LENSDEF:
-        title: Analysis description
-        kind: Entity
-        relates: [DA-SPACE]
   EL-LOOKS:
     title: Access recorder
     data:
@@ -149,6 +153,13 @@ owners:
         title: Access entry
         kind: Entity
         relates: [DA-ACCT, DA-PROJ]
+  EL-SURVEY:
+    title: Surveyor
+    data:
+      DA-MAP:
+        title: Content map
+        kind: Entity
+        relates: [DA-CONV, DA-STMT, DA-SEG, DA-CONTENT, DA-JUDG]
   EL-METHOD:
     title: Method register
     data:
@@ -169,7 +180,7 @@ owners:
       DA-OVER:
         title: Overview
         kind: Entity
-        relates: [DA-CONV, DA-PROJ, DA-THEMES, DA-ART]
+        relates: [DA-CONV, DA-PROJ, DA-THEMES, DA-ART, DA-MAP]
   EL-USES:
     title: Permitted-use guard
     data:
