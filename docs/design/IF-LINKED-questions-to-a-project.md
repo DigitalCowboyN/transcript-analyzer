@@ -2,13 +2,13 @@
 
 - **Kind:** Call
 - **Provided by:** EL-OPENED
-- **Carries:** DA-CONV, DA-TRN, DA-SPKR, DA-SEG, DA-FINDING, DA-EVID, DA-FIX, DA-WHO, DA-THEMES, DA-STMT, DA-CTX, DA-POINT, DA-ART, DA-USED, DA-MAP
+- **Carries:** DA-SIGHT, DA-CONV, DA-TRN, DA-SPKR, DA-SEG, DA-FINDING, DA-EVID, DA-FIX, DA-WHO, DA-THEMES, DA-STMT, DA-CTX, DA-POINT, DA-ART, DA-USED, DA-MAP
 - **Technology:** Local socket, JSON (DEC-0041)
 - **Responsibility:** Answer about one project from its graph, with the layers of changes asked for.
 
 ## Definition
 
-Every question names a project, any other projects it includes conversations from, the layers of changes that count and their order,
+Every question names a project, the sight it is asked with, the layers of changes that count and their order,
 and a time if not now.
 
 | Question | Returns |

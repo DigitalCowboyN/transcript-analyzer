@@ -2,8 +2,8 @@
 
 - **Level:** Component
 - **Parent:** EL-ACCESS
-- **Uses:** IF-GROUPS
-- **Responsibility:** Say whether a person or program may do one thing to one item.
+- **Uses:** IF-WHOSE, IF-GROUPS
+- **Responsibility:** Say whether a person or program may do one thing to one item, and how much of it they may see.
 
 ## DR-PERMS-001 Know three rights
 
@@ -46,3 +46,31 @@ The permission check shall refuse words, names, and titles to someone who may se
 
 - **Satisfies:** REQ-14.2.2
 - **Acceptance:** Such a person gets a theme with its counts, and is refused each statement behind it.
+
+## DR-PERMS-007 Work out a sight
+
+The permission check shall say for a person, program, or project which statements of each conversation may be seen, in which form, and as of when, from the openings in force at that moment.
+
+- **Satisfies:** REQ-18.2.2, REQ-18.2.3, REQ-18.3.1
+- **Acceptance:** For a generated set of openings, every sight equals one worked out by hand.
+
+## DR-PERMS-008 Give a project one sight
+
+The permission check shall give the same sight to everyone who asks within a project, and take no notice there of what else they may see.
+
+- **Satisfies:** REQ-18.5.3
+- **Acceptance:** A board member and a tester get equal replies to twenty questions asked in the product project.
+
+## DR-PERMS-009 Go by the least open source
+
+The permission check shall count whatever was made from several statements as no more open than the least open of them, unless it is released.
+
+- **Satisfies:** REQ-18.1.3, REQ-18.4.1
+- **Acceptance:** A finding that rests on s7 and s18 of the board meeting example is closed to the product project, and one that rests on s7 and s20 is open.
+
+## DR-PERMS-010 Give whoever runs it no sight
+
+The permission check shall give the owner no sight of a conversation without an opening, and otherwise only its custodian, size, dates, and cost.
+
+- **Satisfies:** REQ-18.1.6
+- **Acceptance:** The owner's requests for ten closed conversations return those four and no title.

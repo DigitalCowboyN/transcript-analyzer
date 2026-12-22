@@ -6,7 +6,7 @@ do not edit by hand (`context-records check` reports it when out of date).
 Rationale, acceptance criteria, and sources are in the capability files: follow the links.
 The method, actors, terms, and open questions are in the [README](README.md).
 
-**17 capabilities, 74 use cases, 301 requirements (158 Must, 121 Should, 22 Could); 8 retired; 37 with a TBD.**
+**18 capabilities, 80 use cases, 340 requirements (187 Must, 131 Should, 22 Could); 8 retired; 38 with a TBD.**
 
 | Capability | Use cases | Requirements |
 | --- | --- | --- |
@@ -23,10 +23,11 @@ The method, actors, terms, and open questions are in the [README](README.md).
 | [CAP-11 Work as teams and individuals](#cap-11-work-as-teams-and-individuals) | 4 | 14 |
 | [CAP-12 Build lasting artifacts from conversations](#cap-12-build-lasting-artifacts-from-conversations) | 4 | 14 |
 | [CAP-13 Answer new kinds of questions](#cap-13-answer-new-kinds-of-questions) | 5 | 33 |
-| [CAP-14 See across the company](#cap-14-see-across-the-company) | 2 | 12 |
+| [CAP-14 See across the company](#cap-14-see-across-the-company) | 2 | 13 |
 | [CAP-15 Work with assistants](#cap-15-work-with-assistants) | 3 | 14 |
 | [CAP-16 Discover what people mean](#cap-16-discover-what-people-mean) | 5 | 28 |
 | [CAP-17 Discover what a conversation is about](#cap-17-discover-what-a-conversation-is-about) | 5 | 23 |
+| [CAP-18 Hold conversations in custody](#cap-18-hold-conversations-in-custody) | 6 | 38 |
 
 ## CAP-01 Capture conversations
 
@@ -61,7 +62,7 @@ Bring transcripts of conversations into the system with what is known about them
 
 | Requirement | Statement | Priority |
 | --- | --- | --- |
-| [REQ-01.3.1](CAP-01-capture-conversations.md#req-0131-group-conversations-into-projects) Group conversations into projects | The system shall let a researcher group conversations into named projects, with each conversation kept in exactly one project, its home. | Must |
+| [REQ-01.3.1](CAP-01-capture-conversations.md#req-0131-group-conversations-into-projects) Group conversations into projects | The system shall let a researcher group conversations into named projects, and take them out again. | Must |
 | [REQ-01.3.2](CAP-01-capture-conversations.md#req-0132-keep-trial-runs-apart-from-real-work) Keep trial runs apart from real work | The system shall keep trial and test analyses separate from real projects, so they never mix into real results. | Should |
 
 ### [UC-01.4 Add a transcript made from a recording](CAP-01-capture-conversations.md#uc-014-add-a-transcript-made-from-a-recording)
@@ -470,8 +471,8 @@ Treat what participants said as the sensitive material it is: only the right peo
 
 | Requirement | Statement | Priority |
 | --- | --- | --- |
-| [REQ-09.1.1](CAP-09-protect-participants.md#req-0911-restrict-access) Restrict access | The system shall let only people allowed into a project, or allowed to look across the company (UC-14.2), see its conversations, findings, and exports. | Must |
-| [REQ-09.1.2](CAP-09-protect-participants.md#req-0912-record-access) Record access | The system shall record who viewed or exported each project, and when. | Could |
+| [REQ-09.1.1](CAP-09-protect-participants.md#req-0911-restrict-access) Restrict access | The system shall show anything of a conversation or a project only to people to whom it was opened (UC-18.2, REQ-07.3.1) or who may look across the company (UC-14.2). | Must |
+| [REQ-09.1.2](CAP-09-protect-participants.md#req-0912-record-access) Record access | The system shall record who viewed or exported each conversation and project, which part, in which form and state, and when. | Must |
 
 ### [UC-09.2 Control where conversations go](CAP-09-protect-participants.md#uc-092-control-where-conversations-go)
 
@@ -492,7 +493,7 @@ Treat what participants said as the sensitive material it is: only the right peo
 | [REQ-09.3.1](CAP-09-protect-participants.md#req-0931-remove-a-conversation-completely) Remove a conversation completely | The system shall remove a conversation together with everything derived from it: findings, corrections, themes, and exports it keeps. | Must |
 | [REQ-09.3.2](CAP-09-protect-participants.md#req-0932-remove-a-participant) Remove a participant | The system shall remove everything a participant said, and the findings that rest on it, from every conversation in a project. | Should |
 | [REQ-09.3.3](CAP-09-protect-participants.md#req-0933-confirm-removal) Confirm removal | The system shall confirm a removal once it is complete, saying what was removed. | Should |
-| [REQ-09.3.4](CAP-09-protect-participants.md#req-0934-remove-a-project-completely) Remove a project completely | The system shall remove a project together with its conversations, lenses of its own, themes, corrections, and everything derived from them. | Should |
+| [REQ-09.3.4](CAP-09-protect-participants.md#req-0934-remove-a-project-completely) Remove a project completely | The system shall remove a project together with everything made in it, and leave its conversations with their custodians. | Should |
 
 ### [UC-09.4 Share findings without identifying participants](CAP-09-protect-participants.md#uc-094-share-findings-without-identifying-participants)
 
@@ -582,7 +583,7 @@ Serve teams and the individuals in them, whose needs differ. A person's own note
 | --- | --- | --- |
 | [REQ-11.1.1](CAP-11-work-as-teams-and-individuals.md#req-1111-personal-and-team-spaces) Personal and team spaces | The system shall give each person a personal space and each team a team space, and keep every project in exactly one space. | Must |
 | [REQ-11.1.2](CAP-11-work-as-teams-and-individuals.md#req-1112-personal-work-is-private) Personal work is private | The system shall show what is in a personal space only to the person it belongs to, until they share it. | Must |
-| [REQ-11.1.3](CAP-11-work-as-teams-and-individuals.md#req-1113-bring-personal-work-to-the-team) Bring personal work to the team | The system shall let a person move or copy a project or conversation from their personal space into the space of a team they belong to. | Should |
+| [REQ-11.1.3](CAP-11-work-as-teams-and-individuals.md#req-1113-bring-personal-work-to-the-team) Bring personal work to the team | The system shall let a person bring a project or conversation from their personal space to a team they belong to, by handing it over or by opening it to them. | Should |
 | [REQ-11.1.4](CAP-11-work-as-teams-and-individuals.md#req-1114-belong-to-several-teams) Belong to several teams | The system shall let a person belong to more than one team while keeping each team's work apart. | Should |
 
 ### [UC-11.2 Handle each kind of conversation in its own way](CAP-11-work-as-teams-and-individuals.md#uc-112-handle-each-kind-of-conversation-in-its-own-way)
@@ -767,6 +768,7 @@ Let a few trusted people ask what all of the company's conversations show togeth
 | [REQ-14.2.4](CAP-14-see-across-the-company.md#req-1424-keep-to-what-participants-agreed-to) Keep to what participants agreed to | The system shall use a conversation in the wider view only where its participants agreed to use outside the team. | Must |
 | [REQ-14.2.5](CAP-14-see-across-the-company.md#req-1425-let-teams-know) Let teams know | The system shall show each team whether its material is open to the wider view, to whom, and when it was used. | Must |
 | [REQ-14.2.6](CAP-14-see-across-the-company.md#req-1426-protect-people-in-small-groups) Protect people in small groups | The system shall withhold a pattern that rests on fewer people than a set number from anyone allowed to see only patterns. | Should |
+| [REQ-14.2.7](CAP-14-see-across-the-company.md#req-1427-keep-to-what-custodians-opened) Keep to what custodians opened | The system shall take a conversation, or a part of one, into the wider view only where its custodian has opened it to that. | Must |
 
 
 ## CAP-15 Work with assistants
@@ -938,3 +940,88 @@ Find out what a conversation is, what it is about, which kinds of content it hol
 | [REQ-17.5.3](CAP-17-discover-what-a-conversation-is-about.md#req-1753-look-again-when-more-is-known) Look again when more is known | The system shall bring what a conversation is said to hold up to date when its statements are understood, or corrected, in a way that bears on it, and keep what was said before in its history. | Must |
 | [REQ-17.5.4](CAP-17-discover-what-a-conversation-is-about.md#req-1754-add-a-kind-by-describing-it) Add a kind by describing it | The system shall let a person add a conversation kind or a kind of content by describing it with examples, and look for it in conversations that are already there. | Must |
 | [REQ-17.5.5](CAP-17-discover-what-a-conversation-is-about.md#req-1755-measure-it) Measure it | The system shall report for each kind of content how often it was missed, how often it was named where there was none, and how far its places were off, on conversations marked by people. | Must |
+
+
+## CAP-18 Hold conversations in custody
+
+Make sure that someone answers for every conversation, and that each person sees of it what they should and no more. Three things are kept apart that are easily taken for one: the transcript, which never changes; its enriched version, which goes on changing; and the insights drawn from it, which travel furthest. A product team can then learn what a board meeting said about its product, and nothing of what the leadership said among themselves in the same hour. [Full text](CAP-18-hold-conversations-in-custody.md).
+
+### [UC-18.1 Know whose a conversation is](CAP-18-hold-conversations-in-custody.md#uc-181-know-whose-a-conversation-is)
+
+**Custodian:** Be the one who answers for a conversation, and be known as such.
+
+| Requirement | Statement | Priority |
+| --- | --- | --- |
+| [REQ-18.1.1](CAP-18-hold-conversations-in-custody.md#req-1811-one-custodian) One custodian | The system shall keep for each conversation exactly one custodian, a person or a team, from its arrival to its removal. | Must |
+| [REQ-18.1.2](CAP-18-hold-conversations-in-custody.md#req-1812-the-custodian-decides) The custodian decides | The system shall let only its custodian open a conversation to others, hand it on, or have it removed, apart from removals that a participant or its retention period asks for. | Must |
+| [REQ-18.1.3](CAP-18-hold-conversations-in-custody.md#req-1813-custody-covers-what-is-made-from-it) Custody covers what is made from it | The system shall keep everything made from a conversation within what its custodian opened or released, whoever made it and whenever. | Must |
+| [REQ-18.1.4](CAP-18-hold-conversations-in-custody.md#req-1814-hand-custody-on) Hand custody on | The system shall let a custodian hand a conversation to another person or team, once they accept it, with everything that was opened staying as it was. | Must |
+| [REQ-18.1.5](CAP-18-hold-conversations-in-custody.md#req-1815-never-without-a-custodian) Never without a custodian | The system shall pass a conversation whose custodian leaves to someone the owner names, and open it to nobody new until then. | Must |
+| [REQ-18.1.6](CAP-18-hold-conversations-in-custody.md#req-1816-running-it-is-not-reading-it) Running it is not reading it | The system shall give whoever runs it no words, titles, or insights of a conversation that its custodian has not opened to them. | Should |
+
+### [UC-18.2 Open a conversation to the right people](CAP-18-hold-conversations-in-custody.md#uc-182-open-a-conversation-to-the-right-people)
+
+**Custodian:** Let others work with a conversation, as far as they need to.
+
+| Requirement | Statement | Priority |
+| --- | --- | --- |
+| [REQ-18.2.1](CAP-18-hold-conversations-in-custody.md#req-1821-closed-until-opened) Closed until opened | The system shall show a new conversation to its custodian alone, until they, or a default they set for its kind, open it. | Must |
+| [REQ-18.2.2](CAP-18-hold-conversations-in-custody.md#req-1822-open-to-people-teams-and-projects) Open to people, teams, and projects | The system shall let a custodian open a conversation to people, to teams, and to projects. | Must |
+| [REQ-18.2.3](CAP-18-hold-conversations-in-custody.md#req-1823-choose-what-is-opened) Choose what is opened | The system shall let a custodian open the transcript, the enriched version, or only the insights drawn from it, each without the others. | Must |
+| [REQ-18.2.4](CAP-18-hold-conversations-in-custody.md#req-1824-as-it-stands-or-as-it-stood) As it stands, or as it stood | The system shall let a custodian open an enriched version either with every later change or as it stood at a moment they choose. | Should |
+| [REQ-18.2.5](CAP-18-hold-conversations-in-custody.md#req-1825-end-what-was-opened) End what was opened | The system shall end an opening on the date set for it or when the custodian says so, from the next request on. | Must |
+| [REQ-18.2.6](CAP-18-hold-conversations-in-custody.md#req-1826-see-it-as-they-see-it) See it as they see it | The system shall show a custodian exactly what a given person, team, or project sees of a conversation, before it is opened and after. | Should |
+| [REQ-18.2.7](CAP-18-hold-conversations-in-custody.md#req-1827-ask-for-more) Ask for more | The system shall let a person ask a custodian to open something, and tell them nothing about it by the asking. | Could |
+
+### [UC-18.3 Open part of a conversation](CAP-18-hold-conversations-in-custody.md#uc-183-open-part-of-a-conversation)
+
+**Custodian:** Let the product team see what a board meeting said about their product, and nothing else of it.
+
+| Requirement | Statement | Priority |
+| --- | --- | --- |
+| [REQ-18.3.1](CAP-18-hold-conversations-in-custody.md#req-1831-draw-lines-within-a-conversation) Draw lines within a conversation | The system shall let a custodian give any run of statements an audience of its own. | Must |
+| [REQ-18.3.2](CAP-18-hold-conversations-in-custody.md#req-1832-show-nothing-of-the-rest) Show nothing of the rest | The system shall show those who may see only a part no words, speakers, subjects, or insights of the rest. | Must |
+| [REQ-18.3.3](CAP-18-hold-conversations-in-custody.md#req-1833-keep-the-rest-out-of-what-an-open-part-is-said-to-mean) Keep the rest out of what an open part is said to mean | The system shall let nothing in the enriched version of an opened part tell what only the closed rest tells. | Must |
+| [REQ-18.3.4](CAP-18-hold-conversations-in-custody.md#req-1834-say-that-it-is-not-everything) Say that it is not everything | The system shall tell whoever sees a part, or an answer that something was left out of, that it is not everything, and not what is missing. | Must |
+| [REQ-18.3.5](CAP-18-hold-conversations-in-custody.md#req-1835-suggest-where-to-draw-the-lines) Suggest where to draw the lines | The system shall suggest to a custodian which statements may need to stay closed, how likely each is, and for what reason, such as talk about a person who is not present, pay, health, legal advice, or plans not yet announced. | Should |
+| [REQ-18.3.6](CAP-18-hold-conversations-in-custody.md#req-1836-open-nothing-on-a-likelihood) Open nothing on a likelihood | The system shall open nothing that a person, or a default a person set, has not opened, however sure it is. | Must |
+| [REQ-18.3.7](CAP-18-hold-conversations-in-custody.md#req-1837-keep-the-lines-where-they-were-drawn) Keep the lines where they were drawn | The system shall keep each audience with its statements when a conversation is corrected, divided differently, or understood anew. | Must |
+| [REQ-18.3.8](CAP-18-hold-conversations-in-custody.md#req-1838-tell-when-an-open-statement-looks-different) Tell when an open statement looks different | The system shall tell the custodian when an opened statement comes to be understood as something that may need to stay closed. | Should |
+
+### [UC-18.4 Pass on an insight without its source](CAP-18-hold-conversations-in-custody.md#uc-184-pass-on-an-insight-without-its-source)
+
+**Custodian:** Let people act on what a conversation showed when they may not see the conversation.
+
+| Requirement | Statement | Priority |
+| --- | --- | --- |
+| [REQ-18.4.1](CAP-18-hold-conversations-in-custody.md#req-1841-no-more-open-than-what-it-rests-on) No more open than what it rests on | The system shall show an insight only to those who may see insights from everything it rests on, unless it was released. | Must |
+| [REQ-18.4.2](CAP-18-hold-conversations-in-custody.md#req-1842-release-an-insight) Release an insight | The system shall release an insight to people who may not see what it rests on only after its custodian has read it as it will be shown, and said yes. | Must |
+| [REQ-18.4.3](CAP-18-hold-conversations-in-custody.md#req-1843-point-out-what-would-give-it-away) Point out what would give it away | The system shall show a custodian, before a release, which words of the text repeat a closed statement, and how likely it is that the text tells what only a closed one tells. | Should |
+| [REQ-18.4.4](CAP-18-hold-conversations-in-custody.md#req-1844-say-that-something-stands-behind-it) Say that something stands behind it | The system shall show with a released insight that it rests on something closed, who released it and when, and whom to ask. | Must |
+| [REQ-18.4.5](CAP-18-hold-conversations-in-custody.md#req-1845-keep-a-release-as-it-was-read) Keep a release as it was read | The system shall show a released insight in the words its custodian read, and ask them to look again when what it rests on has changed. | Must |
+| [REQ-18.4.6](CAP-18-hold-conversations-in-custody.md#req-1846-ask-every-custodian) Ask every custodian | The system shall release an insight that rests on conversations of several custodians only when each of them has said yes. | Must |
+
+### [UC-18.5 Take a conversation into a project](CAP-18-hold-conversations-in-custody.md#uc-185-take-a-conversation-into-a-project)
+
+**Researcher:** Work with conversations that others answer for.
+
+| Requirement | Statement | Priority |
+| --- | --- | --- |
+| [REQ-18.5.1](CAP-18-hold-conversations-in-custody.md#req-1851-in-any-number-of-projects) In any number of projects | The system shall let a conversation be part of any number of projects without being copied or changing hands. | Must |
+| [REQ-18.5.2](CAP-18-hold-conversations-in-custody.md#req-1852-on-the-terms-it-was-given) On the terms it was given | The system shall take a conversation into a project only as its custodian allows: which part, in which form, for which purpose, and for how long. | Must |
+| [REQ-18.5.3](CAP-18-hold-conversations-in-custody.md#req-1853-a-project-sees-what-it-was-given) A project sees what it was given | The system shall show and use in a project the same of each conversation for everyone in it, whatever any of them may see elsewhere. | Must |
+| [REQ-18.5.4](CAP-18-hold-conversations-in-custody.md#req-1854-keep-a-projects-work-its-own) Keep a project's work its own | The system shall keep the findings, corrections, and notes made in a project with that project, until the custodian takes them into the conversation. | Should |
+| [REQ-18.5.5](CAP-18-hold-conversations-in-custody.md#req-1855-take-it-back) Take it back | The system shall close to a project, when a conversation is taken back from it, the words and every insight that rests on them, and say at each place that something was taken back. | Must |
+| [REQ-18.5.6](CAP-18-hold-conversations-in-custody.md#req-1856-see-how-far-it-has-gone) See how far it has gone | The system shall show a custodian every project, artifact, release, and reader that a conversation or a part of it has reached. | Must |
+| [REQ-18.5.7](CAP-18-hold-conversations-in-custody.md#req-1857-tell-when-a-project-grows) Tell when a project grows | The system shall tell a custodian when more people come into a project that holds their conversation, and close it to them until the custodian agrees where they asked for that. | Should |
+| [REQ-18.5.8](CAP-18-hold-conversations-in-custody.md#req-1858-point-out-what-a-project-was-not-given) Point out what a project was not given | The system shall point out to someone who writes in a project any words that repeat a statement they may see elsewhere and the project was not given. | Should |
+
+### [UC-18.6 Account for what happened to a conversation](CAP-18-hold-conversations-in-custody.md#uc-186-account-for-what-happened-to-a-conversation)
+
+**Custodian:** Show, when asked, where a conversation has been and in whose hands.
+
+| Requirement | Statement | Priority |
+| --- | --- | --- |
+| [REQ-18.6.1](CAP-18-hold-conversations-in-custody.md#req-1861-keep-the-whole-history-of-custody) Keep the whole history of custody | The system shall record when and from whom a conversation came, each custodian, each opening and release with what it covered, and when each ended. | Must |
+| [REQ-18.6.2](CAP-18-hold-conversations-in-custody.md#req-1862-say-who-could-see-it) Say who could see it | The system shall say who could see a given statement at a given time, in which form, and by whose leave. | Should |
+| [REQ-18.6.3](CAP-18-hold-conversations-in-custody.md#req-1863-show-that-the-transcript-is-the-one-that-came) Show that the transcript is the one that came | The system shall show for any conversation whether its transcript is still exactly the one that arrived, and what was taken out of it if not. | Must |

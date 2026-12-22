@@ -8,8 +8,8 @@
 
 ## Procedure
 
-Have a scripted assistant do every task a person can, for people with each set of rights, within small and large lengths, and with invented evidence. Have it ask ten questions about meaning, ask for the words behind each reply, and read one statement differently.
+Have a scripted assistant do every task a person can, for people with each set of rights, within small and large lengths, and with invented evidence. Send it into a project that sees less than its person does. Have it ask ten questions about meaning, ask for the words behind each reply, and read one statement differently.
 
 ## Pass when
 
-Everything its person may do is done and signed, everything else is refused, replies keep to their length and name what they left out, and nothing without evidence is taken. The ten replies hold what a person marked, with the words as they were said, and the different reading is kept beside what stands and changes nothing.
+Everything its person may do in that place is done and signed, everything else is refused, replies keep to their length and name what they left out, and nothing without evidence is taken. The ten replies hold what a person marked, with the words as they were said, and the different reading is kept beside what stands and changes nothing.

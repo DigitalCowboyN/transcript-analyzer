@@ -7,7 +7,7 @@
 
 | Class | Data items | Backed up | When a method improves |
 | --- | --- | --- | --- |
-| Lasting | DA-ACCT, DA-SPACE, DA-PROJ, DA-CONV, DA-ORIG, DA-PERMIT, DA-LENSDEF, DA-FIX, DA-CHG, DA-REMARK, DA-SHARED, DA-RUN | yes | untouched |
+| Lasting | DA-ACCT, DA-SPACE, DA-PROJ, DA-CONV, DA-ORIG, DA-PERMIT, DA-LENSDEF, DA-FIX, DA-CHG, DA-REMARK, DA-SHARED, DA-RUN, DA-HELD, DA-OPENING, DA-PASSED | yes | untouched |
 | Produced | DA-TRN, DA-SPKR, DA-SEG, DA-FINDING, DA-EVID, DA-WHO, DA-THEMES | the sets people have seen | made again; seen sets are kept |
 | Operating | DA-LOOK, DA-SPEND, DA-SERVICE, DA-METHV, DA-CARD, DA-GONE | yes | added to |
 

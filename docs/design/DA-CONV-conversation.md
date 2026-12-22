@@ -2,7 +2,7 @@
 
 - **Kind:** Entity
 - **Owner:** EL-INTAKE
-- **Relates to:** DA-PROJ, DA-ORIG, DA-PERMIT, DA-SPKR
+- **Relates to:** DA-SPACE, DA-ORIG, DA-PERMIT, DA-SPKR
 - **Meaning:** One recorded talk, or one person's note, and what is known about it.
 
 ## Fields
@@ -15,6 +15,7 @@
 | Recording | a reference to the source, if there is one |
 | Languages | found for the whole |
 | Added by, added at | an account and a time |
+| Custodian | see DA-HELD |
 
 ## DR-CONV-001 Keep context as a lasting record
 

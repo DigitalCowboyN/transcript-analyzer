@@ -110,6 +110,12 @@ intent:
       DR-WIDE-008:
         title: Hold back small groups
         record: EL-WIDE
+  REQ-14.2.7:
+    title: Keep to what custodians opened
+    satisfied_by:
+      DR-WIDE-009:
+        title: Take in what was opened to it
+        record: EL-WIDE
 standalone: {}
 ```
 <!-- end map -->

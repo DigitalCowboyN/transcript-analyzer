@@ -8,6 +8,7 @@ by `context-records index`; do not edit by hand. The format is in
 
 | Case | Method | Level | Verifies | Relies on | Latest result |
 | --- | --- | --- | --- | --- | --- |
+| [VER-ACCOUNT Where a conversation has been can be shown](VER-ACCOUNT-where-a-conversation-has-been-can-be-shown.md) | Test | Component integration test | DR-CUSTODY-008, DR-CUSTODY-009, DR-CUSTODY-012, DR-LOOKS-001 | REF-BOARD | Not run |
 | [VER-ANCHOR Corrections find their finding again](VER-ANCHOR-corrections-find-their-finding-again.md) | Test | Unit test | DR-ANCHOR-001, DR-ANCHOR-002 | REF-ANSWERS | Not run |
 | [VER-APART The evaluation tool and its data stay apart](VER-APART-the-evaluation-tool-and-its-data-stay-apart.md) | Inspection | Item test | DR-EVAL-001, DR-GOLD-003, DR-EVALRT-001, DR-TESTENV-001 | REF-ANSWERS, REF-PRIVATE | Not run |
 | [VER-ARTIFACT Artifacts last, grow, and stay honest](VER-ARTIFACT-artifacts-last-grow-and-stay-honest.md) | Test | Component integration test | DR-ARTIF-001, DR-ARTIF-002, DR-ARTIF-003, DR-ARTIF-004, DR-ARTIF-005, DR-ARTIF-006, DR-ARTIF-007, DR-ARTIF-008, DR-USED-001, DR-ISSUE-001, DR-PARTS-001, DR-REMOVE-007, DR-ARTIF-009 | REF-ANSWERS, REF-SERIES | Not run |
@@ -20,6 +21,8 @@ by `context-records index`; do not edit by hand. The format is in
 | [VER-COST Cost is known before and after](VER-COST-cost-is-known-before-and-after.md) | Test | Component integration test | DR-COST-001, DR-COST-002, DR-COST-003 | REF-ANSWERS | Not run |
 | [VER-COUNT Numbers are counted](VER-COUNT-numbers-are-counted.md) | Test | Unit test | DR-COUNT-001, DR-COUNT-002, DR-COUNT-003, DR-COUNT-004 | REF-SCALE, REF-SERIES | Not run |
 | [VER-CURRENT One current analysis](VER-CURRENT-one-current-analysis.md) | Test | Component integration test | DR-COMP-001, DR-COMP-002, DR-COMP-003, DR-COMP-004, DR-COMP-005, DR-CURRENT-001, DR-FINDING-001, DR-FINDING-002 | REF-ANSWERS | Not run |
+| [VER-CUSTDESK A custodian can do it alone](VER-CUSTDESK-a-custodian-can-do-it-alone.md) | Test | System test | DR-WCUST-001, DR-WCUST-002, DR-WCUST-003, DR-WCUST-004, DR-WCUST-005, DR-WCUST-006 | REF-BOARD | Not run |
+| [VER-CUSTODY Every conversation is in one pair of hands](VER-CUSTODY-every-conversation-is-in-one-pair-of-hands.md) | Test | Component integration test | DR-CUSTODY-001, DR-CUSTODY-002, DR-CUSTODY-003, DR-CUSTODY-004, DR-CUSTODY-005, DR-CUSTODY-006, DR-CUSTODY-007, DR-CUSTODY-010, DR-CUSTODY-011, DR-OPENING-001, DR-TEAMS-003, DR-TEAMS-011, DR-PROJ-001, DR-NOTICE-007 | REF-BOARD | Not run |
 | [VER-DATE Relative dates](VER-DATE-relative-dates.md) | Test | Unit test | DR-DATE-001, DR-DATE-002 | REF-ANSWERS | Not run |
 | [VER-DESCRIBE Analyses are descriptions](VER-DESCRIBE-analyses-are-descriptions.md) | Test | Component integration test | DR-LENS-009, DR-LENS-010, DR-LENS-017, DR-LENS-018, DR-WLENS-004, DR-STUDY-001, DR-STUDY-002, DR-STUDY-003, DR-STUDY-004, DR-STEPS-010 | REF-SERIES, REF-COMPANY | Not run |
 | [VER-DESK Correcting and settling in place](VER-DESK-correcting-and-settling-in-place.md) | Test | Component integration test | DR-WFIX-001, DR-WFIX-002, DR-WFIX-003, DR-WFIX-004, DR-WFIX-006, DR-WFIX-007, DR-WDESK-001, DR-WDESK-002, DR-WDESK-003, DR-WLIVE-001, DR-WLIVE-002 | REF-ANSWERS | Not run |
@@ -43,6 +46,7 @@ by `context-records index`; do not edit by hand. The format is in
 | [VER-LANGUAGE A language is added and taken away](VER-LANGUAGE-a-language-is-added-and-taken-away.md) | Test | Component integration test | DR-ROUTE-001, DR-ROUTE-002, DR-ROUTE-003, DR-PACKS-001, DR-PLUGIN-002, DR-PLUGIN-003, DR-LANG-001, DR-LANG-002, DR-LANG-003, DR-LCONV-001, DR-LGUIDE-001, DR-LREF-001, DR-EN-001, DR-EN-002, DR-LANGQ-001, DR-SVC-004, DR-SYS-013 | REF-ANSWERS, REF-PACK | Not run |
 | [VER-LAYERS Parts keep to their place](VER-LAYERS-parts-keep-to-their-place.md) | Inspection | Component integration test | DR-SVC-001, DR-SVC-005, DR-CUR-001, DR-WRITER-001, DR-KEEP-001, DR-OPREC-001, DR-PACKS-002, DR-PLUGIN-001 | — | Not run |
 | [VER-LENSES Lenses are data](VER-LENSES-lenses-are-data.md) | Test | Component integration test | DR-LENS-001, DR-LENS-002, DR-LENS-003, DR-LENS-008, DR-LENSDEF-001 | REF-ANSWERS | Not run |
+| [VER-LINES Where lines may be needed is suggested](VER-LINES-where-lines-may-be-needed-is-suggested.md) | Test | Component integration test | DR-SURVEY-011, DR-SURVEY-012 | REF-BOARD, REF-PRIVATE | Not run |
 | [VER-MEANING Every statement is understood, or said not to be](VER-MEANING-every-statement-is-understood-or-said-not-to-be.md) | Test | Component integration test | DR-MEANING-001, DR-MEANING-002, DR-MEANING-003, DR-MEANING-004, DR-MEANING-005, DR-MEANING-006, DR-MEANING-007, DR-MEANING-009, DR-MEANING-010, DR-MEANING-011, DR-MEANING-012, DR-MEANING-013, DR-MEANING-014, DR-CTX-002, DR-JUDG-001, DR-POINT-001, DR-EXT-012, DR-MEANING-015 | REF-ANSWERS, REF-LONG, REF-REPLIES, REF-SHORT | Not run |
 | [VER-METHODS A method earns its place](VER-METHODS-a-method-earns-its-place.md) | Test | Component integration test | DR-COMPARE-001, DR-COMPARE-002, DR-COMPARE-003, DR-METHOD-001, DR-METHOD-002, DR-METHOD-003, DR-METHOD-004, DR-METHOD-005, DR-MLIFE-001, DR-SYS-007 | REF-ANSWERS, REF-FAULTS | Not run |
 | [VER-NEWS News arrives once and says little](VER-NEWS-news-arrives-once-and-says-little.md) | Test | Component integration test | DR-NOTICE-001, DR-NOTICE-002, DR-NOTICE-003, DR-NOTICE-004, DR-NOTICE-005, DR-FOLLOW-001, DR-FOLLOW-002, DR-HOOK-001 | REF-ANSWERS | Not run |
@@ -59,6 +63,7 @@ by `context-records index`; do not edit by hand. The format is in
 | [VER-QUOTE Quotes are found where they were said](VER-QUOTE-quotes-are-found-where-they-were-said.md) | Test | Unit test | DR-QUOTE-001, DR-QUOTE-002, DR-QUOTE-003 | REF-ANSWERS | Not run |
 | [VER-READER From a finding to its words](VER-READER-from-a-finding-to-its-words.md) | Test | Component integration test | DR-WREAD-001, DR-WREAD-002, DR-WREAD-003, DR-WREAD-005, DR-WREAD-006, DR-UI-001, DR-WFIND-001, DR-WASK-001 | REF-ANSWERS | Not run |
 | [VER-RECIPE The key names the inputs](VER-RECIPE-the-key-names-the-inputs.md) | Test | Unit test | DR-RECIPE-001 | — | Not run |
+| [VER-RELEASE An insight goes out only past a person](VER-RELEASE-an-insight-goes-out-only-past-a-person.md) | Test | Component integration test | DR-RELEASE-001, DR-RELEASE-002, DR-RELEASE-003, DR-RELEASE-004, DR-RELEASE-005, DR-RELEASE-006, DR-WAYOUT-001 | REF-BOARD, REF-REPLIES | Not run |
 | [VER-REMOVAL What is removed is gone](VER-REMOVAL-what-is-removed-is-gone.md) | Test | System test | DR-REMOVE-001, DR-REMOVE-002, DR-REMOVE-003, DR-REMOVE-004, DR-REMOVE-005, DR-REMOVE-006, DR-REMOVE-008, DR-GONE-001, DR-SYS-012 | REF-ANSWERS | Not run |
 | [VER-REQUESTS Requests are published, refused alike, and quick](VER-REQUESTS-requests-are-published-refused-alike-and-quick.md) | Test | Component integration test | DR-API-001, DR-API-002, DR-API-003, DR-API-004, DR-API-005, DR-APP-001, DR-APP-002, DR-APP-003, DR-APP-004, DR-TOOLS-001, DR-TOOLS-002, DR-LIVE-001, DR-LIVE-002 | REF-ANSWERS | Not run |
 | [VER-RESTORE The project comes back](VER-RESTORE-the-project-comes-back.md) | Test | System test | DR-BACKUP-001, DR-BACKUP-002, DR-BACKUP-003, DR-BACKUP-004, DR-BACKUP-005, DR-SNAP-001, DR-COPY-001, DR-SYS-014 | REF-ANSWERS | Not run |
@@ -71,6 +76,7 @@ by `context-records index`; do not edit by hand. The format is in
 | [VER-SECRETS Secrets and keys are where they should be](VER-SECRETS-secrets-and-keys-are-where-they-should-be.md) | Inspection | Item test | DR-SIGNIN-001, DR-RECS-002, DR-AIP-001, DR-STORE-003 | — | Not run |
 | [VER-SHARED A shared reading shows that and no more](VER-SHARED-a-shared-reading-shows-that-and-no-more.md) | Test | Component integration test | DR-SHARE-001, DR-SHARE-002, DR-SHARE-003, DR-SHARE-004, DR-READ-001, DR-WSHARE-002 | REF-ANSWERS | Not run |
 | [VER-SHOWN People can do these alone](VER-SHOWN-people-can-do-these-alone.md) | Demonstration | Component integration test | DR-WASK-002, DR-WFIND-002, DR-WLENS-002, DR-WLIB-001, DR-WLIB-004, DR-WLIB-005, DR-WOWN-004, DR-WSHARE-001, DR-WTEAM-001, DR-WTEAM-002, DR-UI-002 | REF-ANSWERS | Not run |
+| [VER-SIGHT What is closed shows nowhere](VER-SIGHT-what-is-closed-shows-nowhere.md) | Test | System test | DR-PERMS-007, DR-PERMS-008, DR-PERMS-009, DR-PERMS-010, DR-CLOSED-001, DR-CLOSED-002, DR-CLOSED-003, DR-COPIES-007, DR-COPIES-008, DR-MEANING-016, DR-OPENED-006, DR-AGENT-010, DR-WIDE-009, DR-ARTIF-009 | REF-BOARD | Not run |
 | [VER-SPACES Every project has one home](VER-SPACES-every-project-has-one-home.md) | Test | Component integration test | DR-TEAMS-001, DR-TEAMS-002, DR-TEAMS-003, DR-TEAMS-004, DR-TEAMS-005, DR-TEAMS-006, DR-TEAMS-007, DR-TEAMS-008, DR-TEAMS-009, DR-PROJ-001 | REF-ANSWERS | Not run |
 | [VER-SPEAKERS Speakers are told apart](VER-SPEAKERS-speakers-are-told-apart.md) | Test | Component integration test | DR-SPEAK-001, DR-SPEAK-002, DR-SPEAK-003, DR-SPEAK-004, DR-SPEAK-005, DR-SPEAK-007 | REF-ANSWERS, REF-LONG | Not run |
 | [VER-SPEED Quick enough to work with](VER-SPEED-quick-enough-to-work-with.md) | Test | System test | DR-SYS-008, DR-SYS-009, DR-SVC-002 | REF-ANSWERS, REF-SCALE | Not run |
@@ -93,6 +99,7 @@ by `context-records index`; do not edit by hand. The format is in
 | --- | --- | --- | --- | --- |
 | [VAL-ASKMORE A question nobody planned for](VAL-ASKMORE-a-question-nobody-planned-for.md) | CAP-13 | Two researchers | — | Not run |
 | [VAL-ASSIST The assistant one already uses](VAL-ASSIST-the-assistant-one-already-uses.md) | CAP-15 | Three people who work with an assistant every day | — | Not run |
+| [VAL-BOARDROOM A meeting one would not have shared](VAL-BOARDROOM-a-meeting-one-would-not-have-shared.md) | CAP-18 | Someone who answers for confidential meetings, and two people who need something from one | — | Not run |
 | [VAL-COMPANY What no team could see](VAL-COMPANY-what-no-team-could-see.md) | CAP-14 | One person who looks across teams, and the leads of three teams | — | Not run |
 | [VAL-FINDOUT Questions across a project](VAL-FINDOUT-questions-across-a-project.md) | CAP-06 | Two researchers with a project of twenty conversations or more | — | Not run |
 | [VAL-GLANCE A stranger's conversations at a glance](VAL-GLANCE-a-stranger-s-conversations-at-a-glance.md) | CAP-17 | A researcher who takes over a project of twenty conversations from someone else | — | Not run |
@@ -111,6 +118,7 @@ by `context-records index`; do not edit by hand. The format is in
 | Set | Holds | Changes when |
 | --- | --- | --- |
 | [REF-ANSWERS Reference conversations and their answers](REF-ANSWERS-reference-conversations-and-their-answers.md) | Five conversations written for this project, in every labeling state, with hand-checked answers: findings with their evidence, speakers, names, and what is deliberately uncertain. Still to add: topics, links between conversations, and wordings that say something else than their evidence. Together they are the reference project, with people and organizations that recur across them. | A conversation shows an answer to be wrong, or a new finding type or labeling state needs covering. Never because a method scores badly. |
+| [REF-BOARD A meeting of which a part is closed](REF-BOARD-a-meeting-of-which-a-part-is-closed.md) | Made-up meetings whose closed part holds secrets that also shine through the open one: in what "that" stands for, in a reason, in a date that moves, in who is missing from the next meeting. Each comes with two different closed parts of the same length, with lines drawn by hand, the opened part as it should be understood by itself, and texts that do and do not give the closed part away. The first, with one closed part, is written ([board-meeting](../../data/examples/board-meeting/README.md)); five more and the second closed parts are still to be written. | Someone finds another way in which a closed part shows through. |
 | [REF-COMPANY A small company](REF-COMPANY-a-small-company.md) | Three teams with four projects each, made from the other reference sets, with one theme under three names, one customer in all three, two decisions that clash, one team closed to the asker, conversations not agreed to for use outside the team, a personal space with a phrase found nowhere else, and a theme of four people. A generated one of the size of 1,000 projects stands beside it. | A rule on the wider view changes. Not written yet. |
 | [REF-FAULTS Inputs with planted faults](REF-FAULTS-inputs-with-planted-faults.md) | Damaged, empty, and undecodable files; hand-off documents with contradictions; candidates with invented quotes; replies that are broken, cut off, or refused; predictions whose right score was worked out by hand; and one stand-in method that ignores everything after a set length. | A new way to fail is found; the case that found it is added. |
 | [REF-LONG Long reference conversations](REF-LONG-long-reference-conversations.md) | Conversations of several hours written for this project, each with a decision reversed hours later, an owner named long after the action, a decision said twice in different words, a statement that crosses a likely cut, and a reference back to something said much earlier. | As for the reference conversations. Not written yet. |
@@ -155,6 +163,7 @@ part they belong to. That can be right; each is worth a look.
 - DR-AGENT-007 pairs with Component integration test and is verified at Item test
 - DR-AGENT-008 pairs with Component integration test and is verified at Item test
 - DR-AGENT-009 pairs with Component integration test and is verified at Item test
+- DR-AGENT-010 pairs with Component integration test and is verified at System test
 - DR-ARTIF-010 pairs with Component integration test and is verified at Item integration test
 - DR-BACKUP-001 pairs with Component integration test and is verified at System test
 - DR-BACKUP-002 pairs with Component integration test and is verified at System test
@@ -162,6 +171,8 @@ part they belong to. That can be right; each is worth a look.
 - DR-BACKUP-004 pairs with Component integration test and is verified at System test
 - DR-BACKUP-005 pairs with Component integration test and is verified at System test
 - DR-COPIES-004 pairs with Component integration test and is verified at System test
+- DR-COPIES-007 pairs with Component integration test and is verified at System test
+- DR-COPIES-008 pairs with Component integration test and is verified at System test
 - DR-CORR-015 pairs with Component integration test and is verified at Item integration test
 - DR-COST-004 pairs with Component integration test and is verified at Item integration test
 - DR-COUNT-005 pairs with Unit test and is verified at Item integration test
@@ -182,15 +193,21 @@ part they belong to. That can be right; each is worth a look.
 - DR-LENS-015 pairs with Component integration test and is verified at Item integration test
 - DR-LENS-016 pairs with Component integration test and is verified at Item integration test
 - DR-LOOKS-002 pairs with Component integration test and is verified at System test
+- DR-MEANING-016 pairs with Component integration test and is verified at System test
 - DR-NOTICE-006 pairs with Component integration test and is verified at Item integration test
 - DR-OPENED-001 pairs with Component integration test and is verified at Item test
 - DR-OPENED-002 pairs with Component integration test and is verified at Item test
 - DR-OPENED-003 pairs with Component integration test and is verified at Item test
 - DR-OPENED-004 pairs with Component integration test and is verified at Item test
 - DR-OPENED-005 pairs with Component integration test and is verified at Item test
+- DR-OPENED-006 pairs with Component integration test and is verified at System test
 - DR-OPS-001 pairs with Component integration test and is verified at System test
 - DR-PERMS-005 pairs with Component integration test and is verified at System test
 - DR-PERMS-006 pairs with Component integration test and is verified at System test
+- DR-PERMS-007 pairs with Component integration test and is verified at System test
+- DR-PERMS-008 pairs with Component integration test and is verified at System test
+- DR-PERMS-009 pairs with Component integration test and is verified at System test
+- DR-PERMS-010 pairs with Component integration test and is verified at System test
 - DR-PLAN-005 pairs with Component integration test and is verified at Item integration test
 - DR-PRODUCED-001 pairs with Component integration test and is verified at Item test
 - DR-PRODUCED-002 pairs with Component integration test and is verified at Item test
@@ -226,6 +243,12 @@ part they belong to. That can be right; each is worth a look.
 - DR-WART-001 pairs with Component integration test and is verified at Item test
 - DR-WART-002 pairs with Component integration test and is verified at Item test
 - DR-WART-003 pairs with Component integration test and is verified at Item test
+- DR-WCUST-001 pairs with Component integration test and is verified at System test
+- DR-WCUST-002 pairs with Component integration test and is verified at System test
+- DR-WCUST-003 pairs with Component integration test and is verified at System test
+- DR-WCUST-004 pairs with Component integration test and is verified at System test
+- DR-WCUST-005 pairs with Component integration test and is verified at System test
+- DR-WCUST-006 pairs with Component integration test and is verified at System test
 - DR-WFIX-005 pairs with Component integration test and is verified at Item test
 - DR-WIDE-001 pairs with Component integration test and is verified at System test
 - DR-WIDE-002 pairs with Component integration test and is verified at System test
@@ -235,6 +258,7 @@ part they belong to. That can be right; each is worth a look.
 - DR-WIDE-006 pairs with Component integration test and is verified at System test
 - DR-WIDE-007 pairs with Component integration test and is verified at System test
 - DR-WIDE-008 pairs with Component integration test and is verified at System test
+- DR-WIDE-009 pairs with Component integration test and is verified at System test
 - DR-WLENS-001 pairs with Component integration test and is verified at Item test
 - DR-WLENS-003 pairs with Component integration test and is verified at Item integration test
 - DR-WLENS-005 pairs with Component integration test and is verified at Item integration test

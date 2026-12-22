@@ -62,3 +62,17 @@ The enriched copies part shall write out any statement, point, or set of them fr
 - **Satisfies:** REQ-15.1.5
 - **Rationale:** What is understood was settled when it was judged. A step that words it anew would be one more place to get it wrong.
 - **Acceptance:** Lines written from any record of the reference meeting and read back by a program give the same record.
+
+## DR-COPIES-007 Keep a copy for each opened part
+
+The enriched copies part shall keep for each different set of opened statements a copy that holds these statements, what was understood from them alone, and nothing else.
+
+- **Satisfies:** REQ-18.3.2, REQ-18.3.3
+- **Acceptance:** The copy for the product project is the same whatever the closed part of the meeting says. Two projects given the same statements get the same copy.
+
+## DR-COPIES-008 Give a state as it stood
+
+The enriched copies part shall write out a copy as it stood at any entry of its log, marked as no longer the latest where it is not.
+
+- **Satisfies:** REQ-18.2.4
+- **Acceptance:** A reader given the state of one day gets the same after ten corrections.

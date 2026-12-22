@@ -16,20 +16,21 @@ OQ-6 (retention) is open. Personal-space privacy is in CAP-11.
 
 ### REQ-09.1.1 Restrict access
 
-The system shall let only people allowed into a project, or allowed to look across the company
-(UC-14.2), see its conversations, findings, and exports.
+The system shall show anything of a conversation or a project only to people to whom it was opened (UC-18.2, REQ-07.3.1) or who
+may look across the company (UC-14.2).
 
-- **Acceptance:** A person not allowed into a project cannot retrieve anything from it.
+- **Acceptance:** A person to whom nothing was opened cannot retrieve anything, and one to whom a project was opened gets of each conversation in it what the project was given.
 - **Priority:** Must
 - **Source:** NEW
 
 ### REQ-09.1.2 Record access
 
-The system shall record who viewed or exported each project, and when.
+The system shall record who viewed or exported each conversation and project, which part, in which form and state, and
+when.
 
-- **Acceptance:** Every view and export of a project appears in its access record.
-- **Priority:** Could
-- **Source:** NEW
+- **Acceptance:** Every view and export appears in the record of the conversation and of the project, with all of these.
+- **Priority:** Must
+- **Source:** NEW; NEW (custody, 2026-12-22: more than a project, and no longer optional)
 
 ## UC-09.2 Control where conversations go
 
@@ -98,10 +99,9 @@ The system shall confirm a removal once it is complete, saying what was removed.
 
 ### REQ-09.3.4 Remove a project completely
 
-The system shall remove a project together with its conversations, lenses of its own, themes,
-corrections, and everything derived from them.
+The system shall remove a project together with everything made in it, and leave its conversations with their custodians.
 
-- **Acceptance:** After a reference project is removed, nothing from it can be retrieved, and other projects are unchanged.
+- **Acceptance:** After a reference project is removed, no finding, correction, theme, or artifact of it can be retrieved, and its conversations and other projects are unchanged.
 - **Priority:** Should
 - **Source:** NEW (intent review, 2026-12-20)
 

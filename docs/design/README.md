@@ -6,7 +6,7 @@ one graph is in `context-records formats links`.
 
 Status: the first full design is written, from the System down to the units that need records. Of all
 of it, only the scorer and the reference checker exist as code, and that code says so with marks. The owner has
-accepted the [decisions](../decisions/INDEX.md) it rests on, except DEC-0053 and DEC-0054, which are new. Accepted
+accepted the [decisions](../decisions/INDEX.md) it rests on, except DEC-0053 to DEC-0059, which are new. The last five are about [custody](EL-CUSTODY-custody-keeper.md). Accepted
 means chosen, and not that it can no longer change: nothing is built on it yet.
 
 **Start here:**

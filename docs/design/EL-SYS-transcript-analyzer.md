@@ -99,7 +99,7 @@ The system shall apply a lens to a conversation only when a person, a default, o
 
 ## DR-SYS-012 Remove completely
 
-The system shall be able to erase a conversation, a participant, or a project from everything it holds, backups included.
+The system shall be able to erase a conversation, a participant, or a project with all that was made in it from everything it holds, backups included.
 
 - **Satisfies:** REQ-09.3.1, REQ-09.3.2, REQ-09.3.4
 - **Acceptance:** After each kind of removal and one backup cycle, a search of every store and backup for the removed text finds nothing.

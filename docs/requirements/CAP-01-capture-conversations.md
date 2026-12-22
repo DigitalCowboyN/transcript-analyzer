@@ -108,16 +108,16 @@ group.
 
 - **Actor:** Researcher
 - **Goal:** Keep related conversations together and apart from unrelated work.
-- **Outcome:** Each conversation belongs to one project, and project-wide results cover only that project.
+- **Outcome:** Each project holds the conversations it was given, and project-wide results cover only those.
 
 ### REQ-01.3.1 Group conversations into projects
 
-The system shall let a researcher group conversations into named projects, with each
-conversation kept in exactly one project, its home.
+The system shall let a researcher group conversations into named projects, and take them out again.
 
-- **Acceptance:** A conversation can be placed in a project and moved to another, and it has exactly one home at a time; using it in other projects is REQ-11.3.1.
+- **Rationale:** A conversation belongs to its custodian and not to a project (UC-18.1), so it can be in several (REQ-18.5.1).
+- **Acceptance:** A conversation can be put into two projects and taken out of one, and the other still holds it.
 - **Priority:** Must
-- **Source:** ADR-0034; CAP:serve-workbench-and-gallery
+- **Source:** ADR-0034; CAP:serve-workbench-and-gallery; OWNER (2026-12-22)
 
 ### REQ-01.3.2 Keep trial runs apart from real work
 

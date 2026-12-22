@@ -34,10 +34,11 @@ share it.
 
 ### REQ-11.1.3 Bring personal work to the team
 
-The system shall let a person move or copy a project or conversation from their personal space
-into the space of a team they belong to.
+The system shall let a person bring a project or conversation from their personal space to a team they belong to, by handing it
+over or by opening it to them.
 
-- **Acceptance:** A personal conversation moved into a team space is seen by the team, keeping its findings and corrections.
+- **Rationale:** Was "move or copy". A copy would be a second conversation that nobody could take back.
+- **Acceptance:** A personal conversation handed to a team, and one opened to it, are both seen by the team with their findings and corrections; only the second still belongs to the person.
 - **Priority:** Should
 - **Source:** OWNER (OQ-2)
 

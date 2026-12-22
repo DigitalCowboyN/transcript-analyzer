@@ -18,26 +18,26 @@ The spaces and teams component shall let a person belong to several teams, and h
 - **Satisfies:** REQ-11.1.4
 - **Acceptance:** For a member of two teams, every result names one team and holds nothing of the other's.
 
-## DR-TEAMS-003 Give each conversation one home
+## DR-TEAMS-003 Keep each conversation in its custodian's space
 
-The spaces and teams component shall keep each conversation in exactly one project, and let it be moved to another.
+The spaces and teams component shall keep each conversation in the space of its custodian, and list it in every project it was given to.
 
-- **Satisfies:** REQ-01.3.1
-- **Acceptance:** After each move, the conversation is listed once, in the new project.
+- **Satisfies:** REQ-18.1.1, REQ-01.3.1, REQ-18.5.1
+- **Acceptance:** A conversation given to three projects lies in one space and is listed in three projects; taken out of one, in two.
 
 ## DR-TEAMS-004 Bring personal work to a team
 
-The spaces and teams component shall move or copy a project or conversation into a team space with its findings and corrections.
+The spaces and teams component shall bring a project or conversation to a team, handed over or opened as its owner chooses, with its findings and corrections.
 
 - **Satisfies:** REQ-11.1.3
-- **Acceptance:** A moved conversation shows the team the same findings and corrections its owner saw.
+- **Acceptance:** Either way the team sees the same findings and corrections its owner saw, and only a conversation that was handed over lies in the team's space.
 
 ## DR-TEAMS-005 Include by reference
 
-The spaces and teams component shall include team material in a personal project as a reference to the team's own, never as a copy.
+The spaces and teams component shall give a conversation to a project as a reference that names the opening it rests on, and never as a copy.
 
-- **Satisfies:** REQ-11.3.1
-- **Acceptance:** A team correction made after inclusion shows in the personal project.
+- **Satisfies:** REQ-11.3.1, REQ-18.5.1, REQ-18.5.2
+- **Acceptance:** A correction the custodian makes afterward shows in every project whose opening gives the latest state.
 
 ## DR-TEAMS-006 Drop references when membership ends
 
@@ -73,3 +73,10 @@ The spaces and teams component shall keep each right to the wider view that the 
 
 - **Satisfies:** REQ-14.2.1, REQ-14.2.5
 - **Acceptance:** A granted right is listed for the teams it reaches and no others, and disappears when withdrawn.
+
+## DR-TEAMS-011 Say what was taken back
+
+The spaces and teams component shall leave in a project, for a conversation that was taken back, that there was one, when it went, and how many of the project's results rested on it.
+
+- **Satisfies:** REQ-18.5.5
+- **Acceptance:** After the board meeting is taken back, the product project shows a date and a number, and neither title nor words.

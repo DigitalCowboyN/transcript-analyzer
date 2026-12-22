@@ -12,4 +12,4 @@ Remove a conversation, a participant, a project, and a leaver's space, and let o
 
 ## Pass when
 
-Nothing removed is found, the confirmation lists what went without its words, and every other finding still points at its own evidence.
+Nothing removed is found, the conversations the removed project had been given are as they were, the confirmation lists what went without its words, and every other finding still points at its own evidence.

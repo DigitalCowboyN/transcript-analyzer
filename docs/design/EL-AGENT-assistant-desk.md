@@ -2,7 +2,7 @@
 
 - **Level:** Component
 - **Parent:** EL-DELIV
-- **Uses:** IF-ARTS, IF-CHANGE, IF-FIND, IF-PROOF, IF-RESTS, IF-STUDIES, IF-WIDEQ
+- **Uses:** IF-ARTS, IF-CHANGE, IF-FIND, IF-PROOF, IF-RELEASES, IF-RESTS, IF-STUDIES, IF-WIDEQ
 - **Technology:** Model Context Protocol (DEC-0050)
 - **Responsibility:** Let an assistant work for a person: give it what it asks for in the amount it can take, and take its work.
 
@@ -20,7 +20,7 @@
 
 ## DR-AGENT-001 Do what the person may
 
-The assistant desk shall carry out every request a person can make, with the rights that person has at that moment, and no others.
+The assistant desk shall carry out every request a person can make, with the rights that person has at that moment in the place it works, and no others.
 
 - **Satisfies:** REQ-15.2.1
 - **Acceptance:** A test that goes through the published requests finds each one either offered to assistants or listed with a reason, and each one refused to the person is refused to the assistant.
@@ -81,3 +81,11 @@ The assistant desk shall answer what a conversation is, or which conversations h
 - **Satisfies:** REQ-15.1.3, REQ-17.2.1, REQ-17.4.1
 - **Rationale:** An assistant that has to read to learn whether something is worth reading has already paid for it.
 - **Acceptance:** For the reference meeting the reply takes less than a fifth of its length, and each place in it opens by its address.
+
+## DR-AGENT-010 Work where it works
+
+The assistant desk shall give an assistant the sight of the project or space it was asked to work in, and not the wider one of the person it works for.
+
+- **Satisfies:** REQ-18.5.3
+- **Rationale:** What it reads in one place it would otherwise write down in the other.
+- **Acceptance:** An assistant that a board member sends into the product project gets the replies any member gets there.

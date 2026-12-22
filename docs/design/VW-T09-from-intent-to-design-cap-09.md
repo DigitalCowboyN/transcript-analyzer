@@ -45,11 +45,11 @@ intent:
             title: Give each program its own credential
             record: EL-SIGNIN
           DR-STORE-001:
-            title: Keep each project in a folder of its own
+            title: Keep each conversation and each project in a folder of its own
             record: EL-STORE
             satisfied_by:
               DR-RECS-001:
-                title: Name the project
+                title: Name the conversation or project
                 record: IF-RECS
               DR-STORERT-002:
                 title: Listen to this host alone

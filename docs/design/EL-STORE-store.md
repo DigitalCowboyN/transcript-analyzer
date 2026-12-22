@@ -16,19 +16,19 @@ kept beside it and can be discarded. So can the enriched copies, which hold what
 | Folder | Holds |
 | --- | --- |
 | the installation | accounts, outside services, methods and their scores, rights to look across the company, and the company's list of themes and names, in a log |
-| a space | its members, defaults, and lenses, in a log |
-| a project | the space it belongs to, its lenses, notes, and decisions on people and themes, in a log; identities and themes, as results; its overviews |
-| a conversation, inside its project | the original; a log of what is known about it, corrections, changes to statements' context, notes, and runs; its results, each named by its recipe key; its enriched copy |
+| a space | its members, defaults, and lenses, in a log; its conversations and projects |
+| a conversation, inside its custodian's space | the original; a log of custody, what is known about it, corrections, changes to statements' context, notes, and runs; its results, each named by its recipe key; its enriched copy, and one for each opened part |
+| a project | which conversations it was given and under which openings, its lenses, notes, corrections of its own, and decisions on people and themes, in a log; findings, identities, and themes, as results; its overviews |
 | an artifact, inside its project | a log of what went in and out and what people wrote; the copies given out; its enriched copy |
 | operating, inside each space | who looked at what, what went out, and what it cost, in a log without content |
 
-## DR-STORE-001 Keep each project in a folder of its own
+## DR-STORE-001 Keep each conversation and each project in a folder of its own
 
-The store shall keep everything about a project in that project's folder, and open only the projects named in the request.
+The store shall keep a conversation in its own folder, and what a project made of it in that project's folder, and open only what the sight of the request covers.
 
 - **Satisfies:** DR-SYS-005
-- **Rationale:** What is never mixed cannot be mixed up. A mistake in the service then exposes one project at most.
-- **Acceptance:** A request that names no project returns no content, and no file in a project's folder holds anything of another.
+- **Rationale:** What is never mixed cannot be mixed up. A mistake in the service then exposes one conversation or project at most.
+- **Acceptance:** A request without a sight returns no content, no file in a project's folder holds a conversation's words but those quoted in its own work, and no file of one project holds anything of another.
 
 ## DR-STORE-002 Make a change by one entry
 

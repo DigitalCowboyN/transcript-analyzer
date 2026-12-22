@@ -9,54 +9,54 @@ scope, run `context-records about ID`.
 
 `domain Intent`
 
-- capability: 17
-- use case: 74
-- requirement: 309
+- capability: 18
+- use case: 80
+- requirement: 348
 
 ## context-records:POL-0002 Intent stands on its own
 
 `domain Intent`
 
-- capability: 17
-- use case: 74
-- requirement: 309
+- capability: 18
+- use case: 80
+- requirement: 348
 
 ## context-records:POL-0003 Needs are stated as requirements
 
 `domain Decisions; domain Design`
 
-- element: 98
+- element: 101
 - external: 15
-- interface: 72
-- data item: 45
-- scenario: 37
-- state machine: 8
+- interface: 74
+- data item: 49
+- scenario: 41
+- state machine: 9
 - deployment node: 11
-- crosscutting concept: 10
+- crosscutting concept: 11
 - view: 27
-- design requirement: 555
-- decision: 46
+- design requirement: 598
+- decision: 51
 
 ## context-records:POL-0004 Decisions hold no implementation
 
 `domain Decisions`
 
-- decision: DEC-0001, DEC-0002, DEC-0003, DEC-0004, DEC-0005, DEC-0014, DEC-0015, DEC-0016, DEC-0017, DEC-0018, DEC-0019, DEC-0020, DEC-0021, DEC-0022, DEC-0023, DEC-0024, DEC-0025, DEC-0026, DEC-0027, DEC-0028, DEC-0029, DEC-0030, DEC-0031, DEC-0032, DEC-0033, DEC-0034, DEC-0035, DEC-0036, DEC-0037, DEC-0038, DEC-0039, DEC-0040, DEC-0041, DEC-0042, DEC-0043, DEC-0044, DEC-0045, DEC-0046, DEC-0047, DEC-0048, DEC-0049, DEC-0050, DEC-0051, DEC-0052, DEC-0053, DEC-0054
+- decision: DEC-0001, DEC-0002, DEC-0003, DEC-0004, DEC-0005, DEC-0014, DEC-0015, DEC-0016, DEC-0017, DEC-0018, DEC-0019, DEC-0020, DEC-0021, DEC-0022, DEC-0023, DEC-0024, DEC-0025, DEC-0026, DEC-0027, DEC-0028, DEC-0029, DEC-0030, DEC-0031, DEC-0032, DEC-0033, DEC-0034, DEC-0035, DEC-0036, DEC-0037, DEC-0038, DEC-0039, DEC-0040, DEC-0041, DEC-0042, DEC-0043, DEC-0044, DEC-0045, DEC-0046, DEC-0047, DEC-0048, DEC-0049, DEC-0050, DEC-0051, DEC-0052, DEC-0053, DEC-0054, DEC-0055, DEC-0056, DEC-0057, DEC-0058, DEC-0059
 
 ## context-records:POL-0005 Design requirements trace up
 
 `domain Design`
 
-- element: 98
+- element: 101
 - external: 15
-- interface: 72
-- data item: 45
-- scenario: 37
-- state machine: 8
+- interface: 74
+- data item: 49
+- scenario: 41
+- state machine: 9
 - deployment node: 11
-- crosscutting concept: 10
+- crosscutting concept: 11
 - view: 27
-- design requirement: 555
+- design requirement: 598
 
 ## context-records:POL-0006 Policies rest on decisions
 
@@ -68,59 +68,59 @@ scope, run `context-records about ID`.
 
 `domain Design`
 
-- element: 98
+- element: 101
 - external: 15
-- interface: 72
-- data item: 45
-- scenario: 37
-- state machine: 8
+- interface: 74
+- data item: 49
+- scenario: 41
+- state machine: 9
 - deployment node: 11
-- crosscutting concept: 10
+- crosscutting concept: 11
 - view: 27
-- design requirement: 555
+- design requirement: 598
 
 ## context-records:POL-0008 Scopes grow with the project
 
 `domain Decisions; domain Policies`
 
-- decision: DEC-0001, DEC-0002, DEC-0003, DEC-0004, DEC-0005, DEC-0014, DEC-0015, DEC-0016, DEC-0017, DEC-0018, DEC-0019, DEC-0020, DEC-0021, DEC-0022, DEC-0023, DEC-0024, DEC-0025, DEC-0026, DEC-0027, DEC-0028, DEC-0029, DEC-0030, DEC-0031, DEC-0032, DEC-0033, DEC-0034, DEC-0035, DEC-0036, DEC-0037, DEC-0038, DEC-0039, DEC-0040, DEC-0041, DEC-0042, DEC-0043, DEC-0044, DEC-0045, DEC-0046, DEC-0047, DEC-0048, DEC-0049, DEC-0050, DEC-0051, DEC-0052, DEC-0053, DEC-0054
+- decision: DEC-0001, DEC-0002, DEC-0003, DEC-0004, DEC-0005, DEC-0014, DEC-0015, DEC-0016, DEC-0017, DEC-0018, DEC-0019, DEC-0020, DEC-0021, DEC-0022, DEC-0023, DEC-0024, DEC-0025, DEC-0026, DEC-0027, DEC-0028, DEC-0029, DEC-0030, DEC-0031, DEC-0032, DEC-0033, DEC-0034, DEC-0035, DEC-0036, DEC-0037, DEC-0038, DEC-0039, DEC-0040, DEC-0041, DEC-0042, DEC-0043, DEC-0044, DEC-0045, DEC-0046, DEC-0047, DEC-0048, DEC-0049, DEC-0050, DEC-0051, DEC-0052, DEC-0053, DEC-0054, DEC-0055, DEC-0056, DEC-0057, DEC-0058, DEC-0059
 - policy: context-records:POL-0001, context-records:POL-0002, context-records:POL-0003, context-records:POL-0004, context-records:POL-0005, context-records:POL-0006, context-records:POL-0007, context-records:POL-0008, context-records:POL-0009, context-records:POL-0010, context-records:POL-0011, context-records:POL-0012
 
 ## context-records:POL-0009 Every design requirement has a case
 
 `domain Design`
 
-- element: 98
+- element: 101
 - external: 15
-- interface: 72
-- data item: 45
-- scenario: 37
-- state machine: 8
+- interface: 74
+- data item: 49
+- scenario: 41
+- state machine: 9
 - deployment node: 11
-- crosscutting concept: 10
+- crosscutting concept: 11
 - view: 27
-- design requirement: 555
+- design requirement: 598
 
 ## context-records:POL-0010 Everything leads to an origin
 
 `domain Intent; domain Design; domain Policies; domain V&V; domain Code`
 
-- capability: 17
-- use case: 74
-- requirement: 309
-- element: 98
+- capability: 18
+- use case: 80
+- requirement: 348
+- element: 101
 - external: 15
-- interface: 72
-- data item: 45
-- scenario: 37
-- state machine: 8
+- interface: 74
+- data item: 49
+- scenario: 41
+- state machine: 9
 - deployment node: 11
-- crosscutting concept: 10
+- crosscutting concept: 11
 - view: 27
-- design requirement: 555
-- verification case: 78
-- validation case: 14
-- reference set: 12
+- design requirement: 598
+- verification case: 84
+- validation case: 15
+- reference set: 13
 - result: 6
 - policy: 12
 - code unit: 17
@@ -129,24 +129,24 @@ scope, run `context-records about ID`.
 
 `domain Intent; domain Design; domain Decisions; domain Policies; domain V&V`
 
-- capability: 17
-- use case: 74
-- requirement: 309
-- element: 98
+- capability: 18
+- use case: 80
+- requirement: 348
+- element: 101
 - external: 15
-- interface: 72
-- data item: 45
-- scenario: 37
-- state machine: 8
+- interface: 74
+- data item: 49
+- scenario: 41
+- state machine: 9
 - deployment node: 11
-- crosscutting concept: 10
+- crosscutting concept: 11
 - view: 27
-- design requirement: 555
-- verification case: 78
-- validation case: 14
-- reference set: 12
+- design requirement: 598
+- verification case: 84
+- validation case: 15
+- reference set: 13
 - result: 6
-- decision: 46
+- decision: 51
 - policy: 12
 
 ## context-records:POL-0012 Functions are finished

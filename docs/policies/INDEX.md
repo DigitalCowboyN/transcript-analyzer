@@ -8,15 +8,15 @@ hand. The items themselves are in [SCOPES.md](SCOPES.md), and the format is in
 
 | Policy | Status | Mode | Applies to | Check | Rests on |
 | --- | --- | --- | --- | --- | --- |
-| context-records:POL-0001 Intent names no solution | Active | Warn | domain Intent (400) | solution-terms | Standard |
-| context-records:POL-0002 Intent stands on its own | Active | Warn | domain Intent (400) | refers-only-to-intent | Standard |
-| context-records:POL-0003 Needs are stated as requirements | Active | Warn | domain Decisions; domain Design (924) | needs-cite-requirements | Standard |
-| context-records:POL-0004 Decisions hold no implementation | Active | Warn | domain Decisions (46) | no-code-blocks | Standard |
-| context-records:POL-0005 Design requirements trace up | Active | Warn | domain Design (878) | design-traces-up | Standard |
+| context-records:POL-0001 Intent names no solution | Active | Warn | domain Intent (446) | solution-terms | Standard |
+| context-records:POL-0002 Intent stands on its own | Active | Warn | domain Intent (446) | refers-only-to-intent | Standard |
+| context-records:POL-0003 Needs are stated as requirements | Active | Warn | domain Decisions; domain Design (987) | needs-cite-requirements | Standard |
+| context-records:POL-0004 Decisions hold no implementation | Active | Warn | domain Decisions (51) | no-code-blocks | Standard |
+| context-records:POL-0005 Design requirements trace up | Active | Warn | domain Design (936) | design-traces-up | Standard |
 | context-records:POL-0006 Policies rest on decisions | Active | Warn | domain Policies (12) | rests-on-decision | Standard |
-| context-records:POL-0007 Views are produced from the records | Active | Warn | domain Design (878) | views-from-records | Standard |
-| context-records:POL-0008 Scopes grow with the project | Active | Warn | domain Decisions; domain Policies (58) | scopes-grow | Standard |
-| context-records:POL-0009 Every design requirement has a case | Active | Warn | domain Design (878) | has-a-case | Standard |
-| context-records:POL-0010 Everything leads to an origin | Active | Warn | domain Intent; domain Design; domain Policies; domain V&V; domain Code (1417) | traces-to-origin | Standard |
-| context-records:POL-0011 Everything is complete for its kind | Active | Warn | domain Intent; domain Design; domain Decisions; domain Policies; domain V&V (1446) | complete-for-its-kind | Standard |
+| context-records:POL-0007 Views are produced from the records | Active | Warn | domain Design (936) | views-from-records | Standard |
+| context-records:POL-0008 Scopes grow with the project | Active | Warn | domain Decisions; domain Policies (63) | scopes-grow | Standard |
+| context-records:POL-0009 Every design requirement has a case | Active | Warn | domain Design (936) | has-a-case | Standard |
+| context-records:POL-0010 Everything leads to an origin | Active | Warn | domain Intent; domain Design; domain Policies; domain V&V; domain Code (1529) | traces-to-origin | Standard |
+| context-records:POL-0011 Everything is complete for its kind | Active | Warn | domain Intent; domain Design; domain Decisions; domain Policies; domain V&V (1563) | complete-for-its-kind | Standard |
 | context-records:POL-0012 Functions are finished | Active | Warn | domain Code (17) | functions-finished | Standard |

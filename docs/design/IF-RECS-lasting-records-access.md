@@ -17,9 +17,9 @@
 
 An original counts only once an entry names it.
 
-## DR-RECS-001 Name the project
+## DR-RECS-001 Name the conversation or project
 
-Every read and write of lasting records shall name the projects it is for.
+Every read and write of lasting records shall name the conversations and projects it is for, and every read the sight it is made with.
 
 - **Satisfies:** DR-STORE-001
 - **Acceptance:** One that names none returns or changes nothing.

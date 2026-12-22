@@ -39,6 +39,7 @@ requirement here, while how it cites is design.
 | Owner | Runs the system and answers for its quality, cost, and data |
 | Insights lead | Looks for what the whole company's conversations show; trusted by name to look across teams |
 | Assistant | A program that reads, reasons, and acts for a person |
+| Custodian | Answers for a conversation: decides who may see what of it, and what it may be used for. A person, or a team through its lead |
 | Participant | A person whose words are in a conversation; never a user, always affected |
 
 ## Terms
@@ -50,7 +51,12 @@ requirement here, while how it cites is design.
 | Kind of content | Something a part of a conversation can hold: decisions, promises, someone's experience, a problem, an argument, personal talk. One part can hold several, and one conversation usually does |
 | Place | A run of consecutive statements that is likely to hold a kind of content |
 | First pass | The look that finds which conversations and places are likely to hold what an analysis looks for, before it looks closely |
-| Transcript | The text of a conversation, as received |
+| Transcript | The text of a conversation, as received. It never changes |
+| Enriched version | A transcript with everything understood about it: who spoke, what was meant, what it holds, where. It changes as more is understood or corrected |
+| Insight | Anything drawn from conversations: a finding, a theme, an answer, or a part of an artifact |
+| Custody | Answering for a conversation. It lies with one custodian at a time |
+| Opening | A custodian's leave to see something of a conversation: what, in which form, for whom, for which purpose, and how long |
+| Release | An insight that its custodian has read and passed on to people who may not see what it rests on |
 | Passage | Any contiguous stretch of a conversation's text |
 | Turn | A passage spoken by one speaker without interruption |
 | Statement | The smallest stretch of a turn that does something in the conversation: makes a point, asks, answers, agrees |
@@ -68,7 +74,7 @@ requirement here, while how it cites is design.
 | Correction | A person's change to a finding, to a conversation's structure, or to a statement's context |
 | Analysis | A set way of looking at conversations for something: it looks at a statement, a conversation, a project, a span of time, or the company, and gives findings or an artifact. A lens is an analysis of one conversation |
 | Artifact | A lasting result made for a purpose from one or more conversations: minutes, a body of feedback, a record of decisions, a report |
-| Project | A named group of related conversations |
+| Project | A named group of conversations studied together, with what is made from them. It holds conversations and does not own them |
 | Space | Where projects live: each person has a personal space, and each team a team space |
 | Company | All the teams that one installation serves |
 | Method | Whatever produces findings automatically, with its version |
@@ -93,6 +99,8 @@ no source in the old project.
 | OQ-9 | How is meaning judged? What is asked about each statement, who or what answers, what it sees when it does, when it should say that it cannot tell, and what counts as right where careful people differ. The owner wants this left open as the very next step, and tested (2026-12-22). | UC-16.1, UC-16.3, UC-16.5, UC-17.1, UC-17.2 |
 | OQ-8 | When someone loses access to team material, what happens to the notes, findings, and corrections they added to it for themselves (REQ-11.3.2, REQ-11.3.4)? Proposal: they go with the material, since they quote it, after the person is offered them without the quotes. | UC-11.3 |
 | OQ-10 | Which accessibility standard does the app have to meet? One that public bodies commonly ask for is WCAG 2.2 at level AA. | REQ-02.2.3 |
+| OQ-11 | May those who see part of a conversation be kept from knowing that there is more? Proposal: no. They are told that it is not everything, and never what is missing. | REQ-18.3.4 |
+| OQ-12 | Who speaks for a team that is custodian: its lead alone, anyone the lead names, or two people for a release? Proposal: the lead and whoever the lead names, one at a time. | REQ-18.1.2, REQ-18.4.2 |
 
 ## Answered questions
 
@@ -129,9 +137,11 @@ requirements here state only the needs that followed, in their own words.
 | [CAP-15](CAP-15-work-with-assistants.md) | Work with assistants |
 | [CAP-16](CAP-16-discover-what-people-mean.md) | Discover what people mean |
 | [CAP-17](CAP-17-discover-what-a-conversation-is-about.md) | Discover what a conversation is about |
+| [CAP-18](CAP-18-hold-conversations-in-custody.md) | Hold conversations in custody |
 
 CAP-16 is the heart of the system: every other capability rests on what it finds out. CAP-17 comes before
-it in time: it says what a conversation is and where to look.
+it in time: it says what a conversation is and where to look. CAP-18 stands around both: it says whose a conversation is, and
+who may see what of it.
 
 Which kinds of analysis were considered, and what each asks of the system, is in
 [the kinds of analysis](reviews/2026-12-22-kinds-of-analysis.md). [INDEX.md](INDEX.md) lists every use case and

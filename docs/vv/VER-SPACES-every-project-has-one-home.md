@@ -8,8 +8,8 @@
 
 ## Procedure
 
-Run a long random sequence of creating, moving, including, and removing over two teams and their members, with a member in both, one leaving, and a trial project.
+Run a long random sequence of creating, handing over, opening, giving to projects, taking out, and removing over two teams and their members, with a member in both, one leaving, and a trial project.
 
 ## Pass when
 
-Every project and conversation is in exactly one place, a team's corrections show where its work is included, nothing of a team is left with someone who has gone, and no real figure counts a trial.
+Every project and conversation lies in exactly one space, each conversation is listed in every project it was given to, a custodian's corrections show there, nothing of a team is left with someone who has gone, and no real figure counts a trial.

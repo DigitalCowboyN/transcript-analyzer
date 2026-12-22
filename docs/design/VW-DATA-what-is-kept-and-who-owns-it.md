@@ -80,7 +80,7 @@ owners:
       DA-CONV:
         title: Conversation
         kind: Entity
-        relates: [DA-PROJ, DA-ORIG, DA-PERMIT, DA-SPKR]
+        relates: [DA-SPACE, DA-ORIG, DA-PERMIT, DA-SPKR]
       DA-HANDDOC:
         title: Hand-off document
         kind: Message
@@ -132,6 +132,17 @@ owners:
         title: Removal record
         kind: Entity
         relates: [DA-ACCT]
+  EL-CUSTODY:
+    title: Custody keeper
+    data:
+      DA-HELD:
+        title: Custody
+        kind: Entity
+        relates: [DA-CONV, DA-SPACE, DA-ACCT]
+      DA-OPENING:
+        title: Opening
+        kind: Entity
+        relates: [DA-CONV, DA-STMT, DA-SPACE, DA-PROJ, DA-ACCT]
   EL-JUDGE:
     title: Judge
     data:
@@ -152,7 +163,7 @@ owners:
       DA-LOOK:
         title: Access entry
         kind: Entity
-        relates: [DA-ACCT, DA-PROJ]
+        relates: [DA-ACCT, DA-PROJ, DA-CONV, DA-SIGHT]
   EL-SURVEY:
     title: Surveyor
     data:
@@ -173,7 +184,7 @@ owners:
       DA-NEWS:
         title: Notice
         kind: Message
-        relates: [DA-RUN, DA-FIX]
+        relates: [DA-RUN, DA-FIX, DA-OPENING]
   EL-COPIES:
     title: Enriched copies
     data:
@@ -181,6 +192,13 @@ owners:
         title: Overview
         kind: Entity
         relates: [DA-CONV, DA-PROJ, DA-THEMES, DA-ART, DA-MAP]
+  EL-RELEASE:
+    title: Release keeper
+    data:
+      DA-PASSED:
+        title: Release
+        kind: Entity
+        relates: [DA-FINDING, DA-STMT, DA-JUDG, DA-ACCT]
   EL-USES:
     title: Permitted-use guard
     data:
@@ -201,7 +219,7 @@ owners:
       DA-PROJ:
         title: Project
         kind: Entity
-        relates: [DA-SPACE, DA-CONV]
+        relates: [DA-SPACE, DA-CONV, DA-OPENING]
       DA-SPACE:
         title: Space
         kind: Entity
@@ -249,6 +267,13 @@ owners:
         title: Shared reading
         kind: Entity
         relates: [DA-FINDING, DA-ACCT]
+  EL-PERMS:
+    title: Permission check
+    data:
+      DA-SIGHT:
+        title: Sight
+        kind: Value
+        relates: [DA-OPENING, DA-STMT]
   EL-COST:
     title: Cost keeper
     data:

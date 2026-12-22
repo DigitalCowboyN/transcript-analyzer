@@ -53,3 +53,10 @@ The notifier shall tell the person who started a look-through once when it is do
 
 - **Satisfies:** REQ-10.1.2
 - **Acceptance:** A look-through of two hundred conversations sends one message.
+
+## DR-NOTICE-007 Tell the custodian
+
+The notifier shall tell a custodian when someone asks for access, a handover waits for them, a project that holds their conversation grows, or an open statement or a release needs another look.
+
+- **Satisfies:** REQ-18.3.8, REQ-18.4.5, REQ-18.5.7, REQ-18.2.7
+- **Acceptance:** Each of the four sends one message, with an address and none of the words.

@@ -7,7 +7,7 @@
 
 1. EX-MEMBER → EL-WEB: includes a team conversation in their own project (IF-UI)
 2. EL-WEB → EL-API: the same (IF-APP)
-3. EL-API → EL-TEAMS: include it by reference (IF-GROUPS)
+3. EL-API → EL-TEAMS: give it to the project, under the opening it has to the team (IF-GROUPS)
 4. EX-MEMBER → EL-WFIX: corrects a finding there (IF-UI)
 5. EL-WFIX → EL-API: sends it, for the personal layer (IF-APP)
 6. EL-API → EL-CORR: correct this in the personal layer (IF-CHANGE)

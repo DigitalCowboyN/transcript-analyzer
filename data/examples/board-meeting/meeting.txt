@@ -1,0 +1,27 @@
+Ledgerline Board Meeting
+Date: 2026-12-10
+Present: Helena Brandt (CEO), Aiko Mori (Product), Tomas Reyes (Finance), Dev Kapoor (Chair)
+
+Helena Brandt: Let's start with the importer. Aiko, where are we?
+Aiko Mori: Two hundred customers use it. Most of them love it, but one in five bank files still fails.
+Dev Kapoor: One in five? What happens to those people?
+Aiko Mori: They type it all in by hand, or they leave. Eleven left last month and said so.
+Tomas Reyes: What would it take to fix?
+Aiko Mori: Two engineers for six weeks.
+Helena Brandt: Do it.
+Dev Kapoor: Agreed. That comes before anything new.
+Helena Brandt: Good. Now the harder one, and this stays in this room.
+Helena Brandt: I want to let Martin go as head of engineering.
+Tomas Reyes: When?
+Helena Brandt: End of January. He does not know yet.
+Dev Kapoor: And who runs engineering then?
+Helena Brandt: I would ask Aiko to, for half a year.
+Aiko Mori: I would do it, but not alongside the product.
+Tomas Reyes: His severance is about ninety thousand. We can carry that.
+Dev Kapoor: Then I support it.
+Helena Brandt: Decided, then.
+Aiko Mori: Does that move the importer?
+Helena Brandt: By a month, I would think. We start in February, not now.
+Tomas Reyes: So it is done in April and not in March.
+Aiko Mori: I will tell the importer team April.
+Helena Brandt: Thank you all.

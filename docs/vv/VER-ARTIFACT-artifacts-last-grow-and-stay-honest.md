@@ -12,4 +12,4 @@ Take what is offered for each conversation. Fill minutes, a feedback record, and
 
 ## Pass when
 
-Each statement stands where it belongs and says why, people's words and choices stay, a reader sees what is new to them, copies given out equal what was sent but for removed words, and those are nowhere left.
+Each statement stands where it belongs and says why, people's words and choices stay, a reader sees what is new to them, copies given out equal what was sent but for removed words, and those are nowhere left. What rests on a conversation that was taken back is closed and says so.

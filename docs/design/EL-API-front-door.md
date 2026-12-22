@@ -2,7 +2,7 @@
 
 - **Level:** Component
 - **Parent:** EL-SVC
-- **Uses:** IF-ADD, IF-ARTS, IF-ASKER, IF-BUDGET, IF-CHANGE, IF-CURRENT, IF-DELIVER, IF-DOUBT, IF-FEED, IF-FIND, IF-GROUPS, IF-LENSES, IF-LOOKED, IF-MAY, IF-METHODS, IF-RESTS, IF-STUDIES, IF-TALKING, IF-USECHK, IF-WIDEQ, IF-WIPE, IF-WORK
+- **Uses:** IF-ADD, IF-ARTS, IF-ASKER, IF-BUDGET, IF-CHANGE, IF-CURRENT, IF-DELIVER, IF-DOUBT, IF-FEED, IF-FIND, IF-GROUPS, IF-LENSES, IF-LOOKED, IF-MAY, IF-METHODS, IF-RELEASES, IF-RESTS, IF-STUDIES, IF-TALKING, IF-USECHK, IF-WHOSE, IF-WIDEQ, IF-WIPE, IF-WORK
 - **Technology:** HTTP, JSON (DEC-0022)
 - **Responsibility:** Hand out the web app, take every request from people and programs, pass each to the part that does it, and push changes to those watching.
 

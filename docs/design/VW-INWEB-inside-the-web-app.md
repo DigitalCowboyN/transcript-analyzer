@@ -24,6 +24,9 @@ elements:
       EL-WASK:
         title: Ask and search
         level: Component
+      EL-WCUST:
+        title: Custody desk
+        level: Component
       EL-WDESK:
         title: Review desk
         level: Component

@@ -91,3 +91,17 @@ The surveyor shall, when a kind is added or changed, ask only about that kind, a
 
 - **Satisfies:** REQ-17.5.4, REQ-17.2.7
 - **Acceptance:** Adding a kind to a project of ten conversations sends one set of questions for each and changes no other share; stopped after four, six say that it was not looked for.
+
+## DR-SURVEY-011 Suggest where a line may be needed
+
+The surveyor shall name the runs of statements that hold a kind of content that often needs closing, each with its share, the kind, and the statements that show it.
+
+- **Satisfies:** REQ-18.3.5
+- **Acceptance:** In the board meeting example, s9 to s18 are named, for talk about a person who is not present and for pay, and s1 to s8 are not.
+
+## DR-SURVEY-012 Look again at what is open
+
+The surveyor shall name to the custodian an opened statement whose share for such a kind has come to stand above the threshold.
+
+- **Satisfies:** REQ-18.3.8
+- **Acceptance:** After a correction that makes "the lead" a person, that statement is named once.

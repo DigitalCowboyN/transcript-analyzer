@@ -61,11 +61,11 @@ The correction keeper shall keep both changes when a second one was made without
 - **Satisfies:** REQ-07.3.4
 - **Acceptance:** Two changes sent at once from the same starting version both appear, marked as a conflict.
 
-## DR-CORR-007 Keep a personal layer apart
+## DR-CORR-007 Keep a project's layer apart
 
-The correction keeper shall keep corrections a person makes to team material within their own project in a layer only that project sees.
+The correction keeper shall keep corrections made in a project to a conversation it was given in a layer only that project sees, unless its opening lets it correct the conversation itself.
 
-- **Satisfies:** REQ-11.3.2
+- **Satisfies:** REQ-11.3.2, REQ-18.5.4
 - **Acceptance:** A finding added in a personal project does not appear in the team's, and the team's log has no entry for it.
 
 ## DR-CORR-008 Offer a personal change to the team

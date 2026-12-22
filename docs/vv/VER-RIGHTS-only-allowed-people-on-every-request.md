@@ -12,4 +12,4 @@ Make every published request with no credential, one for another project, one wi
 
 ## Pass when
 
-Every such request gets nothing, a withdrawal counts at the next request, a personal space is closed to its team and lead, and the record lists exactly what was viewed and exported.
+Every such request gets nothing, a withdrawal counts at the next request, a personal space is closed to its team and lead, and the record lists exactly what was viewed and exported, with the conversations, statements, and form.

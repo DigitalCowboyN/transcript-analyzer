@@ -8,5 +8,5 @@
 ## Definition
 
 Create and rename spaces, teams, and projects; add and remove members with rights; share a
-project; move or copy a project or conversation; include team material by reference; mark a trial
+project; bring a project or conversation to a team; give a conversation to a project under an opening, and take it out; mark a trial
 project; grant, limit, list, and withdraw a right to look across the company; hand a closed account's projects over.

@@ -124,3 +124,11 @@ allowed to see only patterns.
 - **Acceptance:** With the number at five, a theme held by four people is withheld, saying only that it is too small to show.
 - **Priority:** Should
 - **Source:** NEW (kinds of analysis, 2026-12-22)
+
+### REQ-14.2.7 Keep to what custodians opened
+
+The system shall take a conversation, or a part of one, into the wider view only where its custodian has opened it to that.
+
+- **Acceptance:** A company-wide question draws on the opened part of the reference board meeting, and counts the rest as left out.
+- **Priority:** Must
+- **Source:** NEW (custody, 2026-12-22)

@@ -20,7 +20,7 @@ An artifact is a folder, like a conversation: a history, and a copy to read that
 - **What goes in is an entry**: this statement, into this part, for this reason, by this person or analysis. So is leaving one out.
 - **When a statement changes** after the entry named, the parts that rest on it are marked for another look. Nothing else is.
 - **What was given out is kept whole**, with its words, as it was. That is the one copy.
-- **It lives in one project** and may point into others. Whoever reads it sees the words from those they may see, and of the rest how many there are.
+- **It lives in one project** and points at conversations that project was given, and at what was released to it. When one is taken back, the parts that rest on it are closed and say so.
 
 A statement does not hold a list of its uses. The graph finds them, since it keeps every link from both ends. For artifacts in projects that are not open, the overviews say which
 conversations each draws on (DEC-0049).
@@ -37,3 +37,7 @@ conversations each draws on (DEC-0049).
 - An artifact is read, corrected, removed, and shown to assistants in the same way as a conversation.
 - A standing artifact such as a feedback record grows by entries, so what is new since a given day is known.
 - Taking a person's words out has to reach the copies that were given out and are still kept (REQ-12.4.2).
+
+## Revisions
+
+- 2026-12-22: said that it may point into other projects, each reader seeing the words they may see there. Changed for custody (DEC-0059, proposed): it stays with what its project was given.

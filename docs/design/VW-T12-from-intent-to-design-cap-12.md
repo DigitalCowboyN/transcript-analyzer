@@ -107,9 +107,6 @@ intent:
   REQ-12.4.1:
     title: List every use
     satisfied_by:
-      DR-ARTIF-009:
-        title: Reach other projects only by right
-        record: EL-ARTIF
       DR-IMPACT-001:
         title: Find everything that rests on it
         record: EL-IMPACT

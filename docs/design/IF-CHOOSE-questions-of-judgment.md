@@ -30,4 +30,10 @@ For the map of a conversation (EL-SURVEY), one question for each kind:
 | Is it somebody's own, or retold? | own, retold | the user's experience: retold |
 | Given these places, does the conversation hold a decision at all? | yes, no | yes |
 
+For a text that is to go further than its source (EL-RELEASE), one question for each closed statement:
+
+| Kind of question | Answers allowed | On the board meeting example |
+| --- | --- | --- |
+| Does this text tell what this statement says? | yes, in part, no | "because engineering gets a new head", and s10: yes |
+
 Each of them also allows "cannot tell". The list belongs to the method version.

@@ -31,7 +31,7 @@ intent:
     title: Belong to several teams
     satisfied_by:
       DR-ARTIF-009:
-        title: Reach other projects only by right
+        title: Take in what the project was given
         record: EL-ARTIF
       DR-SYN-001:
         title: Stay inside what the asker may see
@@ -67,13 +67,13 @@ intent:
         title: Include by reference
         record: EL-TEAMS
       DR-PROJ-001:
-        title: Tell home from reference
+        title: Hold conversations by reference
         record: DA-PROJ
   REQ-11.3.2:
     title: Add a personal layer
     satisfied_by:
       DR-CORR-007:
-        title: Keep a personal layer apart
+        title: "Keep a project's layer apart"
         record: EL-CORR
   REQ-11.3.3:
     title: Offer a personal change to the team

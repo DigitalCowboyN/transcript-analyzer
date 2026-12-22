@@ -66,6 +66,11 @@ interfaces:
     kind: Call
     provider: EL-CUR
     users: [EL-DELIV, EL-API]
+  IF-CHOOSE:
+    title: Questions of judgment
+    kind: Call
+    provider: EL-PIPE
+    users: [EL-DELIV]
   IF-CURRENT:
     title: Current analysis
     kind: Call
@@ -86,6 +91,11 @@ interfaces:
     kind: Call
     provider: EL-SYN
     users: [EL-DELIV, EL-API, EL-OPS]
+  IF-FINDQ:
+    title: Quote lookup
+    kind: Call
+    provider: EL-PIPE
+    users: [EL-DELIV]
   IF-GROUPS:
     title: Spaces and membership
     kind: Call
@@ -126,11 +136,16 @@ interfaces:
     kind: Call
     provider: EL-PIPE
     users: [EL-DELIV, EL-SYN, EL-CUR]
+  IF-RELEASES:
+    title: Releases
+    kind: Call
+    provider: EL-DELIV
+    users: [EL-API]
   IF-RESTS:
     title: What rests on this
     kind: Call
     provider: EL-CUR
-    users: [EL-DELIV, EL-API, EL-SYN, EL-OPS]
+    users: [EL-DELIV, EL-API, EL-SYN, EL-ACCESS, EL-OPS]
   IF-STEP:
     title: Pipeline step
     kind: Call
@@ -151,6 +166,11 @@ interfaces:
     kind: Call
     provider: EL-ACCESS
     users: [EL-API, EL-DELIV, EL-REACH, EL-OPS, EL-SYN]
+  IF-WHOSE:
+    title: Custody questions and orders
+    kind: Call
+    provider: EL-ACCESS
+    users: [EL-API, EL-DELIV]
   IF-WIDEQ:
     title: Company questions
     kind: Call

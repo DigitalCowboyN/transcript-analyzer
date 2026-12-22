@@ -67,12 +67,12 @@ The artifact keeper shall show what was added, changed, and removed since a give
 - **Satisfies:** REQ-12.3.2
 - **Acceptance:** A returning reader sees exactly what the last conversation brought.
 
-## DR-ARTIF-009 Reach other projects only by right
+## DR-ARTIF-009 Take in what the project was given
 
-The artifact keeper shall take in a statement of another project only from someone who may see it there, and show its words only to those who may.
+The artifact keeper shall take in only what the artifact's project was given or what was released to it, and close each part whose opening has ended, saying so in its place.
 
-- **Satisfies:** REQ-11.1.4, REQ-12.4.1
-- **Acceptance:** A reader without a right to the other project sees that one statement more stands behind the part, and neither its words nor its source.
+- **Satisfies:** REQ-11.1.4, REQ-18.5.3, REQ-18.5.5
+- **Acceptance:** A statement the project was not given is refused, whoever brings it, with the custodian named if they may know of it. After the board meeting is taken back, two parts of the product project's record are closed and say so.
 
 ## DR-ARTIF-010 Hold what the past brings
 

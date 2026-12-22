@@ -2,7 +2,7 @@
 
 - **Kind:** Call
 - **Provided by:** EL-API
-- **Carries:** DA-CONV, DA-TRN, DA-SPKR, DA-SEG, DA-FINDING, DA-FIX, DA-LENSDEF, DA-THEMES, DA-ANSWER, DA-REMARK, DA-STMT, DA-CTX, DA-ART, DA-MAP, DA-SWEEP
+- **Carries:** DA-CONV, DA-TRN, DA-SPKR, DA-SEG, DA-FINDING, DA-FIX, DA-LENSDEF, DA-THEMES, DA-ANSWER, DA-REMARK, DA-STMT, DA-CTX, DA-ART, DA-MAP, DA-SWEEP, DA-HELD, DA-OPENING, DA-PASSED
 - **Technology:** HTTP, JSON (DEC-0022)
 - **Responsibility:** Everything the web app asks of the analysis service.
 
@@ -11,7 +11,8 @@
 | Group | Requests | Passed to |
 | --- | --- | --- |
 | People and places | who am I; spaces, teams, members, rights, projects | EL-ACCESS |
-| Conversations | add, describe, move, include by reference, record permitted uses | EL-INTAKE, EL-ACCESS |
+| Conversations | add, describe, give to a project, take out, record permitted uses | EL-INTAKE, EL-ACCESS |
+| Custody | whose, hand on, open, end, ask; see as someone else; suggestions for lines; where it went, history; draft, release | EL-CUSTODY, EL-PERMS, EL-RELEASE |
 | What it holds | make a map; list conversations by kind of content; what a project lacks; which analyses would find something | EL-STEPS, EL-SEARCH |
 | Analysis | make a first pass, apply a lens, see progress, resume, stop, estimate cost | EL-STEPS, EL-COST |
 | Past conversations | choose, see what it takes, start, pause, widen, bring up to a new version, take back; where an analysis has looked | EL-STEPS, EL-SEARCH, EL-COST, EL-CORR |

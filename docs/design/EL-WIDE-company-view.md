@@ -65,3 +65,10 @@ The company view shall withhold a pattern that rests on fewer people than the se
 
 - **Satisfies:** REQ-14.2.6
 - **Acceptance:** With the number at five, a theme of four people is withheld, and cannot be found by taking one total from another.
+
+## DR-WIDE-009 Take in what was opened to it
+
+The company view shall draw on a conversation only as far as its custodian opened it to the wider view, and count the others as left out.
+
+- **Satisfies:** REQ-14.2.7
+- **Acceptance:** With the importer part of the board meeting opened to the wider view, an answer about the importer cites s2, and one about engineering leaves the meeting out and counts it.

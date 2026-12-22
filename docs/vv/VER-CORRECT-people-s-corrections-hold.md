@@ -8,8 +8,8 @@
 
 ## Procedure
 
-Make, dispute, undo, offer, and accept each kind of correction, on findings, structure, identities, themes, and what a conversation is and holds, alone, at the same moment as someone else, and in a personal project. Then discard every produced result and analyze again with another method.
+Make, dispute, undo, offer, and accept each kind of correction, on findings, structure, identities, themes, and what a conversation is and holds, alone, at the same moment as someone else, and in a project that was given the conversation, with and without leave to correct it. Then discard every produced result and analyze again with another method.
 
 ## Pass when
 
-Every correction shows everywhere, its history says who, what, when, and why, both sides of a conflict are kept, nothing personal reaches the team until accepted, undoing leaves both entries, and no corrected value changes.
+Every correction shows everywhere, its history says who, what, when, and why, both sides of a conflict are kept, nothing made in a project reaches the conversation until its custodian accepts it or without that leave, undoing leaves both entries, and no corrected value changes.

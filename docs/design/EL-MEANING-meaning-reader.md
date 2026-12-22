@@ -135,3 +135,10 @@ The meaning reader shall have in view, when it reads any part of a conversation,
 - **Satisfies:** REQ-16.1.1, REQ-16.1.6
 - **Rationale:** An interviewer's "right" mostly keeps the other talking. The same word from a manager in a meeting can settle something.
 - **Acceptance:** Every request about a part of a reference conversation holds both, as the map or a person gives them.
+
+## DR-MEANING-016 Understand a part from itself
+
+The meaning reader shall be given for an opened part only its statements, their speakers, and the corrections to these, and say of whatever points outside that it is not shown.
+
+- **Satisfies:** REQ-18.3.3
+- **Acceptance:** No request for the opened part of the board meeting holds a word of the closed one, and "that" in s19 comes back as not shown.

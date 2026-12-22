@@ -9,7 +9,7 @@
 ## Procedure
 
 Cut the power at every point of a write, and stop the program there too. Have eight writers change one conversation at once, some on old versions. Cut a log
-at every byte of its last entry, and change a byte elsewhere. Start a second store on the same files. Try with everyday credentials to change an original and a log entry, and to read with no project named. Empty the produced results and run the reference set again. Write a result twice under one key.
+at every byte of its last entry, and change a byte elsewhere. Start a second store on the same files. Try with everyday credentials to change an original and a log entry, and to read with no conversation or project named, and without a sight. Empty the produced results and run the reference set again. Write a result twice under one key.
 
 ## Pass when
 

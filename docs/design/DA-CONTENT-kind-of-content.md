@@ -12,6 +12,7 @@
 | Name, definition | a line each |
 | Examples | at least one that is it, and one that looks like it and is not |
 | Follows from | the rule by which it can be told from what statements do and how points stand, if there is one |
+| Often needs closing | yes or no |
 | Version, belongs to | as for an analysis (DA-LENSDEF) |
 
 A conversation kind is described the same way, without a rule.
@@ -36,6 +37,18 @@ A conversation kind is described the same way, without a rule.
 | Background | someone tells of their life, work, or habits | |
 | Running the talk | who speaks, what comes next, who takes notes, can you hear me | statements that only run the talk or keep in touch |
 | Personal talk | something outside the purpose of the conversation | |
+
+And those that often need closing (EL-CUSTODY):
+
+| Kind | A part holds it when | Follows from |
+| --- | --- | --- |
+| About someone absent | a person who is not there is judged, or something is decided about them | |
+| Pay and terms | what somebody earns, is offered, or is owed | |
+| Health and private life | illness, family, beliefs, or anything of the kind, of anybody | |
+| Legal advice | a lawyer advises, or their advice is told | |
+| Not announced | a plan that people it concerns do not know of yet | |
+| Meant to stay | a speaker asks that it is not repeated | |
+
 
 It is a first list, made from what the [36 kinds of analysis](../requirements/reviews/2026-12-22-kinds-of-analysis.md) look for. More are added by describing them.
 

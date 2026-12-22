@@ -114,10 +114,10 @@ intent:
     title: Group conversations into projects
     satisfied_by:
       DR-TEAMS-003:
-        title: Give each conversation one home
+        title: "Keep each conversation in its custodian's space"
         record: EL-TEAMS
       DR-PROJ-001:
-        title: Tell home from reference
+        title: Hold conversations by reference
         record: DA-PROJ
   REQ-01.3.2:
     title: Keep trial runs apart from real work

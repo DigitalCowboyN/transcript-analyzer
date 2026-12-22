@@ -10,8 +10,8 @@
 A project to its conversations and artifacts; a conversation to its turns, topics, and runs; a turn to who spoke and to its statements; a statement to those it responds to, whom it
 addresses, the points it acts on, and the findings and artifact parts that rest on it; a point to everything done to it, in order (EL-POINTS); a finding to its evidence, its lens, and
 the changes on it; evidence to the turn it stands in; an identity to its appearances; a theme to its findings. Every link is
-kept from both ends. The words are held as the text itself, beside any corrected wording. A conversation
-included from a team's project is read from its home there, if the request names that project too.
+kept from both ends. The words are held as the text itself, beside any corrected wording. A project's
+conversations are read from the spaces of their custodians, each as far as the project was given it.
 
 ## DR-OPENED-001 Show a change at once
 
@@ -49,3 +49,10 @@ An opened project shall lay each layer of changes over the results in the order 
 - **Satisfies:** REQ-06.3.3, REQ-05.4.3
 - **Rationale:** A filter has to work on what people see. Which layers count is for the composer to say.
 - **Acceptance:** A finding whose type was corrected is found under its new type and not its old one, and the other way around for a time before the correction.
+
+## DR-OPENED-006 Answer within the sight
+
+An opened project shall leave out what lies beyond the sight that comes with a question before it searches, counts, or follows a link.
+
+- **Satisfies:** REQ-18.3.2, REQ-18.4.1
+- **Acceptance:** For every kind of question, the reply within a sight equals the reply of a project that holds nothing else.

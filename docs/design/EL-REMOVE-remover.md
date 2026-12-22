@@ -33,7 +33,7 @@ The remover shall blank everything a participant said in every conversation of a
 
 ## DR-REMOVE-003 Remove a project
 
-The remover shall remove a project with its conversations, own lenses, themes, and corrections, and touch nothing outside it.
+The remover shall remove a project with its findings, own lenses, themes, corrections, and artifacts, and touch nothing outside it, the conversations it was given among them.
 
 - **Satisfies:** REQ-09.3.4
 - **Acceptance:** After removal nothing of the project is found, and other projects' content is unchanged.

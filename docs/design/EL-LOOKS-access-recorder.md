@@ -6,7 +6,7 @@
 
 ## DR-LOOKS-001 Record views and exports
 
-The access recorder shall record each view and export of a project with who, what, and when, and let nobody edit the record.
+The access recorder shall record each view and export with who, where, of which conversations and statements, in which form and state, and when, and let nobody edit the record.
 
 - **Satisfies:** REQ-09.1.2
 - **Acceptance:** After a scripted session, the record lists exactly the views and exports made.
