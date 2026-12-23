@@ -13,7 +13,11 @@ ASKED BY A MEMBER OF THE IMPORTER PROJECT: why is the importer late?
 
 ASKED BY SOMEONE IN SUPPORT: what happens with the importer?
   One in five bank files still fails in the importer. A fix is decided. It starts in February 2027 and is due in April.
-  Released by Helena Brandt on 2026-12-11. What it rests on is closed; ask her.
+  Open to you since 2026-12-11. What it rests on is closed; ask Helena Brandt.
+
+ASKED BY A MEMBER OF THE IMPORTER PROJECT: can the start in February still move?
+  Nothing said in the meeting puts the start in February in doubt.
+  Open to you since 2026-12-14. What it rests on is closed; ask Helena Brandt.
 
 THE SAME PERSON IN SUPPORT: is anything planned in engineering?
   Nothing you can see says so.

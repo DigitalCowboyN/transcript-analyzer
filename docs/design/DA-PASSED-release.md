@@ -9,10 +9,13 @@
 
 | Field | Holds |
 | --- | --- |
-| Text | exactly as it was read |
+| Text | exactly as it was checked |
 | Drawn from | a finding, an answer, an artifact part, or nothing but a person's own words |
 | Rests on | statements, each at the entry it stood at. Never shown to its readers |
 | For | people, teams, or projects |
-| What was pointed out | the marks and shares the custodian saw. Never shown to its readers |
-| Released by | each custodian, with a time |
+| Reached before | who could see everything it rests on, as of the check |
+| What the check found | the lines of DEC-0060 that held, with marks and shares. Never shown to its readers |
+| Grows | not, a little, or a lot |
+| Chosen by | the system by its rule, or each custodian, with a time |
+| Told | which custodians, and when |
 | State | see SM-WAYOUT |

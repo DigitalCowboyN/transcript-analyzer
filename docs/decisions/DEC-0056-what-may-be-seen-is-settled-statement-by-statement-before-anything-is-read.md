@@ -1,8 +1,8 @@
 # DEC-0056 What may be seen is settled statement by statement, before anything is read
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-22
-- **Decided by:** Not yet decided. The owner asked for the need: "people might have access to certain insights about a tool from a board meeting but should not have insight into the corporate leadership conversations in that same meeting"
+- **Decided by:** Owner ("The rest of the decisions we'll accept", 2026-12-23), who had asked for the need: "people might have access to certain insights about a tool from a board meeting but should not have insight into the corporate leadership conversations in that same meeting"
 - **Applies to:** EL-PERMS; from EL-PERMS follow owns; CC-CLOSED; trace down from UC-18.3
 
 ## Context

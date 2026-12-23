@@ -1,8 +1,8 @@
 # DEC-0059 A project sees what it was given, whoever looks
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-22
-- **Decided by:** Not yet decided
+- **Decided by:** Owner ("The rest of the decisions we'll accept", 2026-12-23)
 - **Applies to:** trace down from REQ-18.5.3; DR-PERMS-008; DR-AGENT-010; DR-ARTIF-009
 
 ## Context
@@ -13,7 +13,7 @@ analysis, an artifact, or an assistant that they start there build on?
 ## Decision
 
 **Inside a project, everyone sees and uses the same: what the project was given.** What a person may see beyond that, they see elsewhere, in the project or space that has it. An assistant has the sight of the
-place it works in, not of the person it works for. To bring something in, one asks the custodian for a wider opening or a release.
+place it works in, not of the person it works for. To bring something in, one asks the custodian for a wider opening, or puts forward an insight (DEC-0058).
 
 ## Alternatives considered
 

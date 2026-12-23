@@ -31,12 +31,46 @@
     "s20",
     "s21"
    ],
-   "read_and_released_by": "Helena Brandt",
+   "check": {
+    "reached_before": [
+     "project: Board"
+    ],
+    "grows": "a lot",
+    "because": [
+     "nothing of this conversation was ever opened to them"
+    ],
+    "repeats_closed_words": [],
+    "may_tell": []
+   },
+   "chosen_by": "Helena Brandt",
    "on": "2026-12-11"
+  },
+  {
+   "number": 2,
+   "to": "project: Importer",
+   "text": "Nothing said in the meeting puts the start in February in doubt.",
+   "rests_on": [
+    "s1-s23"
+   ],
+   "check": {
+    "reached_before": [
+     "project: Board"
+    ],
+    "grows": "a little",
+    "because": [],
+    "repeats_closed_words": [],
+    "may_tell": []
+   },
+   "chosen_by": "the system, by its rule",
+   "on": "2026-12-14",
+   "told": [
+    "Helena Brandt"
+   ]
   }
  ],
  "turned_back": [
   {
+   "to": "team: Support",
    "text": "The fix to the importer is due in April and not in March, because engineering gets a new head in January.",
    "rests_on": [
     "s7",
@@ -46,11 +80,25 @@
     "s19",
     "s21"
    ],
-   "gives_away": [
-    "s10",
-    "s12",
-    "s18"
-   ]
+   "check": {
+    "reached_before": [
+     "project: Board"
+    ],
+    "grows": "a lot",
+    "because": [
+     "nothing of this conversation was ever opened to them",
+     "it probably tells what closed statements tell"
+    ],
+    "repeats_closed_words": [],
+    "may_tell": [
+     "s10",
+     "s12",
+     "s18"
+    ]
+   },
+   "chosen_by": "Helena Brandt",
+   "chosen": "no",
+   "on": "2026-12-11"
   }
  ]
 }

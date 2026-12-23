@@ -1,8 +1,8 @@
 # DEC-0055 A conversation belongs to a custodian, and projects are given it
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-22
-- **Decided by:** Not yet decided. The owner asked for it: "the idea of the custody of the transcript (who it belongs to and who can see it) and the inclusion of it in a project (analysis)"
+- **Decided by:** Owner ("The rest of the decisions we'll accept", 2026-12-23), who had asked for it: "the idea of the custody of the transcript (who it belongs to and who can see it) and the inclusion of it in a project (analysis)"
 - **Applies to:** trace down from UC-18.1; trace down from UC-18.2; trace down from UC-18.5; trace down from UC-18.6; EL-CUSTODY; from EL-CUSTODY follow parts, provides, owns
 
 ## Context

@@ -21,7 +21,7 @@ by `context-records index`; do not edit by hand. The format is in
 | [VER-COST Cost is known before and after](VER-COST-cost-is-known-before-and-after.md) | Test | Component integration test | DR-COST-001, DR-COST-002, DR-COST-003 | REF-ANSWERS | Not run |
 | [VER-COUNT Numbers are counted](VER-COUNT-numbers-are-counted.md) | Test | Unit test | DR-COUNT-001, DR-COUNT-002, DR-COUNT-003, DR-COUNT-004 | REF-SCALE, REF-SERIES | Not run |
 | [VER-CURRENT One current analysis](VER-CURRENT-one-current-analysis.md) | Test | Component integration test | DR-COMP-001, DR-COMP-002, DR-COMP-003, DR-COMP-004, DR-COMP-005, DR-CURRENT-001, DR-FINDING-001, DR-FINDING-002 | REF-ANSWERS | Not run |
-| [VER-CUSTDESK A custodian can do it alone](VER-CUSTDESK-a-custodian-can-do-it-alone.md) | Test | System test | DR-WCUST-001, DR-WCUST-002, DR-WCUST-003, DR-WCUST-004, DR-WCUST-005, DR-WCUST-006 | REF-BOARD | Not run |
+| [VER-CUSTDESK A custodian can do it alone](VER-CUSTDESK-a-custodian-can-do-it-alone.md) | Test | System test | DR-WCUST-001, DR-WCUST-002, DR-WCUST-003, DR-WCUST-004, DR-WCUST-005, DR-WCUST-006, DR-WCUST-007 | REF-BOARD | Not run |
 | [VER-CUSTODY Every conversation is in one pair of hands](VER-CUSTODY-every-conversation-is-in-one-pair-of-hands.md) | Test | Component integration test | DR-CUSTODY-001, DR-CUSTODY-002, DR-CUSTODY-003, DR-CUSTODY-004, DR-CUSTODY-005, DR-CUSTODY-006, DR-CUSTODY-007, DR-CUSTODY-010, DR-CUSTODY-011, DR-OPENING-001, DR-TEAMS-003, DR-TEAMS-011, DR-PROJ-001, DR-NOTICE-007 | REF-BOARD | Not run |
 | [VER-DATE Relative dates](VER-DATE-relative-dates.md) | Test | Unit test | DR-DATE-001, DR-DATE-002 | REF-ANSWERS | Not run |
 | [VER-DESCRIBE Analyses are descriptions](VER-DESCRIBE-analyses-are-descriptions.md) | Test | Component integration test | DR-LENS-009, DR-LENS-010, DR-LENS-017, DR-LENS-018, DR-WLENS-004, DR-STUDY-001, DR-STUDY-002, DR-STUDY-003, DR-STUDY-004, DR-STEPS-010 | REF-SERIES, REF-COMPANY | Not run |
@@ -63,7 +63,7 @@ by `context-records index`; do not edit by hand. The format is in
 | [VER-QUOTE Quotes are found where they were said](VER-QUOTE-quotes-are-found-where-they-were-said.md) | Test | Unit test | DR-QUOTE-001, DR-QUOTE-002, DR-QUOTE-003 | REF-ANSWERS | Not run |
 | [VER-READER From a finding to its words](VER-READER-from-a-finding-to-its-words.md) | Test | Component integration test | DR-WREAD-001, DR-WREAD-002, DR-WREAD-003, DR-WREAD-005, DR-WREAD-006, DR-UI-001, DR-WFIND-001, DR-WASK-001 | REF-ANSWERS | Not run |
 | [VER-RECIPE The key names the inputs](VER-RECIPE-the-key-names-the-inputs.md) | Test | Unit test | DR-RECIPE-001 | — | Not run |
-| [VER-RELEASE An insight goes out only past a person](VER-RELEASE-an-insight-goes-out-only-past-a-person.md) | Test | Component integration test | DR-RELEASE-001, DR-RELEASE-002, DR-RELEASE-003, DR-RELEASE-004, DR-RELEASE-005, DR-RELEASE-006, DR-WAYOUT-001 | REF-BOARD, REF-REPLIES | Not run |
+| [VER-RELEASE An insight goes further only past its check](VER-RELEASE-an-insight-goes-further-only-past-its-check.md) | Test | Component integration test | DR-RELEASE-001, DR-RELEASE-002, DR-RELEASE-003, DR-RELEASE-004, DR-RELEASE-005, DR-RELEASE-006, DR-RELEASE-007, DR-RELEASE-008, DR-RELEASE-009, DR-RELEASE-010, DR-RELEASE-011, DR-WAYOUT-001 | REF-BOARD, REF-REPLIES | Not run |
 | [VER-REMOVAL What is removed is gone](VER-REMOVAL-what-is-removed-is-gone.md) | Test | System test | DR-REMOVE-001, DR-REMOVE-002, DR-REMOVE-003, DR-REMOVE-004, DR-REMOVE-005, DR-REMOVE-006, DR-REMOVE-008, DR-GONE-001, DR-SYS-012 | REF-ANSWERS | Not run |
 | [VER-REQUESTS Requests are published, refused alike, and quick](VER-REQUESTS-requests-are-published-refused-alike-and-quick.md) | Test | Component integration test | DR-API-001, DR-API-002, DR-API-003, DR-API-004, DR-API-005, DR-APP-001, DR-APP-002, DR-APP-003, DR-APP-004, DR-TOOLS-001, DR-TOOLS-002, DR-LIVE-001, DR-LIVE-002 | REF-ANSWERS | Not run |
 | [VER-RESTORE The project comes back](VER-RESTORE-the-project-comes-back.md) | Test | System test | DR-BACKUP-001, DR-BACKUP-002, DR-BACKUP-003, DR-BACKUP-004, DR-BACKUP-005, DR-SNAP-001, DR-COPY-001, DR-SYS-014 | REF-ANSWERS | Not run |
@@ -249,6 +249,7 @@ part they belong to. That can be right; each is worth a look.
 - DR-WCUST-004 pairs with Component integration test and is verified at System test
 - DR-WCUST-005 pairs with Component integration test and is verified at System test
 - DR-WCUST-006 pairs with Component integration test and is verified at System test
+- DR-WCUST-007 pairs with Component integration test and is verified at System test
 - DR-WFIX-005 pairs with Component integration test and is verified at Item test
 - DR-WIDE-001 pairs with Component integration test and is verified at System test
 - DR-WIDE-002 pairs with Component integration test and is verified at System test

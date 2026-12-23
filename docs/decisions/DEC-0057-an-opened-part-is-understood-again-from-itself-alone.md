@@ -1,8 +1,8 @@
 # DEC-0057 An opened part is understood again, from itself alone
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-22
-- **Decided by:** Not yet decided
+- **Decided by:** Owner ("The rest of the decisions we'll accept", 2026-12-23)
 - **Applies to:** trace down from REQ-18.3.3; DR-COPIES-007; DR-MEANING-016
 
 ## Context

@@ -56,7 +56,7 @@ The notifier shall tell the person who started a look-through once when it is do
 
 ## DR-NOTICE-007 Tell the custodian
 
-The notifier shall tell a custodian when someone asks for access, a handover waits for them, a project that holds their conversation grows, or an open statement or a release needs another look.
+The notifier shall tell a custodian when someone asks for access, a handover waits for them, a project that holds their conversation grows, an insight goes further than their conversation or waits to, or an open statement needs another look.
 
-- **Satisfies:** REQ-18.3.8, REQ-18.4.5, REQ-18.5.7, REQ-18.2.7
-- **Acceptance:** Each of the four sends one message, with an address and none of the words.
+- **Satisfies:** REQ-18.3.8, REQ-18.4.8, REQ-18.5.7, REQ-18.2.7
+- **Acceptance:** Each of these sends one message, with an address and none of the words.

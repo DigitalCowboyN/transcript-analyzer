@@ -3,19 +3,20 @@
 - **Level:** Component
 - **Parent:** EL-DELIV
 - **Uses:** IF-CHOOSE, IF-WHOSE, IF-FINDQ, IF-RESTS
-- **Responsibility:** Take an insight from draft to the people it is for, by way of a person who has read it.
+- **Responsibility:** Check how far an insight goes beyond its sources, let it go or have it wait, and see that it is recorded.
 
 ## How it works
 
-It looks at a draft in two ways (DEC-0058). Words that stand in a closed statement are found by the quote lookup. Then each closed statement that the draft rests on, or that stands
-near one it rests on, is put to the judge with one question: does this text tell what this statement says, in full, in part, or not at all? The answers go to the custodian with their shares, the likeliest first.
+It compares two scopes (DEC-0058): whom the sources were open to with whom the text is for, and what those people may see with what the text tells. The first is worked out from the openings. For the second, words that stand
+in a closed statement are found by the quote lookup. Then each closed statement that the text rests on, or that stands near one it rests on, is put to the judge with one question: does this text tell what this statement says,
+in full, in part, or not at all? DEC-0060 says from there whether the text goes or waits. Where it waits, its custodian gets the answers with their shares, the likeliest first.
 
-## DR-RELEASE-001 Let nothing out unread
+## DR-RELEASE-001 Let nothing out unchecked
 
-The release keeper shall pass a text on only after a custodian of everything closed that it rests on has seen that very text and said yes.
+The release keeper shall pass a text on only after it has worked out, for that very text and those readers, whom it reaches that its sources did not and which closed statements it may tell.
 
-- **Satisfies:** REQ-18.4.2, REQ-18.4.6
-- **Acceptance:** A text changed by one letter after the yes is held again; with three custodians and two yeses, nothing goes out.
+- **Satisfies:** REQ-18.4.2
+- **Acceptance:** A text changed by one letter, or given one more reader, is checked again. With the judge switched off, everything waits.
 
 ## DR-RELEASE-002 Point out what gives it away
 
@@ -26,14 +27,14 @@ The release keeper shall mark in a draft the words that a closed statement holds
 
 ## DR-RELEASE-003 Say what it is
 
-The release keeper shall send with each released text that something closed stands behind it, who released it and when, and whom to ask.
+The release keeper shall send with each released text that something closed stands behind it, since when it has been open to its readers, and whom to ask.
 
 - **Satisfies:** REQ-18.4.4
 - **Acceptance:** All three come with the text in the app, in an export, and in a reply to an assistant.
 
-## DR-RELEASE-004 Keep the text as read
+## DR-RELEASE-004 Keep the text as checked
 
-The release keeper shall show the text that was read, whatever has become of the insight since.
+The release keeper shall show the text that was checked, whatever has become of the insight since.
 
 - **Satisfies:** REQ-18.4.5
 - **Acceptance:** A correction to the insight leaves the released text as it was.
@@ -52,3 +53,38 @@ The release keeper shall show marks and shares to the custodian alone, and pass 
 
 - **Satisfies:** REQ-18.4.4
 - **Acceptance:** A released text and everything sent with it are searched for numbers of closed statements, and none is there.
+
+## DR-RELEASE-007 Tell a little from a lot
+
+The release keeper shall call the growth of a scope large when any line of the table in DEC-0060 holds or could not be checked, and small otherwise, and give the lines that held.
+
+- **Satisfies:** REQ-18.4.7, REQ-18.4.10
+- **Acceptance:** For one text for each line and one that none holds for, the answer and the line are right. A share of zero does not make up for a line that a rule holds.
+
+## DR-RELEASE-008 Hold what grows a lot
+
+The release keeper shall hold a text whose scope grows a lot until every custodian of something closed that it rests on has said yes to that very text.
+
+- **Satisfies:** REQ-18.4.7, REQ-18.4.6
+- **Acceptance:** With three custodians and two yeses, nothing goes out. A text changed after a yes waits again.
+
+## DR-RELEASE-009 Let go what grows a little
+
+The release keeper shall pass on a text whose scope grows a little as soon as it is checked.
+
+- **Satisfies:** REQ-18.4.11
+- **Acceptance:** With no custodian signed in, such a text reaches its readers.
+
+## DR-RELEASE-010 Write down each choice
+
+The release keeper shall add to the log of each conversation a text rests on whom it reached before and after, the lines that held, the shares, and who or what chose, whether it went, waited, or was turned down.
+
+- **Satisfies:** REQ-18.4.9
+- **Acceptance:** For twenty texts, each entry holds all of these, and none is missing for one that went by itself.
+
+## DR-RELEASE-011 End it
+
+The release keeper shall give a released text to nobody from the moment a custodian of something it rests on ends it.
+
+- **Satisfies:** REQ-18.4.12
+- **Acceptance:** The first request after that gets nothing, in the app, in an export, and through an assistant.

@@ -56,7 +56,7 @@ requirement here, while how it cites is design.
 | Insight | Anything drawn from conversations: a finding, a theme, an answer, or a part of an artifact |
 | Custody | Answering for a conversation. It lies with one custodian at a time |
 | Opening | A custodian's leave to see something of a conversation: what, in which form, for whom, for which purpose, and how long |
-| Release | An insight that its custodian has read and passed on to people who may not see what it rests on |
+| Release | An insight passed on, past a check of how far it goes, to people who may not see what it rests on |
 | Passage | Any contiguous stretch of a conversation's text |
 | Turn | A passage spoken by one speaker without interruption |
 | Statement | The smallest stretch of a turn that does something in the conversation: makes a point, asks, answers, agrees |
@@ -100,7 +100,7 @@ no source in the old project.
 | OQ-8 | When someone loses access to team material, what happens to the notes, findings, and corrections they added to it for themselves (REQ-11.3.2, REQ-11.3.4)? Proposal: they go with the material, since they quote it, after the person is offered them without the quotes. | UC-11.3 |
 | OQ-10 | Which accessibility standard does the app have to meet? One that public bodies commonly ask for is WCAG 2.2 at level AA. | REQ-02.2.3 |
 | OQ-11 | May those who see part of a conversation be kept from knowing that there is more? Proposal: no. They are told that it is not everything, and never what is missing. | REQ-18.3.4 |
-| OQ-12 | Who speaks for a team that is custodian: its lead alone, anyone the lead names, or two people for a release? Proposal: the lead and whoever the lead names, one at a time. | REQ-18.1.2, REQ-18.4.2 |
+| OQ-12 | Who speaks for a team that is custodian: its lead alone, anyone the lead names, or two people for an insight that goes much further? Proposal: the lead and whoever the lead names, one at a time. | REQ-18.1.2, REQ-18.4.7 |
 
 ## Answered questions
 

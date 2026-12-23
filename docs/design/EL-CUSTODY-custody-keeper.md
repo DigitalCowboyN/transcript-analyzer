@@ -19,7 +19,7 @@ The custody keeper shall hold one custodian for each conversation at any time, a
 
 ## DR-CUSTODY-002 Take orders from the custodian alone
 
-The custody keeper shall refuse an opening, a handover, a release, or a removal that comes from anyone but the custodian, or, for a team, from someone who may manage it.
+The custody keeper shall refuse an opening, a handover, a removal, or the end of a release that comes from anyone but the custodian, or, for a team, from someone who may manage it.
 
 - **Satisfies:** REQ-18.1.2
 - **Acceptance:** Each of the four, asked for by a project lead, a member, and the owner, is refused with the custodian named.
@@ -42,7 +42,7 @@ The custody keeper shall keep for each opening what it covers, to whom, in which
 
 The custody keeper shall open a new conversation to nobody but its custodian, unless the custodian set a default for a kind that a person has stated for it.
 
-- **Satisfies:** REQ-18.2.1
+- **Satisfies:** REQ-18.2.1, REQ-18.3.6
 - **Acceptance:** A conversation found to be a meeting with a share of 0.99 stays closed until a person says that it is one.
 
 ## DR-CUSTODY-006 Name statements

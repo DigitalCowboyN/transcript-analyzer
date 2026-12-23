@@ -1,8 +1,8 @@
 # DEC-0053 A conversation is mapped before it is analyzed, kind by kind
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-22
-- **Decided by:** Not yet decided. The owner asked for it: "Classifying it by kinds and likelihood of different kinds of content being present and where (somehow, this needs analysis). This can be used when an analysis spins up as a first pass"
+- **Decided by:** Owner ("The rest of the decisions we'll accept", 2026-12-23), who had asked for it: "Classifying it by kinds and likelihood of different kinds of content being present and where (somehow, this needs analysis). This can be used when an analysis spins up as a first pass"
 - **Applies to:** from EL-SURVEY follow parts, provides, owns; DA-CONTENT; trace down from CAP-17
 
 ## Context

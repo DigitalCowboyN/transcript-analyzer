@@ -55,11 +55,10 @@ saying how. [`docs/design/`](docs/design/README.md) holds the solution proposed 
 1. **Find out how meaning is best judged**, by [a trial](docs/design/reviews/2026-12-22-what-people-mean.md#the-trial) that sets a language model, a decision model, and people side by side,
    after [a check](docs/design/reviews/2026-12-22-which-decision-model.md) that the decision model is good enough to be tried
    ([DEC-0051](docs/decisions/DEC-0051-how-meaning-is-judged-is-settled-by-a-trial.md)). Everything else rests on it.
-2. Settle the [open questions](docs/requirements/README.md#open-questions), and seven proposed decisions:
-   [DEC-0053](docs/decisions/DEC-0053-a-conversation-is-mapped-before-it-is-analyzed-kind-by-kind.md), on finding out what a conversation is about,
-   [DEC-0054](docs/decisions/DEC-0054-past-conversations-are-looked-through-as-one-piece-of-work.md), on running a new analysis over past conversations, and
-   [DEC-0055 to DEC-0059](docs/decisions/DEC-0055-a-conversation-belongs-to-a-custodian-and-projects-are-given-it.md), on whose a conversation is and who may see what of it,
-   with [an example](data/examples/board-meeting/README.md): one board meeting, and three readers.
+2. Settle the [open questions](docs/requirements/README.md#open-questions), and two proposed decisions on insights that go further than the conversation they come from:
+   [DEC-0060](docs/decisions/DEC-0060-what-makes-an-insight-s-scope-grow-a-lot.md), on when a person has to say yes, and
+   [DEC-0062](docs/decisions/DEC-0062-an-insight-that-went-further-keeps-its-words.md), on what becomes of its words.
+   [An example](data/examples/board-meeting/README.md) shows one board meeting, and three readers.
 3. Build the smallest part that can be scored: from a transcript to findings whose quotes are
    checked, run by the evaluation tool. The [design review](docs/design/reviews/2026-12-21-first-full-design.md#where-to-begin-building)
    names its parts.

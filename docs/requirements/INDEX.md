@@ -6,7 +6,7 @@ do not edit by hand (`context-records check` reports it when out of date).
 Rationale, acceptance criteria, and sources are in the capability files: follow the links.
 The method, actors, terms, and open questions are in the [README](README.md).
 
-**18 capabilities, 80 use cases, 340 requirements (187 Must, 131 Should, 22 Could); 8 retired; 38 with a TBD.**
+**18 capabilities, 80 use cases, 346 requirements (192 Must, 132 Should, 22 Could); 8 retired; 38 with a TBD.**
 
 | Capability | Use cases | Requirements |
 | --- | --- | --- |
@@ -27,7 +27,7 @@ The method, actors, terms, and open questions are in the [README](README.md).
 | [CAP-15 Work with assistants](#cap-15-work-with-assistants) | 3 | 14 |
 | [CAP-16 Discover what people mean](#cap-16-discover-what-people-mean) | 5 | 28 |
 | [CAP-17 Discover what a conversation is about](#cap-17-discover-what-a-conversation-is-about) | 5 | 23 |
-| [CAP-18 Hold conversations in custody](#cap-18-hold-conversations-in-custody) | 6 | 38 |
+| [CAP-18 Hold conversations in custody](#cap-18-hold-conversations-in-custody) | 6 | 44 |
 
 ## CAP-01 Capture conversations
 
@@ -995,11 +995,17 @@ Make sure that someone answers for every conversation, and that each person sees
 | Requirement | Statement | Priority |
 | --- | --- | --- |
 | [REQ-18.4.1](CAP-18-hold-conversations-in-custody.md#req-1841-no-more-open-than-what-it-rests-on) No more open than what it rests on | The system shall show an insight only to those who may see insights from everything it rests on, unless it was released. | Must |
-| [REQ-18.4.2](CAP-18-hold-conversations-in-custody.md#req-1842-release-an-insight) Release an insight | The system shall release an insight to people who may not see what it rests on only after its custodian has read it as it will be shown, and said yes. | Must |
-| [REQ-18.4.3](CAP-18-hold-conversations-in-custody.md#req-1843-point-out-what-would-give-it-away) Point out what would give it away | The system shall show a custodian, before a release, which words of the text repeat a closed statement, and how likely it is that the text tells what only a closed one tells. | Should |
-| [REQ-18.4.4](CAP-18-hold-conversations-in-custody.md#req-1844-say-that-something-stands-behind-it) Say that something stands behind it | The system shall show with a released insight that it rests on something closed, who released it and when, and whom to ask. | Must |
-| [REQ-18.4.5](CAP-18-hold-conversations-in-custody.md#req-1845-keep-a-release-as-it-was-read) Keep a release as it was read | The system shall show a released insight in the words its custodian read, and ask them to look again when what it rests on has changed. | Must |
-| [REQ-18.4.6](CAP-18-hold-conversations-in-custody.md#req-1846-ask-every-custodian) Ask every custodian | The system shall release an insight that rests on conversations of several custodians only when each of them has said yes. | Must |
+| [REQ-18.4.2](CAP-18-hold-conversations-in-custody.md#req-1842-check-how-far-it-goes) Check how far it goes | The system shall compare, before an insight goes to people who may not see what it rests on, whom it reaches and what it tells with what its sources were open to. | Must |
+| [REQ-18.4.3](CAP-18-hold-conversations-in-custody.md#req-1843-point-out-what-would-give-it-away) Point out what would give it away | The system shall show with an insight that waits for a custodian which words of the text repeat a closed statement, and how likely it is that the text tells what only a closed one tells. | Should |
+| [REQ-18.4.4](CAP-18-hold-conversations-in-custody.md#req-1844-say-that-something-stands-behind-it) Say that something stands behind it | The system shall show with a released insight that it rests on something closed, since when it has been open to its readers, and whom to ask. | Must |
+| [REQ-18.4.5](CAP-18-hold-conversations-in-custody.md#req-1845-keep-a-release-as-it-was-read) Keep a release as it was read | The system shall show a released insight in the words that were checked, and check it again when what it rests on has changed. | Must |
+| [REQ-18.4.6](CAP-18-hold-conversations-in-custody.md#req-1846-ask-every-custodian) Ask every custodian | The system shall release an insight that waits for a person, and rests on conversations of several custodians, only when each of them has said yes. | Must |
+| [REQ-18.4.7](CAP-18-hold-conversations-in-custody.md#req-1847-wait-for-a-person-when-it-goes-much-further) Wait for a person when it goes much further | The system shall hold an insight that goes much further than its sources until its custodian has read it as it will be shown, and said yes. | Must |
+| [REQ-18.4.8](CAP-18-hold-conversations-in-custody.md#req-1848-tell-the-custodian-every-time) Tell the custodian every time | The system shall tell the custodian of each insight that goes further than its sources, whether or not it waited for them. | Must |
+| [REQ-18.4.9](CAP-18-hold-conversations-in-custody.md#req-1849-record-each-choice-to-go-further) Record each choice to go further | The system shall record each choice to let an insight go further, with whom it reached before and after, what was found, and who or what chose. | Must |
+| [REQ-18.4.10](CAP-18-hold-conversations-in-custody.md#req-18410-be-stricter-where-it-matters) Be stricter where it matters | The system shall let a custodian have every insight from a conversation, or from chosen statements, wait for them. | Should |
+| [REQ-18.4.11](CAP-18-hold-conversations-in-custody.md#req-18411-pass-the-rest-on-without-waiting) Pass the rest on without waiting | The system shall pass on an insight that goes only a little further than its sources without waiting for anybody. | Must |
+| [REQ-18.4.12](CAP-18-hold-conversations-in-custody.md#req-18412-end-it) End it | The system shall let a custodian end a released insight at any time. | Must |
 
 ### [UC-18.5 Take a conversation into a project](CAP-18-hold-conversations-in-custody.md#uc-185-take-a-conversation-into-a-project)
 

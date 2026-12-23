@@ -218,17 +218,18 @@ The system shall show an insight only to those who may see insights from everyth
 - **Priority:** Must
 - **Source:** OWNER (2026-12-22)
 
-### REQ-18.4.2 Release an insight
+### REQ-18.4.2 Check how far it goes
 
-The system shall release an insight to people who may not see what it rests on only after its custodian has read it as it will be shown, and said yes.
+The system shall compare, before an insight goes to people who may not see what it rests on, whom it reaches and what it tells with what its sources were open to.
 
-- **Acceptance:** No path to a reader outside exists for an unread text: each released text of the reference meeting has a name and a time.
+- **Rationale:** What is wrong with passing something on is that it goes further than was meant. That can be checked without anybody reading it.
+- **Acceptance:** No path to such a reader exists for an unchecked text, and for ten pairs of sources and readers the difference equals one worked out by hand.
 - **Priority:** Must
-- **Source:** OWNER (2026-12-22)
+- **Source:** OWNER (2026-12-23: a check on scope, and not a person, for each)
 
 ### REQ-18.4.3 Point out what would give it away
 
-The system shall show a custodian, before a release, which words of the text repeat a closed statement, and how likely it is that the text tells what only a closed one tells.
+The system shall show with an insight that waits for a custodian which words of the text repeat a closed statement, and how likely it is that the text tells what only a closed one tells.
 
 - **Acceptance:** "The fix moves to April because engineering gets a new head" is marked with the statements it gives away; "the fix is due in April" is not.
 - **Priority:** Should
@@ -236,7 +237,7 @@ The system shall show a custodian, before a release, which words of the text rep
 
 ### REQ-18.4.4 Say that something stands behind it
 
-The system shall show with a released insight that it rests on something closed, who released it and when, and whom to ask.
+The system shall show with a released insight that it rests on something closed, since when it has been open to its readers, and whom to ask.
 
 - **Rationale:** An insight without evidence would otherwise pass for one that nobody can support.
 - **Acceptance:** A reader of a released insight finds all three, and nothing that leads further.
@@ -245,19 +246,68 @@ The system shall show with a released insight that it rests on something closed,
 
 ### REQ-18.4.5 Keep a release as it was read
 
-The system shall show a released insight in the words its custodian read, and ask them to look again when what it rests on has changed.
+The system shall show a released insight in the words that were checked, and check it again when what it rests on has changed.
 
-- **Acceptance:** After a correction beneath it, the released text is unchanged, and its readers and its custodian see that it is being looked at again.
+- **Acceptance:** After a correction beneath it, the released text is unchanged, and its readers see that it is being looked at again until the check is done.
 - **Priority:** Must
 - **Source:** NEW (custody, 2026-12-22)
 
 ### REQ-18.4.6 Ask every custodian
 
-The system shall release an insight that rests on conversations of several custodians only when each of them has said yes.
+The system shall release an insight that waits for a person, and rests on conversations of several custodians, only when each of them has said yes.
 
 - **Acceptance:** With three custodians and two yeses, nothing is released.
 - **Priority:** Must
 - **Source:** NEW (custody, 2026-12-22)
+
+### REQ-18.4.7 Wait for a person when it goes much further
+
+The system shall hold an insight that goes much further than its sources until its custodian has read it as it will be shown, and said yes.
+
+- **Acceptance:** Of twenty insights of the reference meeting, ten of which go much further, those ten wait, and none of them reaches anybody before a yes.
+- **Priority:** Must
+- **Source:** OWNER (2026-12-23)
+
+### REQ-18.4.8 Tell the custodian every time
+
+The system shall tell the custodian of each insight that goes further than its sources, whether or not it waited for them.
+
+- **Acceptance:** For the twenty, the custodian hears of all twenty, and of ten of them after they went.
+- **Priority:** Must
+- **Source:** OWNER (2026-12-23)
+
+### REQ-18.4.9 Record each choice to go further
+
+The system shall record each choice to let an insight go further, with whom it reached before and after, what was found, and who or what chose.
+
+- **Acceptance:** From the record alone, somebody else says for each of the twenty why it went or waited.
+- **Priority:** Must
+- **Source:** OWNER (2026-12-23)
+
+### REQ-18.4.10 Be stricter where it matters
+
+The system shall let a custodian have every insight from a conversation, or from chosen statements, wait for them.
+
+- **Acceptance:** With that wish on one statement, an insight that rests on it waits, and one that does not goes as before.
+- **Priority:** Should
+- **Source:** NEW (custody, 2026-12-23)
+
+### REQ-18.4.11 Pass the rest on without waiting
+
+The system shall pass on an insight that goes only a little further than its sources without waiting for anybody.
+
+- **Acceptance:** The other ten of the twenty reach their readers with nobody at hand.
+- **Priority:** Must
+- **Source:** OWNER (2026-12-23)
+
+### REQ-18.4.12 End it
+
+The system shall let a custodian end a released insight at any time.
+
+- **Rationale:** What went out by itself may be found wrong by the first person who reads it.
+- **Acceptance:** From the next request on, nobody it was released to gets it, and the record says who had seen it.
+- **Priority:** Must
+- **Source:** NEW (custody, 2026-12-23)
 
 ## UC-18.5 Take a conversation into a project
 

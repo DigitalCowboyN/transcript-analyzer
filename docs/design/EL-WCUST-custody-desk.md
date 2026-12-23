@@ -32,9 +32,9 @@ The custody desk shall show the conversation, or a project, exactly as a chosen 
 
 ## DR-WCUST-004 Read and release
 
-The custody desk shall show a draft with its marks and shares beside the statements they point to, let it be changed, and take a yes for exactly what is shown.
+The custody desk shall show a text that waits, and why, with its marks and shares beside the statements they point to, let it be changed, and take a yes for exactly what is shown.
 
-- **Satisfies:** REQ-18.4.2, REQ-18.4.3
+- **Satisfies:** REQ-18.4.7, REQ-18.4.3
 - **Acceptance:** After any change to the text, the yes has to be given again.
 
 ## DR-WCUST-005 Tell the story
@@ -50,3 +50,10 @@ The web app shall show at all times in which project or space someone works, and
 
 - **Satisfies:** REQ-18.5.3, REQ-18.3.4
 - **Acceptance:** In the product project the board meeting is marked as a part; in the board project it is not.
+
+## DR-WCUST-007 See what went by itself
+
+The custody desk shall list every text that went further than its sources, newest first, with whom it reached, why it did not wait, and one step to end it.
+
+- **Satisfies:** REQ-18.4.8, REQ-18.4.12
+- **Acceptance:** From a message about such a text, a custodian sees all three and has ended it in two steps.

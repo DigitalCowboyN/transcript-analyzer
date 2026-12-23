@@ -1,6 +1,6 @@
 # VER-CUSTDESK A custodian can do it alone
 
-- **Verifies:** DR-WCUST-001, DR-WCUST-002, DR-WCUST-003, DR-WCUST-004, DR-WCUST-005, DR-WCUST-006
+- **Verifies:** DR-WCUST-001, DR-WCUST-002, DR-WCUST-003, DR-WCUST-004, DR-WCUST-005, DR-WCUST-006, DR-WCUST-007
 - **Method:** Test
 - **Level:** System test
 - **Relies on:** REF-BOARD
@@ -8,7 +8,7 @@
 
 ## Procedure
 
-Go through SC-BOARD, SC-LETOUT, SC-TAKEIN, and SC-HANDON in the app, by pointer and by keyboard. Compare what the custodian is shown as somebody else's view with what that person gets.
+Go through SC-BOARD, SC-LETOUT, SC-TAKEIN, and SC-HANDON in the app, by pointer and by keyboard. Let one insight go by itself, and end it from the message about it. Compare what the custodian is shown as somebody else's view with what that person gets.
 
 ## Pass when
 

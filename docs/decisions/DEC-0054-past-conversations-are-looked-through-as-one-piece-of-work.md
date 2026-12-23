@@ -1,8 +1,8 @@
 # DEC-0054 Past conversations are looked through as one piece of work
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-22
-- **Decided by:** Not yet decided. The owner asked for it: "I want this to be smooth and have the option to scan all or a subset of past transcripts for that content"
+- **Decided by:** Owner ("The rest of the decisions we'll accept", 2026-12-23), who had asked for it: "I want this to be smooth and have the option to scan all or a subset of past transcripts for that content"
 - **Applies to:** trace down from UC-13.5; DA-SWEEP
 
 ## Context

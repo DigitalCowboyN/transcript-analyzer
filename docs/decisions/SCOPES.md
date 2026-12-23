@@ -90,7 +90,7 @@ scope, run `context-records about ID`.
 `from EL-SVC, EL-EVAL, EL-STORE follow parts`
 
 - element: 81
-- design requirement: 424
+- design requirement: 429
 
 ## DEC-0019 The web app is TypeScript and React, delivered as plain files
 
@@ -98,7 +98,7 @@ scope, run `context-records about ID`.
 
 - element: 15
 - interface: 7
-- design requirement: 65
+- design requirement: 66
 - verification case: 10
 
 ## DEC-0020 A lens reads a conversation whole up to a measured length
@@ -252,7 +252,7 @@ scope, run `context-records about ID`.
 - element: EL-AGENT, EL-DELIV, EL-EXPORT, EL-GATE, EL-MASK, EL-NOTICE, EL-RELEASE, EL-SHARE, EL-USES
 - interface: IF-USECHK
 - data item: DA-PERMIT
-- design requirement: DR-AGENT-001, DR-AGENT-002, DR-AGENT-003, DR-AGENT-004, DR-AGENT-005, DR-AGENT-006, DR-AGENT-007, DR-AGENT-008, DR-AGENT-009, DR-AGENT-010, DR-DELIV-001, DR-EXPORT-001, DR-EXPORT-002, DR-EXPORT-003, DR-EXPORT-004, DR-EXPORT-005, DR-EXPORT-006, DR-GATE-001, DR-GATE-002, DR-GATE-003, DR-GATE-004, DR-GATE-005, DR-GATE-006, DR-GATE-007, DR-GATE-008, DR-GATE-009, DR-MASK-001, DR-MASK-002, DR-MASK-003, DR-NOTICE-001, DR-NOTICE-002, DR-NOTICE-003, DR-NOTICE-004, DR-NOTICE-005, DR-NOTICE-006, DR-NOTICE-007, DR-RELEASE-001, DR-RELEASE-002, DR-RELEASE-003, DR-RELEASE-004, DR-RELEASE-005, DR-RELEASE-006, DR-SHARE-001, DR-SHARE-002, DR-SHARE-003, DR-SHARE-004, DR-USES-001, DR-USES-002, DR-USES-003
+- design requirement: DR-AGENT-001, DR-AGENT-002, DR-AGENT-003, DR-AGENT-004, DR-AGENT-005, DR-AGENT-006, DR-AGENT-007, DR-AGENT-008, DR-AGENT-009, DR-AGENT-010, DR-DELIV-001, DR-EXPORT-001, DR-EXPORT-002, DR-EXPORT-003, DR-EXPORT-004, DR-EXPORT-005, DR-EXPORT-006, DR-GATE-001, DR-GATE-002, DR-GATE-003, DR-GATE-004, DR-GATE-005, DR-GATE-006, DR-GATE-007, DR-GATE-008, DR-GATE-009, DR-MASK-001, DR-MASK-002, DR-MASK-003, DR-NOTICE-001, DR-NOTICE-002, DR-NOTICE-003, DR-NOTICE-004, DR-NOTICE-005, DR-NOTICE-006, DR-NOTICE-007, DR-RELEASE-001, DR-RELEASE-002, DR-RELEASE-003, DR-RELEASE-004, DR-RELEASE-005, DR-RELEASE-006, DR-RELEASE-007, DR-RELEASE-008, DR-RELEASE-009, DR-RELEASE-010, DR-RELEASE-011, DR-SHARE-001, DR-SHARE-002, DR-SHARE-003, DR-SHARE-004, DR-USES-001, DR-USES-002, DR-USES-003
 
 ## DEC-0038 Real conversations are measured in a private part of the reference set
 
@@ -294,7 +294,7 @@ scope, run `context-records about ID`.
 - requirement: 14
 - element: 73
 - scenario: 3
-- design requirement: 396
+- design requirement: 401
 - verification case: 5
 - validation case: 2
 - result: 7
@@ -456,8 +456,8 @@ scope, run `context-records about ID`.
 - data item: DA-SIGHT
 - scenario: SC-BOARD
 - crosscutting concept: CC-CLOSED
-- design requirement: DR-CLOSED-001, DR-CLOSED-002, DR-CLOSED-003, DR-COPIES-007, DR-CUSTODY-006, DR-MEANING-016, DR-NOTICE-007, DR-OPENED-006, DR-PERMS-007, DR-SURVEY-011, DR-SURVEY-012, DR-WAYOUT-001, DR-WCUST-002, DR-WCUST-006
-- verification case: VER-CUSTDESK, VER-CUSTODY, VER-LINES, VER-RELEASE, VER-SIGHT
+- design requirement: DR-CLOSED-001, DR-CLOSED-002, DR-CLOSED-003, DR-COPIES-007, DR-CUSTODY-005, DR-CUSTODY-006, DR-MEANING-016, DR-NOTICE-007, DR-OPENED-006, DR-PERMS-007, DR-SURVEY-011, DR-SURVEY-012, DR-WCUST-002, DR-WCUST-006
+- verification case: VER-CUSTDESK, VER-CUSTODY, VER-LINES, VER-SIGHT
 
 ## DEC-0057 An opened part is understood again, from itself alone
 
@@ -467,17 +467,17 @@ scope, run `context-records about ID`.
 - design requirement: DR-CLOSED-002, DR-COPIES-007, DR-MEANING-016
 - verification case: VER-SIGHT
 
-## DEC-0058 An insight goes further than its source only when a person releases it
+## DEC-0058 An insight goes further than its source only past a scope check
 
 `trace down from UC-18.4; EL-RELEASE; from EL-RELEASE follow parts, provides, owns`
 
 - use case: UC-18.4
-- requirement: REQ-18.4.1, REQ-18.4.2, REQ-18.4.3, REQ-18.4.4, REQ-18.4.5, REQ-18.4.6
+- requirement: REQ-18.4.1, REQ-18.4.2, REQ-18.4.3, REQ-18.4.4, REQ-18.4.5, REQ-18.4.6, REQ-18.4.7, REQ-18.4.8, REQ-18.4.9, REQ-18.4.10, REQ-18.4.11, REQ-18.4.12
 - element: EL-RELEASE
 - interface: IF-RELEASES
 - data item: DA-PASSED
 - scenario: SC-LETOUT
-- design requirement: DR-CLOSED-002, DR-NOTICE-007, DR-OPENED-006, DR-PERMS-009, DR-RELEASE-001, DR-RELEASE-002, DR-RELEASE-003, DR-RELEASE-004, DR-RELEASE-005, DR-RELEASE-006, DR-WAYOUT-001, DR-WCUST-004
+- design requirement: DR-CLOSED-002, DR-NOTICE-007, DR-OPENED-006, DR-PERMS-009, DR-RELEASE-001, DR-RELEASE-002, DR-RELEASE-003, DR-RELEASE-004, DR-RELEASE-005, DR-RELEASE-006, DR-RELEASE-007, DR-RELEASE-008, DR-RELEASE-009, DR-RELEASE-010, DR-RELEASE-011, DR-WAYOUT-001, DR-WCUST-004, DR-WCUST-007
 - verification case: VER-CUSTDESK, VER-CUSTODY, VER-RELEASE, VER-SIGHT
 
 ## DEC-0059 A project sees what it was given, whoever looks
@@ -487,3 +487,31 @@ scope, run `context-records about ID`.
 - requirement: REQ-18.5.3
 - design requirement: DR-AGENT-010, DR-ARTIF-009, DR-CLOSED-001, DR-PERMS-008, DR-WCUST-006
 - verification case: VER-ARTIFACT, VER-CUSTDESK, VER-SIGHT
+
+## DEC-0060 What makes an insight's scope grow a lot
+
+`trace down from REQ-18.4.7; trace down from REQ-18.4.10; from EL-RELEASE follow owns`
+
+- requirement: REQ-18.4.7, REQ-18.4.10
+- element: EL-RELEASE
+- data item: DA-PASSED
+- design requirement: DR-RELEASE-007, DR-RELEASE-008, DR-WAYOUT-001, DR-WCUST-004
+- verification case: VER-CUSTDESK, VER-RELEASE
+
+## DEC-0061 Every growth of scope is recorded and told
+
+`trace down from REQ-18.4.8; trace down from REQ-18.4.9; EL-NOTICE`
+
+- requirement: REQ-18.4.8, REQ-18.4.9
+- element: EL-NOTICE
+- design requirement: DR-NOTICE-007, DR-RELEASE-010, DR-WCUST-007
+- verification case: VER-CUSTDESK, VER-CUSTODY, VER-RELEASE
+
+## DEC-0062 An insight that went further keeps its words
+
+`trace down from REQ-18.4.4; trace down from REQ-18.4.5; SM-WAYOUT`
+
+- requirement: REQ-18.4.4, REQ-18.4.5
+- state machine: SM-WAYOUT
+- design requirement: DR-RELEASE-003, DR-RELEASE-004, DR-RELEASE-006
+- verification case: VER-RELEASE
