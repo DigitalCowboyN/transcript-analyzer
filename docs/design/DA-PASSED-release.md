@@ -14,7 +14,7 @@
 | Rests on | statements, each at the entry it stood at. Never shown to its readers |
 | For | people, teams, or projects |
 | Reached before | who could see everything it rests on, as of the check |
-| What the check found | the lines of DEC-0060 that held, with marks and shares. Never shown to its readers |
+| What the check found | the lines of the outline that held, with its version, marks, and shares. Never shown to its readers |
 | Grows | not, a little, or a lot |
 | Chosen by | the system by its rule, or each custodian, with a time |
 | Told | which custodians, and when |

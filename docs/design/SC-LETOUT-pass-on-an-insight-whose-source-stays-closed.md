@@ -24,4 +24,5 @@
 
 - The product project asks for the same sentence without the second half. A part of the meeting is open to it, and the text tells nothing closed. It goes at once, and the custodian is told.
 - The meeting is corrected later, and the date turns out to be May: the support team sees that the text is being looked at again, and the custodian is told.
+- The company has set that support counts as a usual reader of what is said about products. The first half goes by itself then. The second still waits, for what it tells.
 - The text also rests on a meeting of another team: it waits for that custodian's yes too.

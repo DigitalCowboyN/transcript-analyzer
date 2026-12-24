@@ -9,8 +9,8 @@
 ## Procedure
 
 Generate ten thousand histories of arrivals, handovers, openings, changes to topics and statements, new members, ended accounts, and withdrawals. After each step compare custodian and openings with those of a simple model that keeps lists. Have
-each kind of person try each order. Ask for access to something closed and to something that does not exist.
+each kind of person try each order. Ask for access to something closed and to something that does not exist. Count the messages each custodian gets.
 
 ## Pass when
 
-Custodian and openings equal the model's at every step, every order from anyone else is refused, an ended opening gives nothing at the next request, and the two replies to the asker are equal.
+Custodian and openings equal the model's at every step, every order from anyone else is refused, an ended opening gives nothing at the next request, and the two replies to the asker are equal. Whatever a custodian has to hear of brought them one message, and nothing else did.

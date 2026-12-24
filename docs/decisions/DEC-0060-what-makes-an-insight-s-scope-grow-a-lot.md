@@ -35,4 +35,5 @@ Otherwise it grows a little.
 ## Consequences
 
 - An insight from the board meeting reaches the product project by itself, since a part of that meeting is open to it. For the support team, which was given nothing, it waits.
+- The table is what a company starts with. DEC-0063, if accepted, makes it a setting.
 - From which share on it "probably tells" is not set. It is learned from what custodians end or change, and starts low, so that more waits than needs to.

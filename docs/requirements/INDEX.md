@@ -6,7 +6,7 @@ do not edit by hand (`context-records check` reports it when out of date).
 Rationale, acceptance criteria, and sources are in the capability files: follow the links.
 The method, actors, terms, and open questions are in the [README](README.md).
 
-**18 capabilities, 80 use cases, 346 requirements (192 Must, 132 Should, 22 Could); 8 retired; 38 with a TBD.**
+**18 capabilities, 80 use cases, 347 requirements (193 Must, 132 Should, 22 Could); 8 retired; 38 with a TBD.**
 
 | Capability | Use cases | Requirements |
 | --- | --- | --- |
@@ -27,7 +27,7 @@ The method, actors, terms, and open questions are in the [README](README.md).
 | [CAP-15 Work with assistants](#cap-15-work-with-assistants) | 3 | 14 |
 | [CAP-16 Discover what people mean](#cap-16-discover-what-people-mean) | 5 | 28 |
 | [CAP-17 Discover what a conversation is about](#cap-17-discover-what-a-conversation-is-about) | 5 | 23 |
-| [CAP-18 Hold conversations in custody](#cap-18-hold-conversations-in-custody) | 6 | 44 |
+| [CAP-18 Hold conversations in custody](#cap-18-hold-conversations-in-custody) | 6 | 45 |
 
 ## CAP-01 Capture conversations
 
@@ -1006,6 +1006,7 @@ Make sure that someone answers for every conversation, and that each person sees
 | [REQ-18.4.10](CAP-18-hold-conversations-in-custody.md#req-18410-be-stricter-where-it-matters) Be stricter where it matters | The system shall let a custodian have every insight from a conversation, or from chosen statements, wait for them. | Should |
 | [REQ-18.4.11](CAP-18-hold-conversations-in-custody.md#req-18411-pass-the-rest-on-without-waiting) Pass the rest on without waiting | The system shall pass on an insight that goes only a little further than its sources without waiting for anybody. | Must |
 | [REQ-18.4.12](CAP-18-hold-conversations-in-custody.md#req-18412-end-it) End it | The system shall let a custodian end a released insight at any time. | Must |
+| [REQ-18.4.13](CAP-18-hold-conversations-in-custody.md#req-18413-set-what-much-further-means) Set what "much further" means | The system shall let the company set what makes an insight go much further than its sources. | Must |
 
 ### [UC-18.5 Take a conversation into a project](CAP-18-hold-conversations-in-custody.md#uc-185-take-a-conversation-into-a-project)
 

@@ -185,6 +185,17 @@ owners:
         title: Notice
         kind: Message
         relates: [DA-RUN, DA-FIX, DA-OPENING]
+  EL-RELEASE:
+    title: Release keeper
+    data:
+      DA-OUTLINE:
+        title: "Outline of an insight's readers"
+        kind: Entity
+        relates: [DA-PASSED]
+      DA-PASSED:
+        title: Release
+        kind: Entity
+        relates: [DA-FINDING, DA-STMT, DA-JUDG, DA-ACCT]
   EL-COPIES:
     title: Enriched copies
     data:
@@ -192,13 +203,6 @@ owners:
         title: Overview
         kind: Entity
         relates: [DA-CONV, DA-PROJ, DA-THEMES, DA-ART, DA-MAP]
-  EL-RELEASE:
-    title: Release keeper
-    data:
-      DA-PASSED:
-        title: Release
-        kind: Entity
-        relates: [DA-FINDING, DA-STMT, DA-JUDG, DA-ACCT]
   EL-USES:
     title: Permitted-use guard
     data:

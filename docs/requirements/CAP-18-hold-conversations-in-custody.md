@@ -309,6 +309,15 @@ The system shall let a custodian end a released insight at any time.
 - **Priority:** Must
 - **Source:** NEW (custody, 2026-12-23)
 
+### REQ-18.4.13 Set what "much further" means
+
+The system shall let the company set what makes an insight go much further than its sources.
+
+- **Rationale:** Where that line runs differs from company to company, and it moves as people learn which insights they would rather have read first.
+- **Acceptance:** One insight goes by itself under one setting and waits under another, and the record names the line that made the difference.
+- **Priority:** Must
+- **Source:** OWNER (2026-12-24: expansion of scope is configured by each project)
+
 ## UC-18.5 Take a conversation into a project
 
 - **Actor:** Researcher

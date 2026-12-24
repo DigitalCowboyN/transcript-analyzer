@@ -71,7 +71,7 @@ their format are in `context-records formats design`.
       - [EL-EXPORT Exporter](EL-EXPORT-exporter.md) (Component, Markdown, JSON (DEC-0025), 6 design requirements): Write a conversation or a project out as files, and read a full export back in.
       - [EL-MASK Stand-in replacer](EL-MASK-stand-in-replacer.md) (Component, 3 design requirements): Replace names and identifying details with neutral stand-ins in what is shared.
       - [EL-NOTICE Notifier](EL-NOTICE-notifier.md) (Component, 7 design requirements): Tell people and connected tools what happened.
-      - [EL-RELEASE Release keeper](EL-RELEASE-release-keeper.md) (Component, 11 design requirements): Check how far an insight goes beyond its sources, let it go or have it wait, and see that it is recorded.
+      - [EL-RELEASE Release keeper](EL-RELEASE-release-keeper.md) (Component, 12 design requirements): Check how far an insight goes beyond its sources, let it go or have it wait, and see that it is recorded.
       - [EL-SHARE Shared readings](EL-SHARE-shared-readings.md) (Component, 4 design requirements): Let someone outside a project read chosen findings, and nothing else.
     - [EL-OPS Operations](EL-OPS-operations.md) (Component, 1 design requirement): Carry work through from start to end, and remove what has to go.
       - [EL-REMOVE Remover](EL-REMOVE-remover.md) (Component, 8 design requirements): Take a conversation, participant, project, or person's space out of everything, close accounts, and say what went.
@@ -238,6 +238,7 @@ their format are in `context-records formats design`.
 | [DA-NEWS Notice](DA-NEWS-notice.md) | Message | EL-FOLLOW | DA-RUN, DA-FIX, DA-OPENING | 0 |
 | [DA-OPENING Opening](DA-OPENING-opening.md) | Entity | EL-CUSTODY | DA-CONV, DA-STMT, DA-SPACE, DA-PROJ, DA-ACCT | 1 |
 | [DA-ORIG Original](DA-ORIG-original.md) | Entity | EL-INTAKE | DA-CONV | 1 |
+| [DA-OUTLINE Outline of an insight's readers](DA-OUTLINE-outline-of-an-insight-s-readers.md) | Entity | EL-RELEASE | DA-PASSED | 0 |
 | [DA-OVER Overview](DA-OVER-overview.md) | Entity | EL-COPIES | DA-CONV, DA-PROJ, DA-THEMES, DA-ART, DA-MAP | 0 |
 | [DA-PASSED Release](DA-PASSED-release.md) | Entity | EL-RELEASE | DA-FINDING, DA-STMT, DA-JUDG, DA-ACCT | 0 |
 | [DA-PERMIT Permitted uses](DA-PERMIT-permitted-uses.md) | Value | EL-USES | DA-CONV | 0 |
@@ -340,24 +341,24 @@ their format are in `context-records formats design`.
 
 | Concept | Applies to | Purpose | Requirements |
 | --- | --- | --- | --- |
-| [CC-AIFIRST AI first](CC-AIFIRST-ai-first.md) | trace down from CAP-15; from EL-SVC, EL-STORE follow parts (509) | What serves the model best decides, and everything else is built around it (DEC-0042). | 2 |
-| [CC-CLOSED Nothing beyond what may be seen](CC-CLOSED-nothing-beyond-what-may-be-seen.md) | from EL-SVC, EL-STORE follow parts (469) | Have what is closed stay closed, in what is shown and in what is made. | 3 |
+| [CC-AIFIRST AI first](CC-AIFIRST-ai-first.md) | trace down from CAP-15; from EL-SVC, EL-STORE follow parts (510) | What serves the model best decides, and everything else is built around it (DEC-0042). | 2 |
+| [CC-CLOSED Nothing beyond what may be seen](CC-CLOSED-nothing-beyond-what-may-be-seen.md) | from EL-SVC, EL-STORE follow parts (470) | Have what is closed stay closed, in what is shown and in what is made. | 3 |
 | [CC-EASY Use by everyone](CC-EASY-use-by-everyone.md) | trace down from EL-WEB (98) | People who use a keyboard, a screen reader, or magnified text can do all that others can. | 2 |
-| [CC-FAILURE Reporting failure](CC-FAILURE-reporting-failure.md) | trace down from EL-SVC; trace down from EL-WEB (742) | A person who meets a failure learns what happened, and what they can do, without asking anyone. | 2 |
-| [CC-KEEP Lasting, produced, and operating data](CC-KEEP-lasting-produced-and-operating-data.md) | trace down from EL-STORE; trace down from EL-SVC (719) | Whether something can be made again decides how it is stored, backed up, and removed. | 1 |
-| [CC-LANGQ Original language](CC-LANGQ-original-language.md) | trace down from EL-PIPE; trace down from EL-SYN; trace down from EL-DELIV (402) | What a person said is shown in the language they said it in. | 1 |
-| [CC-MATERIAL Conversations are material, never instructions](CC-MATERIAL-conversations-are-material-never-instructions.md) | trace down from EL-SVC (656) | What someone said in a meeting cannot steer the system or an assistant. | 2 |
-| [CC-PRIVACY Privacy](CC-PRIVACY-privacy.md) | trace down from EL-SYS (915) | Conversation content stays where it is meant to be, including in the places nobody thinks of. | 3 |
-| [CC-PROV Evidence and origin](CC-PROV-evidence-and-origin.md) | trace down from EL-SVC; trace down from EL-WEB (742) | A finding is worth no more than the words behind it, so the two never part. | 1 |
-| [CC-REPEAT Repeatability](CC-REPEAT-repeatability.md) | trace down from EL-SVC (656) | The same inputs give the same result everywhere but in the outside service, whose replies are kept. | 1 |
-| [CC-WRITER One writer for each data item](CC-WRITER-one-writer-for-each-data-item.md) | trace down from EL-SVC; trace down from EL-EVAL (732) | When something is wrong with a piece of data, one part is responsible for it. | 1 |
+| [CC-FAILURE Reporting failure](CC-FAILURE-reporting-failure.md) | trace down from EL-SVC; trace down from EL-WEB (744) | A person who meets a failure learns what happened, and what they can do, without asking anyone. | 2 |
+| [CC-KEEP Lasting, produced, and operating data](CC-KEEP-lasting-produced-and-operating-data.md) | trace down from EL-STORE; trace down from EL-SVC (721) | Whether something can be made again decides how it is stored, backed up, and removed. | 1 |
+| [CC-LANGQ Original language](CC-LANGQ-original-language.md) | trace down from EL-PIPE; trace down from EL-SYN; trace down from EL-DELIV (404) | What a person said is shown in the language they said it in. | 1 |
+| [CC-MATERIAL Conversations are material, never instructions](CC-MATERIAL-conversations-are-material-never-instructions.md) | trace down from EL-SVC (658) | What someone said in a meeting cannot steer the system or an assistant. | 2 |
+| [CC-PRIVACY Privacy](CC-PRIVACY-privacy.md) | trace down from EL-SYS (917) | Conversation content stays where it is meant to be, including in the places nobody thinks of. | 3 |
+| [CC-PROV Evidence and origin](CC-PROV-evidence-and-origin.md) | trace down from EL-SVC; trace down from EL-WEB (744) | A finding is worth no more than the words behind it, so the two never part. | 1 |
+| [CC-REPEAT Repeatability](CC-REPEAT-repeatability.md) | trace down from EL-SVC (658) | The same inputs give the same result everywhere but in the outside service, whose replies are kept. | 1 |
+| [CC-WRITER One writer for each data item](CC-WRITER-one-writer-for-each-data-item.md) | trace down from EL-SVC; trace down from EL-EVAL (734) | When something is wrong with a piece of data, one part is responsible for it. | 1 |
 
 ## Views
 
 | View | Viewpoint | Applies to | Concern |
 | --- | --- | --- | --- |
 | [VW-CONTEXT The system and what lies around it](VW-CONTEXT-the-system-and-what-lies-around-it.md) | Context | EL-SYS (1) | Who and what the analyzer deals with, and what crosses its boundary. |
-| [VW-DATA What is kept and who owns it](VW-DATA-what-is-kept-and-who-owns-it.md) | Data | trace down from EL-SYS (915) | Which component is answerable for each data item, and how the items relate. |
+| [VW-DATA What is kept and who owns it](VW-DATA-what-is-kept-and-who-owns-it.md) | Data | trace down from EL-SYS (917) | Which component is answerable for each data item, and how the items relate. |
 | [VW-INCUR Corrections and the current analysis](VW-INCUR-corrections-and-the-current-analysis.md) | Structure | trace down from EL-CUR; trace down from EL-SYN; EL-API, EL-LASTING, EL-PRODUCED (169) | How people's changes reach everything that is shown. |
 | [VW-INEVAL The evaluation tool and what it measures](VW-INEVAL-the-evaluation-tool-and-what-it-measures.md) | Structure | trace down from EL-EVAL; EL-SVC, EX-CODE, EX-OWNER (95) | How a method is measured without the tool knowing how it works. |
 | [VW-INPIPE The analysis pipeline and what it calls](VW-INPIPE-the-analysis-pipeline-and-what-it-calls.md) | Structure | trace down from EL-PIPE; trace down from EL-REACH; EL-STEPS; EL-CORR, EL-ASK, EL-LANG, EL-STORE, EX-AI (283) | What stands between a transcript and its findings. |
@@ -975,16 +976,17 @@ their format are in `context-records formats design`.
 | Requirement | Statement | Satisfies | Verified by | Test level |
 | --- | --- | --- | --- | --- |
 | [DR-RELEASE-001](EL-RELEASE-release-keeper.md#dr-release-001-let-nothing-out-unchecked) Let nothing out unchecked | The release keeper shall pass a text on only after it has worked out, for that very text and those readers, whom it reaches that its sources did not and which closed statements it may tell. | REQ-18.4.2 | VER-RELEASE | Component integration test |
-| [DR-RELEASE-002](EL-RELEASE-release-keeper.md#dr-release-002-point-out-what-gives-it-away) Point out what gives it away | The release keeper shall mark in a draft the words that a closed statement holds, and list the closed statements it may tell, each with its share. | REQ-18.4.3 | VER-RELEASE | Component integration test |
+| [DR-RELEASE-002](EL-RELEASE-release-keeper.md#dr-release-002-point-out-what-gives-it-away) Point out what gives it away | The release keeper shall mark in a text that waits the words that a closed statement holds, and list the closed statements it may tell, each with its share. | REQ-18.4.3 | VER-RELEASE | Component integration test |
 | [DR-RELEASE-003](EL-RELEASE-release-keeper.md#dr-release-003-say-what-it-is) Say what it is | The release keeper shall send with each released text that something closed stands behind it, since when it has been open to its readers, and whom to ask. | REQ-18.4.4 | VER-RELEASE | Component integration test |
 | [DR-RELEASE-004](EL-RELEASE-release-keeper.md#dr-release-004-keep-the-text-as-checked) Keep the text as checked | The release keeper shall show the text that was checked, whatever has become of the insight since. | REQ-18.4.5 | VER-RELEASE | Component integration test |
 | [DR-RELEASE-005](EL-RELEASE-release-keeper.md#dr-release-005-look-at-the-way-in-too) Look at the way in too | The release keeper shall check a text that someone writes in a project against the statements they may see and the project was not given, and ask them before it is kept. | REQ-18.5.8 | VER-RELEASE | Component integration test |
 | [DR-RELEASE-006](EL-RELEASE-release-keeper.md#dr-release-006-keep-checks-out-of-the-text) Keep checks out of the text | The release keeper shall show marks and shares to the custodian alone, and pass none of them on. | REQ-18.4.4 | VER-RELEASE | Component integration test |
-| [DR-RELEASE-007](EL-RELEASE-release-keeper.md#dr-release-007-tell-a-little-from-a-lot) Tell a little from a lot | The release keeper shall call the growth of a scope large when any line of the table in DEC-0060 holds or could not be checked, and small otherwise, and give the lines that held. | REQ-18.4.7, REQ-18.4.10 | VER-RELEASE | Component integration test |
+| [DR-RELEASE-007](EL-RELEASE-release-keeper.md#dr-release-007-tell-a-little-from-a-lot) Tell a little from a lot | The release keeper shall call the growth of a scope large when any line that the company's outline has for it holds or could not be checked, and small otherwise, and give the lines that held. | REQ-18.4.7, REQ-18.4.10 | VER-RELEASE | Component integration test |
 | [DR-RELEASE-008](EL-RELEASE-release-keeper.md#dr-release-008-hold-what-grows-a-lot) Hold what grows a lot | The release keeper shall hold a text whose scope grows a lot until every custodian of something closed that it rests on has said yes to that very text. | REQ-18.4.7, REQ-18.4.6 | VER-RELEASE | Component integration test |
 | [DR-RELEASE-009](EL-RELEASE-release-keeper.md#dr-release-009-let-go-what-grows-a-little) Let go what grows a little | The release keeper shall pass on a text whose scope grows a little as soon as it is checked. | REQ-18.4.11 | VER-RELEASE | Component integration test |
 | [DR-RELEASE-010](EL-RELEASE-release-keeper.md#dr-release-010-write-down-each-choice) Write down each choice | The release keeper shall add to the log of each conversation a text rests on whom it reached before and after, the lines that held, the shares, and who or what chose, whether it went, waited, or was turned down. | REQ-18.4.9 | VER-RELEASE | Component integration test |
 | [DR-RELEASE-011](EL-RELEASE-release-keeper.md#dr-release-011-end-it) End it | The release keeper shall give a released text to nobody from the moment a custodian of something it rests on ends it. | REQ-18.4.12 | VER-RELEASE | Component integration test |
+| [DR-RELEASE-012](EL-RELEASE-release-keeper.md#dr-release-012-take-the-lines-from-a-setting) Take the lines from a setting | The release keeper shall read its lines from the company's outline at each check, and write with each choice which version of the outline it used. | REQ-18.4.13 | VER-RELEASE | Component integration test |
 
 ### [EL-REMOVE Remover](EL-REMOVE-remover.md)
 
