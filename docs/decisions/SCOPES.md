@@ -475,7 +475,7 @@ scope, run `context-records about ID`.
 - requirement: REQ-18.4.1, REQ-18.4.2, REQ-18.4.3, REQ-18.4.4, REQ-18.4.5, REQ-18.4.6, REQ-18.4.7, REQ-18.4.8, REQ-18.4.9, REQ-18.4.10, REQ-18.4.11, REQ-18.4.12, REQ-18.4.13
 - element: EL-RELEASE
 - interface: IF-RELEASES
-- data item: DA-OUTLINE, DA-PASSED
+- data item: DA-PASSED, DA-READERS
 - scenario: SC-LETOUT
 - design requirement: DR-CLOSED-002, DR-NOTICE-007, DR-OPENED-006, DR-PERMS-009, DR-RELEASE-001, DR-RELEASE-002, DR-RELEASE-003, DR-RELEASE-004, DR-RELEASE-005, DR-RELEASE-006, DR-RELEASE-007, DR-RELEASE-008, DR-RELEASE-009, DR-RELEASE-010, DR-RELEASE-011, DR-RELEASE-012, DR-WAYOUT-001, DR-WCUST-004, DR-WCUST-007
 - verification case: VER-CUSTDESK, VER-CUSTODY, VER-RELEASE, VER-SIGHT
@@ -494,7 +494,7 @@ scope, run `context-records about ID`.
 
 - requirement: REQ-18.4.7, REQ-18.4.10
 - element: EL-RELEASE
-- data item: DA-OUTLINE, DA-PASSED
+- data item: DA-PASSED, DA-READERS
 - design requirement: DR-RELEASE-007, DR-RELEASE-008, DR-WAYOUT-001, DR-WCUST-004
 - verification case: VER-CUSTDESK, VER-RELEASE
 
@@ -518,10 +518,9 @@ scope, run `context-records about ID`.
 
 ## DEC-0063 The lines for growing scope are a setting
 
-`trace down from REQ-18.4.13; DA-OUTLINE`
+`trace down from REQ-18.4.13`
 
 - requirement: REQ-18.4.13
-- data item: DA-OUTLINE
 - design requirement: DR-RELEASE-012
 - verification case: VER-RELEASE
 
@@ -530,4 +529,4 @@ scope, run `context-records about ID`.
 `EL-RELEASE; from EL-RELEASE follow owns`
 
 - element: EL-RELEASE
-- data item: DA-OUTLINE, DA-PASSED
+- data item: DA-PASSED, DA-READERS

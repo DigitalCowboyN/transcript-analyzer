@@ -9,7 +9,7 @@
 
 It compares two scopes (DEC-0058): whom the sources were open to with whom the text is for, and what those people may see with what the text tells. The first is worked out from the openings. For the second, words that stand
 in a closed statement are found by the quote lookup. Then each closed statement that the text rests on, or that stands near one it rests on, is put to the judge with one question: does this text tell what this statement says,
-in full, in part, or not at all? The company's outline (DA-OUTLINE) says from there whether the text goes or waits. Where it waits, its custodian gets the answers with their shares, the likeliest first.
+in full, in part, or not at all? The gestalt of its readers (DA-READERS) says from there whether the text goes, goes with a word to its custodian, or waits. Where it waits, its custodian gets the answers with their shares, the likeliest first.
 
 ## DR-RELEASE-001 Let nothing out unchecked
 
@@ -56,10 +56,10 @@ The release keeper shall show marks and shares to the custodian alone, and pass 
 
 ## DR-RELEASE-007 Tell a little from a lot
 
-The release keeper shall call the growth of a scope large when any line that the company's outline has for it holds or could not be checked, and small otherwise, and give the lines that held.
+The release keeper shall call the growth of a scope large when any line that the gestalt of its readers has for it holds or could not be checked, and small otherwise, and give the lines that held.
 
 - **Satisfies:** REQ-18.4.7, REQ-18.4.10
-- **Rationale:** The outline begins as the table in DEC-0060 (DEC-0063).
+- **Rationale:** The lines begin as the table in DEC-0060 (DEC-0063).
 - **Acceptance:** For one text for each line and one that none holds for, the answer and the line are right. A share of zero does not make up for a line that a rule holds.
 
 ## DR-RELEASE-008 Hold what grows a lot
@@ -92,7 +92,7 @@ The release keeper shall give a released text to nobody from the moment a custod
 
 ## DR-RELEASE-012 Take the lines from a setting
 
-The release keeper shall read its lines from the company's outline at each check, and write with each choice which version of the outline it used.
+The release keeper shall read its lines from the gestalt of the insight's readers at each check, and write with each choice which version of it was used.
 
 - **Satisfies:** REQ-18.4.13
-- **Acceptance:** After a line is moved, the next text is checked by the new one, and the log of an older choice names the outline of its day.
+- **Acceptance:** After a line is moved, the next text is checked by the new one, and the log of an older choice names the version of its day.

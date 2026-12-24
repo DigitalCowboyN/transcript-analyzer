@@ -238,7 +238,6 @@ their format are in `context-records formats design`.
 | [DA-NEWS Notice](DA-NEWS-notice.md) | Message | EL-FOLLOW | DA-RUN, DA-FIX, DA-OPENING | 0 |
 | [DA-OPENING Opening](DA-OPENING-opening.md) | Entity | EL-CUSTODY | DA-CONV, DA-STMT, DA-SPACE, DA-PROJ, DA-ACCT | 1 |
 | [DA-ORIG Original](DA-ORIG-original.md) | Entity | EL-INTAKE | DA-CONV | 1 |
-| [DA-OUTLINE Outline of an insight's readers](DA-OUTLINE-outline-of-an-insight-s-readers.md) | Entity | EL-RELEASE | DA-PASSED | 0 |
 | [DA-OVER Overview](DA-OVER-overview.md) | Entity | EL-COPIES | DA-CONV, DA-PROJ, DA-THEMES, DA-ART, DA-MAP | 0 |
 | [DA-PASSED Release](DA-PASSED-release.md) | Entity | EL-RELEASE | DA-FINDING, DA-STMT, DA-JUDG, DA-ACCT | 0 |
 | [DA-PERMIT Permitted uses](DA-PERMIT-permitted-uses.md) | Value | EL-USES | DA-CONV | 0 |
@@ -246,6 +245,7 @@ their format are in `context-records formats design`.
 | [DA-POINT Point](DA-POINT-point.md) | Entity | EL-MEANING | DA-CONV, DA-STMT, DA-CTX, DA-FINDING | 1 |
 | [DA-PREDDOC Prediction file](DA-PREDDOC-prediction-file.md) | Message | EL-RUNNER | DA-ANSREF | 0 |
 | [DA-PROJ Project](DA-PROJ-project.md) | Entity | EL-TEAMS | DA-SPACE, DA-CONV, DA-OPENING | 1 |
+| [DA-READERS Gestalt of an insight's readers](DA-READERS-gestalt-of-an-insight-s-readers.md) | Entity | EL-RELEASE | DA-PASSED | 0 |
 | [DA-REMARK Discussion note](DA-REMARK-discussion-note.md) | Entity | EL-TALK | DA-PLACE, DA-ACCT | 0 |
 | [DA-RUN Run](DA-RUN-run.md) | Entity | EL-STEPS | DA-SWEEP, DA-CONV, DA-LENSDEF, DA-METHV | 0 |
 | [DA-SEG Topic](DA-SEG-topic.md) | Entity | EL-TOPIC | DA-TRN | 0 |
@@ -981,12 +981,12 @@ their format are in `context-records formats design`.
 | [DR-RELEASE-004](EL-RELEASE-release-keeper.md#dr-release-004-keep-the-text-as-checked) Keep the text as checked | The release keeper shall show the text that was checked, whatever has become of the insight since. | REQ-18.4.5 | VER-RELEASE | Component integration test |
 | [DR-RELEASE-005](EL-RELEASE-release-keeper.md#dr-release-005-look-at-the-way-in-too) Look at the way in too | The release keeper shall check a text that someone writes in a project against the statements they may see and the project was not given, and ask them before it is kept. | REQ-18.5.8 | VER-RELEASE | Component integration test |
 | [DR-RELEASE-006](EL-RELEASE-release-keeper.md#dr-release-006-keep-checks-out-of-the-text) Keep checks out of the text | The release keeper shall show marks and shares to the custodian alone, and pass none of them on. | REQ-18.4.4 | VER-RELEASE | Component integration test |
-| [DR-RELEASE-007](EL-RELEASE-release-keeper.md#dr-release-007-tell-a-little-from-a-lot) Tell a little from a lot | The release keeper shall call the growth of a scope large when any line that the company's outline has for it holds or could not be checked, and small otherwise, and give the lines that held. | REQ-18.4.7, REQ-18.4.10 | VER-RELEASE | Component integration test |
+| [DR-RELEASE-007](EL-RELEASE-release-keeper.md#dr-release-007-tell-a-little-from-a-lot) Tell a little from a lot | The release keeper shall call the growth of a scope large when any line that the gestalt of its readers has for it holds or could not be checked, and small otherwise, and give the lines that held. | REQ-18.4.7, REQ-18.4.10 | VER-RELEASE | Component integration test |
 | [DR-RELEASE-008](EL-RELEASE-release-keeper.md#dr-release-008-hold-what-grows-a-lot) Hold what grows a lot | The release keeper shall hold a text whose scope grows a lot until every custodian of something closed that it rests on has said yes to that very text. | REQ-18.4.7, REQ-18.4.6 | VER-RELEASE | Component integration test |
 | [DR-RELEASE-009](EL-RELEASE-release-keeper.md#dr-release-009-let-go-what-grows-a-little) Let go what grows a little | The release keeper shall pass on a text whose scope grows a little as soon as it is checked. | REQ-18.4.11 | VER-RELEASE | Component integration test |
 | [DR-RELEASE-010](EL-RELEASE-release-keeper.md#dr-release-010-write-down-each-choice) Write down each choice | The release keeper shall add to the log of each conversation a text rests on whom it reached before and after, the lines that held, the shares, and who or what chose, whether it went, waited, or was turned down. | REQ-18.4.9 | VER-RELEASE | Component integration test |
 | [DR-RELEASE-011](EL-RELEASE-release-keeper.md#dr-release-011-end-it) End it | The release keeper shall give a released text to nobody from the moment a custodian of something it rests on ends it. | REQ-18.4.12 | VER-RELEASE | Component integration test |
-| [DR-RELEASE-012](EL-RELEASE-release-keeper.md#dr-release-012-take-the-lines-from-a-setting) Take the lines from a setting | The release keeper shall read its lines from the company's outline at each check, and write with each choice which version of the outline it used. | REQ-18.4.13 | VER-RELEASE | Component integration test |
+| [DR-RELEASE-012](EL-RELEASE-release-keeper.md#dr-release-012-take-the-lines-from-a-setting) Take the lines from a setting | The release keeper shall read its lines from the gestalt of the insight's readers at each check, and write with each choice which version of it was used. | REQ-18.4.13 | VER-RELEASE | Component integration test |
 
 ### [EL-REMOVE Remover](EL-REMOVE-remover.md)
 

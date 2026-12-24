@@ -7,11 +7,11 @@
 
 ## Context
 
-Measuring something that grows against an outline is not special to insights. The context-engine project needs the same for changes, decisions, and contexts, and is to have it for any project to configure.
+Holding something that grows against what is usual for it is not special to insights. The context-engine project needs the same for changes, decisions, and contexts, and is to have it for any project to configure.
 
 ## Decision
 
-**The release keeper hands the readers, the statements, and the outline to the released context engine, and takes back which lines held and whether that is a lot.** What it does with the answer stays here: hold, let go,
+**The release keeper hands the readers, the statements, and the gestalt to the released context engine, and takes back which lines held and whether that is a lot.** What it does with the answer stays here: hold, let go,
 tell, record.
 
 ## Alternatives considered
