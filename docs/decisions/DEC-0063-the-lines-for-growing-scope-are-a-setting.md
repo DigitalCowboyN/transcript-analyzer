@@ -27,4 +27,5 @@ Two things are not a setting: every growth is recorded and told (DEC-0061), and 
 
 ## Consequences
 
+- What is read from the past gives a draft, and later speaks for a line or against it. A line somebody agreed to does not move with what goes out.
 - A company can set it so loose that hardly anything waits. Its log and its custodians still hear of everything.
