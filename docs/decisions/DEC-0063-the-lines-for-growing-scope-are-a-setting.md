@@ -1,8 +1,8 @@
 # DEC-0063 The lines for growing scope are a setting
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-24
-- **Decided by:** Not yet decided. That each project configures this is the owner's ("configured by individual projects", 2026-12-24)
+- **Decided by:** Owner ("These all look good. Let's take them.", 2026-12-24). That each project configures this is the owner's ("configured by individual projects", 2026-12-24)
 - **Applies to:** trace down from REQ-18.4.13
 
 ## Context

@@ -1,8 +1,8 @@
 # DEC-0064 The check on growing scope is shared, and not built here
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-24
-- **Decided by:** Not yet decided. That the capability belongs in the context-engine project is the owner's ("I would prefer that we add a capability to the context engine", 2026-12-24)
+- **Decided by:** Owner ("These all look good. Let's take them.", 2026-12-24). That the capability belongs in the context-engine project is the owner's ("I would prefer that we add a capability to the context engine", 2026-12-24)
 - **Applies to:** EL-RELEASE; from EL-RELEASE follow owns
 
 ## Context

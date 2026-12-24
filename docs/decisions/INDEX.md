@@ -61,5 +61,5 @@ hand. The items themselves are in [SCOPES.md](SCOPES.md), and the format is in
 | [DEC-0060 What makes an insight's scope grow a lot](DEC-0060-what-makes-an-insight-s-scope-grow-a-lot.md) | Accepted | trace down from REQ-18.4.7; trace down from REQ-18.4.10; from EL-RELEASE follow owns (11) |
 | [DEC-0061 Every growth of scope is recorded and told](DEC-0061-every-growth-of-scope-is-recorded-and-told.md) | Accepted | trace down from REQ-18.4.8; trace down from REQ-18.4.9; EL-NOTICE (9) |
 | [DEC-0062 An insight that went further keeps its words](DEC-0062-an-insight-that-went-further-keeps-its-words.md) | Accepted | trace down from REQ-18.4.4; trace down from REQ-18.4.5; SM-WAYOUT (7) |
-| [DEC-0063 The lines for growing scope are a setting](DEC-0063-the-lines-for-growing-scope-are-a-setting.md) | Proposed | trace down from REQ-18.4.13 (3) |
-| [DEC-0064 The check on growing scope is shared, and not built here](DEC-0064-the-check-on-growing-scope-is-shared-and-not-built-here.md) | Proposed | EL-RELEASE; from EL-RELEASE follow owns (3) |
+| [DEC-0063 The lines for growing scope are a setting](DEC-0063-the-lines-for-growing-scope-are-a-setting.md) | Accepted | trace down from REQ-18.4.13 (3) |
+| [DEC-0064 The check on growing scope is shared, and not built here](DEC-0064-the-check-on-growing-scope-is-shared-and-not-built-here.md) | Accepted | EL-RELEASE; from EL-RELEASE follow owns (3) |
