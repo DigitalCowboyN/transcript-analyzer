@@ -1,8 +1,8 @@
 # DEC-0060 What makes an insight's scope grow a lot
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-23
-- **Decided by:** Not yet decided. That growth of a major kind needs a person is the owner's (DEC-0058). Where the line runs is a proposal
+- **Decided by:** Owner ("Accept all six", 2026-12-24). That growth of a major kind needs a person is the owner's too (DEC-0058)
 - **Applies to:** trace down from REQ-18.4.7; trace down from REQ-18.4.10; from EL-RELEASE follow owns
 
 ## Context

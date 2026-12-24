@@ -1,8 +1,8 @@
 # DEC-0062 An insight that went further keeps its words
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-23
-- **Decided by:** Not yet decided. It was part of DEC-0058 and stands by itself now
+- **Decided by:** Owner ("Accept all six", 2026-12-24)
 - **Applies to:** trace down from REQ-18.4.4; trace down from REQ-18.4.5; SM-WAYOUT
 
 ## Context
